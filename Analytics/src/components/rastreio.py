@@ -16,6 +16,7 @@ PAGINAS = {
     "Qualidade técnica": "./sonar", "Custos": "./custos", "Riscos": "./riscos", "Decisões": "./decisoes",
     "Integração contínua": "./processo", "Metodologia": "./metodologia", "Qualidade (Q-Rapids)": "./qualidade",
     "Uso de IA": "./uso-de-ia",
+    "Fluxo": "./fluxo", "Canvas Analytics": "./canvas",
 }
 
 
