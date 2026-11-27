@@ -19,8 +19,8 @@ Como funciona:
    ``parser.py``; no fluxo do projeto é a ``main``, que só muda na release, então coletar horas
    depois ainda retrata o código da tag), com as medidas de ``METRICAS_MSGRAM`` e todas as páginas
    (o ``parser.py`` lia só as 500 primeiras), e grava em ``data/`` junto dos .json do pipeline.
-3. Se o secret ``RELEASE_ASSETS_TOKEN`` existir, anexa o arquivo nos Assets da release com o mesmo
-   nome. Sem o token, registra ``sem_token`` e tenta de novo nas próximas coletas.
+3. Se houver ``RELEASE_ASSETS_TOKEN`` (no workflow, o token do GitHub App da organização, msgram-bot),
+   anexa o arquivo nos Assets da release com o mesmo nome. Sem o token, registra ``sem_token`` e tenta de novo nas próximas coletas.
 
 Primeira vez de um repositório no registro: as releases que já existem entram como ``anterior``
 e NÃO são coletadas (os arquivos de R1 a R3 já estão em ``data/*.json`` e nos Assets).
@@ -247,7 +247,7 @@ def executar(pasta: Path = PASTA_RELEASES, repos: list[str] | str | None = None,
 
     if sessao_assets is None and any(i.get("asset") == "sem_token" for r in registro["repositorios"].values()
                                      for i in r.values()):
-        log("Aviso: secret RELEASE_ASSETS_TOKEN não configurado; os JSON não foram anexados nas releases.")
+        log("Aviso: sem RELEASE_ASSETS_TOKEN (token do App msgram-bot); os JSON não foram anexados nas releases.")
     salvar_registro(pasta, registro)
     return gravados
 

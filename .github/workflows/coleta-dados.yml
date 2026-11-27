@@ -82,9 +82,31 @@ jobs:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         run: python scripts/coleta_sonar.py --repos "${{ steps.verificar.outputs.repos_alvo }}"
 
+      # Token de curta duração do GitHub App da organização (msgram-bot), só com Contents: write nos 8
+      # repositórios, para anexar o JSON nas releases. Mesma variável DOC_APP_CLIENT_ID e secret
+      # DOC_APP_PRIVATE_KEY (organização fga-eps-mds) que o e2e do Front e do CLI usam. Sem o token, a coleta
+      # grava o JSON e anexa numa próxima execução.
+      - name: Gerar token do App para as releases
+        id: app-token
+        continue-on-error: true
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.DOC_APP_CLIENT_ID }}
+          private-key: ${{ secrets.DOC_APP_PRIVATE_KEY }}
+          owner: fga-eps-mds
+          repositories: |
+            2026.2-MeasureSoftGram-Front
+            2026.2-MeasureSoftGram-Service
+            2026.2-MeasureSoftGram-Core
+            2026.2-MeasureSoftGram-CLI
+            2026.2-MeasureSoftGram-Parser
+            2026.2-MeasureSoftGram-AI
+            2026.2-MeasureSoftGram-Action
+            2026.2-MeasureSoftGram-Plugin
+          permission-contents: write
+
       # JSON do SonarCloud de cada release nova (tag v*), no formato e com o nome que o metrics.yml + parser.py
       # de cada repositório gravavam (entrada do msgram), tirado da branch padrão. Roda todo dia, com ou sem PR novo.
-      # RELEASE_ASSETS_TOKEN: token com Contents: write nos repositórios, para anexar o JSON na release.
       - name: JSON das releases novas
         id: releases
         continue-on-error: true
@@ -92,7 +114,7 @@ jobs:
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          RELEASE_ASSETS_TOKEN: ${{ secrets.RELEASE_ASSETS_TOKEN }}
+          RELEASE_ASSETS_TOKEN: ${{ steps.app-token.outputs.token }}
         run: python scripts/coleta_releases.py --repos "${{ inputs.repositorios || 'todos' }}"
 
       - name: Coletar execuções do GitHub Actions
@@ -150,5 +172,5 @@ jobs:
           echo "- **Detalhes**: ${{ steps.verificar.outputs.resumo_prs || '-' }}" >> "$GITHUB_STEP_SUMMARY"
           echo "- **Zenhub**: ${{ steps.zenhub.outcome }}" >> "$GITHUB_STEP_SUMMARY"
           echo "- **SonarCloud**: ${{ steps.sonar.outcome || 'pulado (sem PR novo)' }}" >> "$GITHUB_STEP_SUMMARY"
-          echo "- **JSON das releases**: ${{ steps.releases.outcome }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "- **JSON das releases**: ${{ steps.releases.outcome }} (token do App: ${{ steps.app-token.outcome }})" >> "$GITHUB_STEP_SUMMARY"
           echo "- **GitHub Actions**: ${{ steps.github.outcome }}" >> "$GITHUB_STEP_SUMMARY"
