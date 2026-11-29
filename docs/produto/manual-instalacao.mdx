@@ -1,0 +1,324 @@
+---
+id: manual-instalacao
+title: Manual de instalação e uso
+sidebar_label: Manual de instalação e uso
+description: Guia passo a passo de instalação e primeiro uso do MeasureSoftGram para o usuário final (Web, CLI, GitHub Action, GitLab CI/CD e Plugin VS Code).
+---
+
+# Manual de instalação e uso
+
+Este manual reúne o passo a passo para instalar, configurar e executar o **MeasureSoftGram** do ponto de vista do usuário final — cobrindo a aplicação web em homologação, a CLI distribuída pelo PyPI, a integração em pipelines de CI/CD (GitHub Actions e GitLab CI/CD) e o estado atual do plugin para VS Code. Atende ao pacote **1.2.2.6** da EAP ([#219](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/219)) e à tarefa **TASK32.01** ([#372](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/372)).
+
+## Visão geral dos componentes
+
+Você não precisa instalar todos os módulos para usar o produto. Escolha os componentes conforme o seu fluxo de trabalho:
+
+| Componente | Para quem é | Como obter |
+| --- | --- | --- |
+| **Aplicação Web** | Gestores, POs e desenvolvedores que acompanham dashboards, releases e metas | Acesso direto pelo navegador no ambiente de homologação |
+| **CLI (`msgram`)** | Usuários que querem configurar pesos (AHP), extrair métricas e calcular indicadores localmente | `pip install msgram` ([PyPI](https://pypi.org/project/msgram/)) |
+| **GitHub Action** | Repositórios hospedados no GitHub que enviam análises automáticas a cada build/PR | `uses: fga-eps-mds/MeasureSoftGram-Action@v1` |
+| **Componente GitLab CI/CD** | Repositórios hospedados no GitLab que enviam análises e comentários automáticos em MRs | `include: remote` do template `templates/measure.yml` |
+| **Plugin VS Code** | *Fora do escopo em 2026.2 (descontinuado no Marketplace)* | Empacotamento manual local (`.vsix`) apenas para avaliação técnica |
+
+---
+
+## 1. Aplicação Web (homologação)
+
+A interface web centraliza o cadastro de organizações, produtos, repositórios, planejamento de releases (pesos AHP e metas) e a visualização dos dashboards de qualidade.
+
+:::note[Ambiente de homologação]
+Conforme registrado na [ata de reunião com o PO de 07/10/2026](../reunioes/reunioes-po/ata-po-07-10.mdx), a instância publicada em **[https://msgram.lappis.rocks](https://msgram.lappis.rocks)** atua como ambiente oficial de homologação do produto em 2026.2.
+:::
+
+### 1.1 Cadastro e login
+
+1. Acesse **[https://msgram.lappis.rocks](https://msgram.lappis.rocks)** no navegador e clique em **Entrar** (rota `/auth`).
+2. Escolha uma das três formas de autenticação:
+   - **Login com GitHub (OAuth):** clique em entrar com GitHub e autorize o aplicativo MeasureSoftGram. Essa opção facilita a importação direta de repositórios do GitHub.
+   - **Login com GitLab (OAuth):** clique em entrar com GitLab e autorize o aplicativo. Essa opção permite importar projetos diretamente do GitLab.
+   - **Cadastro local (usuário e senha):** utilize a opção de cadastro na tela de autenticação para criar uma conta com nome de usuário, e-mail e senha.
+
+### 1.2 Criar organização, produto e repositório
+
+Após autenticar-se no painel:
+
+1. **Organização (`/organizations`):**
+   - Acesse **Organizações** no menu lateral e clique em **Nova Organização** (ou selecione uma organização da qual você já participa).
+   - Informe o nome, chave e descrição da organização e salve.
+2. **Produto (`/products/create`):**
+   - Dentro da organização, clique em **Novo Produto**.
+   - Preencha o nome do produto (esse nome exato será usado no campo `productName` / `product_name` nos pipelines de CI/CD) e salve.
+3. **Repositório (`/products/<produto>`):**
+   - Abra o produto recém-criado e vá até a seção de **Repositórios**.
+   - Adicione um repositório manualmente informando a URL e a chave do projeto no SonarQube/SonarCloud, ou utilize a importação via **GitHub** / **GitLab** (disponível quando a conta está vinculada ao respectivo provedor OAuth).
+4. **Release ativa e token de acesso:**
+   - Para receber análises via CI/CD, crie uma **Release** em andamento no produto (definindo o período e os pesos das características).
+   - Gere ou copie o seu **token de serviço do MeasureSoftGram** na interface web — ele será usado como `MSGRAM_SERVICE_TOKEN` nas integrações da Seção 3.
+
+---
+
+## 2. CLI pelo PyPI (`msgram`)
+
+A CLI permite configurar o modelo de qualidade, calibrar pesos via AHP, extrair métricas de exports do SonarQube/SonarCloud e do GitHub e calcular os indicadores localmente, sem depender do servidor web.
+
+### 2.1 Pré-requisitos e instalação
+
+- **Python 3.9 ou superior** e `pip`.
+
+Recomenda-se instalar em um ambiente virtual:
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate   # No Windows (PowerShell): .venv\Scripts\Activate.ps1
+
+# Versão estável no PyPI
+pip install msgram
+```
+
+:::tip[Versões de homologação (Release Candidate)]
+No PyPI, as versões *release candidate* (`rc`) cumprem o papel de homologação antes da promoção para estável ([ata de 07/10/2026](../reunioes/reunioes-po/ata-po-07-10.mdx)). Para instalar a versão RC mais recente, use:
+
+```bash
+pip install --pre --upgrade msgram
+```
+:::
+
+Verifique a instalação:
+
+```bash
+msgram -h
+```
+
+Para testar o fluxo ponta a ponta imediatamente, sem fornecer dados próprios nem acesso à rede, execute a demonstração embutida:
+
+```bash
+msgram demo
+```
+
+O comando cria o diretório `./msgram-demo/` com a configuração e os resultados calculados a partir de um dataset real embutido no pacote.
+
+### 2.2 Passo a passo dos principais comandos
+
+#### 1. `msgram init` — inicializar configuração do modelo
+
+Cria o arquivo padrão `.msgram/msgram.json` no diretório atual (ou no caminho informado em `-cp`/`--config_path`), contendo as características, subcaracterísticas, medidas e pesos iniciais do modelo.
+
+```bash
+msgram init
+# ou em um diretório específico:
+msgram init -cp ./minha-config
+```
+
+Você pode inspecionar a configuração criada a qualquer momento com `msgram list`.
+
+#### 2. `msgram weights` — definir pesos por comparação par a par (AHP)
+
+Abre o fluxo interativo para calibrar os pesos do modelo pelo método **AHP** (*Analytic Hierarchy Process*), gravando os pesos resultantes em `msgram.json`.
+
+```bash
+# Calibrar todos os grupos do modelo
+msgram weights
+
+# Calibrar apenas um grupo específico (ex.: características ou subcaracterísticas de confiabilidade)
+msgram weights --group characteristics
+msgram weights --group reliability/subcharacteristics
+```
+
+Use `-cp <caminho>` caso o `msgram.json` não esteja no diretório padrão `.msgram/`.
+
+#### 3. `msgram extract` — extrair métricas
+
+Normaliza os arquivos brutos de análise (exports do SonarQube/SonarCloud e dados do GitHub) para o formato esperado pelo cálculo.
+
+```bash
+msgram extract \
+  -sp ./caminho-exports-sonar \
+  -ep ./.msgram
+```
+
+Principais opções suportadas por `msgram extract`:
+
+| Opção | Descrição |
+| --- | --- |
+| `-sp`, `--sonar_path` | Diretório com os arquivos de export do SonarQube/SonarCloud |
+| `-ep`, `--extracted_path` | Diretório de saída para os arquivos extraídos (padrão: `.msgram/`) |
+| `-gr`, `--gh_repository` | Repositório Git/GitHub para coleta de métricas dinâmicas |
+| `-gl`, `--gh_label` | Label das issues de História de Usuário (padrão: `US`, `User Story` ou `User Stories`) |
+| `-gw`, `--gh_workflows` | Nome do workflow de build usado no tempo de feedback de CI (padrão: `build`) |
+| `-gd`, `--gh_date_range` | Intervalo de datas no formato `"dd/mm/yyyy-dd/mm/yyyy"` |
+
+#### 4. `msgram calculate` — calcular medidas, características e TSQMI
+
+Lê as métricas extraídas (`-ep`) e a configuração de pesos (`-cp`) e calcula todos os níveis do modelo algébrico, exportando em `csv` (padrão) ou `json`:
+
+```bash
+msgram calculate -ep ./.msgram -cp ./.msgram -o csv
+# ou em JSON:
+msgram calculate -ep ./.msgram -cp ./.msgram -o json
+```
+
+Com os tensores gerados, você também pode comparar planejado (RP) × desenvolvido (RD) usando `msgram diff -rp <rp.json> -rd <rd.json>` e `msgram norm_diff -rp <rp.json> -rd <rd.json>`.
+
+---
+
+## 3. Automação em CI/CD (GitHub Action e GitLab CI/CD)
+
+Para automatizar a coleta de métricas e enviar os resultados diretamente ao **MeasureSoftGram-Service**, utilize a integração correspondente ao provedor do seu repositório.
+
+**Pré-requisitos comuns:**
+- Repositório cadastrado em um produto na aplicação web do MeasureSoftGram.
+- Release em andamento criada para o produto.
+- Token de acesso ao MeasureSoftGram (`MSGRAM_SERVICE_TOKEN`).
+
+### 3.1 GitHub Action
+
+1. No repositório do GitHub, acesse **Settings > Secrets and variables > Actions** e crie o segredo `MSGRAM_SERVICE_TOKEN` com o token gerado na aplicação web. O `GITHUB_TOKEN` já é fornecido automaticamente pelo GitHub Actions.
+2. Crie o arquivo `.github/workflows/msgram-analysis.yml` disparado ao término do seu workflow de build:
+
+```yaml
+name: MeasureSoftGram
+
+on:
+  workflow_run:
+    workflows: ["nome_do_seu_workflow_de_build"]
+    types:
+      - completed
+
+jobs:
+  msgram_job:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Action MeasureSoftGram
+        id: msgram
+        uses: fga-eps-mds/MeasureSoftGram-Action@v1
+        with:
+          githubToken: ${{ secrets.GITHUB_TOKEN }}
+          sonarProjectKey: "nome-da-org_nome-do-repositorio"
+          msgramServiceToken: ${{ secrets.MSGRAM_SERVICE_TOKEN }}
+          productName: "nome-do-seu-produto"
+          workflowName: "nome-do-seu-workflow_de_build"
+          collectSonarqubeMetrics: true
+          collectGithubMetrics: true
+          usLabel: "US"
+```
+
+**Principais entradas (`with`):**
+
+| Entrada | Obrigatória | Descrição |
+| --- | --- | --- |
+| `githubToken` | Sim | Token do GitHub (`${{ secrets.GITHUB_TOKEN }}`) |
+| `msgramServiceToken` | Sim | Token de autenticação no MeasureSoftGram-Service |
+| `productName` | Sim | Nome exato do produto cadastrado na aplicação web |
+| `collectSonarqubeMetrics` | Sim | `true` ou `false` — habilita coleta do SonarQube/SonarCloud |
+| `collectGithubMetrics` | Sim | `true` ou `false` — habilita coleta de métricas de processo do GitHub |
+| `sonarProjectKey` | Não | Chave do projeto no Sonar (padrão: `<owner>_<repo>`) |
+| `workflowName` | Não | Nome do workflow de build usado na métrica de tempo de feedback |
+| `usLabel` | Não | Label usada nas issues de História de Usuário |
+
+:::tip[Versionamento da Action]
+Use a tag flutuante `@v1` para receber correções retrocompatíveis automaticamente, ou fixe uma tag semântica específica (ex.: `@v1.0.0`) para execuções imutáveis.
+:::
+
+### 3.2 Componente GitLab CI/CD
+
+O componente [`templates/measure.yml`](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Action/blob/develop/templates/measure.yml) (entregue em [Action#27](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Action/pull/27)) executa o coletor em pipelines do GitLab, envia as métricas ao MeasureSoftGram-Service e publica (ou atualiza) um comentário com o resultado nos Merge Requests.
+
+1. No projeto do GitLab, acesse **Settings > CI/CD > Variables** e cadastre as variáveis abaixo marcando-as como **Masked** e **desmarcando Protected** (variáveis protegidas não são injetadas em pipelines de Merge Request):
+
+| Variável | Quando é necessária |
+| --- | --- |
+| `MSGRAM_SERVICE_TOKEN` | Sempre |
+| `GITLAB_TOKEN` | Para coletar métricas do GitLab e comentar no MR. Use um *Project Access Token* ou *Personal Access Token* com escopo **`api`** (`read_api` não permite criar comentários) |
+| `SONAR_TOKEN` | Para coletar métricas do SonarQube/SonarCloud |
+
+2. Adicione a inclusão do componente ao `.gitlab-ci.yml` do repositório avaliado:
+
+```yaml
+stages:
+  - test
+
+include:
+  - remote: 'https://raw.githubusercontent.com/fga-eps-mds/2026.2-MeasureSoftGram-Action/develop/templates/measure.yml'
+    inputs:
+      product_name: MeuProduto
+      msgram_service_host: https://msgram.lappis.rocks
+```
+
+Para fixar uma versão imutável, substitua `develop` na URL por uma tag de release do repositório `2026.2-MeasureSoftGram-Action`.
+
+3. **Inputs opcionais relevantes:** `stage` (padrão `test`), `image` (padrão `measuresoftgram/action-gitlab:latest`), `sonar_host` (padrão `https://sonarcloud.io`), `sonar_project_key` (padrão `<namespace>_<projeto>`), `us_label`, `workflow_name`, `collect_sonarqube_metrics` (`true`) e `collect_gitlab_metrics` (`true`).
+
+4. **Evitando pipelines duplicados em Merge Requests:** se o projeto executa pipelines de branch e de MR simultaneamente, adicione o bloco abaixo ao `.gitlab-ci.yml`:
+
+```yaml
+workflow:
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    - if: $CI_COMMIT_BRANCH && $CI_OPEN_MERGE_REQUESTS
+      when: never
+    - if: $CI_COMMIT_BRANCH
+```
+
+---
+
+## 4. Plugin do VS Code (estado atual)
+
+:::warning[Fora do escopo em 2026.2 — descontinuado no VS Code Marketplace]
+Na reunião com o Product Owner de **07/10/2026** ([ata](../reunioes/reunioes-po/ata-po-07-10.mdx)), o plugin de VS Code foi retirado do escopo do semestre 2026.2 e teve sua remoção do VS Code Marketplace solicitada na **[TASK05.04](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/139)**, por exibir dados fictícios (*mockados*), exigir configuração manual sem autenticação OAuth e não se integrar ao código aberto no editor. **Não há suporte para instalação pelo Marketplace.**
+:::
+
+Caso você precise inspecionar ou executar o código legado do plugin localmente para fins de estudo ou continuidade em semestres futuros, é possível gerar o pacote `.vsix` manualmente a partir do repositório [`2026.2-MeasureSoftGram-Plugin`](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Plugin):
+
+```bash
+git clone https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Plugin.git
+cd 2026.2-MeasureSoftGram-Plugin
+
+# Instalar dependências, compilar e empacotar o .vsix
+npm ci && (cd webview-ui && npm ci)
+npm run build:webview && npm run compile
+npm run package
+
+# Instalar a extensão empacotada no VS Code local
+code --install-extension measuresoftgram-*.vsix
+```
+
+Após instalar localmente, abra a extensão pelo ícone **MeasureSoftGram** na Activity Bar (ou `Ctrl+Shift+P` → `MeasureSoftGram: Abrir MeasureSoftGram (Panel)`) e informe na aba **Config** a URL do serviço (`https://msgram.lappis.rocks`), o token de serviço e o nome do produto.
+
+---
+
+## 5. Execução local da plataforma completa (desenvolvedores)
+
+Para desenvolvedores que desejam subir toda a stack localmente (Front, Service, PostgreSQL, Nginx, AI e DOC) com *hot reload*, utilize o repositório guarda-chuva [`2026.2-MeasureSoftGram-Platform`](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Platform).
+
+**Pré-requisitos:** Docker com **Compose v2**, Git e GNU Make (opcional).
+
+```bash
+git clone --recurse-submodules https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Platform.git
+cd 2026.2-MeasureSoftGram-Platform
+cp .env.example .env
+make select   # selecione os serviços desejados (ex.: front, service, ai, docs)
+make up
+```
+
+Sem `make`, execute `docker compose up -d --build`. A aplicação ficará acessível em `http://localhost` (e a documentação local em `http://localhost:3001`, quando o profile `docs` estiver ativo). Detalhes de variáveis `.env`, credenciais de seed e troubleshooting estão no `README.md` do repositório `Platform`.
+
+---
+
+## Evidências
+
+- Issue do manual: [DOC#372 — `[TASK32.01]` Manual de instalação do produto para o usuário](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/372)
+- Pacote da EAP 1.2.2.6: [DOC#219 — Manual de instalação do produto](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/219)
+- Decisão de retirada do Plugin do VS Code e ambiente de homologação: [Ata de reunião com o PO — 07/10/2026](../reunioes/reunioes-po/ata-po-07-10.mdx) e [DOC#139 — `[TASK05.04]`](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/139)
+- Componente GitLab CI/CD: [Action#27](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Action/pull/27) e [`templates/README.md`](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Action/blob/develop/templates/README.md)
+- Pacote da CLI no PyPI: [msgram](https://pypi.org/project/msgram/)
+- Lista de repositórios e arquitetura: [Repositórios](./repositorios.mdx) · [Arquitetura](./arquitetura.mdx)
+
+## Histórico de versão
+
+| Versão | Data | Descrição | Autor | Revisor |
+| --- | --- | --- | --- | --- |
+| 1.0 | 29/11/2026 | Criação do manual de instalação e primeiro uso para o usuário final | [@DiegoCarlito](https://github.com/DiegoCarlito) |  |
