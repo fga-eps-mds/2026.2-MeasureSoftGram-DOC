@@ -1,0 +1,163 @@
+---
+title: Evolução do Plano de Qualidade
+sidebar_label: Evolução do Plano de Qualidade
+description: O que o plano de qualidade da R3 deixou de fora e o que o próximo time precisa gerar para medir cada indicador, fator e característica restante.
+---
+
+# Evolução do Plano de Qualidade
+
+> **Data:** 29/11/2026 · **Autora:** Luiza Maluf · **Issue:** [TASK32.08 (#379)](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/379)
+>
+> Documentos relacionados: [Seleção de Métricas Q-Rapids](selecaometricas.mdx) · [Metas dos Indicadores](metas.mdx) · [Adequação Funcional](/docs/metricas/adequacao-funcional)
+
+## Sumário
+
+1. [Objetivo](#1-objetivo)
+2. [O recorte da R3 e o resultado](#2-o-recorte-da-r3-e-o-resultado)
+3. [Fatores que ficaram sem métrica](#3-fatores-que-ficaram-sem-métrica)
+4. [Métricas que dependem de prática ou coleta nova](#4-métricas-que-dependem-de-prática-ou-coleta-nova)
+5. [Métricas que dependem de dado que o produto não gera](#5-métricas-que-dependem-de-dado-que-o-produto-não-gera)
+6. [Características da ISO/IEC 25010 fora do plano](#6-características-da-isoiec-25010-fora-do-plano)
+7. [Pendências herdadas da R3](#7-pendências-herdadas-da-r3)
+8. [Ordem sugerida para o próximo semestre](#8-ordem-sugerida-para-o-próximo-semestre)
+
+---
+
+## 1. Objetivo
+
+O plano de qualidade de 2026.2 avaliou **um recorte** do produto: das 44 métricas do Q-Rapids, entraram as 10 que tinham fonte no projeto e fórmula de referência (ver [Seleção de Métricas](selecaometricas.mdx)). Na reunião do time de 09/11, ficou combinado registrar o que ficou de fora e **que dados precisam ser gerados** para que o próximo time possa medir o resto.
+
+Este documento não muda as metas da R3. Ele é o ponto de partida do plano de 2027.1.
+
+## 2. O recorte da R3 e o resultado
+
+**Fonte:** `qrapids.avaliar_releases` sobre os dados de `Analytics/data` (commit `d031a48`, coleta automática de 29/11/2026). Janela "Atual": 27/10 a 29/11. A R3 fecha em 30/11, então Product Readiness ainda é parcial.
+
+| Indicador | Fatores avaliados | R1 | R2 | Atual | Meta R3 | Portões | Situação |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Product Quality | 1 de 3 | 0,99 | 0,99 | 1,00 | 0,99 | ok | Atingido |
+| Blocking | 3 de 3 | 0,81 | 0,89 | 0,96 | 0,96 | ok | Atingido |
+| Process Performance | 1 de 4 | 0,40 | 0,41 | 0,52 | 0,60 | reprova | Em evolução |
+| Product Readiness | 3 de 4 | 0,81 | 0,86 | 0,92 | 0,91 | ok | Parcial |
+
+A coluna "Fatores avaliados" mostra o tamanho do recorte: **8 dos 14 fatores** entraram na nota. Product Quality e Process Performance foram avaliados por um fator só, então o "atingido" de Product Quality fala de Code Quality, e não de estabilidade ou uso.
+
+Métricas incluídas que ficaram abaixo da meta no período atual:
+
+| Métrica | Atual | Meta | Observação |
+| --- | --- | --- | --- |
+| M7 Well defined issues | 0,88 | 0,95 | Estimativa e responsável ainda faltam em parte das issues |
+| M9 Team throughput | 0,52 | 0,60 | É o único fator de Process Performance |
+| M10 Build stability | 0,93 | 0,95 | — |
+| M8 CI feedback time (portão) | Front 6,8 min | ≤ 5 min | Único portão reprovado |
+
+## 3. Fatores que ficaram sem métrica
+
+| Indicador › Fator | Por que ficou fora | O que precisa existir |
+| --- | --- | --- |
+| Product Quality › Software Stability | Não há logs de produção | Logs do Service coletados (ver seção 5) ou rótulo de bug para habilitar Bug density |
+| Product Quality › Software Usage | O produto não tem telemetria | Telemetria de uso no Front e no Plugin |
+| Process Performance › External Quality | O feedback do cliente não é registrado em ferramenta | Registro do feedback do PO e dos testes de aceitação em formato coletável (issue com rótulo ou formulário com export) |
+| Process Performance › Testing Performance | M8 é portão em minutos, fora da escala 0–1 | Decidir entre manter o portão ou incluir uma métrica 0–1 (Error correction ou Bug leakage, seção 4) |
+| Process Performance › Development Speed | As métricas do fator são só monitoradas | Decidir quais das monitoradas viram incluídas (seção 4.2) |
+| Product Readiness › Known Remaining Defects | Prioridade não é marcada nas issues | Prioridade ou severidade obrigatória no template de issue |
+
+## 4. Métricas que dependem de prática ou coleta nova
+
+### 4.1. Habilitáveis (8)
+
+Entram assim que o time adotar a prática ou a coleta. Nenhuma exige mudança no produto.
+
+| Métrica | Fator | Dado que precisa ser gerado |
+| --- | --- | --- |
+| Bug density | Software Stability | Rótulo `bug` obrigatório pelo template de Defeito, com volume suficiente |
+| Error correction | Testing Performance | Mesma condição de Bug density |
+| Bug leakage | Testing Performance | Rótulo `bug` + marcação de origem (achado antes ou depois da release) |
+| Commit review iterations | Testing Performance | Coleta da API de reviews do GitHub (o dado já existe) |
+| Commit response time | Testing Performance | Mesma coleta de Commit review iterations |
+| Critical issues ratio | Product Stability | Prioridade como campo do template de issue |
+| Postponed issues ratio | Known Remaining Defects | Prioridade ou severidade nas issues |
+| Specification task completion | Activities Completion | Tipo ou label de tarefa de especificação |
+
+Três mudanças habilitam seis métricas: **rótulo de bug com origem**, **prioridade no template de issue** e **coleta da API de reviews**. São as de menor custo.
+
+### 4.2. Monitoradas que podem virar incluídas (8)
+
+Já são coletadas e aparecem no dashboard sem peso. Valores do período atual, para servir de linha de base:
+
+| Métrica | Fator | Atual | Condição para incluir |
+| --- | --- | --- | --- |
+| Mc Comments | Code Quality | 0,23 | Faixa por linguagem; hoje a faixa fixa de 10–30% penaliza TS *strict* |
+| M4 Fast tests | Testing Performance | 1,00 | Só se a coleta mostrar variação; hoje não varia |
+| Resolved issues' throughput | Issues' Velocity | 0,62 | Evitar repetir M9 na nota |
+| Old issues | Issues' Velocity | 0,80 | Objetivo de backlog declarado |
+| Build performance | Development Speed | 1,00 | Só se M8 deixar de ser portão (é a versão 0–1 de M8) |
+| Commit review duration | Development Speed | 0,81 | Objetivo declarado sobre tempo de revisão |
+| Timely feature delivery | Development Speed | 0,21 | Decidir a adaptação ao Zenhub (o modelo usa o campo `ontime` do OpenProject) |
+| Non-issue component commit | Development Speed | 0,33 | Exigir referência à issue no commit ou no PR |
+
+Development Speed só ganha nota se pelo menos uma dessas entrar.
+
+## 5. Métricas que dependem de dado que o produto não gera
+
+| Métrica | Fator | Dado a gerar | Onde |
+| --- | --- | --- | --- |
+| Errors at runtime | Software Stability | Logs de erro do Service exportados para análise | Service + infraestrutura da VM |
+| Availability uptime | Software Stability | Monitoramento de disponibilidade (health check periódico) | Platform / homologação |
+| Feature usage | Software Usage | Eventos de uso por funcionalidade | Front e Plugin |
+| End user feedback | External Quality | Feedback do cliente registrado em ferramenta | Processo (DOC/ZenHub) |
+
+Telemetria e logs de produção envolvem dados de usuário. Antes de coletar, o próximo time precisa tratar a adequação à LGPD, que também ficou fora deste semestre (ver pós-morte).
+
+As outras 14 excluídas não voltam por falta de dado: repetem outra métrica, não têm fórmula de referência ou não têm direção (lista completa na [seção 3.3 da Seleção de Métricas](selecaometricas.mdx#33-excluídas-sem-fonte-sem-fórmula-de-referência-ou-repetidas-18)).
+
+## 6. Características da ISO/IEC 25010 fora do plano
+
+O Q-Rapids define o cálculo das métricas, e a ISO/IEC 25010 não. Por isso o plano cobre só as características que o Q-Rapids liga a métricas com fonte: **Manutenibilidade**, **Confiabilidade** e **Produtividade** (Q-Rapids). As demais:
+
+| Característica | Situação em 2026.2 | Caminho para medir |
+| --- | --- | --- |
+| Adequação funcional | Medida fora do Q-Rapids, pela ISO/IEC 25023, com o E2E por critério de aceitação ([página](/docs/metricas/adequacao-funcional)). Linha de base manual de 22/11 | Automatizar o cálculo no pipeline ou no dashboard a partir do resultado publicado nas issues das US |
+| Segurança | Épico MSG14 cortado pelo PO em 11/11; a integração no Service foi revertida | Retomar o MSG14; usar as medidas de segurança do SonarCloud (vulnerabilidades e *hotspots*) como ponto de partida |
+| Eficiência de desempenho | Não medida | Tempo de resposta dos endpoints do Service; exige carga de teste ou métricas da VM |
+| Usabilidade | Não medida | Depende da telemetria (seção 5) ou de testes com usuário |
+| Compatibilidade e portabilidade | Não medidas | Matriz de ambientes testada no CI (versões de Python/Node, GitHub × GitLab) |
+
+## 7. Pendências herdadas da R3
+
+Pontos que a [página de metas](metas.mdx#limitações-e-pendências) deixou para decisão e que continuam abertos:
+
+- **Mediana em M8.** O dashboard usa mediana; o modelo usa média. A troca precisa ser declarada no plano.
+- **Pesos dos indicadores.** Os pesos iguais são provisórios. Com novos fatores na nota (seções 3 e 4), os pesos e as metas precisam ser recalculados.
+- **Process Performance com um fator.** Enquanto Testing Performance, Development Speed e External Quality não tiverem métrica, o indicador é igual a M9.
+- **Viés de linguagem.** As metas de M1 e M2 são relativas à linha de base de cada repositório. Novas métricas do SonarCloud precisam do mesmo tratamento.
+- **Série curta.** Três releases não formam tendência. O próximo time deve manter a coleta automática diária desde o início do semestre para ter linha de base própria.
+
+## 8. Ordem sugerida para o próximo semestre
+
+1. **Templates de issue:** rótulo de bug com origem e prioridade obrigatória. Habilita Bug density, Error correction, Bug leakage, Critical issues ratio e Postponed issues ratio.
+2. **Coleta da API de reviews do GitHub** no `Analytics`. Habilita Commit review iterations e Commit response time.
+3. **Decidir as monitoradas** que entram em Development Speed (seção 4.2).
+4. **Automatizar a Adequação funcional** a partir do E2E por critério.
+5. **Segurança** (retomar MSG14).
+6. **Logs, monitoramento e telemetria**, depois da adequação à LGPD.
+
+Cada mudança de métrica, peso ou meta exige atualizar a [Seleção de Métricas](selecaometricas.mdx), as [Metas](metas.mdx) e o `config.py` do `Analytics` no mesmo PR.
+
+---
+
+## Referências
+
+MARTÍNEZ-FERNÁNDEZ, S. *et al*. A quality model for actionable analytics in rapid software development. *In*: EUROMICRO CONFERENCE ON SOFTWARE ENGINEERING AND ADVANCED APPLICATIONS, 44., 2018, Praga. **Proceedings** [...]. [*S. l.*]: IEEE, 2018.
+
+MARTÍNEZ-FERNÁNDEZ, S. *et al*. Continuously assessing and improving software quality with software analytics tools: a case study. **IEEE Access**, v. 7, p. 68219-68239, 2019.
+
+INTERNATIONAL ORGANIZATION FOR STANDARDIZATION. **ISO/IEC 25010:2011**: systems and software engineering — systems and software Quality Requirements and Evaluation (SQuaRE) — system and software quality models. Geneva: ISO, 2011.
+
+---
+
+## Histórico de versão
+
+| Versão | Data | Descrição | Autor | Revisor |
+| --- | --- | --- | --- | --- |
+| 1.0 | 29/11/2026 | Criação do documento | [@LuizaMaluf](https://github.com/LuizaMaluf) |  |
