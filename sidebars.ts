@@ -77,6 +77,7 @@ const sidebars: SidebarsConfig = {
         "planejamento/squads",
         "planejamento/selecaometricas",
         "planejamento/metas",
+        "planejamento/evolucao-plano-qualidade",
         "planejamento/riscos",
         "planejamento/custos",
         "planejamento/agile-evm",
