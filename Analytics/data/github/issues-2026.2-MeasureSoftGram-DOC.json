@@ -1,10 +1,48 @@
 {
  "fonte": "API do GitHub (issues)",
- "coletado_em": "2026-11-28T03:12:24+00:00",
+ "coletado_em": "2026-11-29T03:13:14+00:00",
  "organizacao": "fga-eps-mds",
  "repositorio": "2026.2-MeasureSoftGram-DOC",
  "desde": "2026-08-24",
  "issues": [
+  {
+   "number": 387,
+   "title": "[BUG15.01] Falha ao gerar comentário de análise em Pull Request / Merge Request",
+   "state": "open",
+   "is_pull_request": false,
+   "created_at": "2026-11-29T00:21:32Z",
+   "closed_at": null,
+   "updated_at": "2026-11-29T01:26:35Z",
+   "labels": [
+    "bug"
+   ],
+   "type": "Bug",
+   "assignees": [
+    "DiegoCarlito"
+   ],
+   "milestone": "R3",
+   "milestone_due_on": "2026-11-30T00:00:00Z",
+   "body_chars": 3331,
+   "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/387",
+   "author": "DiegoCarlito"
+  },
+  {
+   "number": 386,
+   "title": "[Task 36.07] Documentar arquitetura da Análise de Qualidade (AQ) e janela de Releases",
+   "state": "open",
+   "is_pull_request": false,
+   "created_at": "2026-11-28T13:09:04Z",
+   "closed_at": null,
+   "updated_at": "2026-11-28T13:09:07Z",
+   "labels": [],
+   "type": "Task",
+   "assignees": [],
+   "milestone": null,
+   "milestone_due_on": null,
+   "body_chars": 1400,
+   "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/386",
+   "author": "luciano-freitas-melo"
+  },
   {
    "number": 385,
    "title": "Fix/qrapids arquivos api",
@@ -1220,12 +1258,12 @@
   },
   {
    "number": 327,
-   "title": "[Task 36.06] Timeline contínua na criação de Release e vínculo automático de AQs soltas",
+   "title": "[Task 36.06] Release como janela de AQs (service.py + endpoints antigos) e timeline contínua",
    "state": "open",
    "is_pull_request": false,
    "created_at": "2026-11-19T01:52:32Z",
    "closed_at": null,
-   "updated_at": "2026-11-23T15:01:47Z",
+   "updated_at": "2026-11-28T13:08:50Z",
    "labels": [],
    "type": "Task",
    "assignees": [
@@ -1233,28 +1271,8 @@
    ],
    "milestone": "R3",
    "milestone_due_on": "2026-11-30T00:00:00Z",
-   "body_chars": 1156,
+   "body_chars": 1608,
    "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/327",
-   "author": "luciano-freitas-melo"
-  },
-  {
-   "number": 326,
-   "title": "[US36.01] Permitir exclusão da última Release do produto",
-   "state": "open",
-   "is_pull_request": false,
-   "created_at": "2026-11-19T01:52:03Z",
-   "closed_at": null,
-   "updated_at": "2026-11-19T01:55:53Z",
-   "labels": [],
-   "type": "Feature",
-   "assignees": [
-    "luciano-freitas-melo",
-    "Marcosatc147"
-   ],
-   "milestone": null,
-   "milestone_due_on": null,
-   "body_chars": 2380,
-   "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/326",
    "author": "luciano-freitas-melo"
   },
   {
@@ -3024,11 +3042,11 @@
   {
    "number": 238,
    "title": "[TASK15.01.04] Validação E2E: Executar pipeline piloto em projeto de teste no GitLab",
-   "state": "open",
+   "state": "closed",
    "is_pull_request": false,
    "created_at": "2026-11-08T20:20:22Z",
-   "closed_at": null,
-   "updated_at": "2026-11-17T20:14:49Z",
+   "closed_at": "2026-11-29T01:59:24Z",
+   "updated_at": "2026-11-29T01:59:24Z",
    "labels": [
     "task"
    ],
@@ -5070,7 +5088,7 @@
    "is_pull_request": false,
    "created_at": "2026-10-07T20:40:31Z",
    "closed_at": null,
-   "updated_at": "2026-11-27T03:19:25Z",
+   "updated_at": "2026-11-29T02:05:26Z",
    "labels": [
     "US",
     "service",
@@ -5946,28 +5964,6 @@
    "body_chars": 586,
    "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/pull/72",
    "author": "antonioleaojr"
-  },
-  {
-   "number": 71,
-   "title": "[TASK03.03] Estratégia e Implantação de Homologação do Ecossistema (Web, Tools, Pacotes e Docs)",
-   "state": "open",
-   "is_pull_request": false,
-   "created_at": "2026-09-26T04:36:51Z",
-   "closed_at": null,
-   "updated_at": "2026-10-02T17:14:00Z",
-   "labels": [
-    "task",
-    "all repos"
-   ],
-   "type": "Task",
-   "assignees": [
-    "luciano-freitas-melo"
-   ],
-   "milestone": null,
-   "milestone_due_on": null,
-   "body_chars": 4527,
-   "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/71",
-   "author": "luciano-freitas-melo"
   },
   {
    "number": 70,

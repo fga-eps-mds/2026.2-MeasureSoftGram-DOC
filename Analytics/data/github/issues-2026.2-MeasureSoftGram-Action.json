@@ -1,10 +1,29 @@
 {
  "fonte": "API do GitHub (issues)",
- "coletado_em": "2026-11-27T18:09:38+00:00",
+ "coletado_em": "2026-11-29T03:13:14+00:00",
  "organizacao": "fga-eps-mds",
  "repositorio": "2026.2-MeasureSoftGram-Action",
  "desde": "2026-08-24",
  "issues": [
+  {
+   "number": 30,
+   "title": "fix(comment): adapta createMessage ao contrato real do Service (DOC#387)",
+   "state": "open",
+   "is_pull_request": true,
+   "created_at": "2026-11-29T01:26:33Z",
+   "closed_at": null,
+   "updated_at": "2026-11-29T01:27:53Z",
+   "labels": [],
+   "type": null,
+   "assignees": [
+    "DiegoCarlito"
+   ],
+   "milestone": null,
+   "milestone_due_on": null,
+   "body_chars": 1566,
+   "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Action/pull/30",
+   "author": "DiegoCarlito"
+  },
   {
    "number": 29,
    "title": "build(deps): bump js-yaml from 3.14.1 to 3.15.2",

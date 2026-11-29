@@ -1,11 +1,25 @@
 {
  "fonte": "API do GitHub (actions/runs)",
- "coletado_em": "2026-11-28T03:12:24+00:00",
+ "coletado_em": "2026-11-29T03:13:14+00:00",
  "organizacao": "fga-eps-mds",
  "repositorio": "2026.2-MeasureSoftGram-Service",
  "desde": "2026-08-24",
- "total_count": 393,
+ "total_count": 394,
  "workflow_runs": [
+  {
+   "id": 46210965864,
+   "name": "Rodar Testes",
+   "status": "completed",
+   "conclusion": "success",
+   "head_branch": "fix/BUG15.01-calculate-characteristic-key",
+   "event": "pull_request",
+   "created_at": "2026-11-29T01:23:35Z",
+   "run_started_at": "2026-11-29T01:23:35Z",
+   "updated_at": "2026-11-29T01:27:03Z",
+   "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/actions/runs/46210965864",
+   "run_number": 250,
+   "workflow_id": 339749512
+  },
   {
    "id": 46051032673,
    "name": "Rodar Testes",
