@@ -1,5 +1,253 @@
 [
     {
+        "url": "https://api.github.com/repos/fga-eps-mds/2026.2-MeasureSoftGram-Service/issues/119",
+        "repository_url": "https://api.github.com/repos/fga-eps-mds/2026.2-MeasureSoftGram-Service",
+        "labels_url": "https://api.github.com/repos/fga-eps-mds/2026.2-MeasureSoftGram-Service/issues/119/labels{/name}",
+        "comments_url": "https://api.github.com/repos/fga-eps-mds/2026.2-MeasureSoftGram-Service/issues/119/comments",
+        "events_url": "https://api.github.com/repos/fga-eps-mds/2026.2-MeasureSoftGram-Service/issues/119/events",
+        "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/119",
+        "id": 6679115636,
+        "node_id": "PR_kwDOUAEulM8AAAABSt4bxA",
+        "number": 119,
+        "title": "feat(releases): [task36.06] Release como janela de AQs (service.py + endpoints antigos) e timeline cont\u00ednua",
+        "user": {
+            "login": "luciano-freitas-melo",
+            "id": 88516249,
+            "node_id": "MDQ6VXNlcjg4NTE2MjQ5",
+            "avatar_url": "https://avatars.githubusercontent.com/u/88516249?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/luciano-freitas-melo",
+            "html_url": "https://github.com/luciano-freitas-melo",
+            "followers_url": "https://api.github.com/users/luciano-freitas-melo/followers",
+            "following_url": "https://api.github.com/users/luciano-freitas-melo/following{/other_user}",
+            "gists_url": "https://api.github.com/users/luciano-freitas-melo/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/luciano-freitas-melo/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/luciano-freitas-melo/subscriptions",
+            "organizations_url": "https://api.github.com/users/luciano-freitas-melo/orgs",
+            "repos_url": "https://api.github.com/users/luciano-freitas-melo/repos",
+            "events_url": "https://api.github.com/users/luciano-freitas-melo/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/luciano-freitas-melo/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+        },
+        "labels": [],
+        "state": "open",
+        "locked": false,
+        "assignees": [
+            {
+                "login": "luciano-freitas-melo",
+                "id": 88516249,
+                "node_id": "MDQ6VXNlcjg4NTE2MjQ5",
+                "avatar_url": "https://avatars.githubusercontent.com/u/88516249?v=4",
+                "gravatar_id": "",
+                "url": "https://api.github.com/users/luciano-freitas-melo",
+                "html_url": "https://github.com/luciano-freitas-melo",
+                "followers_url": "https://api.github.com/users/luciano-freitas-melo/followers",
+                "following_url": "https://api.github.com/users/luciano-freitas-melo/following{/other_user}",
+                "gists_url": "https://api.github.com/users/luciano-freitas-melo/gists{/gist_id}",
+                "starred_url": "https://api.github.com/users/luciano-freitas-melo/starred{/owner}{/repo}",
+                "subscriptions_url": "https://api.github.com/users/luciano-freitas-melo/subscriptions",
+                "organizations_url": "https://api.github.com/users/luciano-freitas-melo/orgs",
+                "repos_url": "https://api.github.com/users/luciano-freitas-melo/repos",
+                "events_url": "https://api.github.com/users/luciano-freitas-melo/events{/privacy}",
+                "received_events_url": "https://api.github.com/users/luciano-freitas-melo/received_events",
+                "type": "User",
+                "user_view_type": "public",
+                "site_admin": false
+            }
+        ],
+        "milestone": null,
+        "comments": 1,
+        "created_at": "2026-11-29T13:11:42Z",
+        "updated_at": "2026-11-29T13:28:00Z",
+        "closed_at": null,
+        "assignee": {
+            "login": "luciano-freitas-melo",
+            "id": 88516249,
+            "node_id": "MDQ6VXNlcjg4NTE2MjQ5",
+            "avatar_url": "https://avatars.githubusercontent.com/u/88516249?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/luciano-freitas-melo",
+            "html_url": "https://github.com/luciano-freitas-melo",
+            "followers_url": "https://api.github.com/users/luciano-freitas-melo/followers",
+            "following_url": "https://api.github.com/users/luciano-freitas-melo/following{/other_user}",
+            "gists_url": "https://api.github.com/users/luciano-freitas-melo/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/luciano-freitas-melo/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/luciano-freitas-melo/subscriptions",
+            "organizations_url": "https://api.github.com/users/luciano-freitas-melo/orgs",
+            "repos_url": "https://api.github.com/users/luciano-freitas-melo/repos",
+            "events_url": "https://api.github.com/users/luciano-freitas-melo/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/luciano-freitas-melo/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+        },
+        "author_association": "COLLABORATOR",
+        "issue_field_values": [],
+        "type": null,
+        "active_lock_reason": null,
+        "draft": false,
+        "pull_request": {
+            "url": "https://api.github.com/repos/fga-eps-mds/2026.2-MeasureSoftGram-Service/pulls/119",
+            "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/119",
+            "diff_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/119.diff",
+            "patch_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/119.patch",
+            "merged_at": null
+        },
+        "body": "## Issue\n\nRefs fga-eps-mds/2026.2-MeasureSoftGram-DOC#327\nCloses #112\n\n## Etapa do fluxo\n\n- [x] 1. Branch de trabalho \u2192 `develop` do fork `2026.2-Service*`\n- [ ] 2. `develop` do fork \u2192 `develop` do reposit\u00f3rio central (liste as issues inclu\u00eddas abaixo)\n- [ ] 3. `develop` \u2192 `main` do reposit\u00f3rio central (release `vX.Y.Z`)\n\n## O que muda e por qu\u00ea\n\n### O problema\n\nA `Release` precisa formar uma linha do tempo cont\u00ednua (`start_at` imediatamente ap\u00f3s o `end_at` da release anterior) e pode ou n\u00e3o conter determinados reposit\u00f3rios ao longo do tempo. Manter uma chave estrangeira (`release_id`) em `QualityAnalysis` gerava acoplamento no momento da coleta (Action), exigindo resolver/rejeitar releases ativas na grava\u00e7\u00e3o e dificultando altera\u00e7\u00f5es de per\u00edodo (`end_at`), exclus\u00e3o de releases ou inclus\u00e3o de an\u00e1lises feitas antes/fora de uma janela.\n\n### A solu\u00e7\u00e3o\n\nDecidiu-se manter a associa\u00e7\u00e3o entre `Release` e `QualityAnalysis` pela API em tempo de leitura, centralizando toda a l\u00f3gica de janela temporal em um \u00fanico m\u00f3dulo (`src/releases/analysis_window.py`):\n\n1. **Centraliza\u00e7\u00e3o em `src/releases/analysis_window.py`:** todas as consultas de `QualityAnalysis` por release (\u00faltima AQ na janela, hist\u00f3rico e filtro em camadas calculadas/m\u00e9tricas) passaram a usar o intervalo inclusivo `[start_at, end_at]` em data local sobre `QualityAnalysis.created_at`. O arquivo intermedi\u00e1rio `releases/analyses.py` foi removido.\n2. **Remo\u00e7\u00e3o da FK `release` em `QualityAnalysis`:** removidos o campo `release`, o \u00edndice composto correspondente e a resolu\u00e7\u00e3o de release ativa em `CalculateMathModelViewSet.create` e `MathModelServices.persist_all` (incluindo migra\u00e7\u00e3o `math_model/0003_remove_qualityanalysis_math_model__release_3bd778_idx_and_more.py`).\n3. **Modulariza\u00e7\u00e3o de `releases/service.py`:** extra\u00eddos os c\u00e1lculos de Planejado \u00d7 Realizado para `src/releases/planned_accomplished.py` (com re-exports de compatibilidade), mantendo em `releases/service.py` o ciclo de vida da Release (`update_release_end_at`, `get_next_release_start_at`) e a documenta\u00e7\u00e3o da arquitetura Release \u2194 AQ.\n4. **Linha do tempo cont\u00ednua e `next-start-date/`:**\n   - `ReleaseSerializer.create` passa a aceitar `start_at` opcional quando o produto j\u00e1 tem releases anteriores, preenchendo automaticamente `last_release.end_at + 1 dia` e retornando HTTP `400` se for enviado `start_at` divergente (primeira release continua exigindo `start_at`).\n   - Novo endpoint `GET /api/v1/organizations/{org}/products/{product}/release/next-start-date/` retornando `{\"next_start_at\": <iso|null>, \"has_previous_release\": <bool>}`.\n\n## Tipo de mudan\u00e7a\n\n- [x] `feat` nova funcionalidade\n- [ ] `fix` corre\u00e7\u00e3o de defeito\n- [x] `refactor` sem mudan\u00e7a de comportamento\n- [x] `test` \u00b7 `docs` \u00b7 `ci` \u00b7 `build` \u00b7 `chore`\n- [ ] Muda comportamento vis\u00edvel para o usu\u00e1rio (exige valida\u00e7\u00e3o do PO)\n\n## Como testar\n\n1. Suba o banco e rode o lint + checagem de migra\u00e7\u00f5es + su\u00edte principal da mudan\u00e7a:\n   ```bash\n   make lint\n   docker compose run --rm -e DJANGO_SETTINGS_MODULE=config.settings.test -w /src service /bin/sh -c \\\n     \"/app/.venv/bin/python manage.py makemigrations --check --dry-run && \\\n      /app/.venv/bin/pytest -v releases/tests/ math_model/tests/ entity_trees/tests.py organizations/tests/test_release_dashboards.py\"\n     ```\n2. Para validar especificamente os cen\u00e1rios da janela temporal e da linha do tempo cont\u00ednua:\n```bash\ndocker compose run --rm -e DJANGO_SETTINGS_MODULE=config.settings.test -w /src service \\\n  /app/.venv/bin/pytest -v releases/tests/test_release_aq_window.py releases/tests/test_quality_analyses.py\n```\n\n3. Para validar manualmente via API (com service no ar):\n- Chame GET /api/v1/organizations/{org}/products/{product}/release/next-start-date/: sem releases anteriores retorna {\"next_start_at\": null, \"has_previous_release\": false}.\n- Crie a 1\u00aa release (POST .../release/) informando start_at e end_at.\n- Chame novamente GET .../next-start-date/: deve retornar has_previous_release: true e next_start_at igual a end_at + 1 dia.\n- Crie a 2\u00aa release omitindo start_at (preenchido automaticamente) ou enviando uma data diferente do dia seguinte (retorna HTTP 400).\n- Envie m\u00e9tricas em POST .../calculate/math-model/ e confira que a QualityAnalysis criada n\u00e3o possui release no retorno e passa a compor os dashboards da release cuja janela [start_at, end_at] cobre a data da coleta (inclusive ao estender end_at via PUT .../release/{id}/update-end-at/).\n\n## Evid\u00eancias\n\n- make lint (uvx flake8 src/): passou sem erros.\n- python manage.py makemigrations --check --dry-run: No changes detected.\n- pytest -v releases/tests/ math_model/tests/ entity_trees/tests.py organizations/tests/test_release_dashboards.py: 216 passed, 20 subtests passed.\n- Execu\u00e7\u00e3o completa (pytest -q): 532 passed ap\u00f3s a \u00faltima altera\u00e7\u00e3o funcional (com ajuste final em organizations/management/commands/seed_e2e.py para remover o argumento release=release de QualityAnalysis.objects.create).\n\n## Impacto na Qualidade\n\n- Testes adicionados ou alterados:\n    - Adicionado src/releases/tests/test_release_aq_window.py (janela inclusiva, atualiza\u00e7\u00e3o din\u00e2mica via end_at, exig\u00eancia de start_at na 1\u00aa release, preenchimento autom\u00e1tico/rejei\u00e7\u00e3o de lacuna na 2\u00aa release e endpoint next-start-date/).\n    - Atualizados test_quality_analyses.py, test_analysis_distribution.py, test_correlation.py, test_releases_endpoints.py, test_release_service.py, test_analysis_flow.py, test_quality_analysis_model.py, test_legacy_migration.py, test_load_initial_data.py, test_seed_demo_data.py e test_release_dashboards.py.\n    - Quality gate do SonarCloud: a verificar na pipeline do PR.\n\n- Problemas novos apontados pelo SonarCloud: nenhum esperado (flake8 zerado).\n\n## Checklist do autor\n\n- [x] Branch e commits seguem o padr\u00e3o (`tipo/CODIGO-descricao`, Conventional Commits).\n- [ ] A CI est\u00e1 verde (lint, build, testes, SonarCloud).\n- [x] Os crit\u00e9rios de aceita\u00e7\u00e3o da issue est\u00e3o atendidos.\n- [x] A documenta\u00e7\u00e3o afetada foi atualizada.\n- [x] Sei explicar qualquer trecho deste PR em revis\u00e3o s\u00edncrona.\n- [x] Uso relevante de IA registrado no meu `MD_Template.md` (ou n\u00e3o houve).\n\n## Checklist do revisor\n\n- [ ] Li a issue e os crit\u00e9rios de aceita\u00e7\u00e3o antes do c\u00f3digo.\n- [ ] Testei seguindo o \"Como testar\" (ou na homologa\u00e7\u00e3o).\n- [ ] O c\u00f3digo \u00e9 compreens\u00edvel e segue os padr\u00f5es do reposit\u00f3rio.\n- [ ] H\u00e1 testes para a mudan\u00e7a.\n- [ ] A revis\u00e3o foi feita por mim, n\u00e3o por uma ferramenta de IA.",
+        "closed_by": null,
+        "reactions": {
+            "url": "https://api.github.com/repos/fga-eps-mds/2026.2-MeasureSoftGram-Service/issues/119/reactions",
+            "total_count": 0,
+            "+1": 0,
+            "-1": 0,
+            "laugh": 0,
+            "hooray": 0,
+            "confused": 0,
+            "heart": 0,
+            "rocket": 0,
+            "eyes": 0
+        },
+        "timeline_url": "https://api.github.com/repos/fga-eps-mds/2026.2-MeasureSoftGram-Service/issues/119/timeline",
+        "performed_via_github_app": null,
+        "state_reason": null
+    },
+    {
+        "url": "https://api.github.com/repos/fga-eps-mds/2026.2-MeasureSoftGram-Service/issues/118",
+        "repository_url": "https://api.github.com/repos/fga-eps-mds/2026.2-MeasureSoftGram-Service",
+        "labels_url": "https://api.github.com/repos/fga-eps-mds/2026.2-MeasureSoftGram-Service/issues/118/labels{/name}",
+        "comments_url": "https://api.github.com/repos/fga-eps-mds/2026.2-MeasureSoftGram-Service/issues/118/comments",
+        "events_url": "https://api.github.com/repos/fga-eps-mds/2026.2-MeasureSoftGram-Service/issues/118/events",
+        "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/118",
+        "id": 6673397537,
+        "node_id": "PR_kwDOUAEulM8AAAABSpdgjQ",
+        "number": 118,
+        "title": "fix(math_model): inclui key das caracter\u00edsticas na resposta do calculate (DOC#387)",
+        "user": {
+            "login": "DiegoCarlito",
+            "id": 118839301,
+            "node_id": "U_kgDOBxVYBQ",
+            "avatar_url": "https://avatars.githubusercontent.com/u/118839301?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/DiegoCarlito",
+            "html_url": "https://github.com/DiegoCarlito",
+            "followers_url": "https://api.github.com/users/DiegoCarlito/followers",
+            "following_url": "https://api.github.com/users/DiegoCarlito/following{/other_user}",
+            "gists_url": "https://api.github.com/users/DiegoCarlito/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/DiegoCarlito/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/DiegoCarlito/subscriptions",
+            "organizations_url": "https://api.github.com/users/DiegoCarlito/orgs",
+            "repos_url": "https://api.github.com/users/DiegoCarlito/repos",
+            "events_url": "https://api.github.com/users/DiegoCarlito/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/DiegoCarlito/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+        },
+        "labels": [],
+        "state": "closed",
+        "locked": false,
+        "assignees": [
+            {
+                "login": "DiegoCarlito",
+                "id": 118839301,
+                "node_id": "U_kgDOBxVYBQ",
+                "avatar_url": "https://avatars.githubusercontent.com/u/118839301?v=4",
+                "gravatar_id": "",
+                "url": "https://api.github.com/users/DiegoCarlito",
+                "html_url": "https://github.com/DiegoCarlito",
+                "followers_url": "https://api.github.com/users/DiegoCarlito/followers",
+                "following_url": "https://api.github.com/users/DiegoCarlito/following{/other_user}",
+                "gists_url": "https://api.github.com/users/DiegoCarlito/gists{/gist_id}",
+                "starred_url": "https://api.github.com/users/DiegoCarlito/starred{/owner}{/repo}",
+                "subscriptions_url": "https://api.github.com/users/DiegoCarlito/subscriptions",
+                "organizations_url": "https://api.github.com/users/DiegoCarlito/orgs",
+                "repos_url": "https://api.github.com/users/DiegoCarlito/repos",
+                "events_url": "https://api.github.com/users/DiegoCarlito/events{/privacy}",
+                "received_events_url": "https://api.github.com/users/DiegoCarlito/received_events",
+                "type": "User",
+                "user_view_type": "public",
+                "site_admin": false
+            }
+        ],
+        "milestone": null,
+        "comments": 1,
+        "created_at": "2026-11-29T01:23:30Z",
+        "updated_at": "2026-11-29T19:27:42Z",
+        "closed_at": "2026-11-29T19:27:42Z",
+        "assignee": {
+            "login": "DiegoCarlito",
+            "id": 118839301,
+            "node_id": "U_kgDOBxVYBQ",
+            "avatar_url": "https://avatars.githubusercontent.com/u/118839301?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/DiegoCarlito",
+            "html_url": "https://github.com/DiegoCarlito",
+            "followers_url": "https://api.github.com/users/DiegoCarlito/followers",
+            "following_url": "https://api.github.com/users/DiegoCarlito/following{/other_user}",
+            "gists_url": "https://api.github.com/users/DiegoCarlito/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/DiegoCarlito/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/DiegoCarlito/subscriptions",
+            "organizations_url": "https://api.github.com/users/DiegoCarlito/orgs",
+            "repos_url": "https://api.github.com/users/DiegoCarlito/repos",
+            "events_url": "https://api.github.com/users/DiegoCarlito/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/DiegoCarlito/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+        },
+        "author_association": "MEMBER",
+        "issue_field_values": [],
+        "type": null,
+        "active_lock_reason": null,
+        "draft": false,
+        "pull_request": {
+            "url": "https://api.github.com/repos/fga-eps-mds/2026.2-MeasureSoftGram-Service/pulls/118",
+            "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/118",
+            "diff_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/118.diff",
+            "patch_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/118.patch",
+            "merged_at": "2026-11-29T19:27:42Z"
+        },
+        "body": "## Descri\u00e7\u00e3o\n\nInclui o campo somente leitura `key` (`source=\"characteristic.key\"`) nos itens de `characteristics` retornados pelo endpoint `POST /api/v1/organizations/{org}/products/{prod}/repositories/{repo}/calculate/math-model/`.\n\n## Motiva\u00e7\u00e3o\n\nResolve a parte de backend da issue fga-eps-mds/2026.2-MeasureSoftGram-DOC#387 (`[BUG15.01]`), permitindo que a `MeasureSoftGram-Action` exiba o nome leg\u00edvel de cada caracter\u00edstica nos coment\u00e1rios autom\u00e1ticos de Pull Requests (GitHub) e Merge Requests (GitLab).\n\n## Altera\u00e7\u00f5es\n\n- Criado `CalculatedCharacteristicResultSerializer` em `src/math_model/serializer.py` (subclasse de `CalculatedCharacteristicSerializer`) sem alterar o serializer base usado em `latest-values` e `historical-values`.\n- Atualizado `CalculateResponseSerializer` e `MathModelServices.persist_all` (`src/math_model/services.py`) para usar o novo serializer (sem queries adicionais, pois `characteristic` j\u00e1 est\u00e1 em mem\u00f3ria).\n- Adicionado teste `test_calculate_response_includes_characteristic_key` em `src/math_model/tests/test_analysis_flow.py`.\n\n## Valida\u00e7\u00e3o\n\n- `python manage.py test math_model.tests.test_analysis_flow math_model.tests.test_gitlab_ingestion math_model.tests.test_services --noinput` (`DJANGO_SETTINGS_MODULE=config.settings.test`): **27/27 testes passando**.\n- Validado E2E em Merge Request no reposit\u00f3rio piloto GitLab (`DiegoCarlito/msgram-gitlab-pilot`).\n\nRelacionado a fga-eps-mds/2026.2-MeasureSoftGram-DOC#387, fga-eps-mds/2026.2-MeasureSoftGram-DOC#238, fga-eps-mds/2026.2-MeasureSoftGram-DOC#136, fga-eps-mds/2026.2-MeasureSoftGram-DOC#86.",
+        "closed_by": {
+            "login": "storch7",
+            "id": 90935577,
+            "node_id": "MDQ6VXNlcjkwOTM1NTc3",
+            "avatar_url": "https://avatars.githubusercontent.com/u/90935577?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/storch7",
+            "html_url": "https://github.com/storch7",
+            "followers_url": "https://api.github.com/users/storch7/followers",
+            "following_url": "https://api.github.com/users/storch7/following{/other_user}",
+            "gists_url": "https://api.github.com/users/storch7/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/storch7/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/storch7/subscriptions",
+            "organizations_url": "https://api.github.com/users/storch7/orgs",
+            "repos_url": "https://api.github.com/users/storch7/repos",
+            "events_url": "https://api.github.com/users/storch7/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/storch7/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+        },
+        "reactions": {
+            "url": "https://api.github.com/repos/fga-eps-mds/2026.2-MeasureSoftGram-Service/issues/118/reactions",
+            "total_count": 0,
+            "+1": 0,
+            "-1": 0,
+            "laugh": 0,
+            "hooray": 0,
+            "confused": 0,
+            "heart": 0,
+            "rocket": 0,
+            "eyes": 0
+        },
+        "timeline_url": "https://api.github.com/repos/fga-eps-mds/2026.2-MeasureSoftGram-Service/issues/118/timeline",
+        "performed_via_github_app": null,
+        "state_reason": null
+    },
+    {
         "url": "https://api.github.com/repos/fga-eps-mds/2026.2-MeasureSoftGram-Service/issues/117",
         "repository_url": "https://api.github.com/repos/fga-eps-mds/2026.2-MeasureSoftGram-Service",
         "labels_url": "https://api.github.com/repos/fga-eps-mds/2026.2-MeasureSoftGram-Service/issues/117/labels{/name}",
@@ -372,14 +620,14 @@
             "site_admin": false
         },
         "labels": [],
-        "state": "open",
+        "state": "closed",
         "locked": false,
         "assignees": [],
         "milestone": null,
-        "comments": 1,
+        "comments": 2,
         "created_at": "2026-11-21T01:06:12Z",
-        "updated_at": "2026-11-21T01:11:53Z",
-        "closed_at": null,
+        "updated_at": "2026-11-27T18:39:00Z",
+        "closed_at": "2026-11-27T18:38:52Z",
         "assignee": null,
         "author_association": "NONE",
         "issue_field_values": [],
@@ -391,10 +639,30 @@
             "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/114",
             "diff_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/114.diff",
             "patch_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/114.patch",
-            "merged_at": null
+            "merged_at": "2026-11-27T18:38:52Z"
         },
         "body": "## Issue\r\n\r\nCloses fga-eps-mds/2026.2-MeasureSoftGram-Service#101\r\nCloses fga-eps-mds/2026.2-MeasureSoftGram-Service#102\r\nCloses fga-eps-mds/2026.2-MeasureSoftGram-Service#103\r\nRefs fga-eps-mds/2026.2-MeasureSoftGram-Service#104\r\nRefs fga-eps-mds/2026.2-MeasureSoftGram-DOC#309\r\n\r\nA #104 permanece referenciada porque sua aplica\u00e7\u00e3o e valida\u00e7\u00e3o em homologa\u00e7\u00e3o ainda est\u00e3o pendentes.\r\n\r\n## Etapa do fluxo\r\n\r\n- [x] 1. Branch de trabalho \u2192 `develop` do fork `2026.2-*`\r\n- [ ] 2. `develop` do fork \u2192 `develop` do reposit\u00f3rio central (liste as issues inclu\u00eddas abaixo)\r\n- [ ] 3. `develop` \u2192 `main` do reposit\u00f3rio central (release `vX.Y.Z`)\r\n\r\n## O que muda e por qu\u00ea\r\n\r\nO cron de fechamento produzia resultados sint\u00e9ticos, e resultados sem identidade de execu\u00e7\u00e3o permitiam misturar valores de an\u00e1lises diferentes. Esta PR implementa as Tasks 36.02\u201336.05 sobre a modelagem da #105, j\u00e1 integrada \u00e0 `develop` pelo commit `82951fc`. A base de destino \u00e9 `develop`.\r\n\r\nCada execu\u00e7\u00e3o da Action cria uma `QualityAnalysis` (AQ), com a configura\u00e7\u00e3o usada e o v\u00ednculo com a release ativa, agrupando m\u00e9tricas, medidas, subcaracter\u00edsticas, caracter\u00edsticas e TSQMI. As consultas passam a usar esse v\u00ednculo expl\u00edcito; encerrar uma release n\u00e3o dispara um novo c\u00e1lculo.\r\n\r\n- **Task 36.02 (#101):** persiste a AQ e as cinco camadas em uma transa\u00e7\u00e3o, preservando m\u00faltiplas execu\u00e7\u00f5es na mesma release. Resolve a release ativa por produto/reposit\u00f3rio e rejeita sobreposi\u00e7\u00e3o sem gravar. Fora de release ativa, mant\u00e9m HTTP `201` com `release: null` e aviso. Omite m\u00e9tricas nulas e registra `is_partial` / `missing_inputs`.\r\n- **Task 36.03 (#102):** consulta a \u00faltima AQ por reposit\u00f3rio com `DISTINCT ON`, desempate por id e hist\u00f3rico ordenado. Uma AQ parcial recente n\u00e3o recebe valores de execu\u00e7\u00f5es anteriores; a associa\u00e7\u00e3o n\u00e3o \u00e9 inferida pelas datas.\r\n- **Task 36.04 (#103):** remove o cron, os hooks de inicializa\u00e7\u00e3o, os testes exclusivos e a depend\u00eancia de `django-apscheduler`, incluindo as depend\u00eancias exclusivas no lock.\r\n- **Task 36.05 (#104), parte de c\u00f3digo:** migra os registros legados antes de tornar as cinco FKs obrigat\u00f3rias e remover `CalculatedCharacteristic.release`. Preserva valores e releases explicitamente conhecidas; AQs reconstru\u00eddas ficam marcadas como legadas/parciais. Atualiza seeds e fixtures para usar an\u00e1lises identificadas; a massa calculada usa o pipeline da Action e o reset de demonstra\u00e7\u00e3o preserva dados de usu\u00e1rios fora desse escopo.\r\n\r\nA implementa\u00e7\u00e3o preserva a ingest\u00e3o GitLab (#97) e a revers\u00e3o da caracter\u00edstica Seguran\u00e7a (#108). Os documentos de apoio permanecem locais e n\u00e3o integram esta PR.\r\n\r\n### Fora do escopo\r\n\r\nA exclus\u00e3o segura da \u00faltima release, a associa\u00e7\u00e3o retroativa de AQs sem release e as novas valida\u00e7\u00f5es de datas ser\u00e3o tratadas nas issues #111, #112 e #113. Esta PR preserva AQs sem release, mas ainda n\u00e3o as reassocia automaticamente.\r\n\r\n### Implanta\u00e7\u00e3o e limites\r\n\r\nNenhuma altera\u00e7\u00e3o foi aplicada em homologa\u00e7\u00e3o. A atualiza\u00e7\u00e3o exige backup e parada dos escritores antigos, que n\u00e3o preenchem `analysis`, antes de aplicar o esquema final. Em seguida, aplicar as migrations e recriar/validar a massa de demonstra\u00e7\u00e3o.\r\n\r\nO backfill preserva o hist\u00f3rico, mas n\u00e3o garante reconstruir a execu\u00e7\u00e3o original de cada registro e n\u00e3o infere release por janela temporal. Para retorno exato aos dados/esquema anteriores, \u00e9 necess\u00e1rio restaurar o backup.\r\n\r\n## Tipo de mudan\u00e7a\r\n\r\n- [x] `feat` nova funcionalidade\r\n- [ ] `fix` corre\u00e7\u00e3o de defeito\r\n- [ ] `refactor` sem mudan\u00e7a de comportamento\r\n- [x] `test` \u00b7 `build` \u2014 testes e atualiza\u00e7\u00e3o das depend\u00eancias do agendador\r\n- [x] Muda comportamento vis\u00edvel para o usu\u00e1rio (exige valida\u00e7\u00e3o do PO)\r\n\r\n## Como testar\r\n\r\nExecutar na raiz do reposit\u00f3rio Service, com Docker Compose e `uv` dispon\u00edveis. Usar um banco local de testes. A branch j\u00e1 est\u00e1 baseada na `develop` com a #105 integrada; n\u00e3o \u00e9 necess\u00e1rio fazer rebase para testar.\r\n\r\n1. Preparar o ambiente:\r\n\r\n   ```sh\r\n   make env\r\n   ```\r\n\r\n   Ajustar os arquivos em `env-vars/`, incluindo `GITHUB_TOKEN_ENCRYPTION_KEYS`, e deixar `CREATE_FAKE_DATA=FALSE` para carregar a massa explicitamente. Em banco existente, preservar as chaves de criptografia j\u00e1 utilizadas.\r\n\r\n2. Construir a imagem e subir a aplica\u00e7\u00e3o:\r\n\r\n   ```sh\r\n   docker compose build service\r\n   docker compose up -d db service\r\n   docker compose logs --tail=100 service\r\n   curl -fsS http://localhost:8080/health/\r\n   ```\r\n\r\n   O Compose aplica as migrations e carrega a metodologia antes de iniciar o servidor. Em banco com dados a preservar, seguir os cuidados de backup e parada dos escritores antigos descritos em \u201cImplanta\u00e7\u00e3o e limites\u201d antes de subir a vers\u00e3o nova.\r\n\r\n3. Conferir migrations e configura\u00e7\u00e3o:\r\n\r\n   ```sh\r\n   make migrations-check\r\n   docker compose exec service python manage.py check\r\n   ```\r\n\r\n   Esperado: `No changes detected` e nenhuma falha nas verifica\u00e7\u00f5es do Django.\r\n\r\n4. Executar a su\u00edte completa e o lint:\r\n\r\n   ```sh\r\n   make test\r\n   uvx flake8==7.1.1 -j1 src/\r\n   git diff --check\r\n   ```\r\n\r\n   O target de testes utiliza `config.settings.test` e banco de testes separado. A su\u00edte cobre m\u00faltiplos POSTs na mesma release, m\u00e9tricas nulas de GitHub/GitLab, resposta `201` com aviso fora de release ativa, rollback, rejei\u00e7\u00e3o de sobreposi\u00e7\u00e3o, exclus\u00e3o de release preservando as cinco camadas, consulta sem misturar execu\u00e7\u00f5es e migra\u00e7\u00e3o de dados legados.\r\n\r\n5. Validar a massa calculada de demonstra\u00e7\u00e3o no banco local:\r\n\r\n   ```sh\r\n   docker compose exec service python manage.py load_initial_data --reset-demo-analyses\r\n   ```\r\n\r\n   Conferir as an\u00e1lises dos reposit\u00f3rios de demonstra\u00e7\u00e3o: cinco camadas vinculadas \u00e0 mesma AQ, configura\u00e7\u00e3o registrada e release associada quando aplic\u00e1vel. Repetir o comando deve recriar a massa sem aumentar sua quantidade; an\u00e1lises de usu\u00e1rios fora do escopo de demonstra\u00e7\u00e3o devem ser preservadas. As fixtures especiais de badges s\u00e3o parciais e t\u00eam notas fixas para inspe\u00e7\u00e3o visual.\r\n\r\n6. Na valida\u00e7\u00e3o integrada, disparar duas execu\u00e7\u00f5es reais da Action e conferir que criam AQs distintas, sem substituir o hist\u00f3rico. Nas telas do Front, conferir o resultado mais recente por reposit\u00f3rio e o hist\u00f3rico da release. Essa valida\u00e7\u00e3o e a aplica\u00e7\u00e3o em homologa\u00e7\u00e3o permanecem pendentes.\r\n\r\n## Evid\u00eancias\r\n\r\nValida\u00e7\u00e3o sobre a `develop` com a #105 integrada por squash (`82951fc`), usando Python 3.12, depend\u00eancias do `uv.lock` e PostgreSQL 18 tempor\u00e1rio:\r\n\r\n- Su\u00edte completa repetida ap\u00f3s reaplicar os cinco commits sobre o squash da #105: **702 casos no JUnit**, zero falhas, erros ou skips.\r\n- `makemigrations --check --dry-run`: `No changes detected`.\r\n- `flake8 -j1 src/`, `git diff --check` e `manage.py check`: aprovados.\r\n- Gera\u00e7\u00e3o do OpenAPI: aprovada.\r\n\r\nA aplica\u00e7\u00e3o em homologa\u00e7\u00e3o e a valida\u00e7\u00e3o integrada com o Front e a Action n\u00e3o foram realizadas nesta execu\u00e7\u00e3o local.\r\n\r\n## Impacto na qualidade\r\n\r\n- Testes adicionados ou alterados: fluxo da Action e suas fixtures, incluindo `src/math_model/tests/test_analysis_flow.py`, `src/math_model/tests/test_legacy_migration.py`, `src/releases/tests/test_quality_analyses.py` e testes dos seeds e consumidores de releases.\r\n- Cobertura funcional: m\u00faltiplos POSTs, m\u00e9tricas nulas de GitHub/GitLab, parcialidade, sobreposi\u00e7\u00e3o de releases, rollback durante a persist\u00eancia, exclus\u00e3o de release sem perda das camadas, isolamento entre execu\u00e7\u00f5es e upgrade de banco com dados nas cinco camadas.\r\n- Quality gate do SonarCloud: aguardando execu\u00e7\u00e3o na CI desta PR.\r\n- Problemas novos apontados pelo SonarCloud: a verificar na execu\u00e7\u00e3o desta PR.\r\n\r\n## Checklist do autor\r\n\r\n- [x] Branch e commits seguem o padr\u00e3o (`tipo/CODIGO-descricao`, Conventional Commits), com t\u00edtulos em portugu\u00eas do Brasil.\r\n- [x] A branch foi atualizada sobre a `develop` ap\u00f3s o squash da #105.\r\n- [x] As verifica\u00e7\u00f5es foram repetidas e aprovadas na branch resultante.\r\n- [x] A CI est\u00e1 verde (lint, build, testes, SonarCloud).\r\n- [x] Persist\u00eancia, consultas, remo\u00e7\u00e3o do cron e atualiza\u00e7\u00e3o do esquema/seeds est\u00e3o implementadas.\r\n- [ ] Todos os crit\u00e9rios de aceita\u00e7\u00e3o da #104 foram atendidos: aplica\u00e7\u00e3o e valida\u00e7\u00e3o em homologa\u00e7\u00e3o pendentes.\r\n- [ ] Integra\u00e7\u00e3o com o Front, execu\u00e7\u00e3o real da Action e comportamento vis\u00edvel validados.\r\n- [x] Sei explicar qualquer trecho desta PR em revis\u00e3o s\u00edncrona.\r\n- [ ] Uso relevante de IA registrado no meu `MD_Template.md`. A implementa\u00e7\u00e3o foi produzida com aux\u00edlio de IA e requer revis\u00e3o humana.\r\n\r\n## Checklist do revisor\r\n\r\n- [ ] Li as issues e os crit\u00e9rios de aceita\u00e7\u00e3o antes do c\u00f3digo.\r\n- [ ] Testei seguindo o \u201cComo testar\u201d (ou na homologa\u00e7\u00e3o).\r\n- [ ] O c\u00f3digo \u00e9 compreens\u00edvel e segue os padr\u00f5es do reposit\u00f3rio.\r\n- [ ] H\u00e1 testes para a mudan\u00e7a.\r\n- [ ] Conferi as migrations, o tratamento dos dados legados e os cuidados de implanta\u00e7\u00e3o.\r\n- [ ] Formei meu pr\u00f3prio parecer de revis\u00e3o, com eventual apoio de IA declarado.",
-        "closed_by": null,
+        "closed_by": {
+            "login": "luciano-freitas-melo",
+            "id": 88516249,
+            "node_id": "MDQ6VXNlcjg4NTE2MjQ5",
+            "avatar_url": "https://avatars.githubusercontent.com/u/88516249?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/luciano-freitas-melo",
+            "html_url": "https://github.com/luciano-freitas-melo",
+            "followers_url": "https://api.github.com/users/luciano-freitas-melo/followers",
+            "following_url": "https://api.github.com/users/luciano-freitas-melo/following{/other_user}",
+            "gists_url": "https://api.github.com/users/luciano-freitas-melo/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/luciano-freitas-melo/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/luciano-freitas-melo/subscriptions",
+            "organizations_url": "https://api.github.com/users/luciano-freitas-melo/orgs",
+            "repos_url": "https://api.github.com/users/luciano-freitas-melo/repos",
+            "events_url": "https://api.github.com/users/luciano-freitas-melo/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/luciano-freitas-melo/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+        },
         "reactions": {
             "url": "https://api.github.com/repos/fga-eps-mds/2026.2-MeasureSoftGram-Service/issues/114/reactions",
             "total_count": 0,
@@ -477,11 +745,11 @@
                 "user_view_type": "public",
                 "site_admin": false
             },
-            "open_issues": 6,
-            "closed_issues": 2,
+            "open_issues": 3,
+            "closed_issues": 5,
             "state": "open",
             "created_at": "2026-11-17T19:59:19Z",
-            "updated_at": "2026-11-20T11:29:52Z",
+            "updated_at": "2026-11-27T18:39:00Z",
             "due_on": "2026-11-30T00:00:00Z",
             "closed_at": null
         },
@@ -493,6 +761,7 @@
         "author_association": "COLLABORATOR",
         "issue_field_values": [],
         "type": null,
+        "status": null,
         "active_lock_reason": null,
         "sub_issues_summary": {
             "total": 0,
@@ -535,7 +804,7 @@
         "id": 6480594140,
         "node_id": "I_kwDOUAEulM8AAAABgkYE3A",
         "number": 112,
-        "title": "[Task 36.06 - Back] Timeline cont\u00ednua na cria\u00e7\u00e3o de Release e v\u00ednculo de AQs soltas (release=None)",
+        "title": "[Task 36.06 - Back] Release como janela de AQs em service.py, migra\u00e7\u00e3o de endpoints antigos e timeline cont\u00ednua",
         "user": {
             "login": "luciano-freitas-melo",
             "id": 88516249,
@@ -591,30 +860,26 @@
                 "user_view_type": "public",
                 "site_admin": false
             },
-            "open_issues": 6,
-            "closed_issues": 2,
+            "open_issues": 3,
+            "closed_issues": 5,
             "state": "open",
             "created_at": "2026-11-17T19:59:19Z",
-            "updated_at": "2026-11-20T11:29:52Z",
+            "updated_at": "2026-11-27T18:39:00Z",
             "due_on": "2026-11-30T00:00:00Z",
             "closed_at": null
         },
         "comments": 0,
         "created_at": "2026-11-19T01:52:41Z",
-        "updated_at": "2026-11-19T02:04:21Z",
+        "updated_at": "2026-11-29T13:11:45Z",
         "closed_at": null,
         "assignee": null,
         "author_association": "COLLABORATOR",
         "issue_field_values": [],
-        "type": {
-            "id": 2672256,
-            "node_id": "IT_kwDOASpV3s4AKMaA",
-            "name": "Task",
-            "description": "A specific piece of work",
-            "color": "yellow",
-            "created_at": "2024-01-25T20:14:11Z",
-            "updated_at": "2024-07-26T10:44:55Z",
-            "is_enabled": true
+        "type": null,
+        "status": {
+            "id": 8,
+            "name": "In review",
+            "category": "started"
         },
         "active_lock_reason": null,
         "sub_issues_summary": {
@@ -629,7 +894,7 @@
             "blocking": 0,
             "total_blocking": 0
         },
-        "body": "## Descri\u00e7\u00e3o da atividade\nGarantir que toda nova Release criada ap\u00f3s uma anterior tenha `start_at = ultima_release.end_at + 1 dia` (timeline cont\u00ednua) e vincular automaticamente as `QualityAnalysis` que estavam soltas (`release=None`) pertencentes aos reposit\u00f3rios inclu\u00eddos na release.\n\n*Bloqueado por: `Task 36.01 (#100)` | Refs: `[Task 36.06]` / `fga-eps-mds/2026.2-MeasureSoftGram-DOC#309` (`[MSG36]`)*\n\n## Lista de afazeres\n1. [ ] Em `ReleaseSerializer.create` (`releases/serializers.py`), se j\u00e1 existir release anterior no produto, definir/exigir automaticamente `start_at = ultima_release.end_at + 1 dia`.\n2. [ ] Dentro de `@transaction.atomic`, ap\u00f3s vincular `repositories`, atualizar `QualityAnalysis.objects.filter(repository_id__in=repo_ids, release__isnull=True, created_at__date__lte=end_at_date).update(release=release_instance)`.\n3. [ ] Expor `next_start_at` (endpoint/campo auxiliar) para o Frontend preencher `start_at` automaticamente.\n4. [ ] Cobrir com testes unit\u00e1rios (inclusive cen\u00e1rio com reposit\u00f3rio fora da release mantendo `release=None`).\n\n## Crit\u00e9rios de aceita\u00e7\u00e3o\n- Nova release come\u00e7a obrigatoriamente 1 dia ap\u00f3s o `end_at` da anterior quando j\u00e1 houver hist\u00f3rico.\n- Apenas AQs soltas (`release=None`) dos reposit\u00f3rios inclu\u00eddos na release s\u00e3o vinculadas; AQs de reposit\u00f3rios fora da release permanecem com `release=None`.",
+        "body": "## Descri\u00e7\u00e3o da atividade\nRefatorar `releases/service.py` e os consumidores de Release para que a `Release` funcione como uma **janela de tempo sobre `QualityAnalysis` (AQ)** (sem FK direta de Release na AQ), migrar os endpoints legados (`get_accomplished_values` e `planned_x_accomplished`) para essa l\u00f3gica centralizada e garantir a timeline cont\u00ednua na cria\u00e7\u00e3o de Releases.\n\n> **Observa\u00e7\u00e3o importante:** `releases/service.py` deve estar **muito bem documentado** (docstrings e coment\u00e1rios claros) explicando por que a Release n\u00e3o possui FK direta na AQ, como a AQ agrupa as 5 camadas de forma at\u00f4mica e como os helpers de janela selecionam as AQs.\n\n*Bloqueado por: `Task 36.01 (#100)` | Refs: `[Task 36.06]` / `fga-eps-mds/2026.2-MeasureSoftGram-DOC#309` (`[MSG36]`)*\n\n## Lista de afazeres\n1. [x] Criar helpers centralizados e bem documentados em `releases/service.py`:\n   - `get_release_repositories_ids(release, visible_ids)`\n   - `get_release_analyses(release, repository_ids)` (aplica `filter_release_window` sobre `QualityAnalysis`)\n   - `get_latest_release_analyses(release, repository_ids)` (usa `DISTINCT ON (\"repository_id\")` ordenado por `-created_at, -id`)\n2. [x] Refatorar `get_latest_values_in_release_window` para resolver as AQs mais recentes da janela via `get_latest_release_analyses` e filtrar a camada alvo por `analysis_id__in=...` (garantindo consist\u00eancia entre camadas da mesma AQ).\n3. [x] Atualizar `dashboard.py` e `analysis_distribution.py` para consultar `TSQMI` e demais camadas a partir de `get_release_analyses(release, repo_ids)`.\n4. [x] Migrar os endpoints antigos `get_accomplished_values` (`releases/service.py`) e `planned_x_accomplished` (`releases/views.py`) para usar `get_latest_release_analyses`, removendo `CalculatedCharacteristic.objects.filter(release=release)` e o fallback global `get_calculated_characteristic_by_ids_repositories` (retornando vazio quando n\u00e3o houver AQ na janela).\n5. [x] Em `ReleaseSerializer.create` (`releases/serializers.py`), exigir/definir `start_at = ultima_release.end_at + 1 dia` quando j\u00e1 existir release anterior e expor `next_start_at` para o Front (sem vincular FK `release` em `QualityAnalysis`).\n6. [x] Cobrir todos os cen\u00e1rios com testes unit\u00e1rios (janela no fuso local, isolamento por reposit\u00f3rio, release sem AQs retornando vazio, consist\u00eancia entre camadas e timeline cont\u00ednua).\n\n## Crit\u00e9rios de aceita\u00e7\u00e3o\n- Todas as consultas de Release (inclusive `get_accomplished_values` e `planned_x_accomplished`) passam a buscar via `QualityAnalysis` na janela `[start_at, end_at]`.\n- `releases/service.py` cont\u00e9m documenta\u00e7\u00e3o clara e completa sobre o funcionamento da AQ e da janela temporal da Release.\n- Release sem AQs na janela retorna vazio (sem vazar c\u00e1lculos globais fora do per\u00edodo).\n- Nova release come\u00e7a obrigatoriamente 1 dia ap\u00f3s o `end_at` da anterior quando j\u00e1 houver hist\u00f3rico.",
         "closed_by": null,
         "reactions": {
             "url": "https://api.github.com/repos/fga-eps-mds/2026.2-MeasureSoftGram-Service/issues/112/reactions",
@@ -693,13 +958,13 @@
         "author_association": "COLLABORATOR",
         "issue_field_values": [],
         "type": null,
+        "status": null,
         "active_lock_reason": null,
         "sub_issues_summary": {
             "total": 0,
             "completed": 0,
             "percent_completed": 0
         },
-        "parent_issue_url": "https://api.github.com/repos/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/326",
         "issue_dependencies_summary": {
             "blocked_by": 0,
             "total_blocked_by": 0,
@@ -1414,7 +1679,7 @@
         "milestone": null,
         "comments": 3,
         "created_at": "2026-11-15T15:36:17Z",
-        "updated_at": "2026-11-20T11:29:50Z",
+        "updated_at": "2026-11-29T12:50:18Z",
         "closed_at": "2026-11-20T11:29:50Z",
         "assignee": {
             "login": "luciano-freitas-melo",
@@ -1524,6 +1789,27 @@
         "locked": false,
         "assignees": [
             {
+                "login": "luciano-freitas-melo",
+                "id": 88516249,
+                "node_id": "MDQ6VXNlcjg4NTE2MjQ5",
+                "avatar_url": "https://avatars.githubusercontent.com/u/88516249?v=4",
+                "gravatar_id": "",
+                "url": "https://api.github.com/users/luciano-freitas-melo",
+                "html_url": "https://github.com/luciano-freitas-melo",
+                "followers_url": "https://api.github.com/users/luciano-freitas-melo/followers",
+                "following_url": "https://api.github.com/users/luciano-freitas-melo/following{/other_user}",
+                "gists_url": "https://api.github.com/users/luciano-freitas-melo/gists{/gist_id}",
+                "starred_url": "https://api.github.com/users/luciano-freitas-melo/starred{/owner}{/repo}",
+                "subscriptions_url": "https://api.github.com/users/luciano-freitas-melo/subscriptions",
+                "organizations_url": "https://api.github.com/users/luciano-freitas-melo/orgs",
+                "repos_url": "https://api.github.com/users/luciano-freitas-melo/repos",
+                "events_url": "https://api.github.com/users/luciano-freitas-melo/events{/privacy}",
+                "received_events_url": "https://api.github.com/users/luciano-freitas-melo/received_events",
+                "type": "User",
+                "user_view_type": "public",
+                "site_admin": false
+            },
+            {
                 "login": "Marcosatc147",
                 "id": 130991577,
                 "node_id": "U_kgDOB87F2Q",
@@ -1575,35 +1861,35 @@
                 "user_view_type": "public",
                 "site_admin": false
             },
-            "open_issues": 6,
-            "closed_issues": 2,
+            "open_issues": 3,
+            "closed_issues": 5,
             "state": "open",
             "created_at": "2026-11-17T19:59:19Z",
-            "updated_at": "2026-11-20T11:29:52Z",
+            "updated_at": "2026-11-27T18:39:00Z",
             "due_on": "2026-11-30T00:00:00Z",
             "closed_at": null
         },
         "comments": 1,
         "created_at": "2026-11-14T23:49:33Z",
-        "updated_at": "2026-11-18T23:53:37Z",
+        "updated_at": "2026-11-23T15:01:50Z",
         "closed_at": null,
         "assignee": {
-            "login": "Marcosatc147",
-            "id": 130991577,
-            "node_id": "U_kgDOB87F2Q",
-            "avatar_url": "https://avatars.githubusercontent.com/u/130991577?v=4",
+            "login": "luciano-freitas-melo",
+            "id": 88516249,
+            "node_id": "MDQ6VXNlcjg4NTE2MjQ5",
+            "avatar_url": "https://avatars.githubusercontent.com/u/88516249?v=4",
             "gravatar_id": "",
-            "url": "https://api.github.com/users/Marcosatc147",
-            "html_url": "https://github.com/Marcosatc147",
-            "followers_url": "https://api.github.com/users/Marcosatc147/followers",
-            "following_url": "https://api.github.com/users/Marcosatc147/following{/other_user}",
-            "gists_url": "https://api.github.com/users/Marcosatc147/gists{/gist_id}",
-            "starred_url": "https://api.github.com/users/Marcosatc147/starred{/owner}{/repo}",
-            "subscriptions_url": "https://api.github.com/users/Marcosatc147/subscriptions",
-            "organizations_url": "https://api.github.com/users/Marcosatc147/orgs",
-            "repos_url": "https://api.github.com/users/Marcosatc147/repos",
-            "events_url": "https://api.github.com/users/Marcosatc147/events{/privacy}",
-            "received_events_url": "https://api.github.com/users/Marcosatc147/received_events",
+            "url": "https://api.github.com/users/luciano-freitas-melo",
+            "html_url": "https://github.com/luciano-freitas-melo",
+            "followers_url": "https://api.github.com/users/luciano-freitas-melo/followers",
+            "following_url": "https://api.github.com/users/luciano-freitas-melo/following{/other_user}",
+            "gists_url": "https://api.github.com/users/luciano-freitas-melo/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/luciano-freitas-melo/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/luciano-freitas-melo/subscriptions",
+            "organizations_url": "https://api.github.com/users/luciano-freitas-melo/orgs",
+            "repos_url": "https://api.github.com/users/luciano-freitas-melo/repos",
+            "events_url": "https://api.github.com/users/luciano-freitas-melo/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/luciano-freitas-melo/received_events",
             "type": "User",
             "user_view_type": "public",
             "site_admin": false
@@ -1620,6 +1906,7 @@
             "updated_at": "2024-07-26T10:44:55Z",
             "is_enabled": true
         },
+        "status": null,
         "active_lock_reason": null,
         "sub_issues_summary": {
             "total": 0,
@@ -1685,7 +1972,7 @@
             "site_admin": false
         },
         "labels": [],
-        "state": "open",
+        "state": "closed",
         "locked": false,
         "assignees": [
             {
@@ -1740,18 +2027,18 @@
                 "user_view_type": "public",
                 "site_admin": false
             },
-            "open_issues": 6,
-            "closed_issues": 2,
+            "open_issues": 3,
+            "closed_issues": 5,
             "state": "open",
             "created_at": "2026-11-17T19:59:19Z",
-            "updated_at": "2026-11-20T11:29:52Z",
+            "updated_at": "2026-11-27T18:39:00Z",
             "due_on": "2026-11-30T00:00:00Z",
             "closed_at": null
         },
         "comments": 0,
         "created_at": "2026-11-14T23:49:13Z",
-        "updated_at": "2026-11-17T20:15:46Z",
-        "closed_at": null,
+        "updated_at": "2026-11-27T18:38:59Z",
+        "closed_at": "2026-11-27T18:38:59Z",
         "assignee": {
             "login": "Marcosatc147",
             "id": 130991577,
@@ -1785,6 +2072,11 @@
             "updated_at": "2024-07-26T10:44:55Z",
             "is_enabled": true
         },
+        "status": {
+            "id": 5,
+            "name": "Done",
+            "category": "completed"
+        },
         "active_lock_reason": null,
         "sub_issues_summary": {
             "total": 0,
@@ -1799,7 +2091,27 @@
             "total_blocking": 0
         },
         "body": "## Bloqueado por\n- Task 36.01, Task 36.02 e Task 36.03\n\n## O que fazer\n- Remover `releases/jobs.py` e seus testes (`test_jobs.py`, `test_scheduler_lock.py`, `test_release_results_job.py`).\n- Remover chamada `jobs.check_the_need_to_calculate_releases()` de `ReleasesConfig.ready()` (`releases/apps.py`).\n- Limpar `django_apscheduler`, `SCHEDULER_CONFIG` e `SCHEDULER_AUTOSTART` de `config/settings/base.py`, `config/settings/test.py` e `pyproject.toml`.\n\n## Crit\u00e9rios t\u00e9cnicos (o que esperar ao final)\n- Boot do Django/Gunicorn com `AMBIENT_TEST_OR_DEV=FALSE` n\u00e3o inicia nenhum `BackgroundScheduler` nem adquire `pg_try_advisory_lock`.\n- Nenhuma refer\u00eancia a `releases.jobs` ou `apscheduler` permanece no projeto.\n- Toda a su\u00edte de testes do servi\u00e7o passa sem regress\u00f5es.",
-        "closed_by": null,
+        "closed_by": {
+            "login": "luciano-freitas-melo",
+            "id": 88516249,
+            "node_id": "MDQ6VXNlcjg4NTE2MjQ5",
+            "avatar_url": "https://avatars.githubusercontent.com/u/88516249?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/luciano-freitas-melo",
+            "html_url": "https://github.com/luciano-freitas-melo",
+            "followers_url": "https://api.github.com/users/luciano-freitas-melo/followers",
+            "following_url": "https://api.github.com/users/luciano-freitas-melo/following{/other_user}",
+            "gists_url": "https://api.github.com/users/luciano-freitas-melo/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/luciano-freitas-melo/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/luciano-freitas-melo/subscriptions",
+            "organizations_url": "https://api.github.com/users/luciano-freitas-melo/orgs",
+            "repos_url": "https://api.github.com/users/luciano-freitas-melo/repos",
+            "events_url": "https://api.github.com/users/luciano-freitas-melo/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/luciano-freitas-melo/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+        },
         "reactions": {
             "url": "https://api.github.com/repos/fga-eps-mds/2026.2-MeasureSoftGram-Service/issues/103/reactions",
             "total_count": 0,
@@ -1814,7 +2126,7 @@
         },
         "timeline_url": "https://api.github.com/repos/fga-eps-mds/2026.2-MeasureSoftGram-Service/issues/103/timeline",
         "performed_via_github_app": null,
-        "state_reason": null,
+        "state_reason": "completed",
         "pinned_comment": null
     },
     {
@@ -1850,7 +2162,7 @@
             "site_admin": false
         },
         "labels": [],
-        "state": "open",
+        "state": "closed",
         "locked": false,
         "assignees": [
             {
@@ -1905,18 +2217,18 @@
                 "user_view_type": "public",
                 "site_admin": false
             },
-            "open_issues": 6,
-            "closed_issues": 2,
+            "open_issues": 3,
+            "closed_issues": 5,
             "state": "open",
             "created_at": "2026-11-17T19:59:19Z",
-            "updated_at": "2026-11-20T11:29:52Z",
+            "updated_at": "2026-11-27T18:39:00Z",
             "due_on": "2026-11-30T00:00:00Z",
             "closed_at": null
         },
         "comments": 0,
         "created_at": "2026-11-14T23:49:03Z",
-        "updated_at": "2026-11-17T20:15:44Z",
-        "closed_at": null,
+        "updated_at": "2026-11-27T18:38:57Z",
+        "closed_at": "2026-11-27T18:38:56Z",
         "assignee": {
             "login": "Marcosatc147",
             "id": 130991577,
@@ -1950,6 +2262,11 @@
             "updated_at": "2024-07-26T10:44:55Z",
             "is_enabled": true
         },
+        "status": {
+            "id": 5,
+            "name": "Done",
+            "category": "completed"
+        },
         "active_lock_reason": null,
         "sub_issues_summary": {
             "total": 0,
@@ -1964,7 +2281,27 @@
             "total_blocking": 0
         },
         "body": "## Bloqueado por\n- Task 36.01 (executa em paralelo com Task 36.02)\n\n## O que fazer\n- Criar helpers/servi\u00e7os de consulta em `releases/`:\n  - `get_latest_release_analyses(release, repository_ids)` usando `DISTINCT ON (\"repository_id\")` em `QualityAnalysis` para retornar a AQ mais recente de cada reposit\u00f3rio da release em 1 query.\n  - `get_release_analyses_history(release, repository_ids)` ordenado cronologicamente para gera\u00e7\u00e3o de gr\u00e1ficos da release.\n- Adaptar `get_accomplished_values` (`releases/service.py`) e `planned_x_accomplished` (`releases/views.py`) para ler diretamente da AQ mais recente vinculada \u00e0 release.\n- Migrar `dashboard.py`, `analysis_distribution.py`, `entity_matrix.py`, `entity_analysis.py` e `correlation.py` para consultar via `analysis__release=release` / `QualityAnalysis`, eliminando a depend\u00eancia de `filter_release_window`.\n\n## Crit\u00e9rios t\u00e9cnicos (o que esperar ao final)\n- Consulta da AQ mais recente retorna a \u00faltima execu\u00e7\u00e3o vinculada \u00e0 release por reposit\u00f3rio, sem misturar reposit\u00f3rios ou execu\u00e7\u00f5es diferentes.\n- Consulta de hist\u00f3rico/gr\u00e1ficos retorna todas as AQs da release diretamente pelo \u00edndice de `release_id`, sem depender de `start_at`/`end_at` (`filter_release_window`).\n- Editar `start_at`/`end_at` da release n\u00e3o altera os dados j\u00e1 vinculados a ela.",
-        "closed_by": null,
+        "closed_by": {
+            "login": "luciano-freitas-melo",
+            "id": 88516249,
+            "node_id": "MDQ6VXNlcjg4NTE2MjQ5",
+            "avatar_url": "https://avatars.githubusercontent.com/u/88516249?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/luciano-freitas-melo",
+            "html_url": "https://github.com/luciano-freitas-melo",
+            "followers_url": "https://api.github.com/users/luciano-freitas-melo/followers",
+            "following_url": "https://api.github.com/users/luciano-freitas-melo/following{/other_user}",
+            "gists_url": "https://api.github.com/users/luciano-freitas-melo/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/luciano-freitas-melo/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/luciano-freitas-melo/subscriptions",
+            "organizations_url": "https://api.github.com/users/luciano-freitas-melo/orgs",
+            "repos_url": "https://api.github.com/users/luciano-freitas-melo/repos",
+            "events_url": "https://api.github.com/users/luciano-freitas-melo/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/luciano-freitas-melo/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+        },
         "reactions": {
             "url": "https://api.github.com/repos/fga-eps-mds/2026.2-MeasureSoftGram-Service/issues/102/reactions",
             "total_count": 0,
@@ -1979,7 +2316,7 @@
         },
         "timeline_url": "https://api.github.com/repos/fga-eps-mds/2026.2-MeasureSoftGram-Service/issues/102/timeline",
         "performed_via_github_app": null,
-        "state_reason": null,
+        "state_reason": "completed",
         "pinned_comment": null
     },
     {
@@ -2015,7 +2352,7 @@
             "site_admin": false
         },
         "labels": [],
-        "state": "open",
+        "state": "closed",
         "locked": false,
         "assignees": [
             {
@@ -2070,18 +2407,18 @@
                 "user_view_type": "public",
                 "site_admin": false
             },
-            "open_issues": 6,
-            "closed_issues": 2,
+            "open_issues": 3,
+            "closed_issues": 5,
             "state": "open",
             "created_at": "2026-11-17T19:59:19Z",
-            "updated_at": "2026-11-20T11:29:52Z",
+            "updated_at": "2026-11-27T18:39:00Z",
             "due_on": "2026-11-30T00:00:00Z",
             "closed_at": null
         },
         "comments": 0,
         "created_at": "2026-11-14T23:48:15Z",
-        "updated_at": "2026-11-18T23:53:25Z",
-        "closed_at": null,
+        "updated_at": "2026-11-27T18:38:54Z",
+        "closed_at": "2026-11-27T18:38:54Z",
         "assignee": {
             "login": "Marcosatc147",
             "id": 130991577,
@@ -2115,6 +2452,11 @@
             "updated_at": "2024-07-26T10:44:55Z",
             "is_enabled": true
         },
+        "status": {
+            "id": 5,
+            "name": "Done",
+            "category": "completed"
+        },
         "active_lock_reason": null,
         "sub_issues_summary": {
             "total": 0,
@@ -2129,7 +2471,27 @@
             "total_blocking": 0
         },
         "body": "## Bloqueado por\n- Task 36.01 (executa em paralelo com Task 36.03)\n\n## O que fazer\n- Implementar resolu\u00e7\u00e3o da `Release` ativa do reposit\u00f3rio no momento da execu\u00e7\u00e3o da Action (garantindo no m\u00e1ximo 1 release ativa por reposit\u00f3rio).\n- Atualizar `CalculateMathModelViewSet` (`math_model/views.py`) e `MathModelServices` (`math_model/services.py`) para criar `QualityAnalysis` dentro de `persist_all` (`@transaction.atomic`) e associar todas as 5 camadas (`CollectedMetric`, `CalculatedMeasure`, `CalculatedSubCharacteristic`, `CalculatedCharacteristic`, `TSQMI`) a esse `analysis_id`.\n- Quando n\u00e3o houver release ativa, salvar `QualityAnalysis` com `release=None`, retornar HTTP `201 Created` (para n\u00e3o quebrar o CI na `MSGram-Action`) e incluir `\"release\": null` + `\"warning\"` no JSON de resposta.\n- Adicionar guarda contra valores `null` em `build_collected_metrics` e preencher `is_partial` / `missing_inputs` quando houver omiss\u00e3o de m\u00e9tricas/medidas.\n\n## Contrato de transi\u00e7\u00e3o (`CalculatedCharacteristic.release` legado)\n- Ao persistir novas `CalculatedCharacteristic` no fluxo da Action, preencher **apenas `analysis=quality_analysis`**, mantendo o campo legado `CalculatedCharacteristic.release = None`.\n- A release associada deve ser sempre acessada via `analysis.release`.\n- Isso evita que, durante o per\u00edodo de transi\u00e7\u00e3o (antes da remo\u00e7\u00e3o da coluna na #104), apagar uma `Release` preserve a `QualityAnalysis` (`SET_NULL`) mas apague a `CalculatedCharacteristic` pelo `on_delete=CASCADE` legado.\n\n## Crit\u00e9rios t\u00e9cnicos (o que esperar ao final)\n- `POST .../calculate/math-model/` com release ativa grava `QualityAnalysis` e as 5 camadas com o mesmo `analysis_id` e `release_id`.\n- Novas `CalculatedCharacteristic` gravam apenas `analysis`, mantendo o campo legado `release=None`.\n- M\u00faltiplos POSTs na mesma release preservam o hist\u00f3rico completo sem erro de unicidade.\n- `POST` fora de release ativa retorna `201` com `release=None` e aviso claro.\n- Valor `null` no payload n\u00e3o gera HTTP `500` e marca `is_partial=True`.",
-        "closed_by": null,
+        "closed_by": {
+            "login": "luciano-freitas-melo",
+            "id": 88516249,
+            "node_id": "MDQ6VXNlcjg4NTE2MjQ5",
+            "avatar_url": "https://avatars.githubusercontent.com/u/88516249?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/luciano-freitas-melo",
+            "html_url": "https://github.com/luciano-freitas-melo",
+            "followers_url": "https://api.github.com/users/luciano-freitas-melo/followers",
+            "following_url": "https://api.github.com/users/luciano-freitas-melo/following{/other_user}",
+            "gists_url": "https://api.github.com/users/luciano-freitas-melo/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/luciano-freitas-melo/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/luciano-freitas-melo/subscriptions",
+            "organizations_url": "https://api.github.com/users/luciano-freitas-melo/orgs",
+            "repos_url": "https://api.github.com/users/luciano-freitas-melo/repos",
+            "events_url": "https://api.github.com/users/luciano-freitas-melo/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/luciano-freitas-melo/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+        },
         "reactions": {
             "url": "https://api.github.com/repos/fga-eps-mds/2026.2-MeasureSoftGram-Service/issues/101/reactions",
             "total_count": 0,
@@ -2144,7 +2506,7 @@
         },
         "timeline_url": "https://api.github.com/repos/fga-eps-mds/2026.2-MeasureSoftGram-Service/issues/101/timeline",
         "performed_via_github_app": null,
-        "state_reason": null,
+        "state_reason": "completed",
         "pinned_comment": null
     },
     {
@@ -2235,11 +2597,11 @@
                 "user_view_type": "public",
                 "site_admin": false
             },
-            "open_issues": 6,
-            "closed_issues": 2,
+            "open_issues": 3,
+            "closed_issues": 5,
             "state": "open",
             "created_at": "2026-11-17T19:59:19Z",
-            "updated_at": "2026-11-20T11:29:52Z",
+            "updated_at": "2026-11-27T18:39:00Z",
             "due_on": "2026-11-30T00:00:00Z",
             "closed_at": null
         },
@@ -2280,6 +2642,7 @@
             "updated_at": "2024-07-26T10:44:55Z",
             "is_enabled": true
         },
+        "status": null,
         "active_lock_reason": null,
         "sub_issues_summary": {
             "total": 0,
@@ -2873,7 +3236,7 @@
         "milestone": null,
         "comments": 1,
         "created_at": "2026-11-12T02:27:33Z",
-        "updated_at": "2026-11-12T02:59:38Z",
+        "updated_at": "2026-11-24T11:46:05Z",
         "closed_at": "2026-11-12T02:59:38Z",
         "assignee": null,
         "author_association": "COLLABORATOR",
@@ -2888,7 +3251,7 @@
             "patch_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/94.patch",
             "merged_at": "2026-11-12T02:59:38Z"
         },
-        "body": "## Descri\u00e7\u00e3o\n\nResolve 7 das 8 viola\u00e7\u00f5es critical listadas na QA-10b. A oitava (`config/urls.py`) fica para depois do #91, que altera o mesmo arquivo.\n\n[[TASK33.03.02] QA-10b \u00b7 Service: demais arquivos](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/264), parte da [US33.03](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/251) e do \u00e9pico [MSG33] Execu\u00e7\u00e3o do Plano de Qualidade (fga-eps-mds/2026.2-MeasureSoftGram-DOC#248).\n\n**Complexidade cognitiva (`python:S3776`)**\n- `releases/analysis_distribution.py`: `get_analysis_distribution` (17) delega a escolha da entidade e dos filhos a `_resolve_entity_and_children` e a serializa\u00e7\u00e3o dos filhos a `_serialize_children`.\n- `releases/service.py`: `calculate_norm_diff` (20) delega a montagem do vetor realizado a `_accomplished_vector`, que indexa as caracter\u00edsticas realizadas por nome em vez de fazer uma busca linear para cada planejada. Com nomes repetidos continua valendo o \u00faltimo, como antes.\n- `math_model/services.py`: `build_collected_metrics` (16) monta as m\u00e9tricas do GitHub e do SonarQube por compreens\u00e3o, sem os la\u00e7os aninhados.\n\n**Literais repetidos (`python:S1192`)**\n- `goals/models.py` e `release_configuration/models.py`: constantes para a mensagem de imutabilidade.\n- `organizations/utils.py`: `_github_headers` e `_gitlab_headers` montam os cabe\u00e7alhos repetidos nas quatro sincroniza\u00e7\u00f5es.\n\n**Atribui\u00e7\u00e3o sobrescrita (`python:S8512`)**\n- `math_model/serializer.py`: sai o primeiro `tsqmi = TSQMISerializer` de `CalculateResponseSerializer`, que o campo real logo abaixo sobrescrevia.\n\n### Pontos de aten\u00e7\u00e3o\n- **Fica para depois do #91**, que altera os mesmos arquivos: `config/urls.py:88` (S1192, `\"api/v1/\"`) e `organizations/serializers.py:525` (S1192), esta surgida depois da coleta de 08/11. Por isso este PR **n\u00e3o fecha** a DOC#264.\n- O comportamento n\u00e3o muda; as fun\u00e7\u00f5es refatoradas mant\u00eam assinatura e retorno.\n\n## Porque este Pull Request \u00e9 necess\u00e1rio?\n\nAs viola\u00e7\u00f5es critical contam contra a M6 e o port\u00e3o de zero viola\u00e7\u00f5es blocker/critical do plano de qualidade.\n\n## Como foi testado\n\n- `pytest src` completo: 582 testes passando (Postgres 18 local, `config.settings.test`).\n- Cobertura dos arquivos refatorados: `analysis_distribution.py` 100%, `releases/service.py` 98%, `math_model/services.py` 99%.\n- `flake8==7.1.1 src/` sem erros.\n\n## Crit\u00e9rios de aceita\u00e7\u00e3o\n\n1. [ ] `critical_violations = 0` nos 7 arquivos deste PR no SonarCloud, sem regra desativada\n2. [ ] CI passando\n\nParte de fga-eps-mds/2026.2-MeasureSoftGram-DOC#264\n",
+        "body": "## Descri\u00e7\u00e3o\n\nResolve 7 das 8 viola\u00e7\u00f5es critical listadas na QA-10b. A oitava (`config/urls.py`) fica para depois do #91, que altera o mesmo arquivo.\n\n[[TASK33.03.02] QA-10b \u00b7 Service: demais arquivos](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/264), parte da [US33.03](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/251) e do \u00e9pico [MSG33] Execu\u00e7\u00e3o do Plano de Qualidade (fga-eps-mds/2026.2-MeasureSoftGram-DOC#248).\n\n**Complexidade cognitiva (`python:S3776`)**\n- `releases/analysis_distribution.py`: `get_analysis_distribution` (17) delega a escolha da entidade e dos filhos a `_resolve_entity_and_children` e a serializa\u00e7\u00e3o dos filhos a `_serialize_children`.\n- `releases/service.py`: `calculate_norm_diff` (20) delega a montagem do vetor realizado a `_accomplished_vector`, que indexa as caracter\u00edsticas realizadas por nome em vez de fazer uma busca linear para cada planejada. Com nomes repetidos continua valendo o \u00faltimo, como antes.\n- `math_model/services.py`: `build_collected_metrics` (16) monta as m\u00e9tricas do GitHub e do SonarQube por compreens\u00e3o, sem os la\u00e7os aninhados.\n\n**Literais repetidos (`python:S1192`)**\n- `goals/models.py` e `release_configuration/models.py`: constantes para a mensagem de imutabilidade.\n- `organizations/utils.py`: `_github_headers` e `_gitlab_headers` montam os cabe\u00e7alhos repetidos nas quatro sincroniza\u00e7\u00f5es.\n\n**Atribui\u00e7\u00e3o sobrescrita (`python:S8512`)**\n- `math_model/serializer.py`: sai o primeiro `tsqmi = TSQMISerializer` de `CalculateResponseSerializer`, que o campo real logo abaixo sobrescrevia.\n\n### Pontos de aten\u00e7\u00e3o\n- **Fica para depois do #91**, que altera os mesmos arquivos: `config/urls.py:88` (S1192, `\"api/v1/\"`) e `organizations/serializers.py:525` (S1192), esta surgida depois da coleta de 08/11. Por isso este PR **n\u00e3o fecha** a DOC#264.\n- O comportamento n\u00e3o muda; as fun\u00e7\u00f5es refatoradas mant\u00eam assinatura e retorno.\n\n## Porque este Pull Request \u00e9 necess\u00e1rio?\n\nAs viola\u00e7\u00f5es critical contam contra a M6 e o port\u00e3o de zero viola\u00e7\u00f5es blocker/critical do plano de qualidade.\n\n## Como foi testado\n\n- `pytest src` completo: 582 testes passando (Postgres 18 local, `config.settings.test`).\n- Cobertura dos arquivos refatorados: `analysis_distribution.py` 100%, `releases/service.py` 98%, `math_model/services.py` 99%.\n- `flake8==7.1.1 src/` sem erros.\n\n## Crit\u00e9rios de aceita\u00e7\u00e3o\n\n1. [x] `critical_violations = 0` nos 7 arquivos deste PR no SonarCloud, sem regra desativada\n2. [x] CI passando\n\nParte de fga-eps-mds/2026.2-MeasureSoftGram-DOC#264\n",
         "closed_by": {
             "login": "henriquecq",
             "id": 110349110,
@@ -2965,7 +3328,7 @@
         "milestone": null,
         "comments": 0,
         "created_at": "2026-11-12T02:27:28Z",
-        "updated_at": "2026-11-12T02:55:55Z",
+        "updated_at": "2026-11-24T11:46:02Z",
         "closed_at": "2026-11-12T02:55:55Z",
         "assignee": null,
         "author_association": "COLLABORATOR",
@@ -2980,7 +3343,7 @@
             "patch_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/93.patch",
             "merged_at": "2026-11-12T02:55:55Z"
         },
-        "body": "## Descri\u00e7\u00e3o\n\nResolve as 5 viola\u00e7\u00f5es critical do SonarCloud nos management commands do Service.\n\n[[TASK33.03.01] QA-10a \u00b7 Service: management commands (2 arquivos, 5 critical)](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/263), parte da [US33.03](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/251) e do \u00e9pico [MSG33] Execu\u00e7\u00e3o do Plano de Qualidade (fga-eps-mds/2026.2-MeasureSoftGram-DOC#248).\n\n| Arquivo : linha | Regra | Corre\u00e7\u00e3o |\n| --- | --- | --- |\n| `organizations/management/commands/utils.py:77, 97, 126` | `python:S5655` tipo de argumento | `force_the_sum_to_equal_100` estava anotada como `dict`, mas sempre recebe uma lista de pesos. A anota\u00e7\u00e3o passa a `list[dict]`, e o c\u00f3digo n\u00e3o muda. |\n| `organizations/management/commands/seed_demo_data.py:204` | `python:S3776` complexidade 16 | A montagem de cada `CollectedMetric` (valor na escala da m\u00e9trica e `qualifier`, com os dois tern\u00e1rios) sai de `_seed_collected_metrics` para `_collected_file_metric`. Os caminhos e os limites (8 m\u00e9tricas, 30 dias) viram constantes do m\u00f3dulo. |\n| `organizations/management/commands/seed_demo_data.py:438` | `pythonenterprise:S8440` query em loop | `_seed_goals_and_releases` busca os produtos com `prefetch_related(\"release_configuration\")`. Como `ReleaseConfiguration` \u00e9 ordenado por `-created_at`, o `.first()` l\u00ea o cache e devolve a mesma pr\u00e9-configura\u00e7\u00e3o, sem uma query por produto. |\n\n### Pontos de aten\u00e7\u00e3o\n- A linha `for path in random.sample(FILE_PATHS, ...)` ficou com o mesmo texto de prop\u00f3sito. Ela j\u00e1 tem uma S2245 (gerador pseudoaleat\u00f3rio) aberta na `develop`; se o texto mudasse, o SonarCloud a contaria como vulnerabilidade nova e o Quality Gate reprovaria em `new_security_rating`. Foi o que aconteceu na primeira vers\u00e3o deste PR. As S2245 do seed ficam fora desta task, que trata s\u00f3 das critical.\n\n## Porque este Pull Request \u00e9 necess\u00e1rio?\n\nNa coleta de 08/11, esses 2 arquivos somavam 5 das viola\u00e7\u00f5es critical do Service, que contam contra a M6 e o port\u00e3o de zero viola\u00e7\u00f5es blocker/critical do plano de qualidade.\n\n## Como foi testado\n\n- `pytest src` completo: 582 testes passando (Postgres 18 local, `config.settings.test`), incluindo os 7 de `test_seed_demo_data.py`.\n- `flake8==7.1.1 src/` sem erros.\n\n## Crit\u00e9rios de aceita\u00e7\u00e3o\n\n1. [ ] `critical_violations = 0` nos 2 arquivos no SonarCloud, sem regra desativada\n2. [ ] `make seed` continua populando o banco de demonstra\u00e7\u00e3o\n3. [ ] CI passando\n\nCloses fga-eps-mds/2026.2-MeasureSoftGram-DOC#263\n",
+        "body": "## Descri\u00e7\u00e3o\n\nResolve as 5 viola\u00e7\u00f5es critical do SonarCloud nos management commands do Service.\n\n[[TASK33.03.01] QA-10a \u00b7 Service: management commands (2 arquivos, 5 critical)](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/263), parte da [US33.03](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/251) e do \u00e9pico [MSG33] Execu\u00e7\u00e3o do Plano de Qualidade (fga-eps-mds/2026.2-MeasureSoftGram-DOC#248).\n\n| Arquivo : linha | Regra | Corre\u00e7\u00e3o |\n| --- | --- | --- |\n| `organizations/management/commands/utils.py:77, 97, 126` | `python:S5655` tipo de argumento | `force_the_sum_to_equal_100` estava anotada como `dict`, mas sempre recebe uma lista de pesos. A anota\u00e7\u00e3o passa a `list[dict]`, e o c\u00f3digo n\u00e3o muda. |\n| `organizations/management/commands/seed_demo_data.py:204` | `python:S3776` complexidade 16 | A montagem de cada `CollectedMetric` (valor na escala da m\u00e9trica e `qualifier`, com os dois tern\u00e1rios) sai de `_seed_collected_metrics` para `_collected_file_metric`. Os caminhos e os limites (8 m\u00e9tricas, 30 dias) viram constantes do m\u00f3dulo. |\n| `organizations/management/commands/seed_demo_data.py:438` | `pythonenterprise:S8440` query em loop | `_seed_goals_and_releases` busca os produtos com `prefetch_related(\"release_configuration\")`. Como `ReleaseConfiguration` \u00e9 ordenado por `-created_at`, o `.first()` l\u00ea o cache e devolve a mesma pr\u00e9-configura\u00e7\u00e3o, sem uma query por produto. |\n\n### Pontos de aten\u00e7\u00e3o\n- A linha `for path in random.sample(FILE_PATHS, ...)` ficou com o mesmo texto de prop\u00f3sito. Ela j\u00e1 tem uma S2245 (gerador pseudoaleat\u00f3rio) aberta na `develop`; se o texto mudasse, o SonarCloud a contaria como vulnerabilidade nova e o Quality Gate reprovaria em `new_security_rating`. Foi o que aconteceu na primeira vers\u00e3o deste PR. As S2245 do seed ficam fora desta task, que trata s\u00f3 das critical.\n\n## Porque este Pull Request \u00e9 necess\u00e1rio?\n\nNa coleta de 08/11, esses 2 arquivos somavam 5 das viola\u00e7\u00f5es critical do Service, que contam contra a M6 e o port\u00e3o de zero viola\u00e7\u00f5es blocker/critical do plano de qualidade.\n\n## Como foi testado\n\n- `pytest src` completo: 582 testes passando (Postgres 18 local, `config.settings.test`), incluindo os 7 de `test_seed_demo_data.py`.\n- `flake8==7.1.1 src/` sem erros.\n\n## Crit\u00e9rios de aceita\u00e7\u00e3o\n\n1. [x] `critical_violations = 0` nos 2 arquivos no SonarCloud, sem regra desativada\n2. [x] `make seed` continua populando o banco de demonstra\u00e7\u00e3o\n3. [x] CI passando\n\nCloses fga-eps-mds/2026.2-MeasureSoftGram-DOC#263\n",
         "closed_by": {
             "login": "henriquecq",
             "id": 110349110,
@@ -3469,6 +3832,7 @@
         "author_association": "NONE",
         "issue_field_values": [],
         "type": null,
+        "status": null,
         "active_lock_reason": null,
         "sub_issues_summary": {
             "total": 0,
@@ -4203,11 +4567,11 @@
                 "user_view_type": "public",
                 "site_admin": false
             },
-            "open_issues": 6,
-            "closed_issues": 2,
+            "open_issues": 3,
+            "closed_issues": 5,
             "state": "open",
             "created_at": "2026-11-17T19:59:19Z",
-            "updated_at": "2026-11-20T11:29:52Z",
+            "updated_at": "2026-11-27T18:39:00Z",
             "due_on": "2026-11-30T00:00:00Z",
             "closed_at": null
         },
@@ -4248,6 +4612,7 @@
             "updated_at": "2024-07-26T10:44:55Z",
             "is_enabled": true
         },
+        "status": null,
         "active_lock_reason": null,
         "sub_issues_summary": {
             "total": 0,
@@ -4514,6 +4879,7 @@
         "author_association": "NONE",
         "issue_field_values": [],
         "type": null,
+        "status": null,
         "active_lock_reason": null,
         "sub_issues_summary": {
             "total": 0,
@@ -4781,6 +5147,7 @@
         "author_association": "NONE",
         "issue_field_values": [],
         "type": null,
+        "status": null,
         "active_lock_reason": null,
         "sub_issues_summary": {
             "total": 0,
@@ -5048,6 +5415,7 @@
         "author_association": "NONE",
         "issue_field_values": [],
         "type": null,
+        "status": null,
         "active_lock_reason": null,
         "sub_issues_summary": {
             "total": 0,
@@ -6271,6 +6639,7 @@
         "author_association": "NONE",
         "issue_field_values": [],
         "type": null,
+        "status": null,
         "active_lock_reason": null,
         "sub_issues_summary": {
             "total": 0,
@@ -7571,6 +7940,7 @@
         "author_association": "NONE",
         "issue_field_values": [],
         "type": null,
+        "status": null,
         "active_lock_reason": null,
         "sub_issues_summary": {
             "total": 0,
@@ -8093,6 +8463,7 @@
         "author_association": "NONE",
         "issue_field_values": [],
         "type": null,
+        "status": null,
         "active_lock_reason": null,
         "sub_issues_summary": {
             "total": 0,
@@ -8255,6 +8626,7 @@
         "author_association": "NONE",
         "issue_field_values": [],
         "type": null,
+        "status": null,
         "active_lock_reason": null,
         "sub_issues_summary": {
             "total": 0,
@@ -8671,6 +9043,7 @@
             "updated_at": "2024-07-26T10:44:55Z",
             "is_enabled": true
         },
+        "status": null,
         "active_lock_reason": null,
         "sub_issues_summary": {
             "total": 0,
@@ -8924,6 +9297,7 @@
         "author_association": "NONE",
         "issue_field_values": [],
         "type": null,
+        "status": null,
         "active_lock_reason": null,
         "sub_issues_summary": {
             "total": 0,
@@ -9085,6 +9459,7 @@
         "author_association": "NONE",
         "issue_field_values": [],
         "type": null,
+        "status": null,
         "active_lock_reason": null,
         "sub_issues_summary": {
             "total": 0,
@@ -9247,6 +9622,7 @@
         "author_association": "NONE",
         "issue_field_values": [],
         "type": null,
+        "status": null,
         "active_lock_reason": null,
         "sub_issues_summary": {
             "total": 0,
@@ -9409,6 +9785,7 @@
         "author_association": "NONE",
         "issue_field_values": [],
         "type": null,
+        "status": null,
         "active_lock_reason": null,
         "sub_issues_summary": {
             "total": 0,
@@ -9571,6 +9948,7 @@
         "author_association": "NONE",
         "issue_field_values": [],
         "type": null,
+        "status": null,
         "active_lock_reason": null,
         "sub_issues_summary": {
             "total": 0,
@@ -9733,6 +10111,7 @@
         "author_association": "NONE",
         "issue_field_values": [],
         "type": null,
+        "status": null,
         "active_lock_reason": null,
         "sub_issues_summary": {
             "total": 0,
@@ -9895,6 +10274,7 @@
         "author_association": "NONE",
         "issue_field_values": [],
         "type": null,
+        "status": null,
         "active_lock_reason": null,
         "sub_issues_summary": {
             "total": 0,
@@ -10719,6 +11099,7 @@
         "author_association": "NONE",
         "issue_field_values": [],
         "type": null,
+        "status": null,
         "active_lock_reason": null,
         "sub_issues_summary": {
             "total": 0,
@@ -11396,6 +11777,7 @@
         "author_association": "NONE",
         "issue_field_values": [],
         "type": null,
+        "status": null,
         "active_lock_reason": null,
         "sub_issues_summary": {
             "total": 0,
@@ -11693,7 +12075,7 @@
         "milestone": null,
         "comments": 1,
         "created_at": "2026-09-30T17:43:08Z",
-        "updated_at": "2026-10-15T22:04:25Z",
+        "updated_at": "2026-11-29T12:50:19Z",
         "closed_at": "2026-10-15T22:04:25Z",
         "assignee": {
             "login": "luciano-freitas-melo",
@@ -12412,6 +12794,7 @@
         "author_association": "COLLABORATOR",
         "issue_field_values": [],
         "type": null,
+        "status": null,
         "active_lock_reason": null,
         "sub_issues_summary": {
             "total": 0,
@@ -12789,6 +13172,7 @@
         "author_association": "NONE",
         "issue_field_values": [],
         "type": null,
+        "status": null,
         "active_lock_reason": null,
         "sub_issues_summary": {
             "total": 0,
@@ -12959,6 +13343,7 @@
             "updated_at": "2024-07-26T10:44:55Z",
             "is_enabled": true
         },
+        "status": null,
         "active_lock_reason": null,
         "sub_issues_summary": {
             "total": 0,
@@ -13121,6 +13506,7 @@
         "author_association": "NONE",
         "issue_field_values": [],
         "type": null,
+        "status": null,
         "active_lock_reason": null,
         "sub_issues_summary": {
             "total": 0,
@@ -13283,6 +13669,7 @@
         "author_association": "NONE",
         "issue_field_values": [],
         "type": null,
+        "status": null,
         "active_lock_reason": null,
         "sub_issues_summary": {
             "total": 0,
@@ -13535,6 +13922,7 @@
             "updated_at": "2024-07-26T10:44:55Z",
             "is_enabled": true
         },
+        "status": null,
         "active_lock_reason": null,
         "sub_issues_summary": {
             "total": 0,
