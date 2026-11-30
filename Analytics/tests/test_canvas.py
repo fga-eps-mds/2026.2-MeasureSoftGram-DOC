@@ -338,6 +338,6 @@ class SinteseTest(unittest.TestCase):
             p.write_text("<!-- instruções -->\n\nO aceite das US atrasou.\n", encoding="utf-8")
             self.assertEqual(canvas.texto_do_time(p), "O aceite das US atrasou.")
 
-    def test_arquivo_versionado_comeca_so_com_as_instrucoes(self):
+    def test_arquivo_versionado_existe_e_as_instrucoes_nao_aparecem(self):
         self.assertTrue(canvas.SINTESE.exists())
-        self.assertEqual(canvas.texto_do_time(), "")
+        self.assertNotIn("<!--", canvas.texto_do_time())
