@@ -32,6 +32,7 @@ const sidebars: SidebarsConfig = {
         "produto/visao-do-produto",
         "produto/arquitetura",
         "produto/repositorios",
+        "produto/manual-instalacao",
       ],
     },
     {
