@@ -8,3 +8,6 @@ aqui vai só a interpretação: por que os números andaram assim e o que faría
 Como preencher: escreva 3 a 5 parágrafos curtos ou tópicos em Markdown abaixo deste comentário
 e abra um PR. Enquanto só houver este comentário, o Canvas mostra "a escrever pelo time".
 -->
+
+**Dividir o time em três squads foi uma boa decisão.** Na última reunião do time, chegamos ao consenso de que
+a divisão em três equipes melhorou a fluidez do trabalho.
