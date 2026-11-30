@@ -7,7 +7,8 @@ Segue ``docs/planejamento/selecaometricas.mdx`` (quais métricas entram) e ``doc
    R1, R2 e hoje, com meta da R3, piso (valor da R2), situação e portões;
 2. **Fatores e métricas** — a conta de cada fator e cada métrica com fórmula, dado bruto e fonte;
 3. **Evolução dos indicadores** — R1 → R2 → hoje contra a meta, e a série de M9 por sprint;
-4. **Portões e catálogo** — as condições obrigatórias e as 44 métricas do Q-Rapids com a decisão do plano.
+4. **Metas × medido** — cada métrica do plano contra a meta da R3 em R1, R2 e hoje, com análise gerada dos dados;
+5. **Portões e catálogo** — as condições obrigatórias e as 44 métricas do Q-Rapids com a decisão do plano.
 """
 
 from __future__ import annotations
@@ -20,7 +21,7 @@ import config
 from src import theme
 from src.components import charts, filters, layout, rastreio
 from src.components.kpi import kpi
-from src.metrics import qrapids
+from src.metrics import metas_medido, qrapids
 
 ESCOPO = {
     "release": None,
@@ -305,6 +306,44 @@ def _m9_por_sprint(av: dict):
                    d[["sprint", "release", "fechadas", "planejadas", "valor", "Situação"]], altura=240)
 
 
+# ───────────────────────── metas do plano × medido ─────────────────────────
+
+SIT_ICONE = {metas_medido.ATINGE: "🟢", metas_medido.ABAIXO: "🟡", metas_medido.ABAIXO_PISO: "🔴",
+             metas_medido.REPROVA: "🔴", metas_medido.PARCIAL: "⚪", metas_medido.SEM_DADO: "—"}
+
+
+def _metas_medido(av: dict):
+    layout.secao("Metas do plano × medido", "Cada métrica do plano de qualidade atinge a meta da R3 em cada release?",
+                 ["SONAR", "GITHUB", "ZENHUB", "CALCULADO"])
+    t = metas_medido.de_avaliacao(av)
+    if t.empty:
+        layout.indisponivel("Sem métricas do plano", "a avaliação não devolveu nenhuma métrica incluída.")
+        return
+    ate = av["janelas"]["Atual"][1]
+    atual = f"Atual ({ate:%d/%m})"
+    vista = pd.DataFrame({
+        "Métrica": t["codigo"] + " " + t["metrica"], "Fator": t["fator"],
+        "Meta R3": [("≤ " + _n(m, 0) + " min") if op == "<=" else ("≥ " + _n(m)) for m, op in zip(t["meta"], t["operador"])],
+        **{rotulo: [(_n(v, 1) + " min" if op == "<=" else _n(v, 3)) if v is not None and pd.notna(v) else "—"
+                    for v, op in zip(t[rel], t["operador"])] for rel, rotulo in (("R1", "R1"), ("R2", "R2"), ("Atual", atual))},
+        **{f"Situação {rotulo}": [f"{SIT_ICONE.get(s, '')} {s}" for s in t[f"situacao_{rel}"]]
+           for rel, rotulo in (("R1", "R1"), ("R2", "R2"), ("Atual", "atual"))},
+        "Onde (atual)": t["detalhe_Atual"].fillna(""), "Tipo de meta": t["tipo_meta"]})
+    st.dataframe(vista, use_container_width=True, hide_index=True, column_config={
+        "Onde (atual)": st.column_config.TextColumn(width="large")})
+    st.caption("🟢 atinge a meta da R3 · 🟡 abaixo da meta · 🔴 abaixo do piso por repositório (M5, M10) ou portão "
+               "reprovado (M8, por repositório) · ⚪ parcial (release em andamento) · — sem dado. "
+               "As metas são as da R3 também para R1 e R2: mostram a distância de cada release até o alvo final. "
+               "Valores com 3 casas, como no metas.mdx (0,988 fica abaixo de 0,99).")
+    st.download_button("Baixar CSV (metas × medido)", t.to_csv(index=False).encode("utf-8-sig"),
+                       file_name="qrapids_metas_x_medido.csv", mime="text/csv", key="csv_q_metas_medido")
+
+    layout.secao("Análise", "O que a tabela mostra, release a release", ["CALCULADO"])
+    st.markdown("\n".join(f"- {texto}" for texto in metas_medido.analise(t)))
+    st.caption("Texto gerado a partir da tabela acima: muda sozinho a cada coleta. Causas e decisões ficam na página "
+               "Riscos e decisões.")
+
+
 # ───────────────────────── catálogo das 44 métricas ─────────────────────────
 
 def _catalogo():
@@ -362,8 +401,8 @@ def pagina():
     st.caption("Comparação fixa R1 × R2 × atual (o período e a release da barra lateral não mudam esta página) · "
                + (filters.resumo_ativos(f, ESCOPO) or "todos os repositórios"))
 
-    t1, t2, t3, t4 = st.tabs(["Indicadores estratégicos", "Fatores e métricas", "Evolução dos indicadores",
-                              "Catálogo das métricas"])
+    t1, t2, t3, t4, t5 = st.tabs(["Indicadores estratégicos", "Fatores e métricas", "Evolução dos indicadores",
+                                  "Metas × medido", "Catálogo das métricas"])
     with t1:
         _seguro("Indicadores estratégicos", _indicadores, av)
     with t2:
@@ -374,4 +413,6 @@ def pagina():
     with t3:
         _seguro("Evolução dos indicadores", _evolucao, av)
     with t4:
+        _seguro("Metas × medido", _metas_medido, av)
+    with t5:
         _seguro("Catálogo", _catalogo)
