@@ -11,11 +11,11 @@ from src.data import planilha
 
 REPO_DOCS = "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/blob/main/Analytics/"
 
-PAGINAS = {
-    "Visão Executiva": "./visao-executiva", "Agile EVM": "./agile-evm", "Gestão ágil": "./zenhub",
-    "Qualidade técnica": "./sonar", "Custos": "./custos", "Riscos": "./riscos", "Decisões": "./decisoes",
-    "Integração contínua": "./processo", "Metodologia": "./metodologia", "Qualidade (Q-Rapids)": "./qualidade",
-    "Uso de IA": "./uso-de-ia", "Fluxo": "./fluxo",
+PAGINAS = {   # título no menu do app.py -> endereço; Onde ver no dashboard (aba Decisões) usa os mesmos nomes
+    "Visão Executiva": "./visao-executiva", "Gestão ágil": "./zenhub", "Agile EVM e custos": "./agile-evm",
+    "Fluxo": "./fluxo", "Riscos": "./riscos", "Decisões gerenciais": "./decisoes",
+    "Qualidade (Q-Rapids)": "./qualidade", "Qualidade técnica": "./sonar", "Integração contínua": "./processo",
+    "Metodologia e Fontes": "./metodologia", "Uso de IA": "./uso-de-ia",
 }
 
 

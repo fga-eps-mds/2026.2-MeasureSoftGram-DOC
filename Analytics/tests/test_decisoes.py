@@ -1,5 +1,6 @@
 """Testes de src/data/decisoes.py: as quatro partes de cada decisão e o link para o gráfico que a embasou."""
 
+import re
 import sys
 import unittest
 from pathlib import Path
@@ -34,6 +35,17 @@ class DecisoesTest(unittest.TestCase):
         self.assertEqual(d.loc[0, "id"], "#1")
         self.assertEqual(d.loc[0, "faltando"], ["análise", "onde ver no dashboard"])
         self.assertTrue(decisoes.normalizar(pd.DataFrame(), PAGINAS).empty)
+
+    def test_paginas_do_rastreio_sao_os_titulos_do_menu(self):
+        from src.components import rastreio
+        raiz = Path(__file__).resolve().parents[1]
+        menu = re.findall(r'st\.Page\([^)]*?title="([^"]+)"', (raiz / "app.py").read_text(encoding="utf-8"), re.S)
+        self.assertEqual(sorted(rastreio.PAGINAS), sorted(menu))
+        ondes = re.findall(r'"([^"]+)",\s*"(?:SONAR|ZENHUB|PLANILHA|GITHUB|CALCULADO)"\)',
+                           (raiz / "src/metrics/resumo.py").read_text(encoding="utf-8"))
+        self.assertTrue(ondes)
+        self.assertEqual(sorted(set(ondes) - set(rastreio.PAGINAS)), [])
+        self.assertEqual(decisoes.links_painel("Agile EVM e custos › Custos", rastreio.PAGINAS)[0][1], "./agile-evm")
 
 
 if __name__ == "__main__":
