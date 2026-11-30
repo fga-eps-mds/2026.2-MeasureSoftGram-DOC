@@ -432,6 +432,14 @@ def _fluxo_na_sprint(itens: pd.DataFrame | None, ini, fim) -> dict:
             "lead_mediano": float(lead.median()) if not lead.empty else float("nan")}
 
 
+def sprints_comparaveis(por_sprint: pd.DataFrame) -> list[str]:
+    """Devolve, na ordem, só as sprints com sprint_status == velocity.STATUS_CONCLUIDA."""
+    if por_sprint is None or por_sprint.empty or "sprint_status" not in por_sprint:
+        return []
+    c = por_sprint[por_sprint["sprint_status"] == vel.STATUS_CONCLUIDA]
+    return list(c["sprint"]) if "sprint" in c else []
+
+
 def comparar_sprints(por_sprint: pd.DataFrame, a: str, b: str, itens: pd.DataFrame | None = None) -> pd.DataFrame:
     """Sprint ``a`` × sprint ``b``: uma linha por indicador com os dois valores, a diferença (b − a) e a leitura.
 
@@ -478,9 +486,6 @@ def analise_comparacao(tab: pd.DataFrame, a: str, b: str) -> str | None:
             return f"{num(v)}%"
         return f"{num(v, 1 if u == 'dias' else 0)} {singular.get(u, u) if v == 1 else u}"
 
-    def nome(r):
-        return r.indicador
-
     melhor = [r for r in tab.itertuples() if r.leitura == "melhorou"]
     pior = [r for r in tab.itertuples() if r.leitura == "piorou"]
     partes = [f"Leitura crítica: da {a} para a {b}"]
@@ -492,10 +497,10 @@ def analise_comparacao(tab: pd.DataFrame, a: str, b: str) -> str | None:
             partes.append(f" ({fmt('taxa', ta)} → {fmt('taxa', tb)} do planejado)")
     partes.append(".")
     if melhor:
-        partes.append(" Melhorou: " + "; ".join(f"{nome(r)} ({fmt(r.chave, r.a)} → {fmt(r.chave, r.b)})"
+        partes.append(" Melhorou: " + "; ".join(f"{r.indicador} ({fmt(r.chave, r.a)} → {fmt(r.chave, r.b)})"
                                               for r in melhor) + ".")
     if pior:
-        partes.append(" Piorou: " + "; ".join(f"{nome(r)} ({fmt(r.chave, r.a)} → {fmt(r.chave, r.b)})"
+        partes.append(" Piorou: " + "; ".join(f"{r.indicador} ({fmt(r.chave, r.a)} → {fmt(r.chave, r.b)})"
                                             for r in pior) + ".")
     if not melhor and not pior:
         partes.append(" Nenhum indicador mudou de forma comparável.")

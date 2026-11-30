@@ -103,7 +103,8 @@ def pagina():
         r = ci.so_build(r)
     wfs = sorted(r["workflow"].dropna().unique())
     sel_wf = caixa.multiselect("Workflow", wfs, key="ci_workflow", placeholder="Todos",
-                               help="nome do workflow do GitHub Actions (CI, deploy, métricas...)")
+                               help="nome do workflow do GitHub Actions (CI, deploy, métricas...); com o "
+                                    "interruptor desligado, só o workflow de testes (test.yml) aparece")
     if sel_wf:
         r = r[r["workflow"].isin(sel_wf)]
     branches = sorted(r["branch"].dropna().unique())

@@ -407,16 +407,14 @@ def _comparacao(R, d, rel):
 def _sprint_x_sprint(ctx, R):
     """Compara duas sprints lado a lado: pontos de US (velocity) e fluxo de Tasks e Bugs (#194)."""
     layout.secao("Sprint × sprint", "O que mudou de uma sprint para a outra?", ["ZENHUB", "CALCULADO"])
-    feitas = R[R["sprint_status"] != vel.STATUS_FUTURA]
-    opcoes = list(feitas["sprint"])
+    opcoes = ga.sprints_comparaveis(R)
     if len(opcoes) < 2:
-        st.caption("A comparação precisa de pelo menos duas sprints iniciadas no recorte.")
+        st.caption("A comparação precisa de pelo menos duas sprints concluídas no recorte.")
         return
-    concl = list(feitas.loc[feitas["sprint_status"] == vel.STATUS_CONCLUIDA, "sprint"])
-    padrao_b = concl[-1] if concl else opcoes[-1]
-    padrao_a = opcoes[max(0, opcoes.index(padrao_b) - 1)]
+    padrao_b = opcoes[-1]
+    padrao_a = opcoes[-2]
     rot = {r.sprint: f"{r.sprint} ({r.release if isinstance(r.release, str) else 'sem release'}, {r.sprint_status})"
-           for r in feitas.itertuples()}
+           for r in R.itertuples()}
     c1, c2 = st.columns(2)
     a = c1.selectbox("Sprint A", opcoes, index=opcoes.index(padrao_a), format_func=rot.get, key="ga_cmp_a")
     b = c2.selectbox("Sprint B", opcoes, index=opcoes.index(padrao_b), format_func=rot.get, key="ga_cmp_b")

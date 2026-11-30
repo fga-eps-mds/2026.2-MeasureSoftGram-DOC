@@ -63,7 +63,36 @@ class AnaliseCiTest(unittest.TestCase):
     def test_na_meta_nao_inventa_problema(self):
         t = ci.analise_critica(semanas([97, 96, 98]), concluidas(97, {"Front": 3}), 95, 60)
         self.assertIn("já serve de portão de qualidade", t)
+        self.assertIn("manter o teste como requisito de merge", t)
+        self.assertNotIn("bloqueio de merge", t)
         self.assertNotIn("pior semana", t)
+
+    def test_tendencia_ponderada_evita_falso_piorando(self):
+        df_semanal = pd.DataFrame({
+            "semana": pd.date_range("2026-09-07", periods=4, freq="7D"),
+            "execucoes": [100, 100, 100, 1],
+            "sucesso": [100.0, 100.0, 100.0, 0.0]
+        })
+        t = ci.analise_critica(df_semanal, concluidas(300, {"Front": 1}), 95, 60)
+        self.assertIn("seguem o patamar das anteriores", t)
+        self.assertNotIn("a CI está piorando", t)
+
+    def test_tendencia_sem_coluna_execucoes_cai_na_media_simples(self):
+        df_semanal = pd.DataFrame({
+            "semana": pd.date_range("2026-09-07", periods=4, freq="7D"),
+            "sucesso": [100.0, 100.0, 100.0, 0.0]
+        })
+        t = ci.analise_critica(df_semanal, concluidas(300, {"Front": 1}), 95, 60)
+        self.assertIn("a CI está piorando", t)
+
+    def test_tendencia_com_execucoes_zeradas_cai_na_media_simples(self):
+        df_semanal = pd.DataFrame({
+            "semana": pd.date_range("2026-09-07", periods=4, freq="7D"),
+            "execucoes": [0, 0, 0, 0],
+            "sucesso": [100.0, 100.0, 100.0, 0.0]
+        })
+        t = ci.analise_critica(df_semanal, concluidas(300, {"Front": 1}), 95, 60)
+        self.assertIn("a CI está piorando", t)
 
     def test_avisa_quando_mistura_todos_os_workflows(self):
         t = ci.analise_critica(semanas([80]), concluidas(8, {"Front": 2}), 95, 60, so_testes=False)

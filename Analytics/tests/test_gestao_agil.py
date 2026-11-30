@@ -164,6 +164,19 @@ class SprintXSprintTest(unittest.TestCase):
         self.assertIn("investigar o que travou o aceite das US", a)
         self.assertIn("Houve também mais mudança de escopo", a)
 
+    def test_sprints_comparaveis_devolve_so_concluidas_na_ordem(self):
+        R = self.pd.DataFrame([
+            {"sprint": "S10", "sprint_status": v.STATUS_CONCLUIDA},
+            {"sprint": "S11", "sprint_status": v.STATUS_CONCLUIDA},
+            {"sprint": "S12", "sprint_status": v.STATUS_ANDAMENTO},
+            {"sprint": "S13", "sprint_status": v.STATUS_FUTURA},
+        ])
+        self.assertEqual(ga.sprints_comparaveis(R), ["S10", "S11"])
+        self.assertEqual(ga.sprints_comparaveis(self.pd.DataFrame()), [])
+        self.assertEqual(ga.sprints_comparaveis(None), [])
+        self.assertEqual(ga.sprints_comparaveis(self.pd.DataFrame([{"outro": 1}])), [])
+        self.assertEqual(ga.sprints_comparaveis(self.pd.DataFrame([{"sprint_status": v.STATUS_CONCLUIDA}])), [])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -50,7 +50,12 @@ def analise_critica(semanal: pd.DataFrame, concluidas: pd.DataFrame, meta: float
     t = (f"Leitura crítica: {num(total)}% das execuções {recorte} passaram em {len(s)} semanas "
          f"(meta ≥ {num(meta)}%).")
     if len(s) >= 4:
-        recente, antes = s["sucesso"].iloc[-3:].mean(), s["sucesso"].iloc[:-3].mean()
+        def _taxa(sub: pd.DataFrame) -> float:
+            if "execucoes" in sub and sub["execucoes"].sum() > 0:
+                return float((sub["sucesso"] * sub["execucoes"]).sum() / sub["execucoes"].sum())
+            return float(sub["sucesso"].mean())
+
+        recente, antes = _taxa(s.iloc[-3:]), _taxa(s.iloc[:-3])
         if recente >= antes + 5:
             t += f" As 3 últimas semanas ({num(recente)}%) estão acima das anteriores ({num(antes)}%): a CI está estabilizando."
         elif recente <= antes - 5:
@@ -68,7 +73,7 @@ def analise_critica(semanal: pd.DataFrame, concluidas: pd.DataFrame, meta: float
         repo, n = por_repo.index[0], int(por_repo.iloc[0])
         t += f" {nome_curto(repo)} concentra {n} das {len(falhas)} falhas ({num(n / len(falhas) * 100)}%)."
     if total >= meta:
-        t += " Decisão que isso apoia: a CI já serve de portão de qualidade; manter o bloqueio de merge com teste falhando."
+        t += " Decisão que isso apoia: a CI já serve de portão de qualidade; manter o teste como requisito de merge."
     else:
         t += (" Decisão que isso apoia: tratar teste quebrado antes de abrir PR novo, começando pelo repositório "
               "com mais falhas, até a CI voltar à meta e poder servir de portão de qualidade.")
