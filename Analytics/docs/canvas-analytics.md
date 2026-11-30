@@ -10,7 +10,7 @@ O Canvas não cria métricas novas. Ele reúne numa tela só o que as outras pá
 
 1. **Uma tela, três eixos.** Colunas Produto, Projeto e Processo. Rodapé com Riscos, Decisões gerenciais, Uso de IA e Síntese do semestre.
 2. **Cada bloco tem o mesmo formato:** valor em R1, R2 e R3, a meta da R3, a situação (cor do `theme.STATUS`) e uma frase de leitura.
-3. **Nada fixo no código.** Todo número vem de `data/*.json` ou das planilhas, pelas funções de `src/metrics/` listadas abaixo.
+3. **Nada fixo no código.** Todo número vem de `data/*.json` ou das planilhas, pelas funções de `src/metrics/` e `src/data/` listadas abaixo.
 4. **Cada bloco aponta para a página de detalhe**, como os cartões da Visão Executiva.
 
 ## Janelas de tempo
@@ -45,7 +45,7 @@ Até a entrega, a coluna R3 é **parcial**, e o Canvas precisa dizer isso.
 | --- | --- | --- | --- | --- |
 | 0 | Situação do semestre | Status geral, release em foco, dias até 30/11 | `resumo.indicadores()` + `resumo.situacao_geral()`; `config.RELEASES` | Visão Executiva |
 | 1 | Qualidade Q-Rapids | Os 4 indicadores do plano de qualidade por release, contra a meta e o piso | `qrapids.avaliar_releases()` (R1, R2, Atual) + `qrapids.metas_agregadas()` | Qualidade (Q-Rapids) |
-| 2 | Qualidade técnica | Cobertura, duplicação e bugs agregados dos 8 repositórios, no dia de cada entrega. Bugs é mostrado sem meta | `sonar.serie_temporal()` + `sonar.serie_agregada()`, cortadas nas datas de `config.RELEASES`; metas em `config.METAS` (só cobertura e duplicação) | Qualidade técnica |
+| 2 | Qualidade técnica | Cobertura, duplicação e bugs agregados dos 8 repositórios, no dia de cada entrega. Bugs é monitorada, sem meta (de propósito, ver Lacunas) | `sonar.serie_temporal()` + `sonar.serie_agregada()`, cortadas nas datas de `config.RELEASES`; metas em `config.METAS` (só cobertura e duplicação) | Qualidade técnica |
 | 3 | Custo e prazo | SPI e CPI por release; VP, VA e CR acumulados | `evm.agile_evm()` + `evm.sumario()`; planilha "Custos e AgileEVM" | Agile EVM e custos |
 | 4 | Escopo | Story points planejados × entregues por release | `gestao_agil.stories_por_sprint()` → `gestao_agil.resumo_por_sprint()` → `gestao_agil.resumo_por_release()`; `data/zenhub/velocity/` | Gestão ágil |
 | 5 | Fluxo | Throughput, lead time e cycle time medianos por janela | `fluxo.throughput_semanal()`, `fluxo.lead_time()`, `fluxo.cycle_time()`, `fluxo.taxa_conclusao()` com (ini, fim) de cada janela | Fluxo |
@@ -59,7 +59,8 @@ Até a entrega, a coluna R3 é **parcial**, e o Canvas precisa dizer isso.
 
 | Lacuna | Impacto no Canvas | Onde resolver |
 | --- | --- | --- |
-| Bugs não tem meta em `config.METAS` | O bloco 2 mostra bugs sem cor de situação, só com o valor | a definir |
+| Bugs não tem meta em `config.METAS`, e isso é de propósito: pelo mesmo critério que exclui *Error identification* do Q-Rapids em `config.py` ("Sem direção": achar mais bugs pode significar teste melhor), bugs não tem valor bom ou ruim | O bloco 2 mostra bugs como monitorada, só com o valor e sem cor de situação | Decisão registrada aqui; não gera trabalho |
+| `rastreio.PAGINAS` não usa os títulos do `app.py`: "Agile EVM e custos", "Riscos e decisões" e "Fluxo" não são chaves (o link fica `None`), e as entradas `./custos` e `./decisoes` apontam para `url_path` que não existem mais | Os links "ver em …" dos blocos 3, 5, 7 e 8 não abrem | #358: alinhar `rastreio.PAGINAS` com os títulos do `app.py` (incluir Fluxo, remover custos e decisoes) |
 | A janela R3 existe só com o nome `"Atual"` em `qrapids.janelas()` | Renomear na exibição para "R3 (parcial)"; não exige mudar o cálculo | #358 |
 | Não há tag de release da R3 nos snapshots do Sonar (a última é de 10/11) | O bloco 2 usa o snapshot mais recente da `develop` como R3 | #343 (retrato por release) |
 | As tags não seguem a mesma numeração: Core, CLI e Plugin usam versões próprias | Cortar por data (`config.RELEASES`), não por tag | #358 |
