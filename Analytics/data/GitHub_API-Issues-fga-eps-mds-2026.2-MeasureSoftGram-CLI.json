@@ -146,7 +146,7 @@
             "site_admin": false
         },
         "labels": [],
-        "state": "open",
+        "state": "closed",
         "locked": false,
         "assignees": [
             {
@@ -172,10 +172,10 @@
             }
         ],
         "milestone": null,
-        "comments": 0,
+        "comments": 1,
         "created_at": "2026-11-27T18:34:37Z",
-        "updated_at": "2026-11-30T03:41:05Z",
-        "closed_at": null,
+        "updated_at": "2026-11-30T03:50:45Z",
+        "closed_at": "2026-11-30T03:50:43Z",
         "assignee": {
             "login": "zzzBECK",
             "id": 82113486,
@@ -207,10 +207,30 @@
             "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-CLI/pull/41",
             "diff_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-CLI/pull/41.diff",
             "patch_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-CLI/pull/41.patch",
-            "merged_at": null
+            "merged_at": "2026-11-30T03:50:43Z"
         },
         "body": "## Issue\n\nRefs fga-eps-mds/2026.2-MeasureSoftGram-DOC#342\n\nSub-task da fga-eps-mds/2026.2-MeasureSoftGram-DOC#336 `[US37.01]`, \u00e9pico fga-eps-mds/2026.2-MeasureSoftGram-DOC#335 `[MSG37]` Internacionaliza\u00e7\u00e3o com Weblate.\n\n> PR empilhado sobre o #35 (TASK37.01.04). Quando ele for mergeado, o alvo deste PR passa para `develop`.\n\n## Etapa do fluxo\n\n- [x] 1. Branch de trabalho \u2192 `develop`\n- [ ] 2. `develop` do fork \u2192 `develop` do reposit\u00f3rio central (liste as issues inclu\u00eddas abaixo)\n- [ ] 3. `develop` \u2192 `main` do reposit\u00f3rio central (release `vX.Y.Z`)\n\n## O que muda e por qu\u00ea\n\nA CI da CLI passa a manter o `msgram.pot` e os `.po` em dia sozinha, para o Weblate ver as mensagens novas sem passo manual.\n\n- **`.github/workflows/i18n.yml`** (push no `develop` que toca `src/cli/**.py`, `babel.cfg` ou `Makefile`; tamb\u00e9m manual): roda `make i18n-extract` (`pybabel extract` + `update`) em **Python 3.12**, descarta a mudan\u00e7a quando s\u00f3 o `POT-Creation-Date` mudou, confere que os cat\u00e1logos compilam e abre (ou atualiza) o PR `i18n/template` \u2192 `develop`. Python 3.12 porque s\u00f3 o tokenizador dele enxerga `_()` dentro de f-string (`_('Weight:')` no `msgram list`); no 3.10 a mensagem sumia do template.\n- **`Makefile`:** `i18n-extract` com `--no-wrap` (e `--previous` no update, como o `po_keep_previous` do Weblate) e para todos os idiomas, n\u00e3o s\u00f3 `pt_BR`. O `.po` j\u00e1 estava sem quebra de linha e o pybabel quebrava em 76 colunas, o que geraria diff s\u00f3 de formata\u00e7\u00e3o a cada rodada; o Weblate usa a mesma regra (`po_line_wrap: 65535`, no PR da Platform).\n- **`msgram.pot` e `pt_BR/msgram.po`** regenerados: o `.pot` perde a quebra de linha e os dois s\u00f3 atualizam refer\u00eancias de linha (`cmd_demo.py`). Nenhuma tradu\u00e7\u00e3o mudou.\n- A compila\u00e7\u00e3o dos `.mo` no `test.yml` e no `python-publish.yml` j\u00e1 existia.\n- **README:** alvos `i18n-extract`/`i18n-compile` e o fluxo com o Weblate.\n- **`.github/workflows/weblate-pr.yml`** (novo): a cada push do Weblate em `weblate/translations`, abre o PR `weblate/translations` \u2192 `develop` com o `GITHUB_TOKEN` se ainda n\u00e3o houver um aberto.\n- **CI dos PRs autom\u00e1ticos:** PR aberto pelo `GITHUB_TOKEN` n\u00e3o dispara workflows, ent\u00e3o o `test.yml` tamb\u00e9m roda no push em `weblate/translations` (feito pela deploy key do Weblate, que dispara normalmente) e ganha `workflow_dispatch`; o `i18n.yml` dispara o `test.yml` na branch `i18n/template` depois de abrir ou atualizar o PR. Os checks rodam no mesmo commit e aparecem no PR.\n\n## Tipo de mudan\u00e7a\n\n- [x] `feat` nova funcionalidade\n- [ ] `fix` corre\u00e7\u00e3o de defeito\n- [ ] `refactor` sem mudan\u00e7a de comportamento\n- [ ] `test` \u00b7 `docs` \u00b7 `ci` \u00b7 `build` \u00b7 `chore`\n- [ ] Muda comportamento vis\u00edvel para o usu\u00e1rio (exige valida\u00e7\u00e3o do PO)\n\n## Como testar\n\n1. Com Python 3.12+ e `babel`: `make i18n-extract` e `git diff -I POT-Creation-Date -I Generated-By src/cli/locale`: sem diferen\u00e7a.\n2. `make i18n-compile` e `MSGRAM_LANG=pt_BR msgram --help`: ajuda em portugu\u00eas.\n3. Depois do merge, conferir o workflow **Atualizar template de tradu\u00e7\u00f5es** no push do `develop`.\n\n## Evid\u00eancias\n\n- `make i18n-extract` rodado duas vezes seguidas (Python 3.12.14, Babel 2.19.0): a segunda n\u00e3o muda nada al\u00e9m da data do cabe\u00e7alho.\n- `flake8 .`: sem apontamentos.\n- `pytest tests`: as mesmas 4 falhas locais antes e depois desta mudan\u00e7a (snapshots de `test_pipeline` e `test_msgram_demo_from_installed_wheel`, do ambiente local); nenhuma falha nova.\n\n## Impacto na qualidade\n\n- Testes adicionados ou alterados: nenhum; os cat\u00e1logos s\u00f3 mudaram refer\u00eancias de linha e formata\u00e7\u00e3o.\n- Quality gate do SonarCloud: sem c\u00f3digo Python novo.\n- Problemas novos apontados pelo SonarCloud: nenhum.\n\n## Pend\u00eancias fora deste PR\n\n- *Settings \u2192 Actions \u2192 General \u2192 Allow GitHub Actions to create and approve pull requests* ligado no reposit\u00f3rio (Front e CLI j\u00e1 est\u00e3o).\n- Deploy key do Weblate com escrita no reposit\u00f3rio (`make weblate-deploy-keys` na Platform; Front e CLI j\u00e1 cadastradas, o Plugin precisa de algu\u00e9m com admin).\n\n## Checklist do autor\n\n- [x] Branch e commits seguem o padr\u00e3o (`tipo/CODIGO-descricao`, Conventional Commits).\n- [ ] A CI est\u00e1 verde (lint, build, testes, SonarCloud).\n- [ ] Os crit\u00e9rios de aceita\u00e7\u00e3o da issue est\u00e3o atendidos.\n- [x] A documenta\u00e7\u00e3o afetada foi atualizada.\n- [x] Sei explicar qualquer trecho deste PR em revis\u00e3o s\u00edncrona.\n- [ ] Uso relevante de IA registrado no meu `MD_Template.md` (ou n\u00e3o houve).\n\n## Checklist do revisor\n\n- [ ] Li a issue e os crit\u00e9rios de aceita\u00e7\u00e3o antes do c\u00f3digo.\n- [ ] Testei seguindo o \"Como testar\" (ou na homologa\u00e7\u00e3o).\n- [ ] O c\u00f3digo \u00e9 compreens\u00edvel e segue os padr\u00f5es do reposit\u00f3rio.\n- [ ] H\u00e1 testes para a mudan\u00e7a.\n- [ ] A revis\u00e3o foi feita por mim, n\u00e3o por uma ferramenta de IA.\n",
-        "closed_by": null,
+        "closed_by": {
+            "login": "Diogo-Barboza",
+            "id": 119085534,
+            "node_id": "U_kgDOBxkZ3g",
+            "avatar_url": "https://avatars.githubusercontent.com/u/119085534?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/Diogo-Barboza",
+            "html_url": "https://github.com/Diogo-Barboza",
+            "followers_url": "https://api.github.com/users/Diogo-Barboza/followers",
+            "following_url": "https://api.github.com/users/Diogo-Barboza/following{/other_user}",
+            "gists_url": "https://api.github.com/users/Diogo-Barboza/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/Diogo-Barboza/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/Diogo-Barboza/subscriptions",
+            "organizations_url": "https://api.github.com/users/Diogo-Barboza/orgs",
+            "repos_url": "https://api.github.com/users/Diogo-Barboza/repos",
+            "events_url": "https://api.github.com/users/Diogo-Barboza/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/Diogo-Barboza/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+        },
         "reactions": {
             "url": "https://api.github.com/repos/fga-eps-mds/2026.2-MeasureSoftGram-CLI/issues/41/reactions",
             "total_count": 0,
