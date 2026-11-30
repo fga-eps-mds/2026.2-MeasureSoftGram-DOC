@@ -151,6 +151,32 @@ class GestaoAgilTest(unittest.TestCase):
         self.assertEqual(tags["publicada_em"].iloc[0], pd.Timestamp("2026-09-29T02:35Z"))
         self.assertTrue((tags["dia"] == pd.Timestamp("2026-09-28")).all())
 
+    def analise(self, tag_em: str, hoje: str) -> list[str]:
+        datas, hoje = {"R1": pd.Timestamp("2026-09-13")}, pd.Timestamp(hoje)
+        tags = ga.tags_de_versao(pd.DataFrame({"repositorio": ["p-Core"], "branch": ["v1.0.0"],
+                                               "criado_em": pd.to_datetime([tag_em], utc=True)}))
+        return ga.analise_tempo_escopo(ga.escopo_por_release(self.linhas, datas, hoje),
+                                       ga.entregas_por_release(tags, datas, ["R1"], hoje))
+
+    def test_analise_aponta_aceite_atrasado_com_data_cumprida(self):
+        frases = self.analise("2026-09-13T20:00Z", "2026-10-01")
+        self.assertTrue(frases[0].startswith("R1: entrega planejada para 13/09; tags publicadas em 13/09 em 1 "
+                                             "repositório(s), no dia planejado."))
+        self.assertIn("5 SP (29%) foram aceitos até a entrega, 1 SP depois (atraso mediano de 2 dias", frases[0])
+        self.assertIn("Só 29% dos SP planejados", frases[-1])
+        self.assertIn("o aceite das US pelo PO, não a publicação", frases[-1])
+
+    def test_analise_aponta_tag_atrasada(self):
+        frases = self.analise("2026-09-15T20:00Z", "2026-10-01")
+        self.assertIn("2 dia(s) depois", frases[0])
+        self.assertIn("a publicação atrasou ou não aconteceu em R1.", frases[-1])
+        self.assertNotIn("não a publicação", frases[-1])
+
+    def test_release_em_andamento_fica_sem_leitura(self):
+        frases = self.analise("2026-09-13T20:00Z", "2026-09-12")
+        self.assertEqual(len(frases), 1)
+        self.assertIn("já foram aceitos", frases[0])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -369,6 +369,89 @@ def entregas_por_release(tags: pd.DataFrame, datas: dict, releases: list[str], h
     return pd.DataFrame(saida)
 
 
+LIMITE_ACEITE_NO_PRAZO = 0.80      # parcela do SP planejado aceita até a entrega para o escopo ter seguido o plano
+
+
+def _sp_txt(v) -> str:
+    v = _num(v)
+    return (f"{v:.0f}" if v.is_integer() else f"{v:.1f}".replace(".", ",")) + " SP"
+
+
+def _dia_txt(d) -> str:
+    return f"{pd.Timestamp(d):%d/%m}"
+
+
+def _tempo_txt(r, e) -> str:
+    """Data planejada × real de uma release (``r`` de ``escopo_por_release``, ``e`` de ``entregas_por_release``)."""
+    if r.data_planejada is None or pd.isna(r.data_planejada):
+        return "sem data de entrega planejada"
+    t = f"entrega planejada para {_dia_txt(r.data_planejada)}"
+    if e is not None and not pd.isna(e["data_real"]):
+        d = int(e["desvio_dias"])
+        t += (f"; tags publicadas em {_dia_txt(e['data_real'])} em {e['repos_com_tag']} repositório(s)"
+              + (f" (sem tag: {', '.join(e['repos_sem_tag'])})" if e["repos_sem_tag"] else "")
+              + (", no dia planejado" if d == 0 else f", {abs(d)} dia(s) {'depois' if d > 0 else 'antes'}"))
+    elif r.encerrada:
+        t += "; nenhuma tag de versão publicada para ela"
+    else:
+        t += "; tags ainda não publicadas"
+    if e is not None and e["intermediarias"]:
+        t += "; release intermediária em " + ", ".join(f"{_dia_txt(d)} ({n} repositório(s))"
+                                                      for d, n in e["intermediarias"])
+    return t
+
+
+def _escopo_txt(r) -> str:
+    """Destino das stories planejadas de uma release (``r`` de ``escopo_por_release``)."""
+    if r.sp_planejado is None or pd.isna(r.sp_planejado):
+        return (f"Planejado indisponível: o Zenhub não tem o histórico de escopo das sprints da release ({r.sprints}); "
+                f"{r.stories_fora} story(ies) ({_sp_txt(r.sp_fora)}) passaram por elas e {_sp_txt(r.sp_entregue)} "
+                "foram entregues dentro da release.")
+    t = (f"Das {r.stories_planejadas} stories planejadas ({_sp_txt(r.sp_planejado)}), {_sp_txt(r.sp_no_prazo)}"
+         + (f" ({r.taxa_no_prazo:.0f}%)" if r.taxa_no_prazo is not None and not pd.isna(r.taxa_no_prazo) else "")
+         + (" foram aceitos até a entrega" if r.encerrada else " já foram aceitos"))
+    if r.stories_depois:
+        t += (f", {_sp_txt(r.sp_depois)} depois (atraso mediano de {r.atraso_mediano:.0f} dias, último aceite em "
+              f"{_dia_txt(r.ultimo_aceite)})")
+    t += f" e {_sp_txt(r.sp_aberto)} seguem abertos." if r.stories_abertas else " e nenhum segue aberto."
+    if r.stories_fora:
+        t += f" {r.stories_fora} story(ies) ({_sp_txt(r.sp_fora)}) entraram fora do plano."
+    return t
+
+
+def analise_tempo_escopo(escopo: pd.DataFrame, entregas: pd.DataFrame) -> list[str]:
+    """Uma frase por release (data e escopo) e a leitura das releases encerradas, tiradas das duas tabelas."""
+    if escopo is None or escopo.empty:
+        return []
+    ent = entregas.set_index("release") if entregas is not None and not entregas.empty else pd.DataFrame()
+    frases = [f"{r.release}: {_tempo_txt(r, ent.loc[r.release] if r.release in ent.index else None)}. {_escopo_txt(r)}"
+              for r in escopo.itertuples()]
+    enc = escopo[escopo["encerrada"]]
+    if enc.empty:
+        return frases
+    fechadas = ent.loc[ent.index.intersection(enc["release"])] if not ent.empty else ent
+    atrasadas = [rel for rel, x in fechadas.iterrows() if pd.isna(x["data_real"]) or x["desvio_dias"] > 0]
+    if fechadas.empty:
+        datas = "não há tag de versão para comparar as datas."
+    elif atrasadas:
+        datas = f"a publicação atrasou ou não aconteceu em {', '.join(atrasadas)}."
+    else:
+        datas = "as tags saíram na data planejada em todas as releases encerradas."
+    com_plano = enc[enc["sp_planejado"].notna()]
+    total = com_plano["sp_planejado"].map(_num).sum()
+    if not total:
+        return frases + [f"Leitura: {datas} O escopo planejado não pode ser comparado (sem histórico de escopo)."]
+    parte = com_plano["sp_no_prazo"].sum() / total
+    if parte >= LIMITE_ACEITE_NO_PRAZO:
+        return frases + [f"Leitura: {datas} {parte:.0%} do escopo planejado foi aceito até a entrega."]
+    return frases + [
+        f"Leitura: {datas} Só {parte:.0%} dos SP planejados nas releases encerradas foram aceitos até a entrega"
+        + (": o que atrasou foi o aceite das US pelo PO, não a publicação." if not (atrasadas or fechadas.empty)
+           else ".")
+        + " Decisão que isso apoia: validar as US com o PO dentro da sprint e só dar a release por entregue com o "
+          "aceite registrado, em vez de publicar a tag com o escopo em aberto."]
+
+
 # ───────────────────────── burndown ─────────────────────────
 
 def burndown(snap: dict, sprint: pd.Series, regras: vel.Regras | None = None,
