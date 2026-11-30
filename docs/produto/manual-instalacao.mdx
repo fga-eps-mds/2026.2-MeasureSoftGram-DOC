@@ -16,8 +16,8 @@ Você não precisa instalar todos os módulos para usar o produto. Escolha os co
 | Componente | Para quem é | Como obter |
 | --- | --- | --- |
 | **Aplicação Web** | Gestores, POs e desenvolvedores que acompanham dashboards, releases e metas | Acesso direto pelo navegador no ambiente de homologação |
-| **CLI (`msgram`)** | Usuários que querem configurar pesos (AHP), extrair métricas e calcular indicadores localmente | `pip install msgram` ([PyPI](https://pypi.org/project/msgram/)) |
-| **GitHub Action** | Repositórios hospedados no GitHub que enviam análises automáticas a cada build/PR | `uses: fga-eps-mds/MeasureSoftGram-Action@v1` |
+| **CLI (`msgram`)** | Usuários que querem configurar pesos (AHP), extrair métricas e calcular indicadores localmente | `pip install msgram` (estável) ou `pip install msgram==3.4.1rc3` (com `weights`) ([PyPI](https://pypi.org/project/msgram/)) |
+| **GitHub Action** | Repositórios hospedados no GitHub que enviam análises automáticas a cada build/PR | `uses: fga-eps-mds/2026.2-MeasureSoftGram-Action@v2.1.0` |
 | **Componente GitLab CI/CD** | Repositórios hospedados no GitLab que enviam análises e comentários automáticos em MRs | `include: remote` do template `templates/measure.yml` |
 | **Plugin VS Code** | *Fora do escopo em 2026.2 (descontinuado no Marketplace)* | Empacotamento manual local (`.vsix`) apenas para avaliação técnica |
 
@@ -64,7 +64,7 @@ A CLI permite configurar o modelo de qualidade, calibrar pesos via AHP, extrair 
 
 ### 2.1 Pré-requisitos e instalação
 
-- **Python 3.9 ou superior** e `pip`.
+- **Python 3.10 ou superior** e `pip`.
 
 Recomenda-se instalar em um ambiente virtual:
 
@@ -72,16 +72,15 @@ Recomenda-se instalar em um ambiente virtual:
 python3 -m venv .venv
 source .venv/bin/activate   # No Windows (PowerShell): .venv\Scripts\Activate.ps1
 
-# Versão estável no PyPI
+# Versão estável no PyPI (3.4.0 — init, list, extract, calculate e demo)
 pip install msgram
+
+# Versão de homologação com o subcomando `msgram weights` (AHP)
+pip install msgram==3.4.1rc3
 ```
 
 :::tip[Versões de homologação (Release Candidate)]
-No PyPI, as versões *release candidate* (`rc`) cumprem o papel de homologação antes da promoção para estável ([ata de 07/10/2026](../reunioes/reunioes-po/ata-po-07-10.mdx)). Para instalar a versão RC mais recente, use:
-
-```bash
-pip install --pre --upgrade msgram
-```
+No PyPI, as versões *release candidate* (`rc`) cumprem o papel de homologação antes da promoção para estável ([ata de 07/10/2026](../reunioes/reunioes-po/ata-po-07-10.mdx)). Como a versão estável `3.4.0` ainda não inclui o subcomando `msgram weights`, instale `msgram==3.4.1rc3` (ou a pré-release mais recente com `pip install --pre --upgrade msgram`) caso queira calibrar pesos via AHP.
 :::
 
 Verifique a instalação:
@@ -115,6 +114,14 @@ Você pode inspecionar a configuração criada a qualquer momento com `msgram li
 #### 2. `msgram weights` — definir pesos por comparação par a par (AHP)
 
 Abre o fluxo interativo para calibrar os pesos do modelo pelo método **AHP** (*Analytic Hierarchy Process*), gravando os pesos resultantes em `msgram.json`.
+
+:::note[Requisito de versão para `msgram weights`]
+Este subcomando foi introduzido na pré-release **`msgram==3.4.1rc3`** (com `msgram-parser~=1.2.4rc3` e `msgram-core~=1.5.5rc7`) e ainda não está disponível na estável `3.4.0`. Antes de executá-lo, garanta que instalou a pré-release:
+
+```bash
+pip install msgram==3.4.1rc3
+```
+:::
 
 ```bash
 # Calibrar todos os grupos do modelo
@@ -194,7 +201,9 @@ jobs:
 
       - name: Action MeasureSoftGram
         id: msgram
-        uses: fga-eps-mds/MeasureSoftGram-Action@v1
+        uses: fga-eps-mds/2026.2-MeasureSoftGram-Action@v2.1.0
+        env:
+          MSGRAM_SERVICE_HOST: https://msgram.lappis.rocks
         with:
           githubToken: ${{ secrets.GITHUB_TOKEN }}
           sonarProjectKey: "nome-da-org_nome-do-repositorio"
@@ -205,6 +214,10 @@ jobs:
           collectGithubMetrics: true
           usLabel: "US"
 ```
+
+:::note[Variável `MSGRAM_SERVICE_HOST`]
+Sem definir `MSGRAM_SERVICE_HOST`, a Action utiliza o valor padrão `http://localhost:8080`. Mantenha `https://msgram.lappis.rocks` para enviar os dados ao ambiente de homologação (ou substitua pela URL da sua própria instância do Service).
+:::
 
 **Principais entradas (`with`):**
 
@@ -220,7 +233,7 @@ jobs:
 | `usLabel` | Não | Label usada nas issues de História de Usuário |
 
 :::tip[Versionamento da Action]
-Use a tag flutuante `@v1` para receber correções retrocompatíveis automaticamente, ou fixe uma tag semântica específica (ex.: `@v1.0.0`) para execuções imutáveis.
+Fixe uma tag semântica existente do repositório [`fga-eps-mds/2026.2-MeasureSoftGram-Action`](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Action/releases) (como `@v2.1.0`) para execuções reproduzíveis e imutáveis.
 :::
 
 ### 3.2 Componente GitLab CI/CD
@@ -321,4 +334,5 @@ Sem `make`, execute `docker compose up -d --build`. A aplicação ficará acess�
 
 | Versão | Data | Descrição | Autor | Revisor |
 | --- | --- | --- | --- | --- |
-| 1.0 | 29/11/2026 | Criação do manual de instalação e primeiro uso para o usuário final | [@DiegoCarlito](https://github.com/DiegoCarlito) |  |
+| 1.0 | 29/11/2026 | Criação do manual de instalação e primeiro uso para o usuário final | [@DiegoCarlito](https://github.com/DiegoCarlito) | [@Marcosatc147](https://github.com/Marcosatc147) |
+| 1.1 | 29/11/2026 | Ajustes pós-revisão: tag existente da Action (`@v2.1.0`), `MSGRAM_SERVICE_HOST` e versão `3.4.1rc3` para `msgram weights` | [@DiegoCarlito](https://github.com/DiegoCarlito) | [@Marcosatc147](https://github.com/Marcosatc147) |
