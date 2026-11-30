@@ -77,19 +77,23 @@ def pagina():
     ctx = contexto.com_recorte(ctx, f["repos"])
     filters.da_pagina(f, ESCOPO, tem_filtros=False)
 
+    try:
+        av_qr = qrapids.avaliar_releases(ctx, f)
+        df_qr = cv.linhas_qrapids(av_qr.get("indicadores"))
+    except Exception:  # noqa: BLE001
+        df_qr = cv.linhas_qrapids(pd.DataFrame())
+
     jan = cv.janelas(ctx.hoje)
     ind: dict[str, pd.DataFrame] = {}
     for r in cv.JANELAS:
+        if r not in jan:
+            ind[r] = pd.DataFrame()
+            continue
         f_r = {**f, "periodo": jan[r], "release": r, "release_metas": "R3"}
         try:
             ind[r] = resumo.indicadores(ctx, f_r)
         except Exception:  # noqa: BLE001 — falha em uma fonte não derruba o Canvas
             ind[r] = pd.DataFrame()
-
-    try:
-        df_qr = cv.linhas_qrapids(qrapids.avaliar_releases(ctx, f)["indicadores"])
-    except Exception:  # noqa: BLE001
-        df_qr = cv.linhas_qrapids(pd.DataFrame())
 
     try:
         universo = filters.por_repo(ctx.zh_issues, f["repos"])
@@ -158,12 +162,17 @@ def pagina():
             layout.alerta("neutral", "Aguardando a página Uso de IA (TASK38.04, #364 e #365).")
 
     layout.secao("Síntese do semestre", "Principais pontos de atenção na R3 e espaço para a leitura crítica do time.")
-    at = resumo.pontos_de_atencao(ind["R3"]).head(3)
-    if at.empty:
-        layout.alerta("good", "Nenhum indicador crítico, em atenção ou sem dado na R3.")
+    alerta_r3 = cv.alerta_sintese(ind.get("R3"))
+    if alerta_r3:
+        layout.alerta(*alerta_r3)
     else:
-        for i in at.itertuples():
-            valor = f": {i.valor}" if i.valor else ""
-            layout.alerta(i.status, f"{i.indicador}{valor} — {i.leitura}", f"ver em {i.onde}",
-                          link=(i.indicador, rastreio.pagina(i.onde)))
-    st.caption("A síntese textual do semestre (o que melhorou, o que piorou e o que aprendemos) é escrita pelo time.")
+        at = resumo.pontos_de_atencao(ind["R3"]).head(3)
+        if at.empty:
+            layout.alerta("good", "Nenhum indicador crítico, em atenção ou sem dado na R3.")
+        else:
+            for i in at.itertuples():
+                valor = f": {i.valor}" if i.valor else ""
+                layout.alerta(i.status, f"{i.indicador}{valor} — {i.leitura}", f"ver em {i.onde}",
+                              link=(i.indicador, rastreio.pagina(i.onde)))
+    st.caption("A síntese textual do semestre (o que melhorou, o que piorou e o que aprendemos — a preencher) "
+               "virá da aba \"Síntese\" da planilha da equipe.")

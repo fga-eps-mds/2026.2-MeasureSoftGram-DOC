@@ -16,15 +16,16 @@ COLUNAS = ["bloco", "eixo", "titulo_bloco", "indicador", "R1", "R2", "R3", "stat
 # Blocos alimentados por resumo.indicadores, por prefixo do nome do indicador (str.startswith).
 BLOCOS = [
     {"id": "tecnica",  "eixo": "Produto",  "titulo": "Qualidade técnica (Sonar)",
-     "prefixos": ["Cobertura (média", "Duplicação (pior", "Bugs abertos", "Quality Gate"]},
+     "prefixos": [("Cobertura (média", "Cobertura de testes"), "Duplicação (pior", "Bugs abertos", "Quality Gate",
+                  "Segurança (pior repositório, Sonar)"]},
     {"id": "evm",      "eixo": "Projeto",  "titulo": "Custo e prazo (EVM)",
-     "prefixos": ["SPI da", "CPI (custo)"]},
+     "prefixos": [("SPI da", "SPI (prazo)"), "CPI (custo)"]},
     {"id": "escopo",   "eixo": "Projeto",  "titulo": "Escopo",
      "prefixos": ["Escopo da release", "Progresso da", "Taxa de conclusão das sprints"]},
     {"id": "ci",       "eixo": "Processo", "titulo": "Integração contínua",
      "prefixos": ["Sucesso da CI"]},
     {"id": "riscos",   "eixo": "Gestão",   "titulo": "Riscos",
-     "prefixos": ["Riscos elevados não encerrados"]},
+     "prefixos": [("Riscos elevados não encerrados", "Plano de riscos")]},
     {"id": "decisoes", "eixo": "Gestão",   "titulo": "Decisões gerenciais",
      "prefixos": ["Decisões baseadas em dados"]},
 ]
@@ -41,12 +42,22 @@ def _janela_release(release: str) -> tuple[pd.Timestamp, pd.Timestamp]:
 
 
 def janelas(hoje) -> dict[str, tuple[pd.Timestamp, pd.Timestamp]]:
-    """Janelas R1, R2 e R3 (do dia seguinte à R2 até min(hoje, entrega da R3))."""
-    r1 = _janela_release("R1")
-    r2 = _janela_release("R2")
-    r3_ini = r2[1] + pd.Timedelta(days=1)
-    r3_fim = min(pd.Timestamp(hoje), pd.Timestamp(config.RELEASES["R3"]))
-    return {"R1": r1, "R2": r2, "R3": (r3_ini, r3_fim)}
+    """Janelas R1, R2 e R3 (do dia seguinte à anterior até min(hoje, entrega)), omitindo as que não começaram."""
+    h = pd.Timestamp(hoje)
+    res = {}
+    for r in config.RELEASES:
+        ini, fim = _janela_release(r)
+        if h < ini:
+            continue
+        res[r] = (ini, min(h, fim))
+    return res
+
+
+def alerta_sintese(ind_r3: pd.DataFrame | None) -> tuple[str, str] | None:
+    """Retorna alerta ('unavailable', ...) se R3 estiver vazio/None; senão None (segue fluxo normal)."""
+    if ind_r3 is None or ind_r3.empty:
+        return "unavailable", "Sem dados da R3 para sintetizar o semestre."
+    return None
 
 
 def _normalizar_valor(v) -> str | None:
@@ -83,7 +94,7 @@ def montar(por_janela: dict[str, pd.DataFrame]) -> pd.DataFrame:
                 "leitura": str(r3.get("leitura", "")) if r3 is not None else "sem dado na R3",
                 "onde": str(r3.get("onde", ult.get("onde", ""))) if r3 is not None else str(ult.get("onde", "")),
             })
-    return pd.DataFrame(linhas, columns=COLUNAS)
+    return pd.DataFrame(linhas, columns=COLUNAS, dtype=object)
 
 
 def _fmt_num(x, casas: int = 2) -> str | None:
@@ -93,7 +104,7 @@ def _fmt_num(x, casas: int = 2) -> str | None:
 def linhas_qrapids(ind: pd.DataFrame | None) -> pd.DataFrame:
     """Converte ``qrapids.avaliar_releases(...)['indicadores']`` para o formato do Canvas."""
     if ind is None or ind.empty:
-        return pd.DataFrame(columns=COLUNAS)
+        return pd.DataFrame(columns=COLUNAS, dtype=object)
     from src.metrics import qrapids
     estados = {qrapids.STATUS["verde"]: "good", qrapids.STATUS["amarelo"]: "warning",
                qrapids.STATUS["vermelho"]: "critical", "Parcial": "neutral"}
@@ -112,13 +123,13 @@ def linhas_qrapids(ind: pd.DataFrame | None) -> pd.DataFrame:
             "leitura": f"meta ≥ {meta_str}" if meta_str is not None else "meta ≥ —",
             "onde": "Qualidade (Q-Rapids)",
         })
-    return pd.DataFrame(linhas, columns=COLUNAS)
+    return pd.DataFrame(linhas, columns=COLUNAS, dtype=object)
 
 
 def linhas_fluxo(itens: pd.DataFrame | None, jan: dict, coletado: bool) -> pd.DataFrame:
     """Calcula itens concluídos, Lead Time e Cycle Time (mediana) em cada janela do Canvas."""
     if itens is None or itens.empty:
-        return pd.DataFrame(columns=COLUNAS)
+        return pd.DataFrame(columns=COLUNAS, dtype=object)
     fechadas, lt_med, ct_med = {}, {}, {}
     for r in JANELAS:
         if r not in jan:
@@ -145,7 +156,7 @@ def linhas_fluxo(itens: pd.DataFrame | None, jan: dict, coletado: bool) -> pd.Da
         {**base, "indicador": "Cycle time (mediana, dias)",
          "R1": ct_med["R1"], "R2": ct_med["R2"], "R3": ct_med["R3"]},
     ]
-    return pd.DataFrame(linhas, columns=COLUNAS)
+    return pd.DataFrame(linhas, columns=COLUNAS, dtype=object)
 
 
 def situacao_blocos(linhas: pd.DataFrame | None) -> dict[str, str]:

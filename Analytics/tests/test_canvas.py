@@ -138,6 +138,62 @@ class CanvasTest(unittest.TestCase):
         self.assertEqual(canvas.situacao_blocos(linhas),
                          {"tecnica": "warning", "evm": "critical", "fluxo": "neutral"})
 
+    def test_alerta_sintese_r3_vazio(self):
+        st, msg = canvas.alerta_sintese(pd.DataFrame())
+        self.assertEqual(st, "unavailable")
+        st_none, _ = canvas.alerta_sintese(None)
+        self.assertEqual(st_none, "unavailable")
+
+        df_ok = pd.DataFrame([{"indicador": "X", "status": "good"}])
+        self.assertIsNone(canvas.alerta_sintese(df_ok))
+
+    def test_janelas_hoje_antes_do_fim_do_r2(self):
+        hoje = pd.Timestamp("2026-10-15")
+        jan = canvas.janelas(hoje)
+        self.assertEqual(jan["R1"], (pd.Timestamp("2026-08-24"), pd.Timestamp("2026-09-28")))
+        self.assertEqual(jan["R2"], (pd.Timestamp("2026-09-29"), hoje))
+        self.assertLessEqual(jan["R2"][1], hoje)
+        self.assertNotIn("R3", jan)
+
+    def test_montar_casamento_tuplas_blocos_e_indisponibilidade(self):
+        r1 = _df_resumo([
+            ("Qualidade", "Cobertura (média dos repositórios)", "80%", "warning", "leitura R1", "Qualidade técnica", "SONAR"),
+            ("Entrega", "SPI da Release 01", "0,90", "warning", "meta R1", "Agile EVM", "CALCULADO"),
+            ("Riscos", "Riscos elevados não encerrados", "1", "warning", "1 elevado", "Riscos", "PLANILHA"),
+        ])
+        r3 = _df_resumo([
+            ("Qualidade", "Cobertura de testes", None, "unavailable", "sem métricas do SonarCloud", "Qualidade técnica", "SONAR"),
+            ("Qualidade", "Segurança (pior repositório, Sonar)", "B", "warning", "rating B", "Qualidade técnica", "SONAR"),
+            ("Entrega", "SPI (prazo)", None, "unavailable", "sem sprints do Zenhub na release", "Agile EVM", "ZENHUB"),
+            ("Riscos", "Plano de riscos", None, "unavailable", "aba Riscos não lida", "Riscos", "PLANILHA"),
+        ])
+        df = canvas.montar({"R1": r1, "R3": r3})
+
+        cob = df[df["bloco"] == "tecnica"].iloc[0]
+        self.assertEqual(cob["indicador"], "Cobertura de testes")
+        self.assertEqual(cob["R1"], "80%")
+        self.assertIsNone(cob["R3"])
+        self.assertEqual(cob["status"], "unavailable")
+        self.assertEqual(cob["leitura"], "sem métricas do SonarCloud")
+
+        sec = df[df["indicador"] == "Segurança (pior repositório, Sonar)"].iloc[0]
+        self.assertEqual(sec["bloco"], "tecnica")
+        self.assertEqual(sec["status"], "warning")
+
+        spi = df[df["bloco"] == "evm"].iloc[0]
+        self.assertEqual(spi["indicador"], "SPI (prazo)")
+        self.assertEqual(spi["R1"], "0,90")
+        self.assertIsNone(spi["R3"])
+        self.assertEqual(spi["status"], "unavailable")
+        self.assertEqual(spi["leitura"], "sem sprints do Zenhub na release")
+
+        risc = df[df["bloco"] == "riscos"].iloc[0]
+        self.assertEqual(risc["indicador"], "Plano de riscos")
+        self.assertEqual(risc["R1"], "1")
+        self.assertIsNone(risc["R3"])
+        self.assertEqual(risc["status"], "unavailable")
+        self.assertEqual(risc["leitura"], "aba Riscos não lida")
+
 
 if __name__ == "__main__":
     unittest.main()
