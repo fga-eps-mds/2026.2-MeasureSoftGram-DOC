@@ -13,10 +13,11 @@ REPO_DOCS = "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/blob/main
 
 PAGINAS = {
     "Visão Executiva": "./visao-executiva", "Agile EVM": "./agile-evm", "Gestão ágil": "./zenhub",
-    "Qualidade técnica": "./sonar", "Custos": "./custos", "Riscos": "./riscos", "Decisões": "./decisoes",
+    "Qualidade técnica": "./sonar", "Custos": "./agile-evm", "Riscos": "./riscos", "Decisões": "./riscos",
     "Integração contínua": "./processo", "Metodologia": "./metodologia", "Qualidade (Q-Rapids)": "./qualidade",
     "Uso de IA": "./uso-de-ia",
     "Fluxo": "./fluxo", "Canvas Analytics": "./canvas",
+    "Agile EVM e custos": "./agile-evm", "Riscos e decisões": "./riscos",
 }
 
 

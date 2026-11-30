@@ -10,7 +10,7 @@ import streamlit as st
 import config
 from src import theme
 from src.components import filters, layout, rastreio
-from src.data import contexto
+from src.data import contexto, uso_ia
 from src.metrics import canvas as cv
 from src.metrics import fluxo, qrapids, resumo
 from src.metrics.calculations import data_br
@@ -34,7 +34,7 @@ BLOCOS_POR_EIXO = {
 
 
 def _cartao_bloco(id_bloco: str, titulo_padrao: str, onde_padrao: str,
-                  linhas: pd.DataFrame, situacoes: dict[str, str]) -> None:
+                  linhas: pd.DataFrame, situacoes: dict[str, str], rotulo_r3: str = "R3") -> None:
     sub = linhas[linhas["bloco"] == id_bloco] if not linhas.empty else pd.DataFrame()
     titulo = str(sub["titulo_bloco"].iloc[0]) if not sub.empty else titulo_padrao
     status = situacoes.get(id_bloco, "unavailable" if sub.empty else "neutral")
@@ -57,7 +57,7 @@ def _cartao_bloco(id_bloco: str, titulo_padrao: str, onde_padrao: str,
                 "Indicador": sub["indicador"],
                 "R1": sub["R1"].fillna("—"),
                 "R2": sub["R2"].fillna("—"),
-                "R3": sub["R3"].fillna("—"),
+                rotulo_r3: sub["R3"].fillna("—"),
                 "Situação": sub["status"].map(lambda s: theme.ROTULO_STATUS.get(s, str(s))),
             })
             st.dataframe(tab, use_container_width=True, hide_index=True)
@@ -77,11 +77,14 @@ def pagina():
     ctx = contexto.com_recorte(ctx, f["repos"])
     filters.da_pagina(f, ESCOPO, tem_filtros=False)
 
+    falhas: list[str] = []
+
     av_qr = None
     try:
         av_qr = qrapids.avaliar_releases(ctx, f)
         df_qr = cv.linhas_qrapids(av_qr.get("indicadores"))
-    except Exception:  # noqa: BLE001
+    except Exception as exc:  # noqa: BLE001
+        falhas.append(f"Q-Rapids ({type(exc).__name__})")
         df_qr = cv.linhas_qrapids(pd.DataFrame())
 
     jan = cv.janelas(ctx.hoje)
@@ -93,7 +96,8 @@ def pagina():
         f_r = {**f, "periodo": jan[r], "release": r, "release_metas": "R3"}
         try:
             ind[r] = resumo.indicadores(ctx, f_r, av_qrapids=av_qr)   # Q-Rapids calculado uma vez só
-        except Exception:  # noqa: BLE001 — falha em uma fonte não derruba o Canvas
+        except Exception as exc:  # noqa: BLE001 — falha em uma fonte não derruba o Canvas
+            falhas.append(f"indicadores da {r} ({type(exc).__name__})")
             ind[r] = pd.DataFrame()
 
     try:
@@ -101,11 +105,19 @@ def pagina():
         trans = (ctx.zh_snap or {}).get("transferencias_pipeline")
         itens_fl = fluxo.itens_de_fluxo(universo, transferencias=trans)
         df_fl = cv.linhas_fluxo(itens_fl, jan, coletado=trans is not None)
-    except Exception:  # noqa: BLE001
+    except Exception as exc:  # noqa: BLE001
+        falhas.append(f"Fluxo ({type(exc).__name__})")
         df_fl = cv.linhas_fluxo(pd.DataFrame(), jan, coletado=False)
 
+    try:
+        evid = uso_ia.evidencias()
+        df_ia = cv.linhas_uso_ia(evid, jan)
+    except Exception as exc:  # noqa: BLE001
+        falhas.append(f"Uso de IA ({type(exc).__name__})")
+        df_ia = cv.linhas_uso_ia(pd.DataFrame(), jan)
+
     df_res = cv.montar(ind)
-    linhas = pd.concat([df_qr, df_res, df_fl], ignore_index=True)
+    linhas = pd.concat([df_qr, df_res, df_fl, df_ia], ignore_index=True)
     situacoes = cv.situacao_blocos(linhas)
 
     layout.titulo_pagina(
@@ -113,6 +125,12 @@ def pagina():
         "Síntese do semestre: produto, projeto e processo em R1 → R2 → R3, contra a meta da R3.",
         ["SONAR", "ZENHUB", "PLANILHA", "GITHUB"],
     )
+    if falhas:
+        layout.alerta(
+            "unavailable",
+            f"Fonte(s) que falharam neste carregamento: {', '.join(falhas)} — "
+            "os blocos delas aparecem como sem dado.",
+        )
     if ctx.repos_recorte:
         layout.alerta(
             "neutral",
@@ -121,6 +139,7 @@ def pagina():
         )
 
     status_geral, frase = resumo.situacao_geral(ind["R3"])
+    rotulo_r3 = "R3 (parcial)" if ctx.hoje < pd.Timestamp(config.RELEASES["R3"]) else "R3"
     entrega_r3 = pd.Timestamp(config.RELEASES["R3"])
     dias = (entrega_r3 - ctx.hoje).days
     prazo = "hoje" if dias == 0 else (f"faltam {dias} dia(s)" if dias > 0 else f"entregue há {-dias} dia(s)")
@@ -141,26 +160,16 @@ def pagina():
         with col:
             layout.secao(eixo)
             for id_bloco, titulo_padrao, onde_padrao in BLOCOS_POR_EIXO[eixo]:
-                _cartao_bloco(id_bloco, titulo_padrao, onde_padrao, linhas, situacoes)
+                _cartao_bloco(id_bloco, titulo_padrao, onde_padrao, linhas, situacoes, rotulo_r3)
 
     layout.secao("Gestão")
     g_cols = st.columns(3)
     with g_cols[0]:
-        _cartao_bloco("riscos", "Riscos", "Riscos", linhas, situacoes)
+        _cartao_bloco("riscos", "Riscos", "Riscos", linhas, situacoes, rotulo_r3)
     with g_cols[1]:
-        _cartao_bloco("decisoes", "Decisões gerenciais", "Decisões", linhas, situacoes)
+        _cartao_bloco("decisoes", "Decisões gerenciais", "Decisões", linhas, situacoes, rotulo_r3)
     with g_cols[2]:
-        with st.container(border=True):
-            cor_ia = theme.cor_status("neutral")
-            st.markdown(
-                f"<div style='display:flex;justify-content:space-between;align-items:baseline;"
-                f"gap:.5rem;margin-bottom:.35rem'>"
-                f"<span style='font-weight:700;font-size:.98rem;color:{theme.INK['primary']}'>Uso de IA</span>"
-                f"<span style='font-size:.72rem;font-weight:700;text-transform:uppercase;"
-                f"letter-spacing:.04em;color:{cor_ia}'>{theme.ROTULO_STATUS['neutral']}</span></div>",
-                unsafe_allow_html=True,
-            )
-            layout.alerta("neutral", "Aguardando a página Uso de IA (TASK38.04, #364 e #365).")
+        _cartao_bloco("uso_ia", "Uso de IA", "Uso de IA", linhas, situacoes, rotulo_r3)
 
     layout.secao("Síntese do semestre", "Principais pontos de atenção na R3 e espaço para a leitura crítica do time.")
     alerta_r3 = cv.alerta_sintese(ind.get("R3"))

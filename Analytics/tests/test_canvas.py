@@ -10,6 +10,7 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
+from src.components import rastreio
 from src.metrics import agile, canvas, fluxo, qrapids  # noqa: E402
 
 
@@ -193,6 +194,78 @@ class CanvasTest(unittest.TestCase):
         self.assertIsNone(risc["R3"])
         self.assertEqual(risc["status"], "unavailable")
         self.assertEqual(risc["leitura"], "aba Riscos não lida")
+
+    def test_linhas_uso_ia_vazio(self):
+        vazio_none = canvas.linhas_uso_ia(None, {})
+        self.assertTrue(vazio_none.empty)
+        self.assertEqual(list(vazio_none.columns), canvas.COLUNAS)
+
+        vazio_df = canvas.linhas_uso_ia(pd.DataFrame(), {})
+        self.assertTrue(vazio_df.empty)
+        self.assertEqual(list(vazio_df.columns), canvas.COLUNAS)
+
+    def test_linhas_uso_ia_contagem_por_janela(self):
+        evid = pd.DataFrame([
+            {"data": "2026-09-10", "resultado": "aceito"},
+            {"data": "2026-09-28", "resultado": "descartado"},
+            {"data": "2026-10-10", "resultado": "aceito"},
+            {"data": "2026-11-05", "resultado": "aceito"},
+            {"data": "2026-11-10", "resultado": "descartado"},
+            {"data": "2026-11-15", "resultado": "aceito"},
+        ])
+        jan = canvas.janelas(pd.Timestamp("2026-11-30"))
+        df = canvas.linhas_uso_ia(evid, jan)
+        self.assertEqual(len(df), 3)
+        self.assertEqual(list(df["indicador"]), ["Usos registrados", "Aceitos", "Descartados"])
+
+        reg = df[df["indicador"] == "Usos registrados"].iloc[0]
+        self.assertEqual((reg["R1"], reg["R2"], reg["R3"]), ("2", "1", "3"))
+        self.assertEqual(reg["status"], "neutral")
+        self.assertEqual(reg["bloco"], "uso_ia")
+        self.assertEqual(reg["titulo_bloco"], "Uso de IA")
+        self.assertEqual(reg["onde"], "Uso de IA")
+
+        aceitos = df[df["indicador"] == "Aceitos"].iloc[0]
+        self.assertEqual((aceitos["R1"], aceitos["R2"], aceitos["R3"]), ("1", "1", "2"))
+
+        desc = df[df["indicador"] == "Descartados"].iloc[0]
+        self.assertEqual((desc["R1"], desc["R2"], desc["R3"]), ("1", "0", "1"))
+
+    def test_linhas_uso_ia_janela_ausente(self):
+        evid = pd.DataFrame([
+            {"data": "2026-09-10", "resultado": "aceito"},
+            {"data": "2026-10-10", "resultado": "descartado"},
+        ])
+        jan = canvas.janelas(pd.Timestamp("2026-10-15"))
+        self.assertNotIn("R3", jan)
+        df = canvas.linhas_uso_ia(evid, jan)
+        self.assertEqual(len(df), 3)
+
+        reg = df[df["indicador"] == "Usos registrados"].iloc[0]
+        self.assertEqual(reg["R1"], "1")
+        self.assertEqual(reg["R2"], "1")
+        self.assertIsNone(reg["R3"])
+
+        aceitos = df[df["indicador"] == "Aceitos"].iloc[0]
+        self.assertEqual(aceitos["R1"], "1")
+        self.assertEqual(aceitos["R2"], "0")
+        self.assertIsNone(aceitos["R3"])
+
+    def test_paginas_rastreio_correspondem_a_url_path_app(self):
+        app_texto = (Path(__file__).resolve().parents[1] / "app.py").read_text(encoding="utf-8")
+        for nome, url in rastreio.PAGINAS.items():
+            if url.startswith("./"):
+                path = url.removeprefix("./")
+                esperado = f'url_path="{path}"'
+                self.assertIn(
+                    esperado,
+                    app_texto,
+                    f"Entrada rastreio.PAGINAS['{nome}'] = '{url}' não corresponde a {esperado} em app.py",
+                )
+        self.assertEqual(rastreio.PAGINAS["Decisões"], "./riscos")
+        self.assertEqual(rastreio.PAGINAS["Custos"], "./agile-evm")
+        self.assertEqual(rastreio.PAGINAS["Agile EVM e custos"], "./agile-evm")
+        self.assertEqual(rastreio.PAGINAS["Riscos e decisões"], "./riscos")
 
 
 if __name__ == "__main__":

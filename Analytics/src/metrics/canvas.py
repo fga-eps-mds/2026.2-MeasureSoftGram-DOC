@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+from types import SimpleNamespace
+
 import pandas as pd
 
 import config
 from src import theme
-from src.metrics import fluxo
+from src.metrics import fluxo, qrapids
 from src.metrics.calculations import num, vazio
 
 JANELAS = ("R1", "R2", "R3")
@@ -31,22 +33,17 @@ BLOCOS = [
 ]
 
 
-def _janela_release(release: str) -> tuple[pd.Timestamp, pd.Timestamp]:
-    """Início e fim de uma release: do dia seguinte à entrega anterior até a entrega dela."""
-    nomes = list(config.RELEASES)
-    fim = pd.Timestamp(config.RELEASES[release])
-    i = nomes.index(release)
-    inicio = (pd.Timestamp(config.RELEASES[nomes[i - 1]]) + pd.Timedelta(days=1) if i
-              else pd.Timestamp(config.INICIO_SEMESTRE))
-    return inicio, fim
-
-
 def janelas(hoje) -> dict[str, tuple[pd.Timestamp, pd.Timestamp]]:
     """Janelas R1, R2 e R3 (do dia seguinte à anterior até min(hoje, entrega)), omitindo as que não começaram."""
     h = pd.Timestamp(hoje)
+    base = qrapids.janelas(SimpleNamespace(hoje=h))
+    if "Atual" in base:
+        base["R3"] = base.pop("Atual")
     res = {}
-    for r in config.RELEASES:
-        ini, fim = _janela_release(r)
+    for r in JANELAS:
+        if r not in base:
+            continue
+        ini, fim = base[r]
         if h < ini:
             continue
         res[r] = (ini, min(h, fim))
@@ -155,6 +152,52 @@ def linhas_fluxo(itens: pd.DataFrame | None, jan: dict, coletado: bool) -> pd.Da
          "R1": lt_med["R1"], "R2": lt_med["R2"], "R3": lt_med["R3"]},
         {**base, "indicador": "Cycle time (mediana, dias)",
          "R1": ct_med["R1"], "R2": ct_med["R2"], "R3": ct_med["R3"]},
+    ]
+    return pd.DataFrame(linhas, columns=COLUNAS, dtype=object)
+
+
+def linhas_uso_ia(evid: pd.DataFrame | None, jan: dict) -> pd.DataFrame:
+    """Calcula usos registrados, aceitos e descartados em cada janela do Canvas."""
+    if evid is None or evid.empty or "data" not in evid:
+        return pd.DataFrame(columns=COLUNAS, dtype=object)
+
+    jan = jan or {}
+    d = pd.to_datetime(evid["data"])
+    d_dia = d.dt.normalize()
+    res_str = evid["resultado"].astype(str).str.lower().str.strip() if "resultado" in evid else pd.Series("", index=evid.index)
+
+    registrados, aceitos, descartados = {}, {}, {}
+    for r in JANELAS:
+        if r not in jan:
+            registrados[r] = aceitos[r] = descartados[r] = None
+            continue
+        ini, fim = jan[r]
+        ini_dia = pd.Timestamp(ini).normalize()
+        fim_dia = pd.Timestamp(fim).normalize()
+        mask = (d_dia >= ini_dia) & (d_dia <= fim_dia)
+        sub = evid[mask]
+
+        registrados[r] = str(len(sub))
+        if "resultado" in evid:
+            sub_res = res_str[mask]
+            aceitos[r] = str((sub_res == "aceito").sum())
+            descartados[r] = str((sub_res == "descartado").sum())
+        else:
+            aceitos[r] = "0"
+            descartados[r] = "0"
+
+    base = {
+        "bloco": "uso_ia",
+        "eixo": "Gestão",
+        "titulo_bloco": "Uso de IA",
+        "status": "neutral",
+        "leitura": "informativo: sem meta no plano",
+        "onde": "Uso de IA",
+    }
+    linhas = [
+        {**base, "indicador": "Usos registrados", "R1": registrados["R1"], "R2": registrados["R2"], "R3": registrados["R3"]},
+        {**base, "indicador": "Aceitos", "R1": aceitos["R1"], "R2": aceitos["R2"], "R3": aceitos["R3"]},
+        {**base, "indicador": "Descartados", "R1": descartados["R1"], "R2": descartados["R2"], "R3": descartados["R3"]},
     ]
     return pd.DataFrame(linhas, columns=COLUNAS, dtype=object)
 
