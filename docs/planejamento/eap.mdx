@@ -52,7 +52,7 @@ descrevem cada pacote.
   style={{border: '1px solid rgba(0, 0, 0, 0.1)'}}
   width="100%"
   height="450"
-  src="https://embed.figma.com/board/ysIVNgOkVcb1pVouEfB5Pp/EAP---ATUALIZADA?node-id=0-1&embed-host=share"
+  src="https://embed.figma.com/board/KwOk3zADxoGUeoNnak68oH/EAP?node-id=343-1202&embed-host=share"
   allowFullScreen
 ></iframe>
 
@@ -103,7 +103,7 @@ produto e organizam a equipe, do início ao encerramento do semestre.
 | 1.2.1.1 | Registro do projeto e do parceiro | Projeto escolhido, organização parceira, Product Owner e o problema que o produto resolve, registrados na documentação. |
 | 1.2.1.2 | EAP | Este documento: decomposição do escopo e sua manutenção ao longo do semestre. |
 | 1.2.1.3 | Planilha de custos e EVM-Ágil | Modelo de custo, linha de base e cálculo de CPI, SPI e EAC a partir de horas reais individuais. |
-| 1.2.1.4 | Análise planejado × realizado | Comparação em custo (EVM), tempo, escopo e qualidade, com análise das causas dos desvios. |
+| 1.2.1.4 | Análise planejado × realizado [MSG38] | Comparação em custo (EVM), tempo, escopo e qualidade, com análise das causas dos desvios. Inclui o Dashboard Analítico e o Canvas Analytics da R3. |
 | 1.2.1.5 | Matriz de riscos | Riscos com probabilidade, impacto, resposta e responsável, revisada a cada sprint. |
 | 1.2.1.6 | Relatório de Encerramento | Relatório final, com a seção obrigatória *"Como usamos IA neste semestre"*. |
 
@@ -115,7 +115,7 @@ produto e organizam a equipe, do início ao encerramento do semestre.
 | 1.2.2.2 | Documento de Arquitetura | Arquitetura herdada e planejada, diagramas de componentes, implantação e entidade-relacionamento, e as decisões arquiteturais (ADRs). |
 | 1.2.2.3 | Fluxo de Trabalho | [Fluxo de trabalho](/docs/processo/fluxo-de-trabalho) da equipe: do item no backlog ao merge, com branches, revisão e templates de issue e Pull Request. |
 | 1.2.2.4 | Gerência de configuração consolidada | Política de branching aplicada, merges, releases com tags e conformidade com padrões de software livre. |
-| 1.2.2.5 | Avaliação final da qualidade | Avaliação do produto à luz do modelo de qualidade adotado, com o histórico de evolução das métricas. |
+| 1.2.2.5 | Avaliação final da qualidade [MSG33] | Avaliação do produto à luz do modelo de qualidade adotado, com o histórico de evolução das métricas. |
 | 1.2.2.6 | Manual de instalação do produto | Guia de instalação e uso destinado ao usuário final. |
 
 #### 1.2.3 Documentos de equipe
@@ -134,9 +134,11 @@ conjunto.
 
 | Código | Pacote de trabalho | Descrição |
 |:---:|:---|:---|
-| 1.3.1 | Repositórios migrados e configurados | Merge de 2026.1 no repositório central e fork para 2026.2, um por componente, com licença, código de conduta e guia de contribuição. |
-| 1.3.2 | Pipeline CI/CD | Pipeline com lint, build, testes e relatório SonarCloud nos repositórios, com portões de qualidade bloqueantes. |
-| 1.3.3 | Repositórios integrados via Platform | Repositório Platform que reúne os componentes como submódulos e sobe a stack completa com um único comando, para desenvolvimento e implantação. |
+| 1.3.1 | Repositórios migrados e configurados [MSG03] | Merge de 2026.1 no repositório central e fork para 2026.2, um por componente, com licença, código de conduta e guia de contribuição. |
+| 1.3.2 | Pipeline CI/CD e testes E2E [MSG19] | Pipeline com lint, build, testes e relatório SonarCloud nos repositórios, com portões de qualidade bloqueantes, e testes de sistema (E2E) por critério de aceitação. |
+| 1.3.3 | Repositórios integrados via Platform [MSG04] | Repositório Platform que reúne os componentes como submódulos e sobe a stack completa com um único comando, para desenvolvimento e implantação. |
+| 1.3.4 | Estabilização, correção de bugs e refatoração do frontend [MSG05, MSG08] | Correção dos bugs e débitos técnicos do ecossistema herdado (segurança, versões do Core, dependências) e refatoração do Front. |
+| 1.3.5 | Reestruturação das releases e do banco [MSG36] | Fim do cron job de releases, introdução da Análise de Qualidade (AQ) e vínculo entre análises e releases por janela temporal contínua. |
 
 ### 1.4 MVP
 
@@ -150,48 +152,52 @@ histórias está no [Roadmap](/docs/planejamento/roadmap#ondas-de-escopo).
 | Código | Pacote de trabalho | Descrição |
 |:---:|:---|:---|
 | 1.4.1.1 | Medida de dívida técnica [MSG01] | Operacionalização da medida de dívida técnica no modelo de qualidade, calculada pelo Core e exibida no produto. |
-| 1.4.1.2 | Desempenho do carregamento do frontend | Correção do fluxo de carregamento do frontend, com ganho medido no tempo de carregamento das telas. |
+| 1.4.1.2 | Desempenho do carregamento do frontend [MSG02] | Correção do fluxo de carregamento do frontend, com ganho medido no tempo de carregamento das telas. |
 
 #### 1.4.2 Release 02
 
 | Código | Pacote de trabalho | Descrição |
 |:---:|:---|:---|
-| 1.4.2.1 | Gráfico de pulso | Gráfico que mostra a variação da qualidade do repositório ao longo do tempo. |
-| 1.4.2.2 | Rastreabilidade entre arquivos e métricas | Rastreabilidade dos arquivos de código-fonte entre métricas e medidas: a partir de uma medida, chegar aos arquivos que a compõem. |
-| 1.4.2.3 | Autenticação de usuários pelo GitLab | Login no produto com conta do GitLab. |
-| 1.4.2.4 | Importador de repositórios GitLab | Importação de repositórios do GitLab para análise, como já ocorre com os do GitHub. |
-| 1.4.2.5 | Novos gráficos do dashboard | Novas visualizações das características, subcaracterísticas e medidas no dashboard. |
-| 1.4.2.6 | Gráfico planejado × realizado do equalizador | Comparação entre a meta de qualidade configurada no equalizador e a qualidade efetivamente medida. |
-| 1.4.2.7 | Adequação à LGPD | Correção do tratamento de dados pessoais para conformidade com a LGPD. |
-| 1.4.2.8 | Dashboard nativo (substituto do Grafana) | Gráficos nativos do Front alimentados pela API do Service, em substituição aos iframes do Grafana. |
+| 1.4.2.1 | Gráfico de pulso [MSG06] | Gráfico que mostra a variação da qualidade do repositório ao longo do tempo. |
+| 1.4.2.2 | ~~Rastreabilidade entre arquivos e métricas~~ | **Cortado** (sem épico no ZenHub; vai para o pós-morte). Rastreabilidade dos arquivos de código-fonte entre métricas e medidas: a partir de uma medida, chegar aos arquivos que a compõem. |
+| 1.4.2.3 | Autenticação de usuários pelo GitLab [MSG11] | Login no produto com conta do GitLab. |
+| 1.4.2.4 | Importador de repositórios GitLab [MSG12] | Importação de repositórios do GitLab para análise, como já ocorre com os do GitHub. |
+| 1.4.2.5 | Novos gráficos do dashboard [MSG21] | Novas visualizações das características, subcaracterísticas e medidas no dashboard. |
+| 1.4.2.6 | Gráfico planejado × realizado do equalizador [MSG22] | Comparação entre a meta de qualidade configurada no equalizador e a qualidade efetivamente medida. |
+| 1.4.2.7 | ~~Adequação à LGPD~~ | **Cortado** (sem épico no ZenHub; vai para o pós-morte). Correção do tratamento de dados pessoais para conformidade com a LGPD. |
+| 1.4.2.8 | Dashboard nativo (substituto do Grafana) [MSG07] | Gráficos nativos do Front alimentados pela API do Service, em substituição aos iframes do Grafana. |
 
 #### 1.4.3 Release 03
 
 | Código | Pacote de trabalho | Descrição |
 |:---:|:---|:---|
-| 1.4.3.1 | Característica de segurança | Inclusão da característica de segurança no modelo de qualidade, com suas subcaracterísticas e medidas. |
-| 1.4.3.2 | Alerta de decaimento antes do merge | Aviso no Pull Request quando a mudança reduz a qualidade do repositório, antes do merge. |
-| 1.4.3.3 | Pesos das entidades por AHP | Definição dos pesos das entidades de qualidade pelo método AHP (*Analytic Hierarchy Process*). |
-| 1.4.3.4 | Pipeline GitLab CI/CD | Integração do MeasureSoftGram ao GitLab CI/CD, análoga à Action do GitHub, para usuários do produto que hospedam código no GitLab. |
+| 1.4.3.1 | ~~Característica de segurança~~ [MSG14] | **Cortado pelo PO em 11/11.** Inclusão da característica de segurança no modelo de qualidade, com suas subcaracterísticas e medidas. |
+| 1.4.3.2 | ~~Alerta de decaimento antes do merge~~ | **Cortado** (sem épico no ZenHub; vai para o pós-morte). Aviso no Pull Request quando a mudança reduz a qualidade do repositório, antes do merge. |
+| 1.4.3.3 | Pesos das entidades por AHP [MSG13] | Definição dos pesos das entidades de qualidade pelo método AHP (*Analytic Hierarchy Process*). |
+| 1.4.3.4 | Pipeline GitLab CI/CD [MSG15] | Integração do MeasureSoftGram ao GitLab CI/CD, análoga à Action do GitHub, para usuários do produto que hospedam código no GitLab. |
+| 1.4.3.5 | Configuração dinâmica das faixas dos indicadores [MSG30] | Intervalos e faixas de qualidade dos indicadores configuráveis, em vez de fixos no código. |
+| 1.4.3.6 | Internacionalização com Weblate [MSG37] | Produto em português e inglês no Front, na CLI e no Plugin, com traduções gerenciadas no Weblate. |
 
 #### 1.4.4 Release Final
 
 | Código | Pacote de trabalho | Descrição |
 |:---:|:---|:---|
-| 1.4.4.1 | Reforço de segurança do produto | Revisão e correção de vulnerabilidades antes da entrega final. |
+| 1.4.4.1 | Reforço de segurança do produto [MSG31] | Revisão e correção de vulnerabilidades antes da entrega final. |
+| 1.4.4.2 | Revisão de pendências do projeto [MSG32] | Fechamento das pendências de documentação, gerência de configuração e conformidade para a entrega final. |
 
 ## 6. Divergências em aberto
 
 :::caution[A resolver com a equipe]
-- **Regra dos 100%.** Itens cobrados nos critérios das releases não aparecem no
-  quadro: suíte de testes e metas de cobertura (≥ 85% e ≥ 90%), Dashboard
-  Analítico (DA-R1 a DA-R3 e Canvas Analytics), testes de aceitação com o
+- **Regra dos 100%.** Ainda não aparecem no quadro: testes de aceitação com o
   cliente, ambiente de homologação, coleta automatizada do `.json` de métricas e
   ambientes de trabalho (GitHub, ZenHub, SonarCloud, Figma, Discord). É preciso
-  incluí-los no quadro ou registrar por que ficam fora do escopo.
-- **Gráfico de pulso (1.4.2.1).** O quadro o coloca na Release 02, mas o
-  [sequenciador](/docs/lean-inception/sequenciador) e o
-  [Roadmap](/docs/planejamento/roadmap#ondas-de-escopo) o tratam como pós-MVP.
+  incluí-los no quadro ou registrar por que ficam fora do escopo. O Dashboard
+  Analítico passou para 1.2.1.4 e os testes E2E para 1.3.2.
+:::
+
+:::info[Itens cortados]
+Os pacotes 1.4.2.2, 1.4.2.7, 1.4.3.1 e 1.4.3.2 continuam na EAP, riscados, para
+preservar o planejado × realizado. Ficam registrados na pasta de pós-morte.
 :::
 
 ## 7. Rastreabilidade
@@ -209,6 +215,10 @@ Decomposição                  → Sub-issue
 Toda issue deve indicar o código do pacote a que pertence. Uma issue que não se
 mapeia de volta para um pacote desta EAP é sinal de escopo não planejado — o que
 pode ser legítimo, mas exige atualizar a EAP em vez de ignorá-la.
+
+No ZenHub, as iniciativas seguem os grupos 1.1 a 1.4 e as releases levam o
+código do pacote ([1.4.1] a [1.4.4]). Os épicos que estavam nas iniciativas
+"Plataforma e Infraestrutura" e "Dashboard Analítico" foram movidos para 1.2 e 1.3.
 
 ## 8. Política de atualização
 
@@ -240,3 +250,4 @@ Toda alteração estrutural entra no histórico de versão abaixo.
 | 1.0 | 10/09/2026 | Criação da EAP 2026.2 em quatro fases, com codificação numérica e pacotes de planejamento para as ondas do MVP | [@MilenaFRocha](https://github.com/MilenaFRocha) | |
 | 1.1 | 21/10/2026 | Padronização: título, caixas de aviso e histórico; correções de consistência | [@MilenaFRocha](https://github.com/MilenaFRocha) |  |
 | 1.2 | 02/11/2026 | Reestruturação conforme o quadro atualizado no FigJam: quatro grupos de entrega, funcionalidades do MVP decompostas por release e registro das divergências em aberto | [@storch7](https://github.com/storch7) |  |
+| 1.3 | 29/11/2026 | Alinhamento com o ZenHub: códigos dos épicos em cada pacote, novos pacotes 1.3.4, 1.3.5, 1.4.3.5, 1.4.3.6 e 1.4.4.2, pacotes cortados marcados e link para o quadro atualizado | [@LuizaMaluf](https://github.com/LuizaMaluf) |  |
