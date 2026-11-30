@@ -1,0 +1,209 @@
+[
+  {
+    "data": "2026-09-23",
+    "area": "Planejamento e gestão",
+    "pedido": "Rascunhar épicos, tasks, cenários BDD e critérios de aceite a partir do escopo do MVP, para entender o trabalho da release",
+    "onde": "Backlog no ZenHub (épicos MSG e suas tasks)",
+    "link": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/blob/main/docs/planejamento/backlog.mdx",
+    "resultado": "aceito",
+    "motivo": "Aceito só como rascunho: o grupo foi avisado de que tarefas, cenários e critérios precisavam ser validados, e o escopo das issues foi levado ao PO na reunião daquela noite, junto com a DoR e a DoD."
+  },
+  {
+    "data": "2026-09-26",
+    "area": "Planejamento e gestão",
+    "pedido": "Mapear as dependências entre as partes da medida de Dívida Técnica (o que depende do quê)",
+    "onde": "[MSG01] Operacionalizar a medição de Dívida Técnica",
+    "link": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/41",
+    "resultado": "aceito",
+    "motivo": "Usado como apoio para organizar o épico, que depois foi dividido em uma US da CLI (#76) e uma do Front (#77), as duas concluídas."
+  },
+  {
+    "data": "2026-10-24",
+    "area": "Planejamento e gestão",
+    "pedido": "Estudar o modelo matemático do professor e o código atual para propor uma reestruturação da US do squad",
+    "onde": "Proposta de extensão do modelo (extensão espacial e modelo de déficit)",
+    "link": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Core",
+    "resultado": "descartado",
+    "motivo": "A proposta saiu técnica demais para ser entendida sem explicação do contexto. O squad discutiu em reunião e a regra foi não mudar o Core sem a validação do professor. Até 26/11, nada dela entrou no Core."
+  },
+  {
+    "data": "2026-10-21",
+    "area": "Documentação",
+    "pedido": "Reestruturar o site de documentação: uma página por sprint e por release, guia de documentação, modelos de página e títulos padronizados",
+    "onde": "Site do DOC (13 commits de reestruturação)",
+    "link": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/commit/05e2d02",
+    "resultado": "aceito",
+    "motivo": "Integrado ao site; os commits estão marcados com coautoria da IA, como pede o combinado da equipe."
+  },
+  {
+    "data": "2026-10-20",
+    "area": "Documentação",
+    "pedido": "Atualizar a arquitetura sem o Grafana, a partir da auditoria da US07.01",
+    "onde": "DOC#161",
+    "link": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/pull/161",
+    "resultado": "aceito",
+    "motivo": "Build do Docusaurus antes e depois e diagramas conferidos no navegador. As decisões em aberto ficaram como perguntas para o time, não foram decididas pela IA."
+  },
+  {
+    "data": "2026-11-12",
+    "area": "Documentação",
+    "pedido": "Trocar os limites do velocímetro antigo pelas faixas de qualidade no diagrama ER",
+    "onde": "DOC#307",
+    "link": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/pull/307",
+    "resultado": "aceito",
+    "motivo": "Campos conferidos no models.py da develop do Service antes do aceite; o build do Docusaurus passou."
+  },
+  {
+    "data": "2026-11-24",
+    "area": "Documentação",
+    "pedido": "Levantar o Analytics/ e definir os blocos do Canvas Analytics, com a fonte de dado de cada bloco e um wireframe",
+    "onde": "DOC#367 · mapa bloco → fonte",
+    "link": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/pull/367",
+    "resultado": "aceito",
+    "motivo": "O mapa bloco → fonte e a lista de lacunas foram aceitos depois de conferidos no código; um segundo modelo checou se as funções citadas existem."
+  },
+  {
+    "data": "2026-11-24",
+    "area": "Documentação",
+    "pedido": "Desenhar o wireframe do Canvas Analytics",
+    "onde": "DOC#367 · estilo do wireframe",
+    "link": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/pull/367",
+    "resultado": "descartado",
+    "motivo": "Os cantos arredondados e a fonte de título sugeridos pareciam genéricos; foram trocados por cantos retos e pela fonte Inter."
+  },
+  {
+    "data": "2026-11-24",
+    "area": "Código",
+    "pedido": "Implementar a página Canvas Analytics e seus testes a partir de uma especificação com critérios de aceite",
+    "onde": "DOC#368 · módulo, página e testes",
+    "link": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/pull/368",
+    "resultado": "aceito",
+    "motivo": "Um modelo escreveu a especificação, outro o código e os testes, e um terceiro conferiu o diff contra os critérios de aceite antes da revisão humana."
+  },
+  {
+    "data": "2026-11-24",
+    "area": "Código",
+    "pedido": "Implementar a página Canvas Analytics e seus testes a partir de uma especificação com critérios de aceite",
+    "onde": "DOC#368 · link fixo e valor esperado de um teste",
+    "link": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/pull/368",
+    "resultado": "descartado",
+    "motivo": "Um link fixo para outra página foi trocado pelo mapa de links do painel. Um teste esperava '1,00' para 0,995, mas em ponto flutuante o valor arredonda para '0,99': o valor do teste foi corrigido e o código mantido."
+  },
+  {
+    "data": "2026-09-28",
+    "area": "Código",
+    "pedido": "Triar as 44 issues de bug herdadas de 2026.1, rodando a suíte de cada repositório e dando um veredito com evidência para cada uma",
+    "onde": "DOC#38 [TASK05.01]",
+    "link": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/38",
+    "resultado": "descartado",
+    "motivo": "O veredito de que o bug do qualifier TRK/FIL continuava aberto veio de uma leitura estática superficial. A reprodução no fluxo real mostrou que já estava corrigido, e o veredito foi trocado."
+  },
+  {
+    "data": "2026-10-13",
+    "area": "Código",
+    "pedido": "Corrigir o erro no login com GitHub, reproduzindo as causas antes da correção",
+    "onde": "Service#32",
+    "link": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/32",
+    "resultado": "aceito",
+    "motivo": "Causas reproduzidas em teste e no navegador, correção em TDD. A vinculação automática de contas foi recusada por decisão humana, porque a biblioteca de login apagaria a senha local."
+  },
+  {
+    "data": "2026-10-19",
+    "area": "Código",
+    "pedido": "Corrigir o login CSRF do OAuth (state ausente ou forjado), reproduzindo no navegador antes e depois",
+    "onde": "Front#46",
+    "link": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Front/pull/46",
+    "resultado": "descartado",
+    "motivo": "O plano previa corrigir também um redirecionamento para domínio externo que não acontece no Next 12; o teste no navegador mostrou isso e o item saiu do plano."
+  },
+  {
+    "data": "2026-10-20",
+    "area": "Código",
+    "pedido": "Remover o Grafana do Platform e validar o ambiente local",
+    "onde": "Platform#2",
+    "link": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Platform/pull/2",
+    "resultado": "descartado",
+    "motivo": "A tentativa de testar com os ponteiros novos dos submódulos entrou em loop. A decisão humana foi não avançar os ponteiros, porque isso já estava com outra frente do time."
+  },
+  {
+    "data": "2026-11-12",
+    "area": "Código",
+    "pedido": "Reduzir a complexidade cognitiva das 6 funções do Plugin apontadas pelo Sonar",
+    "onde": "Plugin#12",
+    "link": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Plugin/pull/12",
+    "resultado": "aceito",
+    "motivo": "Testes de caracterização escritos e verdes no código original antes do refactor; a complexidade foi medida com a mesma regra do SonarCloud."
+  },
+  {
+    "data": "2026-11-26",
+    "area": "Código",
+    "pedido": "Descobrir por que o dashboard caía no Streamlit Cloud e corrigir sem mudar o que as páginas mostram",
+    "onde": "DOC#383 [BUG38.01]",
+    "link": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/pull/383",
+    "resultado": "aceito",
+    "motivo": "A causa foi medida antes de mexer (uma tabela de 186 MiB copiada a cada sessão). A primeira versão da correção mudava a numeração de uma tabela; a regressão de todas as páginas pegou isso e ela foi ajustada antes do merge."
+  },
+  {
+    "data": "2026-10-27",
+    "area": "Análise de dados do dashboard",
+    "pedido": "Calcular os números da apresentação da R2 a partir dos dados do dashboard, do ZenHub e do GitHub",
+    "onde": "Apresentação da R2 · contagem de autores",
+    "link": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/blob/main/docs/releases/release-2.mdx",
+    "resultado": "descartado",
+    "motivo": "O filtro de bots ('bot' contido no login) excluía um integrante cujo login contém 'bot' e subestimava commits e autores. Recalculado com o sufixo [bot]."
+  },
+  {
+    "data": "2026-10-27",
+    "area": "Análise de dados do dashboard",
+    "pedido": "Calcular a taxa de sucesso da CI da R2 com as execuções coletadas pelo dashboard",
+    "onde": "Apresentação da R2 · taxa de CI",
+    "link": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/blob/main/docs/reunioes/feedback-release/ata-feedback-r2.mdx",
+    "resultado": "aceito",
+    "motivo": "A primeira versão (71,4%) misturava o repositório de documentação; o valor aceito (82,8%) considera só os repositórios de código e é o '~82%' registrado na ata do feedback da R2."
+  },
+  {
+    "data": "2026-10-28",
+    "area": "Análise de dados do dashboard",
+    "pedido": "Explicar de onde vêm as horas usadas no custo real do Agile EVM",
+    "onde": "Agile EVM · custo real",
+    "link": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/commit/bec8394",
+    "resultado": "descartado",
+    "motivo": "A IA afirmou que todos os integrantes lançaram horas, mas a planilha só mostra que há números, não quem os lançou. A afirmação foi retirada; o EVM já usava o custo do time no lugar das horas."
+  },
+  {
+    "data": "2026-11-10",
+    "area": "Código",
+    "pedido": "Criar uma skill do Claude Code que escreve o E2E de uma US a partir dos critérios de aceite da issue",
+    "onde": "Front#115 · skill msg-e2e-por-criterio",
+    "link": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Front/pull/115",
+    "resultado": "aceito",
+    "motivo": "Mergeada no Front. A skill para quando a issue não tem critério, classifica cada critério (E2E, snapshot, manual) e espera o OK de uma pessoa antes de escrever os testes, que rodam 3 vezes."
+  },
+  {
+    "data": "2026-11-13",
+    "area": "Código",
+    "pedido": "Montar a suíte E2E de sistema com Front, Service e Postgres reais e um GitLab falso",
+    "onde": "Platform#5 · E2E de sistema",
+    "link": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Platform/pull/5",
+    "resultado": "aceito",
+    "motivo": "Conferida localmente com 35/35 em 5 repetições. Os desvios impostos pelo produto (sem login por senha no Front, URL do GitLab fixa) ficaram documentados no PR em vez de contornados."
+  },
+  {
+    "data": "2026-11-23",
+    "area": "Código",
+    "pedido": "Refatorar cmd_calculate e cmd_list da CLI para zerar a complexidade cognitiva apontada pelo Sonar, sem mudar o comportamento",
+    "onde": "CLI#37 · QA-12",
+    "link": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-CLI/pull/37",
+    "resultado": "aceito",
+    "motivo": "Um modelo escreveu o refactor e outro rodou a suíte: 281 testes passando antes e depois e lint OK; as mensagens e a ordem da saída continuaram as mesmas."
+  },
+  {
+    "data": "2026-11-23",
+    "area": "Código",
+    "pedido": "Zerar as violações críticas restantes do SonarCloud no Service (literais repetidos)",
+    "onde": "Service#109 · QA-10b",
+    "link": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/109",
+    "resultado": "aceito",
+    "motivo": "Literais trocados por constantes sem mudar rotas nem mensagens; 498 testes passando antes do merge."
+  }
+]
