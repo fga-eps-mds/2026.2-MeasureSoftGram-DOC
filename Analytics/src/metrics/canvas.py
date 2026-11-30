@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import re
+from pathlib import Path
 from types import SimpleNamespace
 
 import pandas as pd
@@ -208,3 +210,94 @@ def situacao_blocos(linhas: pd.DataFrame | None) -> dict[str, str]:
         return {}
     return {bloco: theme.pior(list(grupo["status"]))
             for bloco, grupo in linhas.groupby("bloco", sort=False)}
+
+
+# ───────────────────────── síntese do semestre ─────────────────────────
+
+# Sentido de cada indicador do Canvas para dizer se melhorou ou piorou: (bloco, prefixo do indicador, sentido),
+# +1 = maior é melhor, -1 = menor é melhor. Indicador fora da lista não entra na comparação: o escopo da release
+# (crescer não é bom nem ruim por si) e o Uso de IA (contagem de registros, sem direção).
+SENTIDO = [
+    ("qrapids", "", +1),
+    ("tecnica", "Cobertura", +1),
+    ("tecnica", "Duplicação", -1),
+    ("tecnica", "Bugs abertos", -1),
+    ("tecnica", "Segurança", +1),
+    ("evm", "SPI", +1),
+    ("evm", "CPI", +1),
+    ("escopo", "Progresso", +1),
+    ("escopo", "Taxa de conclusão", +1),
+    ("ci", "Sucesso da CI", +1),
+    ("riscos", "Riscos elevados", -1),
+    ("decisoes", "Decisões", +1),
+    ("fluxo", "Itens concluídos", +1),
+    ("fluxo", "Lead time", -1),
+    ("fluxo", "Cycle time", -1),
+]
+NOTAS_SONAR = {"A": 5, "B": 4, "C": 3, "D": 2, "E": 1}   # nota de segurança: A é a melhor
+_NUMERO = re.compile(r"-?\d+(?:\.\d{3})*(?:,\d+)?")
+
+SINTESE = Path(__file__).resolve().parents[2] / "data" / "sintese.md"
+
+
+def sentido(bloco: str, indicador: str) -> int:
+    """+1 se maior é melhor, -1 se menor é melhor, 0 se o indicador não tem direção na síntese."""
+    for b, prefixo, s in SENTIDO:
+        if b == bloco and str(indicador).startswith(prefixo):
+            return s
+    return 0
+
+
+def valor_comparavel(texto) -> float | None:
+    """Número de um valor já formatado do Canvas ("86,5%", "0,78", "5 de 13", nota "A"); sem número = None."""
+    if vazio(texto):
+        return None
+    t = str(texto).strip()
+    if t in NOTAS_SONAR:
+        return float(NOTAS_SONAR[t])
+    m = _NUMERO.search(t)
+    return float(m.group().replace(".", "").replace(",", ".")) if m else None
+
+
+def comparar_semestre(linhas: pd.DataFrame | None) -> pd.DataFrame:
+    """Primeira janela com dado (R1, ou R2 se a R1 não tiver) × R3 em cada indicador com direção.
+
+    ``leitura``: "melhorou", "piorou" ou "igual". Indicador sem valor na R3 ou sem nenhuma janela anterior
+    não entra: sem os dois pontos, não há evolução para ler.
+    """
+    colunas = ["bloco", "indicador", "inicio", "de", "para", "leitura"]
+    if linhas is None or linhas.empty:
+        return pd.DataFrame(columns=colunas)
+    saida = []
+    for r in linhas.itertuples():
+        s = sentido(r.bloco, r.indicador)
+        fim = valor_comparavel(r.R3)
+        inicio = next((j for j in ("R1", "R2") if valor_comparavel(getattr(r, j)) is not None), None)
+        if not s or fim is None or inicio is None:
+            continue
+        ini = valor_comparavel(getattr(r, inicio))
+        leitura = "igual" if abs(fim - ini) < 1e-9 else ("melhorou" if (fim - ini) * s > 0 else "piorou")
+        nome = re.sub(r" da Release \d+", "", str(r.indicador))   # o SPI da R1 não é o da "Release 03"
+        saida.append({"bloco": r.bloco, "indicador": nome, "inicio": inicio, "de": str(getattr(r, inicio)),
+                      "para": str(r.R3), "leitura": leitura})
+    return pd.DataFrame(saida, columns=colunas)
+
+
+def frases_sintese(comparacao: pd.DataFrame | None) -> dict[str, list[str]]:
+    """Frases do que melhorou e do que piorou, montadas só com os valores da comparação."""
+    out: dict[str, list[str]] = {"melhorou": [], "piorou": []}
+    if comparacao is None or comparacao.empty:
+        return out
+    for r in comparacao.itertuples():
+        if r.leitura in out:
+            out[r.leitura].append(f"{r.indicador}: {r.de} na {r.inicio} → {r.para} na R3")
+    return out
+
+
+def texto_do_time(caminho: Path = SINTESE) -> str:
+    """Leitura crítica escrita pelo time em ``data/sintese.md``; comentários HTML (as instruções) não contam."""
+    try:
+        texto = Path(caminho).read_text(encoding="utf-8")
+    except (FileNotFoundError, OSError):
+        return ""
+    return re.sub(r"<!--.*?-->", "", texto, flags=re.DOTALL).strip()

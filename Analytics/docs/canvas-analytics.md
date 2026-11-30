@@ -53,7 +53,7 @@ Até a entrega, a coluna R3 é **parcial**, e o Canvas precisa dizer isso.
 | 7 | Riscos | Riscos elevados e médios e sua evolução | `resumo.riscos_ate()` (identificados até o fim da janela, exposição da última revisão do Monitoramento) + `resumo.contagem_riscos()`; planilha "Riscos e Decisões", abas "Riscos" e "Monitoramento" | Riscos |
 | 8 | Decisões gerenciais | Decisões registradas contra a meta (R2: 3, R3: 5), com a mais recente em destaque | `ctx.decisoes` (planilha "Riscos e Decisões", aba "Decisões"); `config.METAS_DECISOES` | Decisões gerenciais |
 | 9 | Uso de IA | Acertos, erros e casos de julgamento humano; nº de prompts aceitos e descartados | Entregue pela TASK38.04 (#364, #365) | Uso de IA |
-| 10 | Síntese do semestre | 3 a 5 frases: o que melhorou, o que piorou e o que o time aprendeu | Texto do time, lido da aba "Síntese" da planilha (como as abas Riscos e Decisões, via `planilha.ler()`); nunca fixo no código. Apoiado em `resumo.pontos_de_atencao()` | — |
+| 10 | Síntese do semestre | Pontos de atenção da R3; o que melhorou e o que piorou da R1 para a R3; o que o time aprendeu | Melhorou e piorou: `canvas.comparar_semestre()` sobre os mesmos valores dos blocos 1 a 8, no sentido de cada indicador (`canvas.SENTIDO`). O que aprendemos: texto do time em `data/sintese.md`, enviado por PR, como a retrospectiva da página Uso de IA (a planilha fica só com custos, horas, riscos e decisões). Pontos de atenção: `resumo.pontos_de_atencao()` | — |
 
 ## Lacunas encontradas
 
@@ -68,7 +68,7 @@ Até a entrega, a coluna R3 é **parcial**, e o Canvas precisa dizer isso.
 | A planilha tem 3 decisões e a meta da R3 é 5 | O bloco 8 fica amarelo até a #363 | #363 |
 | Ainda não existe dado sobre o uso de IA | O bloco 9 fica "sem dado" até a #364 e a #365 | #364, #365 |
 | VP, VA e CR acumulados no semestre ainda não existem | O bloco 3 mostra SPI e CPI por release até a #360 | #360 |
-| Aba Síntese ainda não existe na planilha | O bloco 10 fica sem texto até a aba existir | #358 |
+| A síntese dependia de uma aba "Síntese" que não existe na planilha | O melhorou e piorou passou a ser calculado, e o texto do time vem de `data/sintese.md`; enquanto o arquivo só tiver as instruções, o bloco mostra "a escrever pelo time" | resolvida no TASK38.01.04 |
 
 ## Validação pelo time
 

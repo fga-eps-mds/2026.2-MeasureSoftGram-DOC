@@ -269,3 +269,75 @@ class CanvasTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def _linha(bloco, indicador, r1, r2, r3):
+    return {"bloco": bloco, "eixo": "", "titulo_bloco": "", "indicador": indicador, "R1": r1, "R2": r2, "R3": r3,
+            "status": "neutral", "leitura": "", "onde": ""}
+
+
+class SinteseTest(unittest.TestCase):
+    def test_valor_comparavel_formatos_do_canvas(self):
+        self.assertEqual(canvas.valor_comparavel("86,5%"), 86.5)
+        self.assertEqual(canvas.valor_comparavel("0,78"), 0.78)
+        self.assertEqual(canvas.valor_comparavel("5 de 13"), 5.0)
+        self.assertEqual(canvas.valor_comparavel("1.234"), 1234.0)
+        self.assertEqual(canvas.valor_comparavel("A"), 5.0)
+        self.assertEqual(canvas.valor_comparavel("E"), 1.0)
+        self.assertIsNone(canvas.valor_comparavel(None))
+        self.assertIsNone(canvas.valor_comparavel(float("nan")))
+        self.assertIsNone(canvas.valor_comparavel("sem dado"))
+
+    def test_comparar_semestre_sentido_de_cada_indicador(self):
+        linhas = pd.DataFrame([
+            _linha("tecnica", "Cobertura (média dos repositórios)", "86,5%", "91,0%", "95,3%"),
+            _linha("tecnica", "Duplicação (pior repositório)", "1,5%", "3,9%", "0,0%"),
+            _linha("tecnica", "Segurança (pior repositório, Sonar)", "E", "E", "A"),
+            _linha("riscos", "Riscos elevados não encerrados", "5 de 13", "6 de 15", "6 de 15"),
+            _linha("fluxo", "Cycle time (mediana, dias)", "4,3", "5,9", "7,0"),
+            _linha("qrapids", "Product Quality", "0,99", "0,99", "0,99"),
+        ])
+        c = canvas.comparar_semestre(linhas).set_index("indicador")["leitura"].to_dict()
+        self.assertEqual(c["Cobertura (média dos repositórios)"], "melhorou")
+        self.assertEqual(c["Duplicação (pior repositório)"], "melhorou")
+        self.assertEqual(c["Segurança (pior repositório, Sonar)"], "melhorou")
+        self.assertEqual(c["Riscos elevados não encerrados"], "piorou")
+        self.assertEqual(c["Cycle time (mediana, dias)"], "piorou")
+        self.assertEqual(c["Product Quality"], "igual")
+
+    def test_comparar_semestre_fora_sem_direcao_ou_sem_dois_pontos(self):
+        linhas = pd.DataFrame([
+            _linha("escopo", "Escopo da release", "0 → 28 SP", "15 → 59 SP", "60 → 133 SP"),
+            _linha("uso_ia", "Usos registrados", "3", "6", "14"),
+            _linha("tecnica", "Bugs abertos", None, None, "2"),
+            _linha("ci", "Sucesso da CI (testes)", "82%", "92%", None),
+        ])
+        self.assertTrue(canvas.comparar_semestre(linhas).empty)
+        self.assertTrue(canvas.comparar_semestre(None).empty)
+
+    def test_comparar_semestre_usa_r2_sem_r1_e_tira_o_nome_da_release(self):
+        linhas = pd.DataFrame([
+            _linha("escopo", "Taxa de conclusão das sprints", None, "4%", "38%"),
+            _linha("evm", "SPI da Release 03", "0,00", "0,08", "0,78"),
+        ])
+        c = canvas.comparar_semestre(linhas)
+        taxa = c[c["indicador"] == "Taxa de conclusão das sprints"].iloc[0]
+        self.assertEqual((taxa["inicio"], taxa["de"], taxa["leitura"]), ("R2", "4%", "melhorou"))
+        self.assertIn("SPI", list(c["indicador"]))
+        frases = canvas.frases_sintese(c)
+        self.assertIn("SPI: 0,00 na R1 → 0,78 na R3", frases["melhorou"])
+        self.assertEqual(frases["piorou"], [])
+
+    def test_texto_do_time_ignora_instrucoes_e_arquivo_ausente(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "sintese.md"
+            self.assertEqual(canvas.texto_do_time(p), "")
+            p.write_text("<!--\ninstruções\n-->\n", encoding="utf-8")
+            self.assertEqual(canvas.texto_do_time(p), "")
+            p.write_text("<!-- instruções -->\n\nO aceite das US atrasou.\n", encoding="utf-8")
+            self.assertEqual(canvas.texto_do_time(p), "O aceite das US atrasou.")
+
+    def test_arquivo_versionado_comeca_so_com_as_instrucoes(self):
+        self.assertTrue(canvas.SINTESE.exists())
+        self.assertEqual(canvas.texto_do_time(), "")
