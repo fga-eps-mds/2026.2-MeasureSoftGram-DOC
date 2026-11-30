@@ -22,7 +22,7 @@ acumula o histórico de todos os semestres.
 | Repositório | Papel | Licença | Artefato publicado |
 | --- | --- | --- | --- |
 | Service | API (Django) | AGPL-3.0 | Imagem Docker, deploy na VM |
-| Front | Interface web (React) | AGPL-3.0 | Imagem Docker, deploy na VM |
+| Front | Interface web (Next.js, App Router) | AGPL-3.0 | Imagem Docker, deploy na VM |
 | Core | Modelo de qualidade e cálculos | AGPL-3.0 | Pacote `msgram-core` no PyPI |
 | Parser | Extração de métricas do SonarCloud | AGPL-3.0 | Pacote `msgram-parser` no PyPI |
 | CLI | Linha de comando `msgram` | AGPL-3.0 | Pacote `msgram` no PyPI |
@@ -44,7 +44,7 @@ flowchart LR
 | Branch | Onde | Papel | Quem faz merge |
 | --- | --- | --- | --- |
 | `<tipo>/<código>-<descrição>` | Fork 2026.2 | Trabalho de uma issue; apagada depois do merge | — |
-| `develop` | Fork 2026.2 | Integração contínua do semestre; base da homologação | Revisor do PR (nunca o autor) |
+| `develop` | Fork 2026.2 | Integração contínua do semestre; base da homologação | Autor, depois da aprovação e com a CI verde |
 | `develop` | Central | Incremento integrado ao histórico do produto | Responsável do squad, com a âncora do repositório |
 | `main` | Central | Versão liberada | Líderes da quinzena, na release |
 
@@ -53,8 +53,9 @@ Regras que valem em todas as etapas:
 - Ninguém faz commit direto em `develop` ou `main`, nem no fork nem no central.
 - Todo PR passa pela CI (lint, build, testes e SonarCloud) e só é revisado com a
   CI verde.
-- O autor não aprova nem faz merge do próprio PR, e a revisão não pode ser feita
-  por IA ([política da disciplina](/docs/disciplina#política-de-ia)).
+- O autor não aprova o próprio PR. Depois da aprovação e com a CI verde, o
+  próprio autor faz o merge. A revisão não pode ser feita por IA
+  ([política da disciplina](/docs/disciplina#política-de-ia)).
 - PRs de task apontam para o `develop` do fork. As mudanças só seguem para o
   central depois da release.
 
@@ -92,8 +93,10 @@ Na prática, o projeto mantém duas séries independentes:
   numeração herdada de semestres anteriores; os demais recomeçaram em `v1.0.0`
   no semestre 2026.2.
 - **Versões de pacote**, no repositório central de Core, Parser e CLI. São as
-  versões publicadas no PyPI pelo workflow `release.yml` (Trusted Publisher),
-  incluindo as *release candidates* (`rcN`) usadas para testar a publicação.
+  versões publicadas no PyPI pelo workflow `python-publish.yml`, disparado por
+  uma tag `vX.Y.Z` ou `vX.Y.ZrcN` no repositório central, incluindo as
+  *release candidates* usadas para testar a publicação. O `release.yml` existe
+  no Core e no Parser, mas não publicou nenhuma versão; a CLI não o tem.
 
 ### 4.3 Tags de release por repositório
 
@@ -121,11 +124,11 @@ quinzena, até a Release Final (07/12). Registrar a versão na coluna R3
 
 ### 4.4 Versões de pacote publicadas (repositório central)
 
-| Pacote | Última versão estável | Últimas *release candidates* |
+| Pacote | Última versão estável (data no PyPI) | Últimas *release candidates* |
 | --- | --- | --- |
-| `msgram-core` | `1.5.4` (26/09) | `1.5.5rc2` a `1.5.5rc7` (07/10 a 18/11) |
+| `msgram-core` | `1.5.4` (24/08) | `1.5.5rc2` a `1.5.5rc7` (07/10 a 18/11) |
 | `msgram-parser` | `1.2.3` (27/09) | `1.2.4rc1` a `1.2.4rc3` (07/10 a 16/11) |
-| `msgram` (CLI) | `3.4.0` (25/09) | `3.4.1rc1` a `3.4.1rc3` (07/10 a 18/11) |
+| `msgram` (CLI) | `3.4.0` (25/08) | `3.4.1rc1` a `3.4.1rc3` (07/10 a 18/11) |
 
 ### 4.5 Pontos de atenção
 
@@ -145,7 +148,8 @@ quinzena, até a Release Final (07/12). Registrar a versão na coluna R3
    merge depois da aprovação.
 3. Os líderes criam a tag com a próxima versão MAJOR (ou MINOR, se for uma
    entrega intermediária).
-4. Os pacotes do PyPI são publicados pelo `release.yml` a partir do central.
+4. Os pacotes do PyPI são publicados pelo `python-publish.yml`, disparado pela
+   tag no repositório central.
 5. A entrega é registrada na página da release
    ([R1](/docs/releases/release-1), [R2](/docs/releases/release-2),
    [R3](/docs/releases/release-3)).
@@ -162,7 +166,7 @@ Conferido em 29/11/2026, na `develop` dos forks (na `main` para Platform e DOC):
 | --- | --- |
 | `LICENSE` | Presente nos 10 repositórios |
 | `CONTRIBUTING.md` | Presente nos 10 repositórios, apontando para a documentação 2026.2 |
-| Código de conduta | Arquivo próprio em Front, Parser, Plugin, Platform e DOC; nos demais, referenciado no `CONTRIBUTING.md` |
+| Código de conduta | Presente nos 10 repositórios (em alguns, como `code_of_conduct.md`) |
 | `PUBLISHING.md` (Core, Parser, CLI) | Atualizado para o fluxo fork 2026.2 → central |
 | Templates de issue e PR | Ver [Templates](/docs/processo) |
 
@@ -179,3 +183,4 @@ Conferido em 29/11/2026, na `develop` dos forks (na `main` para Platform e DOC):
 | Versão | Data | Descrição | Autor | Revisor |
 | --- | --- | --- | --- | --- |
 | 1.0 | 30/11/2026 | Criação: itens de configuração, política de branches, merges, versionamento e tags das releases, processo de release e conformidade com software livre | [@LuizaMaluf](https://github.com/LuizaMaluf) |  |
+| 1.1 | 30/11/2026 | Correções da revisão: publicação pelo `python-publish.yml`, datas no PyPI, código de conduta nos 10 repositórios, regra de merge e Front em Next.js | [@LuizaMaluf](https://github.com/LuizaMaluf) | [@bottinolucas](https://github.com/bottinolucas) |
