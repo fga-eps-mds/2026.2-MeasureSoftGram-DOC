@@ -103,13 +103,15 @@ canceladas ficam fora. Só aparece com pelo menos 2 sprints concluídas
 release cujas datas cobrem o fim da sprint; sem isso, a data de entrega do plano
 de ensino (R1 28/09, R2 26/10, R3 30/11). A coluna "Fonte da release" diz qual regra valeu.
 
-**Tempo e escopo por release** (página Gestão ágil). O planejado da release são as
-stories planejadas em alguma sprint dela, cada uma contada uma vez, com a estimativa
-da primeira planning. Somar o planejado das sprints contaria de novo a story levada
-de uma sprint para a outra. Cada story planejada termina em um destes estados:
+**Tempo e escopo por release** (página Gestão ágil). Cada story conta uma vez no
+semestre, na release em que foi planejada pela primeira vez, com a estimativa daquela
+planning. Somar o planejado das sprints contaria de novo a story levada de uma sprint
+ou de uma release para a outra. A story replanejada numa release seguinte aparece lá
+como **herdada**, à parte, e não entra no planejado dela. Cada story planejada termina
+em um destes estados (concluída = issue fechada, o mesmo critério da velocity):
 
-- aceita até a entrega: fechada até o fim do dia planejado, no horário de Brasília;
-- aceita depois, com o atraso em dias corridos;
+- concluída até a entrega: fechada até o fim do dia planejado, no horário de Brasília;
+- concluída depois, com o atraso em dias corridos;
 - aberta.
 
 A data planejada é a data final da Release no Zenhub, ou a do plano de ensino. A data

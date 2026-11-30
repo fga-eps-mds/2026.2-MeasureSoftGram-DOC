@@ -106,7 +106,7 @@ class GestaoAgilTest(unittest.TestCase):
         self.assertEqual([i for i, _ in r["issues_abertas"]], ["repo#2", "repo#4"])
         self.assertTrue(r["encerrada"])
 
-    def test_aceite_depois_da_entrega_tem_atraso_em_dias(self):
+    def test_conclusao_depois_da_entrega_tem_atraso_em_dias(self):
         r = ga.escopo_por_release(self.linhas, {"R1": pd.Timestamp("2026-09-13")}, pd.Timestamp("2026-10-01")).iloc[0]
         self.assertEqual((r["sp_no_prazo"], r["sp_depois"], r["atraso_mediano"]), (5, 1, 2))   # A5 em 15/09
         self.assertEqual([i for i, _ in r["issues_depois"]], ["repo#5"])
@@ -116,6 +116,18 @@ class GestaoAgilTest(unittest.TestCase):
         self.assertIsNone(r["sp_planejado"])
         self.assertIsNone(r["taxa_no_prazo"])
         self.assertEqual(r["sp_entregue"], 8)
+
+    def test_story_replanejada_na_release_seguinte_e_herdada(self):
+        linhas = self.linhas.assign(release=self.linhas["sprint"].map({"S1": "R1", "S2": "R2"}))
+        datas = {"R1": pd.Timestamp("2026-09-14"), "R2": pd.Timestamp("2026-09-21")}
+        e = ga.escopo_por_release(linhas, datas, pd.Timestamp("2026-10-01")).set_index("release")
+        self.assertEqual((e.loc["R1", "stories_planejadas"], e.loc["R1", "sp_planejado"]), (3, 16))   # A1, A2, A4
+        self.assertEqual((e.loc["R2", "stories_planejadas"], e.loc["R2", "sp_planejado"]), (1, 1))    # só A5
+        self.assertEqual((e.loc["R2", "stories_herdadas"], e.loc["R2", "sp_herdado"]), (1, 3))       # A2, da R1
+        self.assertEqual([i for i, _ in e.loc["R2", "issues_herdadas"]], ["repo#2"])
+        self.assertEqual(e["sp_planejado"].sum(), 17)                         # sem contar A2 duas vezes
+        frase = ga.analise_tempo_escopo(e.reset_index(), pd.DataFrame())[1]
+        self.assertIn("1 story(ies) (3 SP) foram herdadas de releases anteriores", frase)
 
     def test_data_planejada_vem_do_zenhub_e_do_plano(self):
         datas = ga.datas_planejadas({"releases": [{"release_name": "Release 02", "end_on": "2026-10-27"}]})
@@ -158,13 +170,14 @@ class GestaoAgilTest(unittest.TestCase):
         return ga.analise_tempo_escopo(ga.escopo_por_release(self.linhas, datas, hoje),
                                        ga.entregas_por_release(tags, datas, ["R1"], hoje))
 
-    def test_analise_aponta_aceite_atrasado_com_data_cumprida(self):
+    def test_analise_aponta_conclusao_atrasada_com_data_cumprida(self):
         frases = self.analise("2026-09-13T20:00Z", "2026-10-01")
         self.assertTrue(frases[0].startswith("R1: entrega planejada para 13/09; tags publicadas em 13/09 em 1 "
                                              "repositório(s), no dia planejado."))
-        self.assertIn("5 SP (29%) foram aceitos até a entrega, 1 SP depois (atraso mediano de 2 dias", frases[0])
+        self.assertIn("5 SP (29%) foram concluídos até a entrega, 1 SP depois (atraso mediano de 2 dias", frases[0])
         self.assertIn("Só 29% dos SP planejados", frases[-1])
-        self.assertIn("o aceite das US pelo PO, não a publicação", frases[-1])
+        self.assertIn("o que atrasou foi a conclusão das US, não a publicação.", frases[-1])
+        self.assertNotIn("Decisão", frases[-1])
 
     def test_analise_aponta_tag_atrasada(self):
         frases = self.analise("2026-09-15T20:00Z", "2026-10-01")
@@ -175,7 +188,7 @@ class GestaoAgilTest(unittest.TestCase):
     def test_release_em_andamento_fica_sem_leitura(self):
         frases = self.analise("2026-09-13T20:00Z", "2026-09-12")
         self.assertEqual(len(frases), 1)
-        self.assertIn("já foram aceitos", frases[0])
+        self.assertIn("já foram concluídos", frases[0])
 
 
 if __name__ == "__main__":

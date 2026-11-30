@@ -474,9 +474,10 @@ def _velocity(ctx, R, d):
 
 # ───────────────────────── tempo e escopo por release ─────────────────────────
 
-DESTINOS = ["Aceito até a entrega", "Aceito depois", "Aberto", "Fora do plano", "Sem planejado registrado"]
+DESTINOS = ["Concluído até a entrega", "Concluído depois", "Aberto", "Herdado de release anterior", "Fora do plano",
+            "Sem planejado registrado"]
 COR_DESTINO = alt.Scale(domain=DESTINOS, range=[COR_REAL, theme.STATUS["warning"], theme.STATUS["critical"],
-                                                COR_EXTRA, theme.NEUTRO_CLARO])
+                                                theme.INK["muted"], COR_EXTRA, theme.NEUTRO_CLARO])
 
 
 def _tempo_e_escopo(ctx, f, linhas: pd.DataFrame) -> None:
@@ -490,15 +491,16 @@ def _tempo_e_escopo(ctx, f, linhas: pd.DataFrame) -> None:
     tags = ga.tags_de_versao(filters.por_repo(ctx.gh_runs, f["repos"]),
                              filters.por_repo(ctx.sonar_pipeline, f["repos"]))
     ent = ga.entregas_por_release(tags, datas, list(esc["release"]), ctx.hoje)
-    st.caption("Semestre inteiro: este bloco segue só o filtro de repositórios. Cada story conta uma vez por release; "
-               "na tabela \"Por release\" do planejado × realizado, o planejado soma o compromisso de cada sprint e "
-               "repete a story levada de uma sprint para a outra.")
+    st.caption("Semestre inteiro: este bloco segue só o filtro de repositórios. Cada story conta uma vez, na release "
+               "em que foi planejada pela primeira vez; replanejada numa release seguinte, aparece lá como herdada. "
+               "Concluída = issue fechada. Na tabela \"Por release\" do planejado × realizado, o planejado soma o "
+               "compromisso de cada sprint e repete a story levada de uma sprint para a outra.")
     sem_plano = esc["sp_planejado"].isna()
     longo = pd.concat(ignore_index=True, objs=[
         esc.assign(destino=DESTINOS[0], sp=esc["sp_no_prazo"]), esc.assign(destino=DESTINOS[1], sp=esc["sp_depois"]),
-        esc.assign(destino=DESTINOS[2], sp=esc["sp_aberto"]),
-        esc.assign(destino=DESTINOS[3], sp=esc["sp_fora"].where(~sem_plano, 0)),
-        esc.assign(destino=DESTINOS[4], sp=esc["sp_fora"].where(sem_plano, 0))])
+        esc.assign(destino=DESTINOS[2], sp=esc["sp_aberto"]), esc.assign(destino=DESTINOS[3], sp=esc["sp_herdado"]),
+        esc.assign(destino=DESTINOS[4], sp=esc["sp_fora"].where(~sem_plano, 0)),
+        esc.assign(destino=DESTINOS[5], sp=esc["sp_fora"].where(sem_plano, 0))])
     longo = longo[longo["sp"] > 0].assign(ordem=lambda x: x["destino"].map(DESTINOS.index))
     b = (alt.Chart(longo).mark_bar(size=40, stroke=theme.INK["surface"], strokeWidth=1)
          .encode(x=alt.X("release:N", sort=list(esc["release"]), title="Release", axis=alt.Axis(labelAngle=0)),
@@ -508,8 +510,8 @@ def _tempo_e_escopo(ctx, f, linhas: pd.DataFrame) -> None:
                  tooltip=[alt.Tooltip("release:N", title="Release"), alt.Tooltip("destino:N", title="Destino"),
                           alt.Tooltip("sp:Q", title="SP", format=".0f")]))
     charts.mostrar(b, "Escopo de cada release — o que aconteceu com o planejado",
-                   "SP das stories planejadas, cada uma uma vez · fora do plano = passou pelas sprints sem estar "
-                   "planejada", altura=240)
+                   "SP das stories planejadas, cada uma uma vez · herdado = planejado antes numa release anterior · "
+                   "fora do plano = passou pelas sprints sem estar planejado", altura=240)
     t = esc.merge(ent.drop(columns=["data_planejada", "encerrada"]), on="release", how="left")
     vis = t.assign(
         planejada=t["data_planejada"].map(data_br),
@@ -518,26 +520,29 @@ def _tempo_e_escopo(ctx, f, linhas: pd.DataFrame) -> None:
         intermediaria=t["intermediarias"].map(lambda xs: ", ".join(f"{d:%d/%m} ({n})" for d, n in xs)
                                               if isinstance(xs, list) else ""))
     st.dataframe(vis[["release", "sprints", "planejada", "real", "desvio_dias", "intermediaria", "stories_planejadas",
-                      "sp_planejado", "sp_no_prazo", "sp_depois", "atraso_mediano", "sp_aberto", "sp_fora",
-                      "taxa_no_prazo"]], hide_index=True, use_container_width=True, column_config={
+                      "sp_planejado", "sp_no_prazo", "sp_depois", "atraso_mediano", "sp_aberto", "sp_herdado",
+                      "sp_fora", "taxa_no_prazo"]], hide_index=True, use_container_width=True, column_config={
         "release": "Release", "sprints": "Sprints", "planejada": "Entrega planejada",
         "real": st.column_config.TextColumn("Tags publicadas", help="primeira tag de versão (vX.Y.Z) da entrega"),
         "desvio_dias": st.column_config.NumberColumn("Desvio (dias)", format="%+d", help="positivo = atraso"),
         "intermediaria": st.column_config.TextColumn("Release intermediária", help="dia (repositórios com tag)"),
         "stories_planejadas": st.column_config.NumberColumn("Stories planejadas"),
         "sp_planejado": st.column_config.NumberColumn("SP planejados", format="%.0f"),
-        "sp_no_prazo": st.column_config.NumberColumn("Aceitos até a entrega", format="%.0f"),
-        "sp_depois": st.column_config.NumberColumn("Aceitos depois", format="%.0f"),
+        "sp_no_prazo": st.column_config.NumberColumn("Concluídos até a entrega", format="%.0f"),
+        "sp_depois": st.column_config.NumberColumn("Concluídos depois", format="%.0f"),
         "atraso_mediano": st.column_config.NumberColumn("Atraso mediano (dias)", format="%.0f"),
         "sp_aberto": st.column_config.NumberColumn("Abertos", format="%.0f"),
+        "sp_herdado": st.column_config.NumberColumn("Herdados", format="%.0f",
+                                                    help="planejados antes numa release anterior; contam lá"),
         "sp_fora": st.column_config.NumberColumn("Fora do plano", format="%.0f"),
-        "taxa_no_prazo": st.column_config.NumberColumn("Aceito até a entrega (%)", format="%.0f%%")})
+        "taxa_no_prazo": st.column_config.NumberColumn("Concluído até a entrega (%)", format="%.0f%%")})
     st.markdown("**Análise**")
     st.markdown("\n".join(f"- {frase}" for frase in ga.analise_tempo_escopo(esc, ent)))
-    layout.tabela_html(esc[["release", "issues_depois", "issues_abertas"]],
-                       {"release": "Release", "issues_depois": "Planejadas e aceitas depois da entrega",
-                        "issues_abertas": "Planejadas e ainda abertas"}, links=("issues_depois", "issues_abertas"),
-                       altura=None)
+    layout.tabela_html(esc[["release", "issues_depois", "issues_abertas", "issues_herdadas"]],
+                       {"release": "Release", "issues_depois": "Planejadas e concluídas depois da entrega",
+                        "issues_abertas": "Planejadas e ainda abertas",
+                        "issues_herdadas": "Herdadas de releases anteriores"},
+                       links=("issues_depois", "issues_abertas", "issues_herdadas"), altura=None)
 
 
 # ───────────────────────── 7. burndown ─────────────────────────
@@ -665,10 +670,10 @@ def pagina():
         ("SP por integrante por sprint", "ZENHUB + PLANILHA — aba Planejamento", "SP realizados ÷ integrantes "
          "ativos na sprint, média das sprints concluídas (capacidade em pontos, sem horas)"),
         ("Tempo e escopo por release", "ZENHUB + GITHUB (execuções e .json do metrics.yml)",
-         "cada story planejada conta uma vez na release, com a estimativa da primeira planning; aceita até a "
-         "entrega = fechada até o fim do dia planejado (Brasília). Data real = primeira tag de versão (vX.Y.Z) "
-         f"publicada até {ga.TOLERANCIA_ENTREGA} dias depois da data planejada; tag mais de "
-         f"{ga.ANTECEDENCIA_ENTREGA} dias antes é de release intermediária"),
+         "cada story planejada conta uma vez, na release da primeira planning, com a estimativa dela (replanejada "
+         "depois = herdada); concluída até a entrega = fechada até o fim do dia planejado (Brasília). Data real = "
+         f"primeira tag de versão (vX.Y.Z) publicada até {ga.TOLERANCIA_ENTREGA} dias depois da data planejada; tag "
+         f"mais de {ga.ANTECEDENCIA_ENTREGA} dias antes é de release intermediária"),
         ("Burndown", "cálculo", "escopo no fim de cada dia (histórico) − SP fechados até ali; ideal = planejado → 0"),
         ("Filtros", "—", "release, sprint, período (último dia da sprint), épico e issue se combinam; todos os "
          "blocos usam o mesmo recorte"),
