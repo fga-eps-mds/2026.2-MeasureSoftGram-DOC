@@ -1,10 +1,29 @@
 {
  "fonte": "API do GitHub (issues)",
- "coletado_em": "2026-11-28T03:12:24+00:00",
+ "coletado_em": "2026-11-30T03:14:39+00:00",
  "organizacao": "fga-eps-mds",
  "repositorio": "2026.2-MeasureSoftGram-Plugin",
  "desde": "2026-08-24",
  "issues": [
+  {
+   "number": 20,
+   "title": "docs: [TASK32.01] adiciona link para o manual de instalação e estado atual do plugin",
+   "state": "open",
+   "is_pull_request": true,
+   "created_at": "2026-11-29T19:14:19Z",
+   "closed_at": null,
+   "updated_at": "2026-11-30T01:21:06Z",
+   "labels": [],
+   "type": null,
+   "assignees": [
+    "DiegoCarlito"
+   ],
+   "milestone": null,
+   "milestone_due_on": null,
+   "body_chars": 767,
+   "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Plugin/pull/20",
+   "author": "DiegoCarlito"
+  },
   {
    "number": 19,
    "title": "feat(l10n): [TASK37.01.06] exporta o bundle en pela CI e barra bundle desatualizado no test.yml",
@@ -12,7 +31,7 @@
    "is_pull_request": true,
    "created_at": "2026-11-27T18:34:42Z",
    "closed_at": null,
-   "updated_at": "2026-11-27T23:19:25Z",
+   "updated_at": "2026-11-29T21:29:54Z",
    "labels": [],
    "type": null,
    "assignees": [
@@ -27,11 +46,11 @@
   {
    "number": 18,
    "title": "docs: [TASK32.04] adiciona CONTRIBUTING e código de conduta",
-   "state": "open",
+   "state": "closed",
    "is_pull_request": true,
    "created_at": "2026-11-26T14:59:23Z",
-   "closed_at": null,
-   "updated_at": "2026-11-26T15:02:19Z",
+   "closed_at": "2026-11-29T20:10:02Z",
+   "updated_at": "2026-11-29T20:10:04Z",
    "labels": [],
    "type": null,
    "assignees": [],
@@ -84,7 +103,7 @@
    "is_pull_request": true,
    "created_at": "2026-11-22T14:37:11Z",
    "closed_at": null,
-   "updated_at": "2026-11-26T15:08:52Z",
+   "updated_at": "2026-11-29T23:01:45Z",
    "labels": [],
    "type": null,
    "assignees": [

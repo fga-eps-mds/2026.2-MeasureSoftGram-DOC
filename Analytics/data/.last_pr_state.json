@@ -1,50 +1,50 @@
 {
   "2026.2-MeasureSoftGram-Action": {
-    "number": 27,
-    "last_merged_at": "2026-11-27T15:03:59Z",
-    "title": "feat(gitlab): adiciona componente measure.yml e guia de uso para GitLab CI/CD (#236)",
+    "number": 30,
+    "last_merged_at": "2026-11-29T19:36:10Z",
+    "title": "fix(comment): adapta createMessage ao contrato real do Service (DOC#387)",
     "author": "DiegoCarlito"
   },
   "2026.2-MeasureSoftGram-AI": {
-    "number": 4,
-    "last_merged_at": "2026-11-07T09:05:44Z",
-    "title": "fix(quality): saneamento de exclusões do server.py e reporte junit no SonarCloud",
-    "author": "DiegoCarlito"
+    "number": 6,
+    "last_merged_at": "2026-11-29T20:09:55Z",
+    "title": "docs: [TASK32.04] aponta o CONTRIBUTING para as políticas atuais do projeto",
+    "author": "LuizaMaluf"
   },
   "2026.2-MeasureSoftGram-CLI": {
-    "number": 38,
-    "last_merged_at": "2026-11-24T12:49:05Z",
-    "title": "ci(e2e): publica o resultado nas issues das US pelo GitHub App da org…",
-    "author": "MilenaFRocha"
+    "number": 39,
+    "last_merged_at": "2026-11-29T20:09:47Z",
+    "title": "docs: [TASK32.04] tira a referência ao fork 2026.1 do PUBLISHING",
+    "author": "LuizaMaluf"
   },
   "2026.2-MeasureSoftGram-Core": {
-    "number": 27,
-    "last_merged_at": "2026-11-23T01:12:25Z",
-    "title": "fix(quality): violações critical e cobertura ≥ 90% no Core (QA-06, QA-12)",
-    "author": "bottinolucas"
+    "number": 36,
+    "last_merged_at": "2026-11-29T20:09:40Z",
+    "title": "docs: [TASK32.04] tira a referência ao fork 2026.1 do PUBLISHING",
+    "author": "LuizaMaluf"
   },
   "2026.2-MeasureSoftGram-Front": {
-    "number": 181,
-    "last_merged_at": "2026-11-24T14:34:59Z",
-    "title": "ci(e2e): publica o resultado nas issues das US pelo GitHub App da org…",
-    "author": "MilenaFRocha"
+    "number": 176,
+    "last_merged_at": "2026-11-30T01:54:44Z",
+    "title": "feat(i18n): [TASK37.01.03] migra os textos fixos em português para t()",
+    "author": "zzzBECK"
   },
   "2026.2-MeasureSoftGram-Parser": {
-    "number": 18,
-    "last_merged_at": "2026-11-23T01:12:30Z",
-    "title": "fix(quality): violações critical e cobertura ≥ 90% no Parser (QA-07, QA-12)",
-    "author": "bottinolucas"
+    "number": 24,
+    "last_merged_at": "2026-11-29T20:09:32Z",
+    "title": "docs: [TASK32.04] tira a referência ao fork 2026.1 do PUBLISHING",
+    "author": "LuizaMaluf"
   },
   "2026.2-MeasureSoftGram-Plugin": {
-    "number": 14,
-    "last_merged_at": "2026-11-23T02:27:30Z",
-    "title": "test: cobre o extension.ts e mede o vscode.mock.ts como teste (QA-09)",
-    "author": "thegm445"
+    "number": 18,
+    "last_merged_at": "2026-11-29T20:10:02Z",
+    "title": "docs: [TASK32.04] adiciona CONTRIBUTING e código de conduta",
+    "author": "LuizaMaluf"
   },
   "2026.2-MeasureSoftGram-Service": {
-    "number": 114,
-    "last_merged_at": "2026-11-27T18:38:52Z",
-    "title": "feat(MSG36): vincula análises às releases e remove o cron de fechamento",
-    "author": "Marcosatc147"
+    "number": 118,
+    "last_merged_at": "2026-11-29T19:27:42Z",
+    "title": "fix(math_model): inclui key das características na resposta do calculate (DOC#387)",
+    "author": "DiegoCarlito"
   }
 }

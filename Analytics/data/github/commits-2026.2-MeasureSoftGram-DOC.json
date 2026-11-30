@@ -1,11 +1,398 @@
 {
  "fonte": "API do GitHub (commits)",
- "coletado_em": "2026-11-29T03:13:14+00:00",
+ "coletado_em": "2026-11-30T03:14:39+00:00",
  "organizacao": "fga-eps-mds",
  "repositorio": "2026.2-MeasureSoftGram-DOC",
  "desde": "2026-08-24",
  "branch": "(padrão)",
  "commits": [
+  {
+   "sha": "9122d48dc7e917284bd7ccd5bec39eaa908ce28e",
+   "date": "2026-11-30T02:59:33Z",
+   "author": "devwallyson",
+   "message": "fix(analytics): [TASK38.05.01] fecha as pendências da ata da R2 (#371)",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "Analytics/pages/processo.py",
+     "status": "modified",
+     "additions": 16,
+     "deletions": 3
+    },
+    {
+     "filename": "Analytics/pages/zenhub.py",
+     "status": "modified",
+     "additions": 50,
+     "deletions": 1
+    },
+    {
+     "filename": "Analytics/src/components/zenhub_apoio.py",
+     "status": "renamed",
+     "additions": 3,
+     "deletions": 0
+    },
+    {
+     "filename": "Analytics/src/metrics/ci.py",
+     "status": "added",
+     "additions": 82,
+     "deletions": 0
+    },
+    {
+     "filename": "Analytics/src/metrics/gestao_agil.py",
+     "status": "modified",
+     "additions": 127,
+     "deletions": 0
+    },
+    {
+     "filename": "Analytics/src/metrics/qrapids.py",
+     "status": "modified",
+     "additions": 4,
+     "deletions": 6
+    },
+    {
+     "filename": "Analytics/tests/test_ci.py",
+     "status": "added",
+     "additions": 104,
+     "deletions": 0
+    },
+    {
+     "filename": "Analytics/tests/test_gestao_agil.py",
+     "status": "modified",
+     "additions": 81,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "27c695b19fe16d918b85c1d9a4821b16688bcafb",
+   "date": "2026-11-30T02:59:18Z",
+   "author": "devwallyson",
+   "message": "feat(analytics): [TASK38.02.01] curvas VP, VA e CR acumuladas no semestre (#370)",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "Analytics/pages/evm.py",
+     "status": "modified",
+     "additions": 81,
+     "deletions": 1
+    },
+    {
+     "filename": "Analytics/src/metrics/evm.py",
+     "status": "modified",
+     "additions": 173,
+     "deletions": 0
+    },
+    {
+     "filename": "Analytics/tests/test_evm.py",
+     "status": "modified",
+     "additions": 168,
+     "deletions": 3
+    }
+   ]
+  },
+  {
+   "sha": "9e9d750073c6408fa9dd9475a384b1820e16c6f8",
+   "date": "2026-11-30T02:20:02Z",
+   "author": "thegm445",
+   "message": "docs(analytics): [TASK38.01.01] define os blocos do Canvas Analytics e suas fontes de dado (#367)",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "Analytics/docs/canvas-analytics.md",
+     "status": "added",
+     "additions": 74,
+     "deletions": 0
+    },
+    {
+     "filename": "docs/equipe/uso-de-ia.mdx",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "a2e8ecd5a88632f691e36b313dfd7716f757694a",
+   "date": "2026-11-30T01:55:20Z",
+   "author": "github-actions[bot]",
+   "message": "Adicionando métricas do repositório 2026.2-MeasureSoftGram-Front develop",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "Analytics/data/GitHub_API-Issues-fga-eps-mds-2026.2-MeasureSoftGram-Front.json",
+     "status": "modified",
+     "additions": 31,
+     "deletions": 11
+    },
+    {
+     "filename": "Analytics/data/GitHub_API-Runs-fga-eps-mds-2026.2-MeasureSoftGram-Front-11-30-2026-01-54-57.json",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "Analytics/data/fga-eps-mds-2026.2-MeasureSoftGram-Front-11-30-2026-01-54-57-develop.json",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "54ec0a1614dd4e653344ed67e7222a8b8be2c193",
+   "date": "2026-11-30T01:40:42Z",
+   "author": "LuizaMaluf",
+   "message": "docs(releases): [TASK32.06] escopo final da R3 no roadmap, backlog, repositorios e Release 3 (#392)",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "docs/planejamento/backlog.mdx",
+     "status": "modified",
+     "additions": 15,
+     "deletions": 0
+    },
+    {
+     "filename": "docs/planejamento/roadmap.mdx",
+     "status": "modified",
+     "additions": 6,
+     "deletions": 4
+    },
+    {
+     "filename": "docs/produto/repositorios.mdx",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 1
+    },
+    {
+     "filename": "docs/releases/release-3.mdx",
+     "status": "modified",
+     "additions": 56,
+     "deletions": 15
+    }
+   ]
+  },
+  {
+   "sha": "da584987c7e6cf37e7a0b09faeb85ec1c9002775",
+   "date": "2026-11-30T01:40:35Z",
+   "author": "LuizaMaluf",
+   "message": "docs(planejamento): [TASK32.08] evolução do plano de qualidade para o próximo semestre (#391)",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "docs/planejamento/evolucao-plano-qualidade.mdx",
+     "status": "added",
+     "additions": 163,
+     "deletions": 0
+    },
+    {
+     "filename": "sidebars.ts",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "40c59aeb57faa36aaf906e0c2e78c1ed779c3c77",
+   "date": "2026-11-29T23:30:20Z",
+   "author": "github-actions[bot]",
+   "message": "Adicionando métricas do repositório 2026.2-MeasureSoftGram-Front develop",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "Analytics/data/GitHub_API-Issues-fga-eps-mds-2026.2-MeasureSoftGram-Front.json",
+     "status": "modified",
+     "additions": 521,
+     "deletions": 15
+    },
+    {
+     "filename": "Analytics/data/GitHub_API-Runs-fga-eps-mds-2026.2-MeasureSoftGram-Front-11-29-2026-23-29-55.json",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "Analytics/data/fga-eps-mds-2026.2-MeasureSoftGram-Front-11-29-2026-23-29-55-develop.json",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "fe87c70adfc62d0618a7e122781bb78e736417e0",
+   "date": "2026-11-29T20:10:21Z",
+   "author": "github-actions[bot]",
+   "message": "Adicionando métricas do repositório 2026.2-MeasureSoftGram-Plugin develop",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "Analytics/data/fga-eps-mds-2026.2-MeasureSoftGram-Plugin-11-29-2026-20-10-14-develop.json",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "a3ccd6693624123c177fdcea774a91e17a5a2e59",
+   "date": "2026-11-29T20:10:09Z",
+   "author": "github-actions[bot]",
+   "message": "Adicionando métricas do repositório 2026.2-MeasureSoftGram-Core develop",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "Analytics/data/fga-eps-mds-2026.2-MeasureSoftGram-Core-11-29-2026-20-10-04-develop.json",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "3dc99712faa8c3c985977eb8fe2bb7639973729b",
+   "date": "2026-11-29T20:10:01Z",
+   "author": "github-actions[bot]",
+   "message": "Adicionando métricas do repositório 2026.2-MeasureSoftGram-Parser develop",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "Analytics/data/GitHub_API-Issues-fga-eps-mds-2026.2-MeasureSoftGram-Parser.json",
+     "status": "modified",
+     "additions": 193,
+     "deletions": 7
+    },
+    {
+     "filename": "Analytics/data/GitHub_API-Runs-fga-eps-mds-2026.2-MeasureSoftGram-Parser-11-29-2026-20-09-49.json",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "Analytics/data/fga-eps-mds-2026.2-MeasureSoftGram-Parser-11-29-2026-20-09-49-develop.json",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "bd7662ccb506581372511819b42358cd73f881d0",
+   "date": "2026-11-29T19:36:38Z",
+   "author": "github-actions[bot]",
+   "message": "Adicionando métricas do repositório 2026.2-MeasureSoftGram-Action develop",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "Analytics/data/GitHub_API-Issues-fga-eps-mds-2026.2-MeasureSoftGram-Action.json",
+     "status": "modified",
+     "additions": 343,
+     "deletions": 0
+    },
+    {
+     "filename": "Analytics/data/GitHub_API-Runs-fga-eps-mds-2026.2-MeasureSoftGram-Action-11-29-2026-19-36-27.json",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "Analytics/data/fga-eps-mds-2026.2-MeasureSoftGram-Action-11-29-2026-19-36-27-develop.json",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "72564cc1409273f4043993b8eb5af7a5e9c92aac",
+   "date": "2026-11-29T19:28:09Z",
+   "author": "github-actions[bot]",
+   "message": "Adicionando métricas do repositório 2026.2-MeasureSoftGram-Service develop",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "Analytics/data/GitHub_API-Issues-fga-eps-mds-2026.2-MeasureSoftGram-Service.json",
+     "status": "modified",
+     "additions": 258,
+     "deletions": 7
+    },
+    {
+     "filename": "Analytics/data/GitHub_API-Runs-fga-eps-mds-2026.2-MeasureSoftGram-Service-11-29-2026-19-27-57.json",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "Analytics/data/fga-eps-mds-2026.2-MeasureSoftGram-Service-11-29-2026-19-27-57-develop.json",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "d031a4813b24dd0701247b057921797d0d5f4e71",
+   "date": "2026-11-29T03:16:02Z",
+   "author": "github-actions[bot]",
+   "message": "chore(dados): coleta automática do Zenhub, SonarCloud e GitHub Actions",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "Analytics/data/github/commits-2026.2-MeasureSoftGram-DOC.json",
+     "status": "modified",
+     "additions": 101,
+     "deletions": 2
+    },
+    {
+     "filename": "Analytics/data/github/issues-2026.2-MeasureSoftGram-Action.json",
+     "status": "modified",
+     "additions": 20,
+     "deletions": 1
+    },
+    {
+     "filename": "Analytics/data/github/issues-2026.2-MeasureSoftGram-CLI.json",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 2
+    },
+    {
+     "filename": "Analytics/data/github/issues-2026.2-MeasureSoftGram-DOC.json",
+     "status": "modified",
+     "additions": 46,
+     "deletions": 50
+    },
+    {
+     "filename": "Analytics/data/github/issues-2026.2-MeasureSoftGram-Service.json",
+     "status": "modified",
+     "additions": 23,
+     "deletions": 4
+    },
+    {
+     "filename": "Analytics/data/github/runs-2026.2-MeasureSoftGram-Action.json",
+     "status": "modified",
+     "additions": 30,
+     "deletions": 2
+    },
+    {
+     "filename": "Analytics/data/github/runs-2026.2-MeasureSoftGram-DOC.json",
+     "status": "modified",
+     "additions": 18,
+     "deletions": 4
+    },
+    {
+     "filename": "Analytics/data/github/runs-2026.2-MeasureSoftGram-Service.json",
+     "status": "modified",
+     "additions": 16,
+     "deletions": 2
+    },
+    {
+     "filename": "Analytics/data/zenhub/velocity/zenhub-velocity-2026-11-29T0312.json",
+     "status": "added",
+     "additions": 20510,
+     "deletions": 0
+    }
+   ]
+  },
   {
    "sha": "03ea48f3b8a4b0718d79c598ab50d1a9c9d42342",
    "date": "2026-11-28T03:14:51Z",
@@ -48481,5 +48868,5 @@
    ]
   }
  ],
- "detalhes_novos": 1
+ "detalhes_novos": 13
 }

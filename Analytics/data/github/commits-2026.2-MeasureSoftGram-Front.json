@@ -1,11 +1,1235 @@
 {
  "fonte": "API do GitHub (commits)",
- "coletado_em": "2026-11-25T03:13:31+00:00",
+ "coletado_em": "2026-11-30T03:14:39+00:00",
  "organizacao": "fga-eps-mds",
  "repositorio": "2026.2-MeasureSoftGram-Front",
  "desde": "2026-08-24",
  "branch": "develop",
  "commits": [
+  {
+   "sha": "9e831733c893d962a42fc37c655e1067d32d1112",
+   "date": "2026-11-30T01:54:43Z",
+   "author": "zzzBECK",
+   "message": "feat(i18n): [TASK37.01.03] migra os textos fixos em português para t() (#176)",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "README.md",
+     "status": "modified",
+     "additions": 3,
+     "deletions": 0
+    },
+    {
+     "filename": "e2e/us21-04-relacoes.e2e.ts-snapshots/matriz-correlacao-chromium-linux.png",
+     "status": "modified",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "public/locales/en/auth.json",
+     "status": "added",
+     "additions": 37,
+     "deletions": 0
+    },
+    {
+     "filename": "public/locales/en/dashboards.json",
+     "status": "added",
+     "additions": 546,
+     "deletions": 0
+    },
+    {
+     "filename": "public/locales/en/organization.json",
+     "status": "modified",
+     "additions": 8,
+     "deletions": 0
+    },
+    {
+     "filename": "public/locales/en/plan_release.json",
+     "status": "modified",
+     "additions": 7,
+     "deletions": 0
+    },
+    {
+     "filename": "public/locales/en/product.json",
+     "status": "modified",
+     "additions": 40,
+     "deletions": 0
+    },
+    {
+     "filename": "public/locales/en/repositories.json",
+     "status": "modified",
+     "additions": 13,
+     "deletions": 0
+    },
+    {
+     "filename": "public/locales/en/settings.json",
+     "status": "modified",
+     "additions": 29,
+     "deletions": 1
+    },
+    {
+     "filename": "public/locales/en/sidebar.json",
+     "status": "modified",
+     "additions": 10,
+     "deletions": 3
+    },
+    {
+     "filename": "public/locales/en/translation.json",
+     "status": "modified",
+     "additions": 126,
+     "deletions": 1
+    },
+    {
+     "filename": "public/locales/pt/auth.json",
+     "status": "added",
+     "additions": 37,
+     "deletions": 0
+    },
+    {
+     "filename": "public/locales/pt/dashboards.json",
+     "status": "added",
+     "additions": 546,
+     "deletions": 0
+    },
+    {
+     "filename": "public/locales/pt/organization.json",
+     "status": "modified",
+     "additions": 8,
+     "deletions": 0
+    },
+    {
+     "filename": "public/locales/pt/plan_release.json",
+     "status": "modified",
+     "additions": 7,
+     "deletions": 0
+    },
+    {
+     "filename": "public/locales/pt/product.json",
+     "status": "modified",
+     "additions": 40,
+     "deletions": 0
+    },
+    {
+     "filename": "public/locales/pt/repositories.json",
+     "status": "modified",
+     "additions": 13,
+     "deletions": 0
+    },
+    {
+     "filename": "public/locales/pt/settings.json",
+     "status": "modified",
+     "additions": 29,
+     "deletions": 1
+    },
+    {
+     "filename": "public/locales/pt/sidebar.json",
+     "status": "modified",
+     "additions": 10,
+     "deletions": 3
+    },
+    {
+     "filename": "public/locales/pt/translation.json",
+     "status": "modified",
+     "additions": 126,
+     "deletions": 1
+    },
+    {
+     "filename": "src/app/(dashboard)/about/tests/__snapshots__/about.spec.tsx.snap",
+     "status": "modified",
+     "additions": 44,
+     "deletions": 44
+    },
+    {
+     "filename": "src/app/(dashboard)/config/tests/__snapshots__/ProfileConfig.spec.tsx.snap",
+     "status": "modified",
+     "additions": 4,
+     "deletions": 4
+    },
+    {
+     "filename": "src/app/(dashboard)/home/test/__snapshots__/home.spec.tsx.snap",
+     "status": "modified",
+     "additions": 8,
+     "deletions": 8
+    },
+    {
+     "filename": "src/app/(dashboard)/organizations/Organizations.tsx",
+     "status": "modified",
+     "additions": 5,
+     "deletions": 6
+    },
+    {
+     "filename": "src/app/(dashboard)/organizations/tests/Organizations.spec.tsx",
+     "status": "modified",
+     "additions": 5,
+     "deletions": 4
+    },
+    {
+     "filename": "src/app/(dashboard)/products/Products.tsx",
+     "status": "modified",
+     "additions": 65,
+     "deletions": 43
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/components/ReleasesList/ReleasesList.tsx",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 1
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/components/ReleasesList/ReleasesTable/tests/ReleasesTable.spec.tsx",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 0
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/components/ReleasesList/tests/ReleasList.spec.tsx",
+     "status": "modified",
+     "additions": 4,
+     "deletions": 4
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/components/ReleasesList/tests/__snapshots__/ReleasList.spec.tsx.snap",
+     "status": "modified",
+     "additions": 5,
+     "deletions": 5
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/components/RepositoriesList/RepositoriesList.tsx",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 1
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/components/RepositoriesList/RepositoriesTable/tests/Repositoriestable.spec.tsx",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 1
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/dashboards/distribuicao/DistributionBoxplot.tsx",
+     "status": "modified",
+     "additions": 27,
+     "deletions": 22
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/dashboards/distribuicao/DistributionDashboard.tsx",
+     "status": "modified",
+     "additions": 55,
+     "deletions": 40
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/dashboards/distribuicao/DistributionDensity.tsx",
+     "status": "modified",
+     "additions": 18,
+     "deletions": 15
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/dashboards/distribuicao/DistributionFilters.tsx",
+     "status": "modified",
+     "additions": 7,
+     "deletions": 2
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/dashboards/distribuicao/DistributionHistogram.tsx",
+     "status": "modified",
+     "additions": 15,
+     "deletions": 8
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/dashboards/distribuicao/DistributionScatter.tsx",
+     "status": "modified",
+     "additions": 10,
+     "deletions": 5
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/dashboards/distribuicao/DistributionStates.tsx",
+     "status": "modified",
+     "additions": 6,
+     "deletions": 5
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/dashboards/distribuicao/DistributionSummary.tsx",
+     "status": "modified",
+     "additions": 8,
+     "deletions": 7
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/dashboards/entidade/ContributionChart.tsx",
+     "status": "modified",
+     "additions": 4,
+     "deletions": 2
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/dashboards/entidade/EntityAnalysisDashboard.tsx",
+     "status": "modified",
+     "additions": 66,
+     "deletions": 59
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/dashboards/entidade/EntityHeatmap.tsx",
+     "status": "modified",
+     "additions": 17,
+     "deletions": 9
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/dashboards/entidade/RepositoryDetailDialog.tsx",
+     "status": "modified",
+     "additions": 13,
+     "deletions": 11
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/dashboards/entidade/WorstPairsRanking.tsx",
+     "status": "modified",
+     "additions": 5,
+     "deletions": 3
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/dashboards/metamodelo/MetamodeloDashboard.tsx",
+     "status": "modified",
+     "additions": 12,
+     "deletions": 15
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/dashboards/overview/OverviewDashboard.tsx",
+     "status": "modified",
+     "additions": 40,
+     "deletions": 27
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/dashboards/overview/tests/OverviewDashboard.spec.tsx",
+     "status": "modified",
+     "additions": 4,
+     "deletions": 4
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/dashboards/relacoes/CorrelationBubbles.tsx",
+     "status": "modified",
+     "additions": 19,
+     "deletions": 10
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/dashboards/relacoes/CorrelationDashboard.tsx",
+     "status": "modified",
+     "additions": 56,
+     "deletions": 31
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/dashboards/relacoes/CorrelationFilters.tsx",
+     "status": "modified",
+     "additions": 3,
+     "deletions": 1
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/dashboards/relacoes/CorrelationMatrix.tsx",
+     "status": "modified",
+     "additions": 16,
+     "deletions": 8
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/dashboards/relacoes/CorrelationReleasesDialog.tsx",
+     "status": "modified",
+     "additions": 10,
+     "deletions": 8
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/dashboards/temporal/TemporalDashboard.tsx",
+     "status": "modified",
+     "additions": 43,
+     "deletions": 41
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/dashboards/temporal/TemporalFilters.tsx",
+     "status": "modified",
+     "additions": 5,
+     "deletions": 2
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/releases/[release]/tests/release.spec.tsx",
+     "status": "modified",
+     "additions": 3,
+     "deletions": 1
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/releases/create/ReleaseCreation.tsx",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 1
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/releases/create/components/RepositorySelectionForm/RepositorySelectionForm.tsx",
+     "status": "modified",
+     "additions": 6,
+     "deletions": 4
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/releases/tests/__snapshots__/Releases.spec.tsx.snap",
+     "status": "modified",
+     "additions": 12,
+     "deletions": 12
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/repositories/Repositories.tsx",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 1
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/repositories/[repository]/Repository.tsx",
+     "status": "modified",
+     "additions": 3,
+     "deletions": 1
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/repositories/[repository]/components/CharacteristicsBadges/tests/CharacteristicsBadges.spec.tsx",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 6
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/repositories/[repository]/components/CopyBadgeModal/CopyBadgeModal.tsx",
+     "status": "modified",
+     "additions": 36,
+     "deletions": 50
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/repositories/[repository]/components/CopyBadgeModal/tests/CopyBadgeModal.spec.tsx",
+     "status": "modified",
+     "additions": 10,
+     "deletions": 15
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/repositories/[repository]/components/Header/tests/Header.spec.tsx",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 2
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/repositories/[repository]/components/OptionsHeader/tests/__snapshots__/OptionsHeader.spec.tsx.snap",
+     "status": "modified",
+     "additions": 4,
+     "deletions": 4
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/repositories/[repository]/components/RepositoryPulseChart/RepositoryPulseChart.tsx",
+     "status": "modified",
+     "additions": 17,
+     "deletions": 12
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/repositories/[repository]/components/TreeViewFilter/TreeViewFilter.tsx",
+     "status": "modified",
+     "additions": 5,
+     "deletions": 5
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/repositories/[repository]/components/TreeViewFilter/tests/__snapshots__/TreeViewFilter.spec.tsx.snap",
+     "status": "modified",
+     "additions": 3,
+     "deletions": 3
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/repositories/[repository]/components/TsqmiBadge/TsqmiBadge.tsx",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 9
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/repositories/[repository]/components/TsqmiBadge/tests/TsqmiBadge.spec.tsx",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 6
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/repositories/manage-repository/RepositoryForm.tsx",
+     "status": "modified",
+     "additions": 13,
+     "deletions": 9
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/repositories/manage-repository/tests/RepositoryForm.coverage.spec.tsx",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 1
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/repositories/tests/Repositories.spec.tsx",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 1
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/repositories/tests/__snapshots__/Repositories.spec.tsx.snap",
+     "status": "modified",
+     "additions": 10,
+     "deletions": 10
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/settings/ProductSettings.tsx",
+     "status": "modified",
+     "additions": 9,
+     "deletions": 5
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/settings/components/QualityBandsRuler.tsx",
+     "status": "modified",
+     "additions": 13,
+     "deletions": 3
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/settings/components/QualityBandsTab.tsx",
+     "status": "modified",
+     "additions": 15,
+     "deletions": 16
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/settings/components/RestoreDefaultsDialog.tsx",
+     "status": "modified",
+     "additions": 10,
+     "deletions": 5
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/tests/Product.spec.tsx",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 2
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/tests/__snapshots__/Product.spec.tsx.snap",
+     "status": "modified",
+     "additions": 24,
+     "deletions": 24
+    },
+    {
+     "filename": "src/app/(dashboard)/products/components/ImportRepoList.tsx",
+     "status": "modified",
+     "additions": 3,
+     "deletions": 1
+    },
+    {
+     "filename": "src/app/(dashboard)/products/components/ReauthorizePanel.tsx",
+     "status": "modified",
+     "additions": 5,
+     "deletions": 3
+    },
+    {
+     "filename": "src/app/(dashboard)/products/create/ProductsCreation.tsx",
+     "status": "modified",
+     "additions": 4,
+     "deletions": 4
+    },
+    {
+     "filename": "src/app/(dashboard)/products/create/test/ProductsCreation.spec.tsx",
+     "status": "modified",
+     "additions": 15,
+     "deletions": 15
+    },
+    {
+     "filename": "src/app/(dashboard)/products/create/test/__snapshots__/ProductsCreation.spec.tsx.snap",
+     "status": "modified",
+     "additions": 20,
+     "deletions": 20
+    },
+    {
+     "filename": "src/app/(dashboard)/products/hooks/useImportRepos.ts",
+     "status": "modified",
+     "additions": 8,
+     "deletions": 2
+    },
+    {
+     "filename": "src/app/(public)/auth/Auth.tsx",
+     "status": "modified",
+     "additions": 14,
+     "deletions": 4
+    },
+    {
+     "filename": "src/app/(public)/auth/AuthError.tsx",
+     "status": "modified",
+     "additions": 9,
+     "deletions": 7
+    },
+    {
+     "filename": "src/app/(public)/auth/callback/AuthCallback.tsx",
+     "status": "modified",
+     "additions": 18,
+     "deletions": 7
+    },
+    {
+     "filename": "src/app/(public)/auth/oauth/[provider]/route.ts",
+     "status": "modified",
+     "additions": 14,
+     "deletions": 5
+    },
+    {
+     "filename": "src/app/(public)/auth/test/AuthCallback.spec.tsx",
+     "status": "modified",
+     "additions": 5,
+     "deletions": 5
+    },
+    {
+     "filename": "src/app/(public)/auth/test/__snapshots__/auth.spec.tsx.snap",
+     "status": "modified",
+     "additions": 108,
+     "deletions": 10
+    },
+    {
+     "filename": "src/app/(public)/auth/test/auth.spec.tsx",
+     "status": "modified",
+     "additions": 14,
+     "deletions": 6
+    },
+    {
+     "filename": "src/app/(public)/auth/test/oauthRoute.spec.ts",
+     "status": "modified",
+     "additions": 17,
+     "deletions": 0
+    },
+    {
+     "filename": "src/app/(public)/landing/components/LandingHeader.tsx",
+     "status": "modified",
+     "additions": 3,
+     "deletions": 1
+    },
+    {
+     "filename": "src/app/(public)/landing/test/CommunitySection.spec.tsx",
+     "status": "modified",
+     "additions": 3,
+     "deletions": 3
+    },
+    {
+     "filename": "src/app/(public)/landing/test/IntegrationsSection.spec.tsx",
+     "status": "modified",
+     "additions": 8,
+     "deletions": 5
+    },
+    {
+     "filename": "src/app/(public)/landing/test/LandingFooter.spec.tsx",
+     "status": "modified",
+     "additions": 3,
+     "deletions": 3
+    },
+    {
+     "filename": "src/app/(public)/landing/test/LandingHeader.spec.tsx",
+     "status": "modified",
+     "additions": 9,
+     "deletions": 2
+    },
+    {
+     "filename": "src/app/(public)/landing/test/PublicationsSection.spec.tsx",
+     "status": "modified",
+     "additions": 3,
+     "deletions": 3
+    },
+    {
+     "filename": "src/app/(public)/landing/test/landing.spec.tsx",
+     "status": "modified",
+     "additions": 11,
+     "deletions": 11
+    },
+    {
+     "filename": "src/app/not-found.tsx",
+     "status": "modified",
+     "additions": 13,
+     "deletions": 4
+    },
+    {
+     "filename": "src/shared/components/ConfirmationModal/ConfirmationModal.tsx",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 1
+    },
+    {
+     "filename": "src/shared/components/DashboardCard/DashboardCard.tsx",
+     "status": "modified",
+     "additions": 18,
+     "deletions": 12
+    },
+    {
+     "filename": "src/shared/components/ExportCsvButton/ExportCsvButton.tsx",
+     "status": "modified",
+     "additions": 6,
+     "deletions": 3
+    },
+    {
+     "filename": "src/shared/components/FlashMessage/FlashMessage.tsx",
+     "status": "modified",
+     "additions": 3,
+     "deletions": 1
+    },
+    {
+     "filename": "src/shared/components/LanguageSelector/LanguageSelector.tsx",
+     "status": "added",
+     "additions": 70,
+     "deletions": 0
+    },
+    {
+     "filename": "src/shared/components/LanguageSelector/index.ts",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "src/shared/components/LanguageSelector/tests/LanguageSelector.spec.tsx",
+     "status": "added",
+     "additions": 63,
+     "deletions": 0
+    },
+    {
+     "filename": "src/shared/components/LatestValueTable/tests/__snapshots__/LatestValueTable.spec.tsx.snap",
+     "status": "modified",
+     "additions": 8,
+     "deletions": 8
+    },
+    {
+     "filename": "src/shared/components/Layout/Layout.tsx",
+     "status": "modified",
+     "additions": 3,
+     "deletions": 1
+    },
+    {
+     "filename": "src/shared/components/Layout/SideMenu/OrganizationSelector/OrganizationSelector.tsx",
+     "status": "modified",
+     "additions": 5,
+     "deletions": 3
+    },
+    {
+     "filename": "src/shared/components/Layout/SideMenu/SideMenu.tsx",
+     "status": "modified",
+     "additions": 14,
+     "deletions": 14
+    },
+    {
+     "filename": "src/shared/components/Layout/SideMenu/UserMenu/UserMenu.tsx",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 2
+    },
+    {
+     "filename": "src/shared/components/Layout/SideMenu/UserMenu/tests/UserMenu.spec.tsx",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 2
+    },
+    {
+     "filename": "src/shared/components/Layout/SideMenu/tests/SideMenuCorrelation.spec.tsx",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 1
+    },
+    {
+     "filename": "src/shared/components/Layout/SideMenu/tests/SideMenuDashboards.spec.tsx",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "src/shared/components/Layout/SideMenu/tests/SideMenuDistribution.spec.tsx",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 1
+    },
+    {
+     "filename": "src/shared/components/Layout/SideMenu/tests/SideMenuOverlay.spec.tsx",
+     "status": "modified",
+     "additions": 4,
+     "deletions": 1
+    },
+    {
+     "filename": "src/shared/components/Layout/tests/Layout.spec.tsx",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 2
+    },
+    {
+     "filename": "src/shared/components/Layout/tests/__snapshots__/Layout.spec.tsx.snap",
+     "status": "modified",
+     "additions": 24,
+     "deletions": 24
+    },
+    {
+     "filename": "src/shared/components/MetamodelTreeChart/MetamodelNodeModal.tsx",
+     "status": "modified",
+     "additions": 12,
+     "deletions": 10
+    },
+    {
+     "filename": "src/shared/components/MetamodelTreeChart/MetamodelTreeChart.tsx",
+     "status": "modified",
+     "additions": 9,
+     "deletions": 7
+    },
+    {
+     "filename": "src/shared/components/MetamodelTreeChart/formatMetamodelTree.ts",
+     "status": "modified",
+     "additions": 13,
+     "deletions": 9
+    },
+    {
+     "filename": "src/shared/components/PlannedVsAccomplishedEqualizer/tests/PlannedVsAccomplishedEqualizer.spec.tsx",
+     "status": "modified",
+     "additions": 10,
+     "deletions": 10
+    },
+    {
+     "filename": "src/shared/components/PulseChart/PulseChart.tsx",
+     "status": "modified",
+     "additions": 26,
+     "deletions": 17
+    },
+    {
+     "filename": "src/shared/components/PulseChart/PulseChartFilters.tsx",
+     "status": "modified",
+     "additions": 7,
+     "deletions": 7
+    },
+    {
+     "filename": "src/shared/components/PulseChart/PulseChartRepoSidebar.tsx",
+     "status": "modified",
+     "additions": 4,
+     "deletions": 2
+    },
+    {
+     "filename": "src/shared/components/QualityBandsUnavailableAlert/QualityBandsUnavailableAlert.tsx",
+     "status": "modified",
+     "additions": 5,
+     "deletions": 3
+    },
+    {
+     "filename": "src/shared/components/ReleaseValuesDisplay/tests/ReleaseValuesDisplay.spec.tsx",
+     "status": "modified",
+     "additions": 5,
+     "deletions": 5
+    },
+    {
+     "filename": "src/shared/contexts/Auth/Auth.context.tsx",
+     "status": "modified",
+     "additions": 27,
+     "deletions": 17
+    },
+    {
+     "filename": "src/shared/contexts/Auth/tests/Auth.context.spec.tsx",
+     "status": "modified",
+     "additions": 14,
+     "deletions": 5
+    },
+    {
+     "filename": "src/shared/contexts/OrganizationProvider/OrganizationProvider.tsx",
+     "status": "modified",
+     "additions": 3,
+     "deletions": 2
+    },
+    {
+     "filename": "src/shared/i18n/I18nProvider.tsx",
+     "status": "modified",
+     "additions": 8,
+     "deletions": 18
+    },
+    {
+     "filename": "src/shared/i18n/config.ts",
+     "status": "modified",
+     "additions": 11,
+     "deletions": 0
+    },
+    {
+     "filename": "src/shared/i18n/dateLocale.ts",
+     "status": "added",
+     "additions": 15,
+     "deletions": 0
+    },
+    {
+     "filename": "src/shared/i18n/i18n.ts",
+     "status": "added",
+     "additions": 17,
+     "deletions": 0
+    },
+    {
+     "filename": "src/shared/i18n/locales/en.ts",
+     "status": "modified",
+     "additions": 4,
+     "deletions": 0
+    },
+    {
+     "filename": "src/shared/i18n/locales/pt.ts",
+     "status": "modified",
+     "additions": 4,
+     "deletions": 0
+    },
+    {
+     "filename": "src/shared/i18n/savedLanguage.ts",
+     "status": "added",
+     "additions": 34,
+     "deletions": 0
+    },
+    {
+     "filename": "src/shared/i18n/tests/I18nProvider.spec.tsx",
+     "status": "modified",
+     "additions": 19,
+     "deletions": 0
+    },
+    {
+     "filename": "src/shared/i18n/tests/savedLanguage.spec.ts",
+     "status": "added",
+     "additions": 53,
+     "deletions": 0
+    },
+    {
+     "filename": "src/shared/i18n/translatedRecord.ts",
+     "status": "added",
+     "additions": 18,
+     "deletions": 0
+    },
+    {
+     "filename": "src/shared/services/api.ts",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 1
+    },
+    {
+     "filename": "src/shared/services/organization.ts",
+     "status": "modified",
+     "additions": 15,
+     "deletions": 4
+    },
+    {
+     "filename": "src/shared/services/product.ts",
+     "status": "modified",
+     "additions": 9,
+     "deletions": 6
+    },
+    {
+     "filename": "src/shared/services/saveError.ts",
+     "status": "modified",
+     "additions": 14,
+     "deletions": 1
+    },
+    {
+     "filename": "src/shared/services/tests/api.spec.ts",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 1
+    },
+    {
+     "filename": "src/shared/services/tests/saveError.spec.ts",
+     "status": "modified",
+     "additions": 4,
+     "deletions": 1
+    },
+    {
+     "filename": "src/shared/utils/csvRepositoryTerm.ts",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 2
+    },
+    {
+     "filename": "src/shared/utils/distributionCascade.ts",
+     "status": "modified",
+     "additions": 8,
+     "deletions": 1
+    },
+    {
+     "filename": "src/shared/utils/distributionHistogram.ts",
+     "status": "modified",
+     "additions": 9,
+     "deletions": 5
+    },
+    {
+     "filename": "src/shared/utils/distributionSummary.ts",
+     "status": "modified",
+     "additions": 38,
+     "deletions": 28
+    },
+    {
+     "filename": "src/shared/utils/entityLevels.ts",
+     "status": "modified",
+     "additions": 10,
+     "deletions": 8
+    },
+    {
+     "filename": "src/shared/utils/entityMatrix.ts",
+     "status": "modified",
+     "additions": 59,
+     "deletions": 43
+    },
+    {
+     "filename": "src/shared/utils/formatCompareGoalsChart.ts",
+     "status": "modified",
+     "additions": 6,
+     "deletions": 5
+    },
+    {
+     "filename": "src/shared/utils/formatCorrelationCharts.ts",
+     "status": "modified",
+     "additions": 70,
+     "deletions": 53
+    },
+    {
+     "filename": "src/shared/utils/formatDate.ts",
+     "status": "modified",
+     "additions": 4,
+     "deletions": 4
+    },
+    {
+     "filename": "src/shared/utils/formatDistributionCharts.ts",
+     "status": "modified",
+     "additions": 107,
+     "deletions": 61
+    },
+    {
+     "filename": "src/shared/utils/formatDistributionCsv.ts",
+     "status": "modified",
+     "additions": 38,
+     "deletions": 36
+    },
+    {
+     "filename": "src/shared/utils/formatMeasuresHistory.ts",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 1
+    },
+    {
+     "filename": "src/shared/utils/formatMetamodelCsv.ts",
+     "status": "modified",
+     "additions": 11,
+     "deletions": 10
+    },
+    {
+     "filename": "src/shared/utils/formatNumber.ts",
+     "status": "modified",
+     "additions": 5,
+     "deletions": 2
+    },
+    {
+     "filename": "src/shared/utils/formatOverviewCharts.ts",
+     "status": "modified",
+     "additions": 16,
+     "deletions": 8
+    },
+    {
+     "filename": "src/shared/utils/formatOverviewCsv.ts",
+     "status": "modified",
+     "additions": 29,
+     "deletions": 26
+    },
+    {
+     "filename": "src/shared/utils/formatPulseChart.ts",
+     "status": "modified",
+     "additions": 5,
+     "deletions": 3
+    },
+    {
+     "filename": "src/shared/utils/formatPulseCsv.ts",
+     "status": "modified",
+     "additions": 14,
+     "deletions": 13
+    },
+    {
+     "filename": "src/shared/utils/formatPulseReleaseTooltip.ts",
+     "status": "modified",
+     "additions": 22,
+     "deletions": 13
+    },
+    {
+     "filename": "src/shared/utils/formatTemporalCsv.ts",
+     "status": "modified",
+     "additions": 7,
+     "deletions": 6
+    },
+    {
+     "filename": "src/shared/utils/formatTimeEvolutionChart.ts",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 1
+    },
+    {
+     "filename": "src/shared/utils/providerTerminology.ts",
+     "status": "modified",
+     "additions": 32,
+     "deletions": 29
+    },
+    {
+     "filename": "src/shared/utils/qualityBands.ts",
+     "status": "modified",
+     "additions": 51,
+     "deletions": 7
+    },
+    {
+     "filename": "src/shared/utils/qualityBandsForm.ts",
+     "status": "modified",
+     "additions": 14,
+     "deletions": 5
+    },
+    {
+     "filename": "src/shared/utils/tests/entityLevels.spec.ts",
+     "status": "modified",
+     "additions": 3,
+     "deletions": 3
+    },
+    {
+     "filename": "src/shared/utils/tests/flashMessage.spec.tsx",
+     "status": "modified",
+     "additions": 25,
+     "deletions": 7
+    },
+    {
+     "filename": "src/shared/utils/tests/formatDate.coverage.spec.tsx",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 1
+    },
+    {
+     "filename": "src/shared/utils/tests/formatDate.spec.ts",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "src/shared/utils/tests/formatNumber.spec.ts",
+     "status": "modified",
+     "additions": 13,
+     "deletions": 0
+    },
+    {
+     "filename": "tests/jestSetup.ts",
+     "status": "modified",
+     "additions": 9,
+     "deletions": 2
+    }
+   ]
+  },
+  {
+   "sha": "fabb90f3d7ef3d2f1122fc8f6f399b07f64d9488",
+   "date": "2026-11-29T23:29:40Z",
+   "author": "zzzBECK",
+   "message": "feat(i18n): [TASK37.01.02] extrai as chaves do i18next e checa o template en (#175)",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "README.md",
+     "status": "modified",
+     "additions": 15,
+     "deletions": 0
+    },
+    {
+     "filename": "i18next.config.ts",
+     "status": "added",
+     "additions": 26,
+     "deletions": 0
+    },
+    {
+     "filename": "package.json",
+     "status": "modified",
+     "additions": 4,
+     "deletions": 1
+    },
+    {
+     "filename": "pnpm-lock.yaml",
+     "status": "modified",
+     "additions": 614,
+     "deletions": 68
+    },
+    {
+     "filename": "public/locales/en/organization.json",
+     "status": "modified",
+     "additions": 4,
+     "deletions": 4
+    },
+    {
+     "filename": "public/locales/en/product.json",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 1
+    },
+    {
+     "filename": "public/locales/pt/organization.json",
+     "status": "modified",
+     "additions": 4,
+     "deletions": 4
+    },
+    {
+     "filename": "public/locales/pt/product.json",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 1
+    },
+    {
+     "filename": "public/locales/pt/repositories.json",
+     "status": "modified",
+     "additions": 6,
+     "deletions": 6
+    },
+    {
+     "filename": "src/app/(dashboard)/organizations/Organizations.tsx",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 2
+    },
+    {
+     "filename": "src/app/(dashboard)/organizations/tests/Organizations.spec.tsx",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 2
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/components/RepositoriesList/RepositoriesTable/RepositoriesTable.tsx",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 1
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/repositories/[repository]/components/CharacteristicsBadges/CharacteristicsBadges.tsx",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 1
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/repositories/[repository]/components/CharacteristicsBadges/tests/CharacteristicsBadges.spec.tsx",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 2
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/repositories/[repository]/components/CopyBadgeModal/CopyBadgeModal.tsx",
+     "status": "modified",
+     "additions": 8,
+     "deletions": 8
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/repositories/[repository]/components/CopyBadgeModal/tests/CopyBadgeModal.spec.tsx",
+     "status": "modified",
+     "additions": 11,
+     "deletions": 11
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/repositories/[repository]/components/GithubRepositoriesModal/GithubRepositoriesModal.tsx",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 1
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/repositories/[repository]/components/TsqmiBadge/TsqmiBadge.tsx",
+     "status": "modified",
+     "additions": 3,
+     "deletions": 3
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/repositories/[repository]/components/TsqmiBadge/tests/TsqmiBadge.spec.tsx",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 2
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/repositories/manage-repository/RepositoryForm.tsx",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 1
+    },
+    {
+     "filename": "src/app/(dashboard)/products/create/ProductsCreation.tsx",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 1
+    }
+   ]
+  },
   {
    "sha": "6f39a5fab7bb75dfd110acfde45ae1f424d6fcb0",
    "date": "2026-11-24T14:34:58Z",
@@ -16585,5 +17809,5 @@
    ]
   }
  ],
- "detalhes_novos": 1
+ "detalhes_novos": 2
 }
