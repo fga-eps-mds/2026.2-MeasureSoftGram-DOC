@@ -251,6 +251,65 @@ def planejado_no_tempo(por_sprint: pd.DataFrame) -> pd.DataFrame:
     return d
 
 
+# ───────────────────────── tempo e escopo por release ─────────────────────────
+
+def datas_planejadas(snap: dict | None) -> dict[str, pd.Timestamp]:
+    """Entrega planejada de cada release: a data final da Release no Zenhub ou, nos nomes do plano, a do plano."""
+    datas = {nome: pd.Timestamp(d) for nome, d in vel.ENTREGAS_PLANO}
+    for r in (snap or {}).get("releases") or []:
+        if r.get("end_on"):
+            datas[r["release_name"]] = pd.Timestamp(r["end_on"])
+    return datas
+
+
+def _local_serie(s: pd.Series) -> pd.Series:
+    """Datas (UTC ou com fuso) no horário de Brasília, sem fuso; ausente vira NaT."""
+    return pd.to_datetime(s, utc=True).dt.tz_convert(BRT).dt.tz_localize(None)
+
+
+def _soma(x: pd.DataFrame, coluna: str) -> float:
+    return float(x[coluna].map(_num).sum())
+
+
+def escopo_por_release(linhas: pd.DataFrame, datas: dict, hoje: pd.Timestamp) -> pd.DataFrame:
+    """Planejado × entregue de cada release, contando cada story uma vez.
+
+    Planejado = stories planejadas em alguma sprint da release, com a estimativa da primeira planning (somar o
+    planejado das sprints contaria de novo a story levada de uma sprint para a outra). Cada uma termina aceita até
+    a entrega (fechada até o fim do dia planejado, horário de Brasília), aceita depois (atraso em dias corridos) ou
+    aberta. Fora do plano = stories que passaram pelas sprints da release sem estar planejadas em nenhuma. Release
+    sem story planejada fica com o planejado vazio: o histórico de escopo dessas sprints não existe.
+    """
+    if linhas is None or linhas.empty:
+        return pd.DataFrame()
+    saida = []
+    for rel, x in linhas.sort_values("ordem_sprint").groupby("release", sort=False):
+        data = datas.get(rel)
+        plan = x[x["planejada"]].drop_duplicates("issue_id")          # em ordem de sprint: fica a primeira planning
+        fora = x[~x["issue_id"].isin(plan["issue_id"])].drop_duplicates("issue_id")
+        fechada = _local_serie(plan["concluida_em"])
+        limite = data + pd.Timedelta(days=1) if data is not None else None
+        no_prazo = fechada.notna() & (fechada < limite) if limite is not None else fechada.notna()
+        depois = fechada.notna() & ~no_prazo
+        atraso = (fechada[depois].dt.normalize() - data).dt.days if limite is not None else pd.Series(dtype=float)
+        sp_plan, sp_no_prazo = _soma(plan, "sp_planejado"), _soma(plan[no_prazo], "sp_planejado")
+        saida.append({
+            "release": rel, "sprints": ", ".join(dict.fromkeys(x["sprint"])), "data_planejada": data,
+            "encerrada": data is not None and hoje > data,
+            "stories_planejadas": len(plan), "sp_planejado": sp_plan if not plan.empty else None,
+            "stories_no_prazo": int(no_prazo.sum()), "sp_no_prazo": sp_no_prazo,
+            "stories_depois": int(depois.sum()), "sp_depois": _soma(plan[depois], "sp_planejado"),
+            "atraso_mediano": float(atraso.median()) if not atraso.empty else None,
+            "ultimo_aceite": fechada[depois].max() if depois.any() else None,
+            "stories_abertas": int(fechada.isna().sum()), "sp_aberto": _soma(plan[fechada.isna()], "sp_planejado"),
+            "stories_fora": len(fora), "sp_fora": _soma(fora, "sp_atual"),
+            "sp_entregue": _soma(x, "sp_realizado"),
+            "taxa_no_prazo": sp_no_prazo / sp_plan * 100 if sp_plan else None,
+            "issues_depois": _lista(plan[depois]), "issues_abertas": _lista(plan[fechada.isna()]),
+        })
+    return pd.DataFrame(saida)
+
+
 # ───────────────────────── burndown ─────────────────────────
 
 def burndown(snap: dict, sprint: pd.Series, regras: vel.Regras | None = None,

@@ -5,6 +5,7 @@ import unittest
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
@@ -95,6 +96,31 @@ class GestaoAgilTest(unittest.TestCase):
 
     def test_tendencia_exige_tres_sprints(self):
         self.assertIsNone(ga.tendencia(ga.resumo_por_sprint(self.linhas))["valor"])
+
+    def test_release_conta_cada_story_uma_vez(self):
+        hoje = pd.Timestamp("2026-10-01")
+        self.assertEqual(ga.resumo_por_sprint(self.linhas)["sp_planejado"].sum(), 20)   # A2 planejada nas duas
+        r = ga.escopo_por_release(self.linhas, {"R1": pd.Timestamp("2026-09-28")}, hoje).iloc[0]
+        self.assertEqual((r["sprints"], r["stories_planejadas"], r["sp_planejado"]), ("S1, S2", 4, 17))
+        self.assertEqual((r["sp_no_prazo"], r["sp_depois"], r["sp_aberto"], r["sp_fora"]), (6, 0, 11, 2))
+        self.assertEqual([i for i, _ in r["issues_abertas"]], ["repo#2", "repo#4"])
+        self.assertTrue(r["encerrada"])
+
+    def test_aceite_depois_da_entrega_tem_atraso_em_dias(self):
+        r = ga.escopo_por_release(self.linhas, {"R1": pd.Timestamp("2026-09-13")}, pd.Timestamp("2026-10-01")).iloc[0]
+        self.assertEqual((r["sp_no_prazo"], r["sp_depois"], r["atraso_mediano"]), (5, 1, 2))   # A5 em 15/09
+        self.assertEqual([i for i, _ in r["issues_depois"]], ["repo#5"])
+
+    def test_release_sem_historico_fica_sem_planejado(self):
+        r = ga.escopo_por_release(self.linhas.assign(planejada=False), {}, pd.Timestamp("2026-10-01")).iloc[0]
+        self.assertIsNone(r["sp_planejado"])
+        self.assertIsNone(r["taxa_no_prazo"])
+        self.assertEqual(r["sp_entregue"], 8)
+
+    def test_data_planejada_vem_do_zenhub_e_do_plano(self):
+        datas = ga.datas_planejadas({"releases": [{"release_name": "Release 02", "end_on": "2026-10-27"}]})
+        self.assertEqual(datas["Release 02"], pd.Timestamp("2026-10-27"))
+        self.assertEqual(datas["R3"], pd.Timestamp("2026-11-30"))
 
 
 if __name__ == "__main__":
