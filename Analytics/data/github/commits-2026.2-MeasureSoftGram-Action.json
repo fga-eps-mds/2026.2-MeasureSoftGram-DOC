@@ -1,11 +1,62 @@
 {
  "fonte": "API do GitHub (commits)",
- "coletado_em": "2026-11-27T18:09:38+00:00",
+ "coletado_em": "2026-11-30T03:14:39+00:00",
  "organizacao": "fga-eps-mds",
  "repositorio": "2026.2-MeasureSoftGram-Action",
  "desde": "2026-08-24",
  "branch": "develop",
  "commits": [
+  {
+   "sha": "52aa010e494f69b8d468f34b9811a1187231e768",
+   "date": "2026-11-29T19:36:09Z",
+   "author": "DiegoCarlito",
+   "message": "fix(comment): adapta createMessage ao contrato real do Service (DOC#387) (#30)",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "__tests__/github-comment.test.ts",
+     "status": "modified",
+     "additions": 45,
+     "deletions": 1
+    },
+    {
+     "filename": "dist/index.js",
+     "status": "modified",
+     "additions": 16,
+     "deletions": 2
+    },
+    {
+     "filename": "dist/index.js.map",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 1
+    },
+    {
+     "filename": "src/github/github-comment.ts",
+     "status": "modified",
+     "additions": 19,
+     "deletions": 4
+    },
+    {
+     "filename": "src/gitlab.ts",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 2
+    },
+    {
+     "filename": "src/service/request-service.ts",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 2
+    },
+    {
+     "filename": "src/service/service.ts",
+     "status": "modified",
+     "additions": 29,
+     "deletions": 6
+    }
+   ]
+  },
   {
    "sha": "fa7f5f82eed10f6a06de2e993cf39ed44d527520",
    "date": "2026-11-27T15:03:58Z",

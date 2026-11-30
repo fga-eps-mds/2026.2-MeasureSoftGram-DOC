@@ -4,14 +4,17 @@ from __future__ import annotations
 
 import html
 
+import altair as alt
+import pandas as pd
 import streamlit as st
 
+import config
 from src import theme
 from src.data import contexto
-from src.components import filters, layout, rastreio
+from src.components import charts, filters, layout, rastreio
 from src.components.kpi import kpi
-from src.metrics import resumo
-from src.metrics.calculations import data_br, release_atual
+from src.metrics import evolucao, resumo
+from src.metrics.calculations import data_br, num, release_atual
 
 # (tema, prefixo do indicador em resumo.indicadores, fonte)
 CARTOES = [
@@ -31,6 +34,13 @@ ESCOPO = {
     "repos": "Sonar, Zenhub, SPI e CI só desses repositórios (custo, riscos e decisões são do time)",
     "branch": "coletas do Sonar desta branch",
 }
+
+# (indicador, título do gráfico, rótulo do eixo y)
+GRAFICOS_EVOLUCAO = [
+    ("Velocidade média", "Velocidade", "SP por sprint concluída"),
+    ("Cobertura de testes", "Cobertura de testes", "% (média dos repositórios)"),
+    ("Defeitos registrados", "Defeitos registrados", "issues de bug abertas na release"),
+]
 
 
 def pagina():
@@ -94,3 +104,47 @@ def pagina():
             valor = f": {i.valor}" if i.valor else ""
             layout.alerta(i.status, f"{i.indicador}{valor} — {i.leitura}", f"ver em {i.onde}",
                           link=(i.indicador, rastreio.pagina(i.onde)))
+
+    _evolucao(ctx, f)
+
+
+def _evolucao(ctx, f):
+    """Evolução no semestre (TASK38.01.03): velocidade, cobertura e defeitos em R1, R2 e R3."""
+    layout.secao("Evolução no semestre: R1 × R2 × R3", "Velocidade, cobertura e defeitos melhoraram de uma release "
+                 "para a outra?", ["ZENHUB", "SONAR", "GITHUB"])
+    ev = evolucao.calcular(ctx, f)
+    tab, jan, det = ev["tabela"], ev["janelas"], ev["detalhe"]
+    if tab[list(evolucao.RELEASES)].isna().all().all():
+        layout.indisponivel("Evolução por release", "nenhuma fonte (Zenhub, SonarCloud, GitHub) tem dado nas janelas.")
+        return
+    periodo = " · ".join(f"{r}: {data_br(a)} a {data_br(b)}" for r, (a, b) in jan.items())
+    cols = st.columns(len(GRAFICOS_EVOLUCAO))
+    for col, (indicador, titulo, eixo) in zip(cols, GRAFICOS_EVOLUCAO):
+        linha = tab[tab["indicador"] == indicador].iloc[0]
+        d = pd.DataFrame({"release": list(evolucao.RELEASES),
+                          "valor": [linha[r] for r in evolucao.RELEASES]}).dropna(subset=["valor"])
+        with col:
+            if d.empty:
+                layout.indisponivel(titulo, "sem dado nas três janelas.")
+                continue
+            barras = (alt.Chart(d).mark_bar(size=34, cornerRadiusTopLeft=3, cornerRadiusTopRight=3,
+                                            color=theme.SERIES[0])
+                      .encode(x=alt.X("release:N", sort=list(evolucao.RELEASES), title=None,
+                                      axis=alt.Axis(labelAngle=0)),
+                              y=alt.Y("valor:Q", title=eixo),
+                              tooltip=[alt.Tooltip("release:N", title="Release"),
+                                       alt.Tooltip("valor:Q", title=linha["unidade"], format=",.1f")]))
+            charts.mostrar(barras, titulo, linha["definicao"], altura=180)
+
+    for frase in ev["analise"]:
+        st.markdown(f"- {frase}")
+    cob = det["cobertura"]
+    st.caption(f"Janelas: {periodo}. Cobertura e bugs do SonarCloud na branch {det['branch']}, no último dia com coleta "
+               "até o fim da janela (" + ", ".join(f"{r}: {data_br(c['dia'])}, {c['repos']} repositório(s)"
+                                                    for r, c in cob.items() if c["dia"] is not None) + "). "
+               "Defeitos = issues do GitHub com tipo Bug, rótulo bug ou título [BUG (todos os repositórios, sem PRs). "
+               f"Entrega da R3: {data_br(config.RELEASES['R3'])}.")
+    mostrar = tab.assign(**{r: [("—" if pd.isna(v) else num(float(v), 1)) for v in tab[r]] for r in evolucao.RELEASES})
+    layout.tabela(mostrar.rename(columns={"dimensao": "Dimensão", "indicador": "Indicador", "unidade": "Unidade",
+                                          "fonte": "Fonte", "definicao": "Definição"}),
+                  "Ver a evolução em tabela")

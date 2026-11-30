@@ -1,10 +1,11 @@
 """Gestão ágil — planejado × realizado em Story Points, com rastreabilidade até a issue (fonte ZENHUB).
 
-Ordem da página: filtros → KPIs → planejamento → realizado → planejado × realizado →
-velocity → burndown → análises qualitativas → detalhamento das issues → confiabilidade
-dos dados. Todo número sai de ``gestao_agil.stories_por_sprint`` (uma linha por Story
+Ordem da página: filtros → KPIs → velocity → tempo e escopo por release → burndown →
+planejado × realizado → planejamento → realizado → análises qualitativas → detalhamento
+das issues → confiabilidade dos dados. Todo número sai de ``gestao_agil.stories_por_sprint`` (uma linha por Story
 em cada sprint) depois dos filtros, então os blocos ficam sincronizados e cada total
-pode ser aberto até as issues.
+pode ser aberto até as issues. Tempo e escopo por release é do semestre inteiro e segue
+só o filtro de repositórios; a data real de entrega vem das tags de versão (fonte GITHUB).
 """
 
 from __future__ import annotations
@@ -16,11 +17,12 @@ import pandas as pd
 import streamlit as st
 
 import config
-from pages import zenhub_dados as apoio
+from src.components import zenhub_apoio as apoio
 from src import theme
 from src.data import contexto
 from src.components import charts, filters, layout
 from src.components.kpi import kpi
+from src.metrics import fluxo
 from src.metrics import gestao_agil as ga
 from src.metrics import velocity as vel
 from src.metrics.calculations import data_br, num, pct, status_taxa
@@ -403,6 +405,53 @@ def _comparacao(R, d, rel):
 
 # ───────────────────────── 6. velocity ─────────────────────────
 
+def _sprint_x_sprint(ctx, R):
+    """Compara duas sprints lado a lado: pontos de US (velocity) e fluxo de Tasks e Bugs (#194)."""
+    layout.secao("Sprint × sprint", "O que mudou de uma sprint para a outra?", ["ZENHUB", "CALCULADO"])
+    opcoes = ga.sprints_comparaveis(R)
+    if len(opcoes) < 2:
+        st.caption("A comparação precisa de pelo menos duas sprints concluídas no recorte.")
+        return
+    padrao_b = opcoes[-1]
+    padrao_a = opcoes[-2]
+    rot = {r.sprint: f"{r.sprint} ({r.release if isinstance(r.release, str) else 'sem release'}, {r.sprint_status})"
+           for r in R.itertuples()}
+    c1, c2 = st.columns(2)
+    a = c1.selectbox("Sprint A", opcoes, index=opcoes.index(padrao_a), format_func=rot.get, key="ga_cmp_a")
+    b = c2.selectbox("Sprint B", opcoes, index=opcoes.index(padrao_b), format_func=rot.get, key="ga_cmp_b")
+    if a == b:
+        st.caption("Escolha duas sprints diferentes.")
+        return
+    itens = fluxo.itens_de_fluxo(ctx.zh_issues, transferencias=(ctx.zh_snap or {}).get("transferencias_pipeline"))
+    tab = ga.comparar_sprints(R, a, b, itens)
+    if tab.empty:
+        layout.indisponivel("Comparação indisponível", "as sprints escolhidas não estão no recorte.")
+        return
+
+    def fmt(v, u):
+        if pd.isna(v):
+            return "—"
+        return f"{num(v)}%" if u == "%" else num(v, 1 if u == "dias" else 0)
+
+    def fmt_dif(v, u):
+        if pd.isna(v):
+            return "—"
+        return ("+" if v > 0 else "") + (f"{num(v)} p.p." if u == "%" else num(v, 1 if u == "dias" else 0))
+
+    seta = {"melhorou": "▲ melhorou", "piorou": "▼ piorou", "igual": "= igual", "": "contexto"}
+    vis = pd.DataFrame({"indicador": tab["indicador"] + " (" + tab["unidade"] + ")",
+                        "a": [fmt(v, u) for v, u in zip(tab["a"], tab["unidade"])],
+                        "b": [fmt(v, u) for v, u in zip(tab["b"], tab["unidade"])],
+                        "dif": [fmt_dif(v, u) for v, u in zip(tab["diferenca"], tab["unidade"])],
+                        "leitura": tab["leitura"].map(seta)})
+    layout.tabela_html(vis, {"indicador": "Indicador", "a": a, "b": b, "dif": f"Diferença ({b} − {a})",
+                             "leitura": "Leitura"}, altura=None)
+    nota = ga.analise_comparacao(tab, a, b)
+    st.caption("SP contam só US (Feature) aceitas pelo PO, como a velocity. Tasks e Bugs não têm pontos: entram pelo "
+               "throughput e pelo Lead Time das issues fechadas entre o primeiro e o último dia de cada sprint. "
+               "Indicador de contexto não tem lado bom ou ruim." + (f" {nota}" if nota else ""))
+
+
 def _velocity(ctx, R, d):
     layout.secao("Velocity", "Quanto foi planejado e entregue em cada sprint, e como o ritmo variou?", ["ZENHUB"])
     concl = R[R["sprint_status"] == vel.STATUS_CONCLUIDA]
@@ -469,6 +518,79 @@ def _velocity(ctx, R, d):
     tabela_stories(x.sort_values("sp_realizado", ascending=False), "vel", f"velocity_{alvo}.csv",
                    ["epico", "issue", "titulo", "url", "sp_realizado", "sp_planejado", "resultado", "concluida_em",
                     "responsavel"])
+
+
+# ───────────────────────── tempo e escopo por release ─────────────────────────
+
+DESTINOS = ["Concluído até a entrega", "Concluído depois", "Aberto", "Herdado de release anterior", "Fora do plano",
+            "Sem planejado registrado"]
+COR_DESTINO = alt.Scale(domain=DESTINOS, range=[COR_REAL, theme.STATUS["warning"], theme.STATUS["critical"],
+                                                theme.INK["muted"], COR_EXTRA, theme.NEUTRO_CLARO])
+
+
+def _tempo_e_escopo(ctx, f, linhas: pd.DataFrame) -> None:
+    layout.secao("Tempo e escopo por release", "Cada release saiu na data planejada e com o escopo planejado?",
+                 ["ZENHUB", "GITHUB", "CALCULADO"])
+    datas = ga.datas_planejadas(ctx.zh_snap)
+    esc = ga.escopo_por_release(filters.por_repo(linhas, f["repos"]), datas, ctx.hoje)
+    if esc.empty:
+        layout.indisponivel("Tempo e escopo indisponíveis", "nenhuma story nas sprints iniciadas.")
+        return
+    tags = ga.tags_de_versao(filters.por_repo(ctx.gh_runs, f["repos"]),
+                             filters.por_repo(ctx.sonar_pipeline, f["repos"]))
+    ent = ga.entregas_por_release(tags, datas, list(esc["release"]), ctx.hoje)
+    st.caption("Semestre inteiro: este bloco segue só o filtro de repositórios. Cada story conta uma vez, na release "
+               "em que foi planejada pela primeira vez; replanejada numa release seguinte, aparece lá como herdada. "
+               "Concluída = issue fechada. Na tabela \"Por release\" do planejado × realizado, o planejado soma o "
+               "compromisso de cada sprint e repete a story levada de uma sprint para a outra.")
+    sem_plano = esc["sp_planejado"].isna()
+    longo = pd.concat(ignore_index=True, objs=[
+        esc.assign(destino=DESTINOS[0], sp=esc["sp_no_prazo"]), esc.assign(destino=DESTINOS[1], sp=esc["sp_depois"]),
+        esc.assign(destino=DESTINOS[2], sp=esc["sp_aberto"]), esc.assign(destino=DESTINOS[3], sp=esc["sp_herdado"]),
+        esc.assign(destino=DESTINOS[4], sp=esc["sp_fora"].where(~sem_plano, 0)),
+        esc.assign(destino=DESTINOS[5], sp=esc["sp_fora"].where(sem_plano, 0))])
+    longo = longo[longo["sp"] > 0].assign(ordem=lambda x: x["destino"].map(DESTINOS.index))
+    b = (alt.Chart(longo).mark_bar(size=40, stroke=theme.INK["surface"], strokeWidth=1)
+         .encode(x=alt.X("release:N", sort=list(esc["release"]), title="Release", axis=alt.Axis(labelAngle=0)),
+                 y=alt.Y("sp:Q", title="Story Points", stack=True),
+                 color=alt.Color("destino:N", title=None, sort=DESTINOS, scale=COR_DESTINO),
+                 order=alt.Order("ordem:Q"),
+                 tooltip=[alt.Tooltip("release:N", title="Release"), alt.Tooltip("destino:N", title="Destino"),
+                          alt.Tooltip("sp:Q", title="SP", format=".0f")]))
+    charts.mostrar(b, "Escopo de cada release — o que aconteceu com o planejado",
+                   "SP das stories planejadas, cada uma uma vez · herdado = planejado antes numa release anterior · "
+                   "fora do plano = passou pelas sprints sem estar planejado", altura=240)
+    t = esc.merge(ent.drop(columns=["data_planejada", "encerrada"]), on="release", how="left")
+    vis = t.assign(
+        planejada=t["data_planejada"].map(data_br),
+        real=[f"{data_br(d)} · {n} repositório(s)" if not pd.isna(d) else ("sem tag" if enc else "a publicar")
+              for d, n, enc in zip(t["data_real"], t["repos_com_tag"], t["encerrada"])],
+        intermediaria=t["intermediarias"].map(lambda xs: ", ".join(f"{d:%d/%m} ({n})" for d, n in xs)
+                                              if isinstance(xs, list) else ""))
+    st.dataframe(vis[["release", "sprints", "planejada", "real", "desvio_dias", "intermediaria", "stories_planejadas",
+                      "sp_planejado", "sp_no_prazo", "sp_depois", "atraso_mediano", "sp_aberto", "sp_herdado",
+                      "sp_fora", "taxa_no_prazo"]], hide_index=True, use_container_width=True, column_config={
+        "release": "Release", "sprints": "Sprints", "planejada": "Entrega planejada",
+        "real": st.column_config.TextColumn("Tags publicadas", help="primeira tag de versão (vX.Y.Z) da entrega"),
+        "desvio_dias": st.column_config.NumberColumn("Desvio (dias)", format="%+d", help="positivo = atraso"),
+        "intermediaria": st.column_config.TextColumn("Release intermediária", help="dia (repositórios com tag)"),
+        "stories_planejadas": st.column_config.NumberColumn("Stories planejadas"),
+        "sp_planejado": st.column_config.NumberColumn("SP planejados", format="%.0f"),
+        "sp_no_prazo": st.column_config.NumberColumn("Concluídos até a entrega", format="%.0f"),
+        "sp_depois": st.column_config.NumberColumn("Concluídos depois", format="%.0f"),
+        "atraso_mediano": st.column_config.NumberColumn("Atraso mediano (dias)", format="%.0f"),
+        "sp_aberto": st.column_config.NumberColumn("Abertos", format="%.0f"),
+        "sp_herdado": st.column_config.NumberColumn("Herdados", format="%.0f",
+                                                    help="planejados antes numa release anterior; contam lá"),
+        "sp_fora": st.column_config.NumberColumn("Fora do plano", format="%.0f"),
+        "taxa_no_prazo": st.column_config.NumberColumn("Concluído até a entrega (%)", format="%.0f%%")})
+    st.markdown("**Análise**")
+    st.markdown("\n".join(f"- {frase}" for frase in ga.analise_tempo_escopo(esc, ent)))
+    layout.tabela_html(esc[["release", "issues_depois", "issues_abertas", "issues_herdadas"]],
+                       {"release": "Release", "issues_depois": "Planejadas e concluídas depois da entrega",
+                        "issues_abertas": "Planejadas e ainda abertas",
+                        "issues_herdadas": "Herdadas de releases anteriores"},
+                       links=("issues_depois", "issues_abertas", "issues_herdadas"), altura=None)
 
 
 # ───────────────────────── 7. burndown ─────────────────────────
@@ -595,6 +717,11 @@ def pagina():
          "tendência = inclinação da reta de mínimos quadrados (≥ 3 sprints)"),
         ("SP por integrante por sprint", "ZENHUB + PLANILHA — aba Planejamento", "SP realizados ÷ integrantes "
          "ativos na sprint, média das sprints concluídas (capacidade em pontos, sem horas)"),
+        ("Tempo e escopo por release", "ZENHUB + GITHUB (execuções e .json do metrics.yml)",
+         "cada story planejada conta uma vez, na release da primeira planning, com a estimativa dela (replanejada "
+         "depois = herdada); concluída até a entrega = fechada até o fim do dia planejado (Brasília). Data real = "
+         f"primeira tag de versão (vX.Y.Z) publicada até {ga.TOLERANCIA_ENTREGA} dias depois da data planejada; tag "
+         f"mais de {ga.ANTECEDENCIA_ENTREGA} dias antes é de release intermediária"),
         ("Burndown", "cálculo", "escopo no fim de cada dia (histórico) − SP fechados até ali; ideal = planejado → 0"),
         ("Filtros", "—", "release, sprint, período (último dia da sprint), épico e issue se combinam; todos os "
          "blocos usam o mesmo recorte"),
@@ -627,11 +754,13 @@ def pagina():
                  ["ZENHUB", "CALCULADO"])
     _kpis(ctx, R, d, desc)
     _velocity(ctx, R, d)              # 3
+    _tempo_e_escopo(ctx, f, linhas)
     if desc.get("pessoas") or desc["parcial"]:
         st.caption("O burndown abaixo é da sprint inteira: ele usa o histórico da sprint e não segue os filtros de "
                    "épico, pessoa e issue.")
     _burndown(ctx, sprints_rec, desc["burndown"])       # 4
     _comparacao(R, d, rel)            # 5
+    _sprint_x_sprint(ctx, R)          # 6
 
     # Painel enxuto: planejamento e realizado por story, análises, issues e conferências com o Zenhub
     # ficam atrás do interruptor (a velocity e o burnup acima já mostram planejado × realizado).

@@ -31,7 +31,7 @@ ensino. Cada link abre a tela certa do dashboard.
 | **EVM-Ágil** | [Agile EVM](https://20262-measuresoftgram-doc.streamlit.app/agile-evm) → leitura em linguagem simples, cartões de **prazo** (SPI, SV, PPC × APC, término) e de **custo** (BAC, AC, CPI, EAC), **Legenda** das siglas com link para a aba da planilha e **De onde vem cada número** (stories, horas e orçamento por semana) | Zenhub + Planilha |
 | **Matriz de riscos** | [Riscos](https://20262-measuresoftgram-doc.streamlit.app/riscos) → **Dado bruto** (resposta, ação preventiva, contingência, responsável) e **Matriz probabilidade × impacto** | Planilha |
 | **Custos** | [Agile EVM e custos](https://20262-measuresoftgram-doc.streamlit.app/agile-evm) → orçamento, gasto, premissas, horas por integrante e sprint, custo planejado × real por sprint e por categoria | Planilha |
-| **Decisões baseadas em dados** | [Riscos e decisões](https://20262-measuresoftgram-doc.streamlit.app/riscos) → contexto e dado, decisão, evidência (com link), critério de sucesso e resultado | Planilha |
+| **Decisões baseadas em dados** | [Decisões gerenciais](https://20262-measuresoftgram-doc.streamlit.app/decisoes) → causa, análise, decisão e resultado de cada decisão, com o link para o gráfico que a embasou e a evidência | Planilha |
 | **Indicadores técnicos** (.json do pipeline de CI/CD) | [Qualidade técnica (Sonar)](https://20262-measuresoftgram-doc.streamlit.app/sonar) → **Indicadores atuais** e **Evolução das métricas** | SonarCloud |
 
 ## Mapa completo
@@ -75,7 +75,7 @@ Qualquer total pode ser aberto até as issues (link direto) e baixado em CSV.
 
 Regras de cálculo em [Velocity pela API do Zenhub](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/blob/main/Analytics/docs/velocity-zenhub.md).
 
-### [Agile EVM e custos](https://20262-measuresoftgram-doc.streamlit.app/agile-evm) · [Riscos e decisões](https://20262-measuresoftgram-doc.streamlit.app/riscos)
+### [Agile EVM e custos](https://20262-measuresoftgram-doc.streamlit.app/agile-evm) · [Riscos](https://20262-measuresoftgram-doc.streamlit.app/riscos) · [Decisões gerenciais](https://20262-measuresoftgram-doc.streamlit.app/decisoes)
 
 Todas as páginas seguem a mesma ordem: **Resumo** (cartões) → **Dado bruto** (tabela com link) →
 **Análise** (poucos gráficos) → **Ver a aba original** (a aba da planilha embutida). No topo de cada
@@ -88,8 +88,10 @@ com link para a aba da planilha ou para o `config.py`.
 - **Riscos** — não encerrados, elevados, materializados e sem responsável; tabela com resposta,
   ação preventiva e contingência; matriz P × I e exposição por revisão. Critérios em
   [Plano de Riscos](/docs/planejamento/riscos).
-- **Decisões** — cada decisão com contexto, evidência (os caminhos de arquivo viram link) e
-  resultado. Registro em [Decisões baseadas em dados](/docs/planejamento/decisoes).
+- **Decisões gerenciais** — página própria. Cada decisão aparece como causa → análise → decisão →
+  resultado, com o critério de sucesso, o link para o gráfico que a embasou e a evidência (os caminhos
+  de arquivo viram link). O resumo conta as decisões completas contra a meta da release. Registro em
+  [Decisões baseadas em dados](/docs/planejamento/decisoes).
 
 ### [Qualidade técnica (Sonar)](https://20262-measuresoftgram-doc.streamlit.app/sonar)
 
@@ -121,3 +123,4 @@ riscos e decisões vêm da planilha publicada do time. Detalhes em
 | 1.0 | 28/09/2026 | docs: guia do dashboard com links diretos para cada gráfico | [@MilenaFRocha](https://github.com/MilenaFRocha) |  |
 | 1.1 | 29/09/2026 | refactor(dashboard): páginas com resumo, dado bruto e análise; menus de legenda e parâmetr | [@MilenaFRocha](https://github.com/MilenaFRocha) |  |
 | 1.2 | 21/10/2026 | Padronização: título, caixas de aviso e histórico; correções de consistência | [@MilenaFRocha](https://github.com/MilenaFRocha) |  |
+| 1.3 | 29/11/2026 | Decisões gerenciais em página própria, com causa, análise, decisão e resultado, TASK38.03.01 | [@gusrberto](https://github.com/gusrberto) |  |
