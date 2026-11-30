@@ -184,5 +184,21 @@ def pagina():
                 valor = f": {i.valor}" if i.valor else ""
                 layout.alerta(i.status, f"{i.indicador}{valor} — {i.leitura}", f"ver em {i.onde}",
                               link=(i.indicador, rastreio.pagina(i.onde)))
-    st.caption("A síntese textual do semestre (o que melhorou, o que piorou e o que aprendemos — a preencher) "
-               "virá da aba \"Síntese\" da planilha da equipe.")
+    frases = cv.frases_sintese(cv.comparar_semestre(linhas))
+    cols_s = st.columns(2)
+    for col, (chave, titulo, vazio_txt) in zip(cols_s, (
+            ("melhorou", "O que melhorou da R1 para a R3", "Nenhum indicador melhorou."),
+            ("piorou", "O que piorou da R1 para a R3", "Nenhum indicador piorou."))):
+        with col:
+            st.markdown(f"**{titulo}**")
+            st.markdown("\n".join(f"- {html.escape(x)}" for x in frases[chave]) if frases[chave] else vazio_txt)
+    st.caption("Calculado com os mesmos valores dos blocos acima: primeira release com dado × R3, no sentido de cada "
+               "indicador (cobertura maior é melhor; bugs, duplicação e lead time menores são melhores). Escopo e Uso "
+               "de IA ficam de fora, porque não têm um lado bom.")
+    st.markdown("**O que aprendemos**")
+    texto = cv.texto_do_time()
+    if texto:
+        st.markdown(texto)
+    else:
+        st.caption("A escrever pelo time em `Analytics/data/sintese.md`, por PR, como a retrospectiva da página "
+                   "Uso de IA.")
