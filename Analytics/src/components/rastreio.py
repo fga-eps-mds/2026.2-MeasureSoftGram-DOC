@@ -16,6 +16,7 @@ PAGINAS = {   # título no menu do app.py -> endereço; Onde ver no dashboard (a
     "Fluxo": "./fluxo", "Riscos": "./riscos", "Decisões gerenciais": "./decisoes",
     "Qualidade (Q-Rapids)": "./qualidade", "Qualidade técnica": "./sonar", "Integração contínua": "./processo",
     "Metodologia e Fontes": "./metodologia", "Uso de IA": "./uso-de-ia",
+    "Canvas Analytics": "./canvas",
 }
 
 

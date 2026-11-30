@@ -43,7 +43,7 @@ def release_em_foco(ctx, release: str | None) -> tuple[str | None, pd.DataFrame]
     return alvo, feitas[feitas["release"] == alvo]
 
 
-def indicadores(ctx, filtros) -> pd.DataFrame:
+def indicadores(ctx, filtros, av_qrapids: dict | None = None) -> pd.DataFrame:
     """Indicadores no recorte global: período (situação no fim dele), repositórios, branch e release."""
     from src.components import filters as flt   # import tardio: filtros dependem do Streamlit
     rel_meta = filtros["release_metas"]
@@ -99,7 +99,8 @@ def indicadores(ctx, filtros) -> pd.DataFrame:
                          "não coletados: rodar scripts/coleta_sonar.py", "Qualidade técnica", "SONAR"))
     try:   # indicadores estratégicos do plano de qualidade (Q-Rapids): valor de hoje contra piso e meta da R3
         from src.metrics import qrapids
-        av = qrapids.avaliar_releases(ctx, filtros)
+        # o resultado não depende de periodo/release (avaliar_releases usa as próprias janelas): quem já tem, reaproveita
+        av = av_qrapids if av_qrapids is not None else qrapids.avaliar_releases(ctx, filtros)
         ind = av["indicadores"]
         estados = {qrapids.STATUS["verde"]: "good", qrapids.STATUS["amarelo"]: "warning",
                    qrapids.STATUS["vermelho"]: "critical", "Parcial": "neutral"}
@@ -202,11 +203,13 @@ def indicadores(ctx, filtros) -> pd.DataFrame:
         out.append(_item("Riscos", "Plano de riscos", None, "unavailable", "aba Riscos não lida", "Riscos",
                          "PLANILHA"))
     else:
-        cont = contagem_riscos(r)
+        r_ate = riscos_ate(r, getattr(ctx, "monitoramento", None), fim)
+        cont = contagem_riscos(r_ate)
         elev = cont["elevados"]
+        status_txt = f"{cont['frase']} (status atual da planilha)" if cont["frase"] else "status atual da planilha"
         out.append(_item("Riscos", "Riscos elevados não encerrados", f"{len(elev)} de {cont['nao_encerrados']}",
                          "critical" if len(elev) >= 3 else ("warning" if len(elev) else "good"),
-                         f"{cont['frase']} · " + (("elevados: " + ", ".join(
+                         f"{status_txt} · " + (("elevados: " + ", ".join(
                              f"{x.id} ({num(x.exposicao_atual)}, {str(x.status).lower()})" for x in elev.itertuples()))
                              if len(elev) else f"nenhum com P × I ≥ {config.RISCO_ELEVADO}"),
                          "Riscos", "PLANILHA"))
@@ -243,6 +246,49 @@ def indicadores(ctx, filtros) -> pd.DataFrame:
     df = pd.DataFrame(out)
     if not df.empty:  # None continua None (o pandas trocaria por NaN)
         df["valor"] = pd.Series([v if isinstance(v, str) else None for v in df["valor"]], index=df.index, dtype=object)
+    return df
+
+
+def _data_dt(s: pd.Series) -> pd.Series:
+    if pd.api.types.is_datetime64_any_dtype(s):
+        return pd.to_datetime(s)
+    return s.map(lambda x: pd.to_datetime(x, dayfirst="/" in str(x), errors="coerce") if pd.notna(x) else pd.NaT)
+
+
+def riscos_ate(riscos: pd.DataFrame | None, monitoramento: pd.DataFrame | None, fim) -> pd.DataFrame:
+    """Filtra riscos identificados até ``fim`` e retroage exposicao_atual pela revisão mais recente."""
+    if riscos is None or riscos.empty:
+        return riscos if riscos is not None else pd.DataFrame()
+
+    df = riscos.copy()
+    if fim is None:
+        return df
+
+    fim_ts = pd.Timestamp(fim)
+
+    if "identificado_em" in df.columns:
+        d = _data_dt(df["identificado_em"])
+        df = df[d.isna() | (d < fim_ts)].copy()
+
+    if (monitoramento is not None and not monitoramento.empty
+            and "id_do_risco" in monitoramento.columns
+            and "data_da_revisao" in monitoramento.columns
+            and "exposicao" in monitoramento.columns
+            and "id" in df.columns):
+        m = monitoramento.copy()
+        m_data = _data_dt(m["data_da_revisao"])
+        m = m[m_data.notna() & (m_data < fim_ts)].copy()
+        if not m.empty:
+            m["_data"] = _data_dt(m["data_da_revisao"])
+            m = m.sort_values("_data", kind="stable")
+            ult_rev = m.groupby(m["id_do_risco"].astype(str).str.strip(), sort=False).last()
+            for idx, row in df.iterrows():
+                rid = str(row["id"]).strip()
+                if rid in ult_rev.index:
+                    exp = ult_rev.loc[rid, "exposicao"]
+                    if pd.notna(exp):
+                        df.at[idx, "exposicao_atual"] = exp
+
     return df
 
 
