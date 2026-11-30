@@ -103,6 +103,25 @@ canceladas ficam fora. Só aparece com pelo menos 2 sprints concluídas
 release cujas datas cobrem o fim da sprint; sem isso, a data de entrega do plano
 de ensino (R1 28/09, R2 26/10, R3 30/11). A coluna "Fonte da release" diz qual regra valeu.
 
+**Tempo e escopo por release** (página Gestão ágil). O planejado da release são as
+stories planejadas em alguma sprint dela, cada uma contada uma vez, com a estimativa
+da primeira planning. Somar o planejado das sprints contaria de novo a story levada
+de uma sprint para a outra. Cada story planejada termina em um destes estados:
+
+- aceita até a entrega: fechada até o fim do dia planejado, no horário de Brasília;
+- aceita depois, com o atraso em dias corridos;
+- aberta.
+
+A data planejada é a data final da Release no Zenhub, ou a do plano de ensino. A data
+real é a da primeira tag de versão (`vX.Y.Z`) publicada pelos repositórios. Ela sai
+da primeira evidência da tag em duas fontes que se completam: a execução de workflow
+na tag (`data/github/runs-*.json`) e o `.json` que o metrics.yml grava na tag
+(`data/*-vX.Y.Z.json`). A coleta de runs guarda só as execuções mais recentes de cada
+repositório, e nem toda tag tem `.json` do metrics.yml. Uma tag
+publicada até 7 dias depois da data planejada ainda é a entrega. Uma tag publicada
+mais de 3 dias antes é de release intermediária. As constantes e a análise textual
+estão em `src/metrics/gestao_agil.py`.
+
 ## Limitações (e o que foi feito para não inventar número)
 
 1. **O Zenhub não guarda um snapshot do início da sprint.** O que existe é o
