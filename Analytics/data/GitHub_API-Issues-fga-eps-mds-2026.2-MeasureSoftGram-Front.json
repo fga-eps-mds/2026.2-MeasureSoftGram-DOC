@@ -146,7 +146,7 @@
             "site_admin": false
         },
         "labels": [],
-        "state": "open",
+        "state": "closed",
         "locked": false,
         "assignees": [
             {
@@ -172,10 +172,10 @@
             }
         ],
         "milestone": null,
-        "comments": 0,
+        "comments": 1,
         "created_at": "2026-11-27T18:34:32Z",
-        "updated_at": "2026-11-30T01:54:46Z",
-        "closed_at": null,
+        "updated_at": "2026-11-30T03:52:39Z",
+        "closed_at": "2026-11-30T03:52:37Z",
         "assignee": {
             "login": "zzzBECK",
             "id": 82113486,
@@ -207,10 +207,30 @@
             "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Front/pull/184",
             "diff_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Front/pull/184.diff",
             "patch_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Front/pull/184.patch",
-            "merged_at": null
+            "merged_at": "2026-11-30T03:52:37Z"
         },
         "body": "## Issue\n\nRefs fga-eps-mds/2026.2-MeasureSoftGram-DOC#342\n\nSub-task da fga-eps-mds/2026.2-MeasureSoftGram-DOC#336 `[US37.01]`, \u00e9pico fga-eps-mds/2026.2-MeasureSoftGram-DOC#335 `[MSG37]` Internacionaliza\u00e7\u00e3o com Weblate.\n\n> PR empilhado sobre o #176 (TASK37.01.03). Quando ele for mergeado, o alvo deste PR passa para `develop`.\n\n## Etapa do fluxo\n\n- [x] 1. Branch de trabalho \u2192 `develop`\n- [ ] 2. `develop` do fork \u2192 `develop` do reposit\u00f3rio central (liste as issues inclu\u00eddas abaixo)\n- [ ] 3. `develop` \u2192 `main` do reposit\u00f3rio central (release `vX.Y.Z`)\n\n## O que muda e por qu\u00ea\n\nA CI do Front passa a manter o template `en` em dia sozinha, para o Weblate ver os textos novos sem passo manual.\n\n- **`.github/workflows/i18n.yml`** (push no `develop` que toca `src/`, `public/locales/en/`, `i18next.config.ts` ou `package.json`; tamb\u00e9m manual): roda `pnpm i18n:extract` em Node 24 e abre (ou atualiza) o PR `i18n/template` \u2192 `develop` com as chaves novas, via `peter-evans/create-pull-request` fixado por SHA.\n- **`test.yml`:** job novo **Template de tradu\u00e7\u00f5es** com `pnpm i18n:check` em Node 24 (o `i18next-cli` n\u00e3o roda no Node 20). Paralelo aos outros dois, n\u00e3o mexe no job `build` exigido pelo ruleset.\n- **README:** se\u00e7\u00e3o de tradu\u00e7\u00f5es atualizada com os dois workflows.\n- **`.github/workflows/weblate-pr.yml`** (novo): a cada push do Weblate em `weblate/translations`, abre o PR `weblate/translations` \u2192 `develop` com o `GITHUB_TOKEN` se ainda n\u00e3o houver um aberto.\n- **CI dos PRs autom\u00e1ticos:** PR aberto pelo `GITHUB_TOKEN` n\u00e3o dispara workflows, ent\u00e3o o `test.yml` tamb\u00e9m roda no push em `weblate/translations` (feito pela deploy key do Weblate, que dispara normalmente) e ganha `workflow_dispatch`; o `i18n.yml` dispara o `test.yml` na branch `i18n/template` depois de abrir ou atualizar o PR. Os checks rodam no mesmo commit e aparecem no PR.\n\n## Tipo de mudan\u00e7a\n\n- [x] `feat` nova funcionalidade\n- [ ] `fix` corre\u00e7\u00e3o de defeito\n- [ ] `refactor` sem mudan\u00e7a de comportamento\n- [ ] `test` \u00b7 `docs` \u00b7 `ci` \u00b7 `build` \u00b7 `chore`\n- [ ] Muda comportamento vis\u00edvel para o usu\u00e1rio (exige valida\u00e7\u00e3o do PO)\n\n## Como testar\n\n1. `pnpm i18n:check` (Node 24): `No files were updated`.\n2. Adicionar um `t('qualquer.chave')` num componente e rodar `pnpm i18n:check`: falha listando a chave. `pnpm i18n:extract` grava a chave s\u00f3 no `en`.\n3. Depois do merge, conferir o workflow **Atualizar template de tradu\u00e7\u00f5es** no push do `develop` e o PR `i18n/template` quando houver chave nova.\n\n## Evid\u00eancias\n\n```\n$ pnpm i18n:check\nFound 780 unique keys. Updating translation files...\n\u2714 Extraction complete!\n\u2705 No files were updated.\n```\n\n## Impacto na qualidade\n\n- Testes adicionados ou alterados: nenhum c\u00f3digo de produ\u00e7\u00e3o mudou; o novo job de CI conferir\u00e1 o template a cada PR.\n- Quality gate do SonarCloud: sem c\u00f3digo novo analis\u00e1vel.\n- Problemas novos apontados pelo SonarCloud: nenhum.\n\n## Pend\u00eancias fora deste PR\n\n- *Settings \u2192 Actions \u2192 General \u2192 Allow GitHub Actions to create and approve pull requests* ligado no reposit\u00f3rio (Front e CLI j\u00e1 est\u00e3o).\n- Deploy key do Weblate com escrita no reposit\u00f3rio (`make weblate-deploy-keys` na Platform; Front e CLI j\u00e1 cadastradas, o Plugin precisa de algu\u00e9m com admin).\n\n## Checklist do autor\n\n- [x] Branch e commits seguem o padr\u00e3o (`tipo/CODIGO-descricao`, Conventional Commits).\n- [ ] A CI est\u00e1 verde (lint, build, testes, SonarCloud).\n- [ ] Os crit\u00e9rios de aceita\u00e7\u00e3o da issue est\u00e3o atendidos.\n- [x] A documenta\u00e7\u00e3o afetada foi atualizada.\n- [x] Sei explicar qualquer trecho deste PR em revis\u00e3o s\u00edncrona.\n- [ ] Uso relevante de IA registrado no meu `MD_Template.md` (ou n\u00e3o houve).\n\n## Checklist do revisor\n\n- [ ] Li a issue e os crit\u00e9rios de aceita\u00e7\u00e3o antes do c\u00f3digo.\n- [ ] Testei seguindo o \"Como testar\" (ou na homologa\u00e7\u00e3o).\n- [ ] O c\u00f3digo \u00e9 compreens\u00edvel e segue os padr\u00f5es do reposit\u00f3rio.\n- [ ] H\u00e1 testes para a mudan\u00e7a.\n- [ ] A revis\u00e3o foi feita por mim, n\u00e3o por uma ferramenta de IA.\n",
-        "closed_by": null,
+        "closed_by": {
+            "login": "Diogo-Barboza",
+            "id": 119085534,
+            "node_id": "U_kgDOBxkZ3g",
+            "avatar_url": "https://avatars.githubusercontent.com/u/119085534?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/Diogo-Barboza",
+            "html_url": "https://github.com/Diogo-Barboza",
+            "followers_url": "https://api.github.com/users/Diogo-Barboza/followers",
+            "following_url": "https://api.github.com/users/Diogo-Barboza/following{/other_user}",
+            "gists_url": "https://api.github.com/users/Diogo-Barboza/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/Diogo-Barboza/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/Diogo-Barboza/subscriptions",
+            "organizations_url": "https://api.github.com/users/Diogo-Barboza/orgs",
+            "repos_url": "https://api.github.com/users/Diogo-Barboza/repos",
+            "events_url": "https://api.github.com/users/Diogo-Barboza/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/Diogo-Barboza/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+        },
         "reactions": {
             "url": "https://api.github.com/repos/fga-eps-mds/2026.2-MeasureSoftGram-Front/issues/184/reactions",
             "total_count": 0,
