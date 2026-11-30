@@ -1,0 +1,269 @@
+---
+title: Relatório de Encerramento
+sidebar_label: Relatório de Encerramento
+description: O que o MeasureSoftGram 2026.2 entregou, o planejado × realizado, as decisões gerenciais, como a equipe usou IA e o que fica para o próximo semestre.
+---
+
+# Relatório de Encerramento
+
+Fechamento do semestre 2026.2 do MeasureSoftGram: o que foi entregue em cada
+release, o que saiu do escopo e por quê, o planejado × realizado, como a equipe
+usou IA e o que o próximo time precisa saber para continuar. Apoia a reunião de
+encerramento com o professor e o PO e a entrega da Release Final (07/12).
+
+:::note[Versões deste relatório]
+Versão da R3 (30/11). A versão final sai na Release Final (07/12), com os
+ajustes combinados com o PO na reunião de encerramento e o resultado dos testes
+de aceitação com o cliente.
+:::
+
+## 1. Produto entregue
+
+O MVP foi construído em três ondas, seguindo o
+[sequenciador da Lean Inception](/docs/lean-inception/sequenciador). A
+decomposição completa está na [EAP](/docs/planejamento/eap); o detalhe de cada
+entrega, nas páginas de [R1](/docs/releases/release-1),
+[R2](/docs/releases/release-2) e [R3](/docs/releases/release-3).
+
+### 1.1 Funcionalidades (pacote 1.4 da EAP)
+
+| Release | Épico | Entrega | Situação em 30/11 |
+| --- | --- | --- | --- |
+| R1 (28/09) | [MSG01](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/41) | Medida de dívida técnica na CLI e no Front | Fechado |
+| R1 | [MSG02](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/42) | Carregamento e navegação do Front sem travamentos | Fechado |
+| R2 (26/10) | [MSG06](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/48) | Gráfico de pulso: TSQMI por release | Fechado |
+| R2 | [MSG07](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/49) | Dashboard nativo no lugar do Grafana | Fechado |
+| R2 | [MSG11](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/82) | Login com GitLab | Fechado |
+| R2 | [MSG12](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/83) | Importação de repositórios do GitLab | Fechado |
+| R2 | [MSG21](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/92) | Novos gráficos do dashboard | Fechado |
+| R2 | [MSG22](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/93) | Planejado × realizado sobre o equalizador | Fechado |
+| R3 (30/11) | [MSG30](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/175) | Faixas de qualidade configuráveis | Fechado |
+| R3 | [MSG15](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/86) | Coleta no GitLab CI | US validada pelo PO em 07/11; componente `measure.yml` mergeado em 27/11 |
+| R3 | [MSG13](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/84) | Pesos das entidades por AHP | Terminal (US13.02): critérios passando no E2E. Web (US13.01): PR em review |
+| R3 | [MSG37](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/335) | Português e inglês com Weblate | PRs de i18n em review |
+| RF (07/12) | [MSG31](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/121) | Reforço de segurança do produto | Aberto |
+
+### 1.2 Plataforma e infraestrutura (pacote 1.3 da EAP)
+
+| Épico | Entrega | Situação em 30/11 |
+| --- | --- | --- |
+| [MSG03](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/35) | Deploys e saneamento dos repositórios | Aberto |
+| [MSG04](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/60) | Experiência de desenvolvimento (Platform) | Fechado |
+| [MSG05](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/37) | Estabilização e correção de bugs | Aberto |
+| [MSG08](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/79) | Refatoração e qualidade do Front | Fechado |
+| [MSG19](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/90) | Testes E2E e adequação funcional | Fechado |
+| [MSG36](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/309) | Fim do cron de releases e Análise de Qualidade (AQ) | PR principal (Service #114) mergeado em 27/11; tasks restantes em andamento |
+
+### 1.3 O que saiu do escopo
+
+| Item | Decisão | Fonte |
+| --- | --- | --- |
+| Característica de segurança (MSG14) | Removida pelo PO em 11/11, para liberar duas sprints para a reestruturação do banco | [Ata de 11/11](/docs/reunioes/reunioes-po/ata-po-11-11) |
+| Alerta de decaimento antes do merge | Cortado em 04/11 | [Ata de 04/11](/docs/reunioes/reunioes-po/ata-po-04-11) |
+| Rastreabilidade entre arquivos e métricas | Não virou épico; não entrou em nenhuma release | [EAP](/docs/planejamento/eap) |
+| Adequação à LGPD | Não virou épico; não entrou em nenhuma release | [EAP](/docs/planejamento/eap) |
+| Exclusão de releases e de repositórios | Mantida como está; soft delete de repositórios fica para o próximo semestre | Reunião com o professor de 25/11 |
+
+## 2. Planejado × realizado
+
+### 2.1 Escopo por release
+
+**Como ler.** Os pontos são as estimativas das histórias no ZenHub; tasks e bugs
+não têm pontos. Pela [decisão D2](/docs/planejamento/decisoes#d2-critério-de-feito-e-níveis-pontuados),
+história fechada é história aceita pelo PO. As datas de fechamento vêm da coleta do
+GitHub de 30/11 (`Analytics/data/github`).
+
+| Release | Planejado | Fechado até a data da release | Fechado até 30/11 | Fonte do planejado |
+| --- | ---: | ---: | ---: | --- |
+| R1 (28/09) | 36 | 0 | 36 (100%) | Issue [Release 01](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/31) |
+| R2 (26/10) | 57, dos quais 26 vindos da R1 | 8 | 52 (91%) | [Release 2](/docs/releases/release-2#escopo-planejado--entregue), situação em 21/10 |
+| R3 (30/11) | 50 na linha de base; 63 no escopo final | 29 | 29 (46% do final) | [Release 3](/docs/releases/release-3#escopo-planejado--entregue), linha de base de 09/11 |
+
+#### R1
+
+| US | Pts | Fechada em |
+| --- | ---: | --- |
+| [US01.01](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/76) Dívida técnica na CLI | 5 | 11/11 |
+| [US01.02](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/77) Dívida técnica no Front | 8 | 11/11 |
+| [US06.01](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/67) Histórico de TSQMI por release | 10 | 12/11 |
+| [US06.02](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/68) Detalhes e variação ao interagir com uma release | 3 | 19/10 |
+| [US06.03](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/69) Orientação quando não há releases | 2 | 19/10 |
+| [US02.01](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/75) Carregar e navegar sem travamentos | 8 | 25/10 |
+
+US01.02, US06.01 e US02.01 foram replanejadas para a R2.
+
+#### R2
+
+| US | Pts | Fechada em |
+| --- | ---: | --- |
+| [US11.01](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/112) Login com GitLab | 5 | 12/11 |
+| [US11.03](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/114) Termos do GitLab (merge request) | 5 | 12/11 |
+| [US12.01](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/124) Listar e importar repositórios do GitLab | 8 | 11/11 |
+| [US22.01](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/125) Planejado × realizado da release | 8 | 12/11 |
+| US01.02, US06.01 e US02.01 (vindas da R1) | 26 | ver R1 |
+| [US5.01](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/113) Usar o produto sem erros | 5 | Convertida em task (TASK05.10), fechada em 29/11 |
+
+Fora da tabela da página da R2, mas na release 02 do ZenHub (épico MSG21):
+[US21.01](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/126) (5), [US21.02](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/127) (13), [US21.03](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/128) (5) e
+[US21.04](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/129) (8), 31 pontos, fechadas entre 07/11 e 12/11.
+
+#### R3
+
+| | Pontos |
+| --- | ---: |
+| Planejado na linha de base (US30.01, 30.02, 30.03, 15.01, 13.02, 14.01) | 50 |
+| Removido (US14.01, segurança) | −13 |
+| Adicionado (US13.01 e US37.01) | +26 |
+| **Escopo final** | **63** |
+| Aceito | 29 (US30.01 a 30.03, fechadas em 13/11, e US15.01, validada pelo PO em 07/11) |
+| Critérios passando, issue aberta (US13.02) | 8 |
+| Em andamento (US13.01 e US37.01) | 26 |
+
+A reestruturação do banco (MSG36) ocupou duas sprints e não tem pontos: é
+trabalho técnico, sem história de usuário.
+
+#### No semestre
+
+Contando cada história uma vez (as replanejadas entram só na release de origem):
+**161 pontos** no escopo final (R1 36, R2 31, MSG21 31, R3 63) e **122 aceitos até
+30/11 (76%)**. A US14.01 (13 pontos), removida pelo PO, não entra no total.
+
+:::note[O que os números mostram]
+A maioria das histórias foi fechada entre 10/11 e 13/11, depois das datas da R1 e
+da R2. Por isso a coluna "Fechado até a data da release" fica baixa nessas duas.
+A explicação das causas está na análise da seção 2.3.
+:::
+
+### 2.2 Custo, tempo e qualidade
+
+Os números estão no Dashboard Analítico, que é a fonte desta seção:
+
+- **Custo e tempo:** [Agile EVM](https://20262-measuresoftgram-doc.streamlit.app/agile-evm)
+  (BAC, PV, EV, AC, SPI, CPI e EAC), com o modelo descrito em
+  [Custos](/docs/planejamento/custos) e [Agile EVM](/docs/planejamento/agile-evm).
+- **Qualidade:** metas do [plano de qualidade](/docs/planejamento/metas) × valores
+  medidos por release, e a [evolução do plano de qualidade](/docs/planejamento/evolucao-plano-qualidade).
+
+:::caution[A preencher]
+Valores finais de SPI, CPI e EAC e das metas de qualidade na R3, depois do merge
+das TASK38.02.01 a 38.02.03 — squad do Dashboard, até a Release Final (07/12).
+:::
+
+### 2.3 Análise dos desvios
+
+:::caution[A escrever pela equipe]
+Causas reais do desvio entre planejado e realizado em escopo, custo, tempo e
+qualidade. A análise exige julgamento humano sobre as causas, conforme a
+[política de IA da disciplina](/docs/disciplina#política-de-ia).
+:::
+
+## 3. Decisões gerenciais
+
+As decisões gerenciais do semestre foram registradas pela equipe em
+[Decisões](/docs/planejamento/decisoes), cada uma com causa, análise, decisão e resultado medido:
+
+| Decisão | Sprint |
+| --- | --- |
+| [D1: Calendário oficial de sprints: o do Zenhub](/docs/planejamento/decisoes#d1-calendário-oficial-de-sprints) | 3 |
+| [D2: Critério de "feito" e níveis que recebem story points](/docs/planejamento/decisoes#d2-critério-de-feito-e-níveis-pontuados) | 3 |
+| [D3: Modelo de custo e registro de horas reais](/docs/planejamento/decisoes#d3-modelo-de-custo-e-horas-reais) | 3 |
+| [D4: Velocity, SPI e CPI só com story points de US aceitas pelo PO](/docs/planejamento/decisoes#d4-velocity-spi-e-cpi-só-com-us-aceitas-pelo-po) | 8 |
+| [D8: Squads por US, de ponta a ponta até o aceite do PO](/docs/planejamento/decisoes#d8-squads-por-us) | 7 |
+| [D9: Prioridade do MVP na R3, condicionada ao aceite da R2](/docs/planejamento/decisoes#d9-prioridade-do-mvp-na-r3) | 7 |
+
+:::danger[Escrita exclusiva da equipe]
+Pela [política de IA da disciplina](/docs/disciplina#política-de-ia) e pelo
+[combinado da equipe](/docs/equipe/uso-de-ia#combinados), o texto desta seção
+**não pode ser gerado por IA**. A versão da Release Final (07/12) traz a síntese
+escrita pela equipe a partir das reuniões com o PO
+([02/09](/docs/reunioes/reunioes-po/ata-po-02-09),
+[23/09](/docs/reunioes/reunioes-po/ata-po-23-09),
+[07/10](/docs/reunioes/reunioes-po/ata-po-07-10),
+[14/10](/docs/reunioes/reunioes-po/ata-po-14-10),
+[21/10](/docs/reunioes/reunioes-po/ata-po-21-10),
+[04/11](/docs/reunioes/reunioes-po/ata-po-04-11),
+[11/11](/docs/reunioes/reunioes-po/ata-po-11-11)) e do
+[feedback da R2](/docs/reunioes/feedback-release/ata-feedback-r2).
+:::
+
+## 4. Como usamos IA neste semestre
+
+### 4.1 Regras que a equipe seguiu
+
+Os combinados estão em [Uso de IA na equipe](/docs/equipe/uso-de-ia#combinados):
+
+- Cada integrante manteve o seu `MD_Template.md` com o log de autoavaliação,
+  entregue individualmente no Aprender 3 a cada release.
+- PRs com apoio relevante de IA são sinalizados no checklist do template de PR.
+- A revisão e a aprovação de PR foram sempre humanas; a IA não revisa nem aprova.
+- Atas com o PO, decisões gerenciais, autoavaliação de participação e defesa
+  oral não passam por IA.
+
+### 4.2 Onde estão as evidências
+
+- [Registro de uso relevante](/docs/equipe/uso-de-ia#registro-de-uso-relevante):
+  artefato, ferramenta, o que foi aceito, o que foi rejeitado e quem revisou.
+- [Página Uso de IA do dashboard](https://20262-measuresoftgram-doc.streamlit.app/uso-de-ia):
+  retrospectiva crítica e evidências de prompts e outputs aceitos e descartados
+  (TASK38.04).
+
+### 4.3 Como o time usou IA e o que aprendeu
+
+A retrospectiva crítica do time está na
+[página Uso de IA do dashboard](https://20262-measuresoftgram-doc.streamlit.app/uso-de-ia)
+(TASK38.04, [DOC#381](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/pull/381) e
+[DOC#384](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/pull/384)), consolidada a partir de PRs,
+commits com coautoria de IA e conversas do time. Em resumo:
+
+- **Onde entrou:** principalmente o Claude (Claude Code e chat) e, em parte do dashboard, o Gemini, em quatro
+  frentes: planejamento e gestão, código, documentação e análise de dados do dashboard. Pelo menos 38 PRs em
+  8 repositórios declaram no corpo que foram gerados com o Claude Code.
+- **O que acertou:** rascunhos de épicos e critérios como ponto de partida, validados com o PO antes de virar
+  compromisso; bugs reproduzidos com teste falhando antes da correção; triagem das 44 issues de bug herdadas;
+  medição antes de refatorar (complexidade do Plugin, memória do dashboard).
+- **O que errou:** números errados na análise de dados (filtro de bots, taxa de CI com recorte errado),
+  conclusões por suposição, detalhes que parecem certos e não são, propostas difíceis de usar e sugestões fora
+  do escopo, todos pegos na conferência humana.
+- **O que exigiu julgamento humano:** validação com o PO e o professor, decisões de segurança, escopo e
+  dependências, login real e homologação, revisão e publicação.
+
+A página também lista as evidências (pedido, onde, aceito ou descartado e por quê) e uma crítica aos outputs
+automáticos do próprio dashboard.
+
+:::caution[A revisar pela equipe]
+O registro da página no [Uso de IA na equipe](/docs/equipe/uso-de-ia#registro-de-uso-relevante) ainda está
+com "Revisão humana pendente". A liderança confere e fecha a síntese até a Release Final (07/12).
+:::
+
+## 5. Lições aprendidas
+
+:::caution[A escrever pela equipe]
+O que o time faria diferente. Ponto de partida: os aprendizados da R2
+([Release 2 — O que aprendemos](/docs/releases/release-2#o-que-aprendemos)) e a
+retrospectiva da R3.
+:::
+
+## 6. Para o próximo semestre
+
+| Tema | Situação | Onde está |
+| --- | --- | --- |
+| Pendências técnicas e cortes | Banco e jobs, segurança, LGPD, rastreabilidade, alerta de decaimento | Pasta de pós-morte ([#378](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/378)) |
+| Soft delete de repositórios | Hoje a exclusão apaga as análises; a proposta é desativar sem apagar o histórico | Reunião com o professor de 25/11 |
+| Vínculo entre análise e release | Feito por período, sem FK, com a lógica em funções auxiliares | [Arquitetura](/docs/produto/arquitetura) |
+| Versões e tags | Duas séries: tags de release nos forks e versões de pacote no PyPI | [Gerência de configuração](/docs/processo/gerencia-de-configuracao) |
+| Instalação e uso | Manual para o usuário | [#372](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/372) |
+| Evolução do plano de qualidade | Proposta para o próximo time | [Evolução do plano de qualidade](/docs/planejamento/evolucao-plano-qualidade) |
+| Transferência de conhecimento | Luciano se ofereceu para fazer onboarding com o próximo time | Reunião com o professor de 25/11 |
+
+## Evidências
+
+- [#373 — Relatório de Encerramento](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/373) · [#214 — pacote 1.2.1.6](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/214)
+- [Release 3](/docs/releases/release-3) · [EAP](/docs/planejamento/eap) · [Decisões](/docs/planejamento/decisoes)
+- [Dashboard Analítico](https://20262-measuresoftgram-doc.streamlit.app)
+- [ZenHub do projeto](https://app.zenhub.com/workspaces/20262-measuresoftgram-6a8326e265e211000ef9379a/board)
+
+## Histórico de versão
+
+| Versão | Data | Descrição | Autor | Revisor |
+| --- | --- | --- | --- | --- |
+| 1.0 | 30/11/2026 | Versão da R3: produto entregue, escopo cortado, planejado × realizado de escopo de R1, R2 e R3, como o time usou IA (a partir da página Uso de IA do dashboard, @henriquecq) e continuidade; seções reservadas à equipe | [@LuizaMaluf](https://github.com/LuizaMaluf) |  |
