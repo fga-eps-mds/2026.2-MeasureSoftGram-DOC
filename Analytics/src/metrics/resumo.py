@@ -43,7 +43,7 @@ def release_em_foco(ctx, release: str | None) -> tuple[str | None, pd.DataFrame]
     return alvo, feitas[feitas["release"] == alvo]
 
 
-def indicadores(ctx, filtros) -> pd.DataFrame:
+def indicadores(ctx, filtros, av_qrapids: dict | None = None) -> pd.DataFrame:
     """Indicadores no recorte global: período (situação no fim dele), repositórios, branch e release."""
     from src.components import filters as flt   # import tardio: filtros dependem do Streamlit
     rel_meta = filtros["release_metas"]
@@ -99,7 +99,8 @@ def indicadores(ctx, filtros) -> pd.DataFrame:
                          "não coletados: rodar scripts/coleta_sonar.py", "Qualidade técnica", "SONAR"))
     try:   # indicadores estratégicos do plano de qualidade (Q-Rapids): valor de hoje contra piso e meta da R3
         from src.metrics import qrapids
-        av = qrapids.avaliar_releases(ctx, filtros)
+        # o resultado não depende de periodo/release (avaliar_releases usa as próprias janelas): quem já tem, reaproveita
+        av = av_qrapids if av_qrapids is not None else qrapids.avaliar_releases(ctx, filtros)
         ind = av["indicadores"]
         estados = {qrapids.STATUS["verde"]: "good", qrapids.STATUS["amarelo"]: "warning",
                    qrapids.STATUS["vermelho"]: "critical", "Parcial": "neutral"}

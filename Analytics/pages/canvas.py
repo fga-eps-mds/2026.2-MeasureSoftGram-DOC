@@ -77,6 +77,7 @@ def pagina():
     ctx = contexto.com_recorte(ctx, f["repos"])
     filters.da_pagina(f, ESCOPO, tem_filtros=False)
 
+    av_qr = None
     try:
         av_qr = qrapids.avaliar_releases(ctx, f)
         df_qr = cv.linhas_qrapids(av_qr.get("indicadores"))
@@ -91,7 +92,7 @@ def pagina():
             continue
         f_r = {**f, "periodo": jan[r], "release": r, "release_metas": "R3"}
         try:
-            ind[r] = resumo.indicadores(ctx, f_r)
+            ind[r] = resumo.indicadores(ctx, f_r, av_qrapids=av_qr)   # Q-Rapids calculado uma vez só
         except Exception:  # noqa: BLE001 — falha em uma fonte não derruba o Canvas
             ind[r] = pd.DataFrame()
 
