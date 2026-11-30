@@ -310,6 +310,65 @@ def escopo_por_release(linhas: pd.DataFrame, datas: dict, hoje: pd.Timestamp) ->
     return pd.DataFrame(saida)
 
 
+TAG_VERSAO = r"^v\d+\.\d+\.\d+$"   # tag de release; rc e branches ficam de fora
+TOLERANCIA_ENTREGA = 7             # dias depois da data planejada em que a tag ainda é a entrega da release
+ANTECEDENCIA_ENTREGA = 3           # tag publicada mais cedo que isso (dias) é de release intermediária
+
+
+def tags_de_versao(runs: pd.DataFrame, sonar: pd.DataFrame | None = None) -> pd.DataFrame:
+    """Quando cada repositório publicou cada tag de versão: a primeira evidência dela nas duas fontes.
+
+    ``runs`` (``github.carregar_runs``): execução de workflow na tag. ``sonar`` (agregado de ``sonar.carregar_sonar``):
+    ``.json`` que o metrics.yml grava na tag, com a hora UTC no nome. As fontes se completam: a coleta de runs guarda
+    só as execuções mais recentes de cada repositório, e nem toda tag tem ``.json`` do metrics.yml.
+    """
+    colunas = ["repositorio", "tag", "publicada_em", "dia"]
+    partes = []
+    for df, col in ((runs, "criado_em"), (sonar, "coleta")):
+        if df is None or df.empty or not {"repositorio", "branch", col} <= set(df.columns):
+            continue
+        x = df[df["branch"].fillna("").astype(str).str.match(TAG_VERSAO)]
+        partes.append(x[["repositorio", "branch"]].assign(publicada_em=pd.to_datetime(x[col], utc=True)))
+    if not partes:
+        return pd.DataFrame(columns=colunas)
+    t = (pd.concat(partes, ignore_index=True).groupby(["repositorio", "branch"], as_index=False)["publicada_em"].min()
+         .rename(columns={"branch": "tag"}))
+    t["dia"] = _local_serie(t["publicada_em"]).dt.normalize()
+    return t.sort_values("publicada_em").reset_index(drop=True)[colunas]
+
+
+def entregas_por_release(tags: pd.DataFrame, datas: dict, releases: list[str], hoje: pd.Timestamp) -> pd.DataFrame:
+    """Entrega planejada × real de cada release, pelas tags de versão dos repositórios.
+
+    Cada tag vai para a primeira release cuja data planejada + ``TOLERANCIA_ENTREGA`` dias não fica antes do dia da
+    tag. Tag publicada mais de ``ANTECEDENCIA_ENTREGA`` dias antes da data planejada é de release intermediária; as
+    outras são a entrega, e a data real é a da primeira delas. Desvio = data real − data planejada, em dias corridos
+    (positivo = atraso). Repositório sem tag = tem tag de versão em alguma release, mas não na entrega desta.
+    """
+    ordem = sorted(((r, datas[r]) for r in releases if datas.get(r) is not None), key=lambda p: p[1])
+    t = tags.copy() if tags is not None else pd.DataFrame(columns=["repositorio", "tag", "publicada_em", "dia"])
+    destino = [next(((r, d) for r, d in ordem if dia <= d + pd.Timedelta(days=TOLERANCIA_ENTREGA)), (None, None))
+               for dia in t["dia"]]
+    t["release"] = [r for r, _ in destino]
+    t["entrega"] = [d is not None and dia >= d - pd.Timedelta(days=ANTECEDENCIA_ENTREGA)
+                    for (_, d), dia in zip(destino, t["dia"])]
+    universo = set(t["repositorio"])
+    saida = []
+    for rel in releases:
+        data = datas.get(rel)
+        e, i = t[(t["release"] == rel) & t["entrega"]], t[(t["release"] == rel) & ~t["entrega"]]
+        real = e["dia"].min() if not e.empty else None
+        sem_tag = universo - set(e["repositorio"]) if real is not None else set()
+        saida.append({
+            "release": rel, "data_planejada": data, "data_real": real,
+            "desvio_dias": (real - data).days if real is not None and data is not None else None,
+            "encerrada": data is not None and hoje > data, "repos_com_tag": e["repositorio"].nunique(),
+            "repos_sem_tag": sorted(str(r).split("-")[-1] for r in sem_tag),
+            "intermediarias": [(dia, x["repositorio"].nunique()) for dia, x in i.groupby("dia")],
+        })
+    return pd.DataFrame(saida)
+
+
 # ───────────────────────── burndown ─────────────────────────
 
 def burndown(snap: dict, sprint: pd.Series, regras: vel.Regras | None = None,

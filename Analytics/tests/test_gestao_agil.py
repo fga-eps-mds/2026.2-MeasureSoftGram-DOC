@@ -122,6 +122,35 @@ class GestaoAgilTest(unittest.TestCase):
         self.assertEqual(datas["Release 02"], pd.Timestamp("2026-10-27"))
         self.assertEqual(datas["R3"], pd.Timestamp("2026-11-30"))
 
+    def test_entrega_pela_tag_separa_atraso_e_intermediaria(self):
+        runs = pd.DataFrame({
+            "repositorio": ["p-Core", "p-Core", "p-Core", "p-Core", "p-Front", "p-Front", "p-Front"],
+            "branch": ["v1.0.0", "v1.0.0", "v2.0.0", "v2.1.0", "v1.0.0", "develop", "v2.1.0rc1"],
+            "criado_em": pd.to_datetime(["2026-09-29T02:30Z", "2026-09-30T10:00Z", "2026-10-28T15:00Z",
+                                         "2026-11-10T02:10Z", "2026-10-02T15:00Z", "2026-10-03T15:00Z",
+                                         "2026-11-12T15:00Z"], utc=True)})
+        tags = ga.tags_de_versao(runs)
+        self.assertEqual(list(tags["tag"]), ["v1.0.0", "v1.0.0", "v2.0.0", "v2.1.0"])   # 1ª execução, sem rc
+        self.assertEqual(tags["dia"].iloc[0], pd.Timestamp("2026-09-28"))                  # horário de Brasília
+        datas = {"R1": pd.Timestamp("2026-09-28"), "R2": pd.Timestamp("2026-10-26"), "R3": pd.Timestamp("2026-11-30")}
+        e = ga.entregas_por_release(tags, datas, ["R1", "R2", "R3"], pd.Timestamp("2026-11-29")).set_index("release")
+        self.assertEqual((e.loc["R1", "data_real"], e.loc["R1", "desvio_dias"], e.loc["R1", "repos_com_tag"]),
+                         (pd.Timestamp("2026-09-28"), 0, 2))
+        self.assertEqual((e.loc["R2", "desvio_dias"], e.loc["R2", "repos_sem_tag"]), (2, ["Front"]))
+        self.assertTrue(pd.isna(e.loc["R3", "data_real"]))
+        self.assertEqual(e.loc["R3", "intermediarias"], [(pd.Timestamp("2026-11-09"), 1)])
+        self.assertFalse(e.loc["R3", "encerrada"])
+
+    def test_tag_vem_dos_runs_e_do_metrics_yml(self):
+        runs = pd.DataFrame({"repositorio": ["p-Core"], "branch": ["v1.0.0"],
+                             "criado_em": pd.to_datetime(["2026-09-29T02:40Z"], utc=True)})
+        sonar = pd.DataFrame({"repositorio": ["p-Core", "p-Core", "p-Front"], "branch": ["v1.0.0", "v1.0.0", "v1.0.0"],
+                              "coleta": pd.to_datetime(["2026-09-29 02:35", "2026-09-29 02:35", "2026-09-29 02:36"])})
+        tags = ga.tags_de_versao(runs, sonar)                # coleta do Sonar: hora UTC sem fuso, do nome do arquivo
+        self.assertEqual(list(tags["repositorio"]), ["p-Core", "p-Front"])
+        self.assertEqual(tags["publicada_em"].iloc[0], pd.Timestamp("2026-09-29T02:35Z"))
+        self.assertTrue((tags["dia"] == pd.Timestamp("2026-09-28")).all())
+
 
 if __name__ == "__main__":
     unittest.main()
