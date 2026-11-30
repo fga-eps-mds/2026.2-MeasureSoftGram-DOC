@@ -143,16 +143,21 @@ def analise(t: pd.DataFrame) -> list[str]:
     for _, x in t.iterrows():
         s = x["situacao_Atual"]
         if s == ABAIXO:
-            falta = x["meta"] - x["Atual"]
             tend = x["variacao_R2_Atual"]
             mov = "" if tend is None or pd.isna(tend) else (
                 f", estável desde a R2 ({_valor(x, 'R2')})" if abs(tend) < .005 else
                 f", {'subiu' if tend > 0 else 'caiu'} desde a R2 ({_valor(x, 'R2')})")
-            piso = PISOS.get(x["chave"])
-            onde = (f" Abaixo do piso de {_num(piso)} por repositório: {x['detalhe_Atual']}."
-                    if piso is not None and x["detalhe_Atual"] else "")
-            textos.append(f"{_rotulo(x)} está em {_valor(x, 'Atual')}, abaixo da meta de {_num(x['meta'])} "
-                          f"(faltam {_num(falta)}){mov}.{onde}")
+            if x["operador"] == "<=":
+                diff = x["Atual"] - x["meta"]
+                textos.append(f"{_rotulo(x)} está em {_valor(x, 'Atual')}, acima do limite de {_num(x['meta'], 0)} min "
+                              f"(passa {_num(diff, 1)} min){mov}.")
+            else:
+                falta = x["meta"] - x["Atual"]
+                piso = PISOS.get(x["chave"])
+                onde = (f" Abaixo do piso de {_num(piso)} por repositório: {x['detalhe_Atual']}."
+                        if piso is not None and x["detalhe_Atual"] else "")
+                textos.append(f"{_rotulo(x)} está em {_valor(x, 'Atual')}, abaixo da meta de {_num(x['meta'])} "
+                              f"(faltam {_num(falta)}){mov}.{onde}")
         elif s == ABAIXO_PISO:
             textos.append(f"{_rotulo(x)} atinge a meta na média ({_valor(x, 'Atual')}), mas fica abaixo do piso "
                           f"por repositório em {x['detalhe_Atual']}; com isso o indicador não conta como atingido.")

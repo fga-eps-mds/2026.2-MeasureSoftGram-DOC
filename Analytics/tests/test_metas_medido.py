@@ -109,6 +109,15 @@ class TabelaTest(unittest.TestCase):
     def test_analise_vazia(self):
         self.assertEqual(mm.analise(pd.DataFrame(columns=mm.COLUNAS)), [])
 
+    def test_analise_m8_acima_do_limite(self):
+        met = metricas(ci_feedback_time=(NAN, NAN, 6.0))
+        met = met[met["chave"] == "ci_feedback_time"]
+        t = mm.tabela(met, {}, {})
+        textos = mm.analise(t)
+        junto = " ".join(textos)
+        self.assertIn("acima do limite de 5 min (passa 1,0 min)", junto)
+        self.assertNotIn("faltam", junto)
+
 
 if __name__ == "__main__":
     unittest.main()

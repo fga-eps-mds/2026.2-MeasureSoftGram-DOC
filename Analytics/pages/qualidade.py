@@ -401,7 +401,7 @@ def pagina():
     st.caption("Comparação fixa R1 × R2 × atual (o período e a release da barra lateral não mudam esta página) · "
                + (filters.resumo_ativos(f, ESCOPO) or "todos os repositórios"))
 
-    t1, t2, t3, t5, t4 = st.tabs(["Indicadores estratégicos", "Fatores e métricas", "Evolução dos indicadores",
+    t1, t2, t3, t4, t5 = st.tabs(["Indicadores estratégicos", "Fatores e métricas", "Evolução dos indicadores",
                                   "Metas × medido", "Catálogo das métricas"])
     with t1:
         _seguro("Indicadores estratégicos", _indicadores, av)
@@ -412,7 +412,7 @@ def pagina():
         _tabela_metricas(monitoradas, av["metricas"])
     with t3:
         _seguro("Evolução dos indicadores", _evolucao, av)
-    with t5:
-        _seguro("Metas × medido", _metas_medido, av)
     with t4:
+        _seguro("Metas × medido", _metas_medido, av)
+    with t5:
         _seguro("Catálogo", _catalogo)
