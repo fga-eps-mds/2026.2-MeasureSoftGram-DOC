@@ -303,16 +303,37 @@ def analise_semestre(sem: pd.DataFrame, releases: pd.DataFrame) -> dict[str, str
              f"entregou {brl(ev, 0)} em valor (EV)")
         t += f", {pct(ev / bac)} do orçamento do semestre ({brl(bac, 0)})." if not pd.isna(bac) and bac else "."
         if releases is not None and not releases.empty:
-            r = releases.assign(gap=releases["PV"] - releases["EV"]).dropna(subset=["gap"])
+            encerradas = releases[releases["encerrada"] == True] if "encerrada" in releases.columns else releases
+            r = encerradas.dropna(subset=["PV", "EV", "BAC"]).copy()
+            r = r[r["BAC"] > 0]
             if not r.empty:
-                pior = r.sort_values("gap").iloc[-1]
+                r["gap"] = r["PV"] - r["EV"]
+                r["gap_rel"] = r["gap"] / r["BAC"]
+                r = r.sort_values("gap_rel")
+                pior = r.iloc[-1]
                 if pior["gap"] > 0:
+                    apc_txt = pct(pior["APC"]) if not pd.isna(pior["APC"]) else "—"
                     t += (f" A maior distância entre o planejado e o entregue está na {pior['release']}: "
-                          f"{brl(pior['gap'], 0)} ({pct(pior['APC']) if not pd.isna(pior['APC']) else '—'} do "
+                          f"{brl(pior['gap'], 0)} ({pct(pior['gap_rel'])} do orçamento dela; {apc_txt} do "
                           "escopo dela aceito).")
-                melhor = r.sort_values("gap").iloc[0]
+                melhor = r.iloc[0]
                 if len(r) > 1 and melhor["release"] != pior["release"]:
-                    t += f" A {melhor['release']} foi a que mais se aproximou do plano."
+                    if melhor["gap"] < 0:
+                        t += f" A {melhor['release']} superou o plano."
+                    elif melhor["gap"] == 0:
+                        t += f" A {melhor['release']} entregou exatamente o planejado."
+                    else:
+                        t += f" A {melhor['release']} foi a que mais se aproximou do plano."
+                elif len(r) == 1 and melhor["gap"] < 0:
+                    t += f" A {melhor['release']} superou o plano."
+                if "encerrada" in releases.columns:
+                    andamento = releases[releases["encerrada"] == False]
+                    if not andamento.empty:
+                        nomes = ", ".join(andamento["release"])
+                        if len(andamento) == 1:
+                            t += f" A {nomes} ainda está em andamento e fica fora dessa comparação."
+                        else:
+                            t += f" As {nomes} ainda estão em andamento e ficam fora dessa comparação."
         if ev < pv:
             t += (" Como só US aceitas pelo PO viram valor, a distância acumulada mede trabalho não aceito ou "
                   "escopo não entregue, e se arrasta entre as releases. Decisão que isso apoia: priorizar o aceite "

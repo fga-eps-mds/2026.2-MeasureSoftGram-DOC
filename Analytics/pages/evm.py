@@ -288,7 +288,7 @@ def _semestre(e):
     longo["nome"] = longo["serie"].map(nomes)
     dom = [nomes[k] for k in ("PV", "EV", "AC") if nomes[k] in set(longo["nome"])]
     cor = {nomes["PV"]: theme.SERIES[2], nomes["EV"]: theme.SERIES[0], nomes["AC"]: theme.SERIES[1]}
-    traco = {nomes["PV"]: [6, 4], nomes["EV"]: [1, 0], nomes["AC"]: [2, 2]}
+    traco = {nomes["PV"]: [6, 4], nomes["EV"]: [1, 0], nomes["AC"]: [10, 3, 2, 3]}
     linhas = (alt.Chart(longo).mark_line(strokeWidth=2, point=alt.OverlayMarkDef(size=60, filled=True))
               .encode(x=alt.X("fim_da_sprint:T", title="Fim da sprint", axis=alt.Axis(format="%d/%m")),
                       y=alt.Y("valor:Q", title="R$ acumulado no semestre"),
@@ -312,7 +312,7 @@ def _semestre(e):
     if fora:
         nota += (f" Sem orçamento na planilha (fora do orçamento do semestre e das curvas): {', '.join(fora)}.")
     charts.mostrar(camadas, "Planejado × entregue × gasto — semestre", "R$ acumulado · uma marca por sprint · linhas "
-                   "pontilhadas = entregas das releases", nota=" ".join(x for x in (nota, analise.get("curvas")) if x),
+                   "verticais pontilhadas = entregas das releases", nota=" ".join(x for x in (nota, analise.get("curvas")) if x),
                    altura=300)
 
     e2, d2 = st.columns([3, 2])

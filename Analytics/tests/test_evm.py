@@ -37,7 +37,7 @@ S2 = S1 + timedelta(days=14)
 S3 = S2 + timedelta(days=7)
 
 
-class AgileEvmTest(unittest.TestCase):
+class _AgileEvmBase:
     def setUp(self):
         self.issues = {"A": issue("A", 5, (S1 + timedelta(days=3)).isoformat()),
                        "B": issue("B", 5),
@@ -53,6 +53,9 @@ class AgileEvmTest(unittest.TestCase):
     def calc(self, horas=None, custo_hora=None):
         return evm.agile_evm(self.vel, self.issues, self.plano, horas if horas is not None else pd.DataFrame(),
                              custo_hora)
+
+
+class AgileEvmTest(_AgileEvmBase, unittest.TestCase):
 
     def test_pontos_escopo_e_indices(self):
         d = self.calc()
@@ -266,6 +269,9 @@ class EvmSemestreTest(unittest.TestCase):
         self.assertIn("planejou R$ 360", a["curvas"])
         self.assertIn("maior distância", a["curvas"])
         self.assertIn("na R2: R$ 50", a["curvas"])
+        self.assertIn("25% do orçamento dela; 75% do escopo dela aceito", a["curvas"])
+        self.assertIn("A R1 foi a que mais se aproximou do plano.", a["curvas"])
+        self.assertIn("A R3 ainda está em andamento e fica fora dessa comparação.", a["curvas"])
         self.assertIn("Decisão que isso apoia", a["curvas"])
         self.assertIn("SPI do semestre 0,72", a["indices"])
         self.assertIn("R1 0,80, R2 0,75", a["indices"])
@@ -276,8 +282,36 @@ class EvmSemestreTest(unittest.TestCase):
         self.assertNotIn("maior distância", a["curvas"])
         self.assertIn("no ritmo planejado", a["indices"])
 
+    def test_release_em_andamento_com_maior_gap_nao_e_apontada_como_pior(self):
+        e = self.evm_tres_releases()
+        e.loc[e["sprint"] == "S5", ["PV", "EV", "APC", "SPI"]] = [100.0, 10.0, 10.0 / 120.0, 10.0 / 100.0]
+        a = evm.analise_semestre(evm.evm_semestre(e), evm.fechamento_releases(e))
+        self.assertIn("na R2: R$ 50", a["curvas"])
+        self.assertNotIn("está na R3", a["curvas"])
+        self.assertIn("A R3 ainda está em andamento e fica fora dessa comparação.", a["curvas"])
 
-class SoUsAceitaPontuaTest(AgileEvmTest):
+    def test_release_com_ev_maior_que_pv_gera_superou_o_plano(self):
+        e = pd.DataFrame([
+            linha("R1", "S1", 1, "2026-09-01", 100.0, 120.0, 100.0, 100.0),
+            linha("R2", "S2", 1, "2026-09-15", 100.0, 80.0, 100.0, 100.0),
+        ])
+        a = evm.analise_semestre(evm.evm_semestre(e), evm.fechamento_releases(e))
+        self.assertIn("A R1 superou o plano.", a["curvas"])
+        self.assertNotIn("foi a que mais se aproximou do plano", a["curvas"])
+        self.assertIn("na R2: R$ 20", a["curvas"])
+
+    def test_release_maior_em_reais_mas_menor_em_pct_nao_e_pior(self):
+        e = pd.DataFrame([
+            linha("R1", "S1", 1, "2026-09-01", 500.0, 450.0, 500.0, 500.0),
+            linha("R2", "S2", 1, "2026-09-15", 100.0, 70.0, 100.0, 100.0),
+        ])
+        a = evm.analise_semestre(evm.evm_semestre(e), evm.fechamento_releases(e))
+        self.assertIn("na R2: R$ 30 (30% do orçamento dela; 70% do escopo dela aceito)", a["curvas"])
+        self.assertNotIn("está na R1", a["curvas"])
+        self.assertIn("A R1 foi a que mais se aproximou do plano.", a["curvas"])
+
+
+class SoUsAceitaPontuaTest(_AgileEvmBase, unittest.TestCase):
     """Feedback da R2: SPI e CPI só com SP de US aceitas pelo PO (fechadas); Task e Bug não entram."""
 
     def test_task_e_bug_fechados_nao_mudam_spi_nem_cpi(self):
