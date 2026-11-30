@@ -13,7 +13,8 @@ métrica, um gráfico do dashboard ou um evento observável. A disciplina exige
 **Decisões** da planilha e aparece no dashboard.
 
 :::tip[Ver no dashboard]
-[Riscos e decisões](https://20262-measuresoftgram-doc.streamlit.app/riscos).
+[Decisões gerenciais](https://20262-measuresoftgram-doc.streamlit.app/decisoes): cada decisão
+com causa, análise, decisão e resultado, e o link para o gráfico que a embasou.
 Mapa de todos os gráficos no [Guia do Dashboard](/docs/dashboard).
 :::
 
@@ -21,28 +22,32 @@ Mapa de todos os gráficos no [Guia do Dashboard](/docs/dashboard).
 
 Cada decisão tem:
 
-1. **Contexto e dado que motivou:** o número ou evento observado.
-2. **Decisão:** o que foi decidido e por quê.
-3. **Evidência:** PR, commit ou documento onde a decisão está aplicada.
-4. **Critério de sucesso:** a métrica que dirá se funcionou.
-5. **Resultado:** o que a métrica mostrou depois (preenchido na sprint seguinte).
+1. **Contexto e dado (causa):** o número ou evento observado.
+2. **Análise:** o que o dado mostra e por que ele pede uma decisão.
+3. **Decisão:** o que foi decidido.
+4. **Evidência:** PR, commit ou documento onde a decisão está aplicada.
+5. **Critério de sucesso:** a métrica que dirá se funcionou.
+6. **Resultado:** o que a métrica mostrou depois.
+7. **Onde ver no dashboard:** o gráfico ou a métrica que embasou a decisão.
 
-| # | Sprint | Tipo | Decisão | Status | Resultado |
+| # | Sprint | Tipo | Decisão | Status | Resultado (29/11) |
 | --- | --- | --- | --- | --- | --- |
-| D1 | 3 | Gerencial | Calendário oficial de sprints: o do Zenhub | Vigente | Parcial: sprints criadas no Zenhub; planilha a conferir |
-| D2 | 3 | Gerencial | Critério de "feito" e níveis que recebem story points | Vigente | Meta não atingida na S4 (28%) |
-| D3 | 3 | Gerencial | Modelo de custo e registro de horas reais | Planejada | A medir |
-| D4 | 8 | Gerencial | Velocity, SPI e CPI só com story points de US aceitas pelo PO | Vigente | A medir na S9 |
-| D5 | 8 | Técnica | Build stability, Build performance e CI feedback time só com o workflow de testes | Provisória | Pendente de validação do time |
-| D6 | 10 | Técnica | Arquivo sem função fica fora da base da M1 (Complexity) | Vigente | M1 = 0,998 em 07/11; meta da R3 revista para ≥ 0,99 |
-| D7 | 10 | Técnica | Execuções nas branches do Dependabot não contam como build (M10, M8 e Build performance) | Vigente | Action na R3: 0,81 → 0,93 |
+| D1 | 3 | Gerencial | Calendário oficial de sprints: o do Zenhub | Vigente | Atingido: 12 sprints no Zenhub e na aba Planejamento com as mesmas datas |
+| D2 | 3 | Gerencial | Critério de "feito" e níveis que recebem story points | Vigente | Não atingido na S4 (28%); níveis pontuados revistos pela D4 |
+| D3 | 3 | Gerencial | Modelo de custo e registro de horas reais | Vigente | Parcial: horas das sprints 1 a 7; AC = custo do time, então CPI = SPI |
+| D4 | 8 | Gerencial | Velocity, SPI e CPI só com story points de US aceitas pelo PO | Vigente | Não atingido: US da R2 aceitas na S10; SPI da R3 = 0,78 |
+| D5 | 8 | Técnica | Build stability, Build performance e CI feedback time só com o workflow de testes | Provisória | Adotada nas metas; M10 da R3 = 0,93; validação do time pendente |
+| D6 | 10 | Técnica | Arquivo sem função fica fora da base da M1 (Complexity) | Vigente | Atingido: nenhum repositório abaixo de 07/11 |
+| D7 | 10 | Técnica | Execuções nas branches do Dependabot não contam como build (M10, M8 e Build performance) | Vigente | Atingido: Action na R3 = 0,96, sem falha na `develop` |
+| D8 | 7 | Gerencial | Squads por US, de ponta a ponta até o aceite do PO | Vigente | Atingido: as 18 US da R3 com responsável |
+| D9 | 7 | Gerencial | Prioridade do MVP na R3, condicionada ao aceite da R2 | Vigente | Parcial: R2 concluída com 16 dias de atraso; R3 com 29 de 63 pontos aceitos (46%) |
 
-:::caution[A preencher]
-D1 a D3 foram tomadas em 27/09/2026, na construção do DA-R1, e ainda não têm
-revisor registrado: os líderes da quinzena confirmam cada uma (coluna "Revisor"
-do histórico). A R2 exige **≥ 3 decisões com causa + evidência + ação** e a R3,
-**≥ 5 com resultado medido**. Novas decisões seguem o
-[modelo de decisão](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/blob/main/docs/_modelos/decisao.mdx).
+:::note[Situação na R3]
+A R3 exige **≥ 5 decisões com resultado medido**. São 9, 6 gerenciais e 3 técnicas, medidas com
+a coleta de 29/11. D8 e D9 foram registradas na planilha em 26/10 e entraram aqui com os números
+seguintes aos já usados, para não mudar os links de D1 a D7. Novas decisões seguem o
+[modelo de decisão](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/blob/main/docs/_modelos/decisao.mdx)
+e entram também na aba **Decisões** da planilha, com as colunas ID, Análise e Onde ver no dashboard.
 :::
 
 ## D1: Calendário oficial de sprints
@@ -52,10 +57,15 @@ quinzenais, com a R1 terminando em 04/10), o Zenhub (duas quinzenais e depois
 semanais a partir de 21/09) e a página de Planejamento (Sprint 1 de 17/08 a 04/09).
 Só o do Zenhub fecha nas datas das releases (27/09, 25/10 e 29/11).
 
+**Análise.** Com três calendários, a mesma sprint tinha datas diferentes em cada fonte, e
+velocity, burndown e EVM não batiam entre si. Pelo calendário antigo, a R1 terminaria uma
+semana depois da entrega. O Zenhub é de onde a coleta lê as sprints, então era o único que
+não exigia conversão.
+
 **Decisão.** Adotar o calendário do Zenhub como linha de base: R1 com 3 sprints, R2
 com 4 e R3 com 5.
 
-**Evidência.** `Analytics/planilhas/sprints.csv`, aba Sprints da planilha,
+**Evidência.** Sprints do Zenhub, aba Planejamento da planilha,
 [Modelo de gestão](/docs/metricas/modelo-de-gestao).
 
 As datas de fechamento (27/09, 25/10, 29/11) são o último dia da sprint; a entrega
@@ -64,10 +74,13 @@ na disciplina é na segunda seguinte (28/09, 26/10, 30/11).
 **Critério de sucesso.** Todas as sprints até 29/11 criadas no Zenhub e com as
 mesmas datas na planilha.
 
-**Resultado (21/10).** As sprints semanais até 13/12 estão criadas no Zenhub. A
-conferência com a aba Sprints da planilha ainda não foi registrada. As páginas
-de [Sprints](/docs/sprints) e de [Metodologia](/docs/planejamento/metodologia)
-passaram a usar este calendário.
+**Resultado (29/11).** Atingido. As 12 sprints de 24/08 a 29/11 estão no Zenhub, e a aba
+Planejamento usa as mesmas semanas (R1 = S1 a S3, R2 = S4 a S7, R3 = S8 a S12). As páginas
+de [Sprints](/docs/sprints) e de [Metodologia](/docs/planejamento/metodologia) usam este
+calendário.
+
+**Onde ver no dashboard.** [Gestão ágil](https://20262-measuresoftgram-doc.streamlit.app/zenhub) ›
+Velocity; [Agile EVM e custos](https://20262-measuresoftgram-doc.streamlit.app/agile-evm) › Evolução da release.
 
 ## D2: Critério de feito e níveis pontuados
 
@@ -75,6 +88,10 @@ passaram a usar este calendário.
 no pipeline Done**: 13 issues fechadas estavam em Review/QA, Sprint Backlog ou In
 Progress, e 22 US/Tasks estavam sem estimativa. Havia pontos em Sub-tasks (DOC#71 e
 DOC#74), o que somaria o mesmo trabalho duas vezes.
+
+**Análise.** Contar só o pipeline Done zerava a velocity da R1, embora houvesse trabalho
+fechado. Mover as issues para o Done as reabriria e estragaria a data de conclusão. A data
+de fechamento (`closedAt`) é o único registro confiável de quando algo ficou pronto.
 
 **Decisão.** Um story point conta quando a **issue está fechada** (data `closedAt`),
 em qualquer pipeline, até as 08:00 do dia seguinte ao último dia da sprint
@@ -97,12 +114,20 @@ continuam listadas em várias sprints, o que infla o planejado. Ação sugerida:
 limpar as sprints antigas na planning.
 
 **Revisão (06/11).** Os níveis pontuados foram reduzidos a `Feature`: ver [D4](#d4-velocity-spi-e-cpi-só-com-us-aceitas-pelo-po).
+O critério de feito (issue fechada) continua valendo.
+
+**Onde ver no dashboard.** [Gestão ágil](https://20262-measuresoftgram-doc.streamlit.app/zenhub) ›
+Velocity e Confiabilidade dos dados.
 
 ## D3: Modelo de custo e horas reais
 
 **Contexto e dado.** O EVM precisa de orçamento (BAC) e custo real (AC). Não havia
 custo/hora definido nem registro de horas, e a disciplina exige "dados reais de
 horas".
+
+**Análise.** Sem BAC não há PV, e sem AC não há CPI: o EVM ficava só com o SPI. O modelo de
+2026.1 já tinha custo por integrante aprovado, o que permitia ter BAC na hora, sem esperar
+uma pesquisa de custo nova.
 
 **Decisão.** Usar o modelo de custo do aluno de 2026.1, atualizado para 2026.2
 (R$ 23,53/hora; ver [Custos](/docs/planejamento/custos)), e registrar as horas de
@@ -113,8 +138,13 @@ cada integrante na aba Horas, toda segunda, a partir de 28/09.
 **Critério de sucesso.** 20 de 20 integrantes com horas registradas na sprint 4, e
 CPI calculado no dashboard.
 
-**Resultado.** *A medir:* conferir quantos integrantes lançaram horas nas sprints
-4 a 7 (aba Horas) e se o CPI aparece no [Agile EVM](https://20262-measuresoftgram-doc.streamlit.app/agile-evm).
+**Resultado (29/11).** Parcial. A aba Horas tem todos os integrantes ativos nas sprints 1 a 7
+(20 nas S1 a S3 e 16 nas S4 a S7, depois da saída de 4) e nenhuma hora nas sprints 8 a 12. O
+CPI aparece no Agile EVM, mas o AC é o custo planejado do time, então o CPI repete o SPI
+(R3: 0,78) e não mede custo de verdade.
+
+**Onde ver no dashboard.** [Agile EVM e custos](https://20262-measuresoftgram-doc.streamlit.app/agile-evm) ›
+Situação da release e Custos.
 
 ## D4: Velocity, SPI e CPI só com US aceitas pelo PO
 
@@ -123,6 +153,10 @@ SPI e CPI misturavam Tasks e Bugs com as histórias de usuário. Com a regra ant
 velocity somava 41 SP na S3 e 20 SP na S4 e na S6, e só 5 desses SP vinham de US. No snapshot do
 Zenhub de 05/11, só 2 das 21 US do projeto estavam fechadas (5 SP no semestre), e 12 US (83 SP)
 esperavam o aceite do PO em "Aguardando aprovação do PO (DoD)".
+
+**Análise.** A velocity de 41 SP na S3 tinha só 5 SP de US: o painel mostrava esforço, não valor
+aceito. Tirar Tasks e Bugs derruba a velocity e o SPI, e essa queda passa a mostrar o gargalo
+real, que era a fila de aceite do PO.
 
 **Decisão.** Só pontua a **US (`Feature`) fechada**, isto é, aceita pelo PO. Task, Sub-task, Bug,
 PR e Épico saem da Velocity, do EVM (PV, EV, AC, SPI, CPI) e do burndown, em todas as releases, com
@@ -141,7 +175,13 @@ fechada depois conta na sprint em que fechou, não na anterior.
 
 **Critério de sucesso.** Teste cruzado fechando as 12 US em DoD até a S9, com SPI da R3 ≥ 0,95.
 
-**Resultado.** *A medir* na S9.
+**Resultado (29/11).** Não atingido. As US da R2 fecharam em 07/11 (5 SP, na S9) e de 10 a
+12/11 (na S10), uma sprint depois do previsto. O SPI da R3 na S12 é 0,78 (104 de 133 SP). A
+velocity passou a medir só valor aceito, e o atraso no aceite ficou visível no SPI.
+
+**Onde ver no dashboard.** [Gestão ágil](https://20262-measuresoftgram-doc.streamlit.app/zenhub) ›
+Velocity; [Agile EVM e custos](https://20262-measuresoftgram-doc.streamlit.app/agile-evm) › Situação da release;
+[Fluxo](https://20262-measuresoftgram-doc.streamlit.app/fluxo).
 
 ## D5: Quais workflows contam como build
 
@@ -151,6 +191,10 @@ GitHub Actions, inclusive deploy, coleta de dados, dependabot e publicação. Na
 coletadas de 24/08 a 05/11: 'Dependabot Auto-merge' tem 265 execuções ignoradas, 'Deploy Prod
 (self-hosted)' tem 25 canceladas após cerca de 24 h, e 'Coleta de dados' e 'Deploy to GitHub Pages'
 rodam por agendamento ou a cada push na `main`. Nenhum deles diz se o produto está estável.
+
+**Análise.** Deploy cancelado depois de 24 h e coleta agendada não dizem se o produto está estável,
+mas pesavam na taxa de sucesso e no tempo de feedback. O CI feedback time caía de 16,6 para 3,1
+min só tirando esse ruído.
 
 **Decisão (provisória).** Só o workflow de testes (`test.yml`, chamado "Rodar Testes"; "Testes" e o
 caminho do arquivo entram porque o GitHub usa o caminho como nome quando o arquivo falha ao carregar).
@@ -171,7 +215,13 @@ performance fica perto de 100% e quase não discrimina.
 **Evidência.** `Analytics/config.py` (`workflows_build`), `Analytics/src/metrics/qrapids.py`
 (`runs_de_build`), `Analytics/tests/test_qrapids.py`.
 
-**Resultado.** *A medir:* confirmar com a equipe e registrar o revisor.
+**Resultado (29/11).** Adotada nas metas do plano de qualidade ([metas.mdx](/docs/planejamento/metas))
+e estendida pela [D7](#d7-execuções-do-dependabot-fora-do-build). Na R3, até 29/11: M10 = 0,93,
+M8 = 3,9 min de mediana e Build performance = 99,8%, que confirma que o limiar de 10 minutos quase
+não discrimina. A validação formal pelo time segue pendente, por isso a decisão continua provisória.
+
+**Onde ver no dashboard.** [Qualidade (Q-Rapids)](https://20262-measuresoftgram-doc.streamlit.app/qualidade) ›
+M10 Build stability; [Integração contínua](https://20262-measuresoftgram-doc.streamlit.app/processo).
 
 ## D6: Arquivo sem função fica fora da M1
 
@@ -179,9 +229,10 @@ performance fica perto de 100% e quase não discrimina.
 regra do notebook da disciplina, um arquivo sem nenhuma função dá 0 ÷ 0, e o resultado conta como
 complexo. Na coleta de 07/11, todos os arquivos "complexos" de Core (7), Parser (2) e Service (26)
 eram arquivos sem função: `apps.py`, `admin.py`, `__init__.py`, `models.py`, `settings.py`,
-serializers. Só 2 arquivos do projeto passam do limiar de verdade, os dois no Front. O plano previa
-refatorar 2 arquivos no Core, 1 no Parser e 5 no Service, e não havia o que refatorar: a M1 só
-subiria apagando arquivos ou criando funções artificiais.
+serializers. Só 2 arquivos do projeto passam do limiar de verdade, os dois no Front.
+
+**Análise.** O plano previa refatorar 2 arquivos no Core, 1 no Parser e 5 no Service, e não havia o que
+refatorar: a M1 só subiria apagando arquivos ou criando funções artificiais.
 
 **Decisão.** Arquivo sem função não tem complexidade por função e sai da base da M1. O dashboard
 mostra, por repositório, quantos arquivos ficaram fora (`fora_da_base`), como o plano já previa na
@@ -202,7 +253,11 @@ Quality e Product Readiness foram recalculados no [metas.mdx](/docs/planejamento
 
 **Critério de sucesso.** Nenhum repositório abaixo do próprio valor de 07/11 na R3.
 
-**Resultado.** *A medir* no fechamento da R3.
+**Resultado (29/11).** Atingido. A M1 do projeto é 0,999. O Front está em 0,989 (07/11: 0,986), e os
+outros 7 repositórios estão em 1,00.
+
+**Onde ver no dashboard.** [Qualidade (Q-Rapids)](https://20262-measuresoftgram-doc.streamlit.app/qualidade) ›
+M1 Complexity.
 
 ## D7: Execuções do Dependabot fora do build
 
@@ -211,8 +266,11 @@ Quality e Product Readiness foram recalculados no [metas.mdx](/docs/planejamento
 A terceira foi o Quality Gate de um PR do time, corrigido 13 minutos depois. Com elas, a M10 do Action
 ficou em 13/16 = 0,81 na coleta de 22/11, abaixo do piso de 0,90 por repositório. No Front, 1 das 14
 falhas também veio do Dependabot. A correção do fluxo no Action (PR #20 do Action) recompila o `dist/`
-em um job separado, só com leitura, e por segurança mantém vermelha a execução do commit original do
-bot quando o `dist/` muda: o verde vem da execução no commit novo.
+em um job separado, só com leitura. Quando o `dist/` muda, o pipeline do commit original do bot é
+pulado, e quem valida é a execução disparada no commit novo.
+
+**Análise.** As falhas mediam a atualização proposta pelo bot, que nunca entra sem aprovação do time, e
+não a integração do time. O push na `develop` depois do merge já mostra se a integração quebrou.
 
 **Decisão.** Execuções nas branches `dependabot/...` não contam como build. Isso vale para M10, M8 e
 Build performance, que usam o mesmo critério da D5. Elas testam a atualização proposta pelo bot, que
@@ -233,7 +291,62 @@ O "Atual" de 07/11 não muda porque os PRs do Dependabot da R3 abriram depois do
 **Critério de sucesso.** Nenhuma falha do `test.yml` na `develop` do Action até o fim da R3 e M10 do
 Action ≥ 0,90.
 
-**Resultado.** *A medir* no fechamento da R3.
+**Resultado (29/11).** Atingido. A M10 do Action na R3 é 23/24 = 0,96, e as 6 execuções na `develop`
+deram sucesso. A única falha foi o Quality Gate de um PR do time.
+
+**Onde ver no dashboard.** [Qualidade (Q-Rapids)](https://20262-measuresoftgram-doc.streamlit.app/qualidade) ›
+M10 Build stability; [Integração contínua](https://20262-measuresoftgram-doc.streamlit.app/processo).
+
+## D8: Squads por US
+
+**Contexto e dado.** Saída de 4 integrantes (risco R15) e R2 encerrada sem nenhuma US aceita. Os squads
+eram por release e não davam um dono claro a cada história (R04).
+
+**Análise.** Com 16 pessoas e squads por release, cada US dependia de várias pessoas e ninguém respondia
+por ela até o aceite. As US da R2 ficaram paradas na fila do PO sem um responsável para levá-las adiante.
+
+**Decisão.** Formar squads por US: cada squad assume uma história de ponta a ponta (Service, Front, CLI e
+testes) até a validação do PO.
+
+**Evidência.** Aba Riscos (R04, R15), responsáveis das US no Zenhub,
+[ata da planning da Sprint 8](/docs/reunioes/reunioes-time/ata-planning-sprint-8).
+
+**Critério de sucesso.** Toda US da R3 com squad definido na planning e nenhuma issue da R3 sem
+responsável.
+
+**Resultado (29/11).** Atingido para US, Tasks e Bugs. As 18 US da R3 têm responsável no Zenhub, assim
+como as 37 Tasks e os 8 Bugs. Só 5 Sub-tasks e 2 Épicos ficaram sem responsável.
+
+**Onde ver no dashboard.** [Gestão ágil](https://20262-measuresoftgram-doc.streamlit.app/zenhub) ›
+Detalhamento das issues (coluna Responsável); [Riscos](https://20262-measuresoftgram-doc.streamlit.app/riscos).
+
+## D9: Prioridade do MVP na R3
+
+**Contexto e dado.** Com o Zenhub saneado e os squads por US, o time estava mais organizado, mas R1 e R2
+terminaram sem entrega aceita pelo PO (risco R16).
+
+**Análise.** Sem nenhuma US aceita em duas releases, o risco era chegar ao fim do semestre sem MVP
+validado. Abrir frentes novas na R3 aumentaria o escopo em aberto, enquanto o gargalo estava no aceite do
+que já estava pronto.
+
+**Decisão.** Priorizar o MVP com o PO no início da R3 e tentar concluir todo o MVP, condicionado ao
+aceite das histórias da R2.
+
+**Evidência.** Ata com o PO, pipeline "Aguardando aprovação do PO" no Zenhub, aba Riscos (R05, R16),
+[ata da planning da Sprint 8](/docs/reunioes/reunioes-time/ata-planning-sprint-8) (corte do épico de
+rastreabilidade).
+
+**Critério de sucesso.** Histórias da R2 aceitas pelo PO e MVP priorizado e registrado no Zenhub.
+
+**Resultado (29/11).** Parcial. As 9 US planejadas da R2 foram concluídas, mas depois da entrega: atraso
+mediano de 16 dias, a última em 12/11. Na R3, pela linha de base de 09/11, foram aceitos 29 de 63 pontos (46%)
+([Release 3](/docs/releases/release-3#escopo-planejado--entregue)). No Zenhub, 55 dos 84 SP planejados pela
+primeira vez na R3 estão concluídos (65%), sem contar as 6 US herdadas da R2. A diferença vem da linha de base:
+o painel usa a planning registrada no Zenhub, e a página Release 3 usa a reunião de 09/11.
+
+**Onde ver no dashboard.** [Gestão ágil](https://20262-measuresoftgram-doc.streamlit.app/zenhub) › Tempo e
+escopo por release; [Agile EVM e custos](https://20262-measuresoftgram-doc.streamlit.app/agile-evm) › Situação da
+release.
 
 ## Histórico de versão
 
@@ -244,3 +357,4 @@ Action ≥ 0,90.
 | 1.2 | 06/11/2026 | D4 (Velocity, SPI e CPI só com US aceitas pelo PO) e D5 (workflows de CI), DA-R3.02 | [@zzzBECK](https://github.com/zzzBECK) |  |
 | 1.3 | 22/11/2026 | D6 (arquivo sem função fora da M1), TASK33.01.03 | [@gusrberto](https://github.com/gusrberto) |  |
 | 1.4 | 23/11/2026 | D7 (execuções do Dependabot fora do build), TASK33.04.05 | [@gusrberto](https://github.com/gusrberto) |  |
+| 1.5 | 29/11/2026 | Versão final da R3: análise, resultado medido e gráfico do dashboard em cada decisão; D8 e D9 vindas da planilha, TASK38.03.01 | [@gusrberto](https://github.com/gusrberto) |  |

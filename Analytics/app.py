@@ -42,14 +42,8 @@ def _evm_e_custos():
     custos.pagina(embutida=True)
 
 
-def _riscos_e_decisoes():
-    """Riscos e Decisões numa página só: as decisões respondem aos riscos e aos indicadores."""
-    riscos.pagina()
-    decisoes.pagina(embutida=True)
-
-
-# Painel enxuto (26/10/2026): 8 páginas em vez de 10; Fluxo entrou em 06/11 (DA-R3.02). Custos entrou no Agile EVM e Decisões em Riscos;
-# tabelas brutas e conferências ficam atrás do interruptor "Mostrar ..." de cada página.
+# Painel enxuto: Custos fica no Agile EVM; tabelas brutas e conferências ficam atrás do interruptor "Mostrar ..."
+# de cada página.
 navegacao = st.navigation({
     "Gestão": [
         st.Page(visao_executiva.pagina, title="Visão Executiva", url_path="visao-executiva",
@@ -58,7 +52,8 @@ navegacao = st.navigation({
         st.Page(_evm_e_custos, title="Agile EVM e custos", url_path="agile-evm",
                 icon=":material/stacked_line_chart:"),
         st.Page(fluxo.pagina, title="Fluxo", url_path="fluxo", icon=":material/swap_horiz:"),
-        st.Page(_riscos_e_decisoes, title="Riscos e decisões", url_path="riscos", icon=":material/warning:"),
+        st.Page(riscos.pagina, title="Riscos", url_path="riscos", icon=":material/warning:"),
+        st.Page(decisoes.pagina, title="Decisões gerenciais", url_path="decisoes", icon=":material/gavel:"),
     ],
     "Qualidade e processo": [
         st.Page(qualidade.pagina, title="Qualidade (Q-Rapids)", url_path="qualidade", icon=":material/verified:"),
