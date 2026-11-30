@@ -251,6 +251,218 @@ def planejado_no_tempo(por_sprint: pd.DataFrame) -> pd.DataFrame:
     return d
 
 
+# ───────────────────────── tempo e escopo por release ─────────────────────────
+
+def datas_planejadas(snap: dict | None) -> dict[str, pd.Timestamp]:
+    """Entrega planejada de cada release: a data final da Release no Zenhub ou, nos nomes do plano, a do plano."""
+    datas = {nome: pd.Timestamp(d) for nome, d in vel.ENTREGAS_PLANO}
+    for r in (snap or {}).get("releases") or []:
+        if r.get("end_on"):
+            datas[r["release_name"]] = pd.Timestamp(r["end_on"])
+    return datas
+
+
+def _local_serie(s: pd.Series) -> pd.Series:
+    """Datas (UTC ou com fuso) no horário de Brasília, sem fuso; ausente vira NaT."""
+    return pd.to_datetime(s, utc=True).dt.tz_convert(BRT).dt.tz_localize(None)
+
+
+def _soma(x: pd.DataFrame, coluna: str) -> float:
+    return float(x[coluna].map(_num).sum())
+
+
+def escopo_por_release(linhas: pd.DataFrame, datas: dict, hoje: pd.Timestamp) -> pd.DataFrame:
+    """Planejado × concluído de cada release, contando cada story uma vez no semestre.
+
+    Planejado = stories planejadas pela primeira vez numa sprint da release, com a estimativa daquela planning
+    (somar o planejado das sprints contaria de novo a story levada de uma sprint ou release para a outra). Cada uma
+    termina concluída até a entrega (fechada até o fim do dia planejado, horário de Brasília), concluída depois
+    (atraso em dias corridos) ou aberta. Herdadas = stories planejadas de novo nas sprints da release, mas planejadas
+    pela primeira vez numa release anterior: ficam fora do planejado desta e aparecem à parte. Fora do plano =
+    stories que passaram pelas sprints da release sem estar planejadas em nenhuma. Release sem story planejada fica
+    com o planejado vazio: o histórico de escopo dessas sprints não existe.
+    """
+    if linhas is None or linhas.empty:
+        return pd.DataFrame()
+    ordenadas = linhas.sort_values("ordem_sprint")
+    primeira = ordenadas[ordenadas["planejada"]].drop_duplicates("issue_id").set_index("issue_id")["release"]
+    saida = []
+    for rel, x in ordenadas.groupby("release", sort=False):
+        data = datas.get(rel)
+        planejadas = x[x["planejada"]].drop_duplicates("issue_id")      # em ordem de sprint: fica a primeira planning
+        da_release = planejadas["issue_id"].map(primeira) == rel
+        plan, herdadas = planejadas[da_release], planejadas[~da_release]
+        fora = x[~x["issue_id"].isin(planejadas["issue_id"])].drop_duplicates("issue_id")
+        fechada = _local_serie(plan["concluida_em"])
+        limite = data + pd.Timedelta(days=1) if data is not None else None
+        no_prazo = fechada.notna() & (fechada < limite) if limite is not None else fechada.notna()
+        depois = fechada.notna() & ~no_prazo
+        atraso = (fechada[depois].dt.normalize() - data).dt.days if limite is not None else pd.Series(dtype=float)
+        h_fechada = _local_serie(herdadas["concluida_em"])
+        h_no_prazo = h_fechada.notna() & (h_fechada < limite) if limite is not None else h_fechada.notna()
+        sp_plan, sp_no_prazo = _soma(plan, "sp_planejado"), _soma(plan[no_prazo], "sp_planejado")
+        saida.append({
+            "release": rel, "sprints": ", ".join(dict.fromkeys(x["sprint"])), "data_planejada": data,
+            "encerrada": data is not None and hoje > data,
+            "stories_planejadas": len(plan), "sp_planejado": sp_plan if not planejadas.empty else None,
+            "stories_no_prazo": int(no_prazo.sum()), "sp_no_prazo": sp_no_prazo,
+            "stories_depois": int(depois.sum()), "sp_depois": _soma(plan[depois], "sp_planejado"),
+            "atraso_mediano": float(atraso.median()) if not atraso.empty else None,
+            "ultima_conclusao": fechada[depois].max() if depois.any() else None,
+            "stories_abertas": int(fechada.isna().sum()), "sp_aberto": _soma(plan[fechada.isna()], "sp_planejado"),
+            "stories_herdadas": len(herdadas), "sp_herdado": _soma(herdadas, "sp_planejado"),
+            "sp_herdado_no_prazo": _soma(herdadas[h_no_prazo], "sp_planejado"),
+            "stories_fora": len(fora), "sp_fora": _soma(fora, "sp_atual"),
+            "sp_entregue": _soma(x, "sp_realizado"),
+            "taxa_no_prazo": sp_no_prazo / sp_plan * 100 if sp_plan else None,
+            "issues_depois": _lista(plan[depois]), "issues_abertas": _lista(plan[fechada.isna()]),
+            "issues_herdadas": _lista(herdadas),
+        })
+    return pd.DataFrame(saida)
+
+
+TAG_VERSAO = r"^v\d+\.\d+\.\d+$"   # tag de release; rc e branches ficam de fora
+TOLERANCIA_ENTREGA = 7             # dias depois da data planejada em que a tag ainda é a entrega da release
+ANTECEDENCIA_ENTREGA = 3           # tag publicada mais cedo que isso (dias) é de release intermediária
+
+
+def tags_de_versao(runs: pd.DataFrame, sonar: pd.DataFrame | None = None) -> pd.DataFrame:
+    """Quando cada repositório publicou cada tag de versão: a primeira evidência dela nas duas fontes.
+
+    ``runs`` (``github.carregar_runs``): execução de workflow na tag. ``sonar`` (agregado de ``sonar.carregar_sonar``):
+    ``.json`` que o metrics.yml grava na tag, com a hora UTC no nome. As fontes se completam: a coleta de runs guarda
+    só as execuções mais recentes de cada repositório, e nem toda tag tem ``.json`` do metrics.yml.
+    """
+    colunas = ["repositorio", "tag", "publicada_em", "dia"]
+    partes = []
+    for df, col in ((runs, "criado_em"), (sonar, "coleta")):
+        if df is None or df.empty or not {"repositorio", "branch", col} <= set(df.columns):
+            continue
+        x = df[df["branch"].fillna("").astype(str).str.match(TAG_VERSAO)]
+        partes.append(x[["repositorio", "branch"]].assign(publicada_em=pd.to_datetime(x[col], utc=True)))
+    if not partes:
+        return pd.DataFrame(columns=colunas)
+    t = (pd.concat(partes, ignore_index=True).groupby(["repositorio", "branch"], as_index=False)["publicada_em"].min()
+         .rename(columns={"branch": "tag"}))
+    t["dia"] = _local_serie(t["publicada_em"]).dt.normalize()
+    return t.sort_values("publicada_em").reset_index(drop=True)[colunas]
+
+
+def entregas_por_release(tags: pd.DataFrame, datas: dict, releases: list[str], hoje: pd.Timestamp) -> pd.DataFrame:
+    """Entrega planejada × real de cada release, pelas tags de versão dos repositórios.
+
+    Cada tag vai para a primeira release cuja data planejada + ``TOLERANCIA_ENTREGA`` dias não fica antes do dia da
+    tag. Tag publicada mais de ``ANTECEDENCIA_ENTREGA`` dias antes da data planejada é de release intermediária; as
+    outras são a entrega, e a data real é a da primeira delas. Desvio = data real − data planejada, em dias corridos
+    (positivo = atraso). Repositório sem tag = tem tag de versão em alguma release, mas não na entrega desta.
+    """
+    ordem = sorted(((r, datas[r]) for r in releases if datas.get(r) is not None), key=lambda p: p[1])
+    t = tags.copy() if tags is not None else pd.DataFrame(columns=["repositorio", "tag", "publicada_em", "dia"])
+    destino = [next(((r, d) for r, d in ordem if dia <= d + pd.Timedelta(days=TOLERANCIA_ENTREGA)), (None, None))
+               for dia in t["dia"]]
+    t["release"] = [r for r, _ in destino]
+    t["entrega"] = [d is not None and dia >= d - pd.Timedelta(days=ANTECEDENCIA_ENTREGA)
+                    for (_, d), dia in zip(destino, t["dia"])]
+    universo = set(t["repositorio"])
+    saida = []
+    for rel in releases:
+        data = datas.get(rel)
+        e, i = t[(t["release"] == rel) & t["entrega"]], t[(t["release"] == rel) & ~t["entrega"]]
+        real = e["dia"].min() if not e.empty else None
+        sem_tag = universo - set(e["repositorio"]) if real is not None else set()
+        saida.append({
+            "release": rel, "data_planejada": data, "data_real": real,
+            "desvio_dias": (real - data).days if real is not None and data is not None else None,
+            "encerrada": data is not None and hoje > data, "repos_com_tag": e["repositorio"].nunique(),
+            "repos_sem_tag": sorted(str(r).split("-")[-1] for r in sem_tag),
+            "intermediarias": [(dia, x["repositorio"].nunique()) for dia, x in i.groupby("dia")],
+        })
+    return pd.DataFrame(saida)
+
+
+LIMITE_NO_PRAZO = 0.80             # parcela do SP planejado concluída até a entrega para o escopo ter seguido o plano
+
+
+def _sp_txt(v) -> str:
+    v = _num(v)
+    return (f"{v:.0f}" if v.is_integer() else f"{v:.1f}".replace(".", ",")) + " SP"
+
+
+def _dia_txt(d) -> str:
+    return f"{pd.Timestamp(d):%d/%m}"
+
+
+def _tempo_txt(r, e) -> str:
+    """Data planejada × real de uma release (``r`` de ``escopo_por_release``, ``e`` de ``entregas_por_release``)."""
+    if r.data_planejada is None or pd.isna(r.data_planejada):
+        return "sem data de entrega planejada"
+    t = f"entrega planejada para {_dia_txt(r.data_planejada)}"
+    if e is not None and not pd.isna(e["data_real"]):
+        d = int(e["desvio_dias"])
+        t += (f"; tags publicadas em {_dia_txt(e['data_real'])} em {e['repos_com_tag']} repositório(s)"
+              + (f" (sem tag: {', '.join(e['repos_sem_tag'])})" if e["repos_sem_tag"] else "")
+              + (", no dia planejado" if d == 0 else f", {abs(d)} dia(s) {'depois' if d > 0 else 'antes'}"))
+    elif r.encerrada:
+        t += "; nenhuma tag de versão publicada para ela"
+    else:
+        t += "; tags ainda não publicadas"
+    if e is not None and e["intermediarias"]:
+        t += "; release intermediária em " + ", ".join(f"{_dia_txt(d)} ({n} repositório(s))"
+                                                      for d, n in e["intermediarias"])
+    return t
+
+
+def _escopo_txt(r) -> str:
+    """Destino das stories planejadas de uma release (``r`` de ``escopo_por_release``)."""
+    if r.sp_planejado is None or pd.isna(r.sp_planejado):
+        return (f"Planejado indisponível: o Zenhub não tem o histórico de escopo das sprints da release ({r.sprints}); "
+                f"{r.stories_fora} story(ies) ({_sp_txt(r.sp_fora)}) passaram por elas e {_sp_txt(r.sp_entregue)} "
+                "foram entregues dentro da release.")
+    t = (f"Das {r.stories_planejadas} stories planejadas ({_sp_txt(r.sp_planejado)}), {_sp_txt(r.sp_no_prazo)}"
+         + (f" ({r.taxa_no_prazo:.0f}%)" if r.taxa_no_prazo is not None and not pd.isna(r.taxa_no_prazo) else "")
+         + (" foram concluídos até a entrega" if r.encerrada else " já foram concluídos"))
+    if r.stories_depois:
+        t += (f", {_sp_txt(r.sp_depois)} depois (atraso mediano de {r.atraso_mediano:.0f} dias, última conclusão em "
+              f"{_dia_txt(r.ultima_conclusao)})")
+    t += f" e {_sp_txt(r.sp_aberto)} seguem abertos." if r.stories_abertas else " e nenhum segue aberto."
+    if r.stories_herdadas:
+        t += (f" Além delas, {r.stories_herdadas} story(ies) ({_sp_txt(r.sp_herdado)}) foram herdadas de releases "
+              f"anteriores e contam lá; {_sp_txt(r.sp_herdado_no_prazo)} delas foram concluídos nesta release.")
+    if r.stories_fora:
+        t += f" {r.stories_fora} story(ies) ({_sp_txt(r.sp_fora)}) entraram fora do plano."
+    return t
+
+
+def analise_tempo_escopo(escopo: pd.DataFrame, entregas: pd.DataFrame) -> list[str]:
+    """Uma frase por release (data e escopo) e a leitura das releases encerradas, tiradas das duas tabelas."""
+    if escopo is None or escopo.empty:
+        return []
+    ent = entregas.set_index("release") if entregas is not None and not entregas.empty else pd.DataFrame()
+    frases = [f"{r.release}: {_tempo_txt(r, ent.loc[r.release] if r.release in ent.index else None)}. {_escopo_txt(r)}"
+              for r in escopo.itertuples()]
+    enc = escopo[escopo["encerrada"]]
+    if enc.empty:
+        return frases
+    fechadas = ent.loc[ent.index.intersection(enc["release"])] if not ent.empty else ent
+    atrasadas = [rel for rel, x in fechadas.iterrows() if pd.isna(x["data_real"]) or x["desvio_dias"] > 0]
+    if fechadas.empty:
+        datas = "não há tag de versão para comparar as datas."
+    elif atrasadas:
+        datas = f"a publicação atrasou ou não aconteceu em {', '.join(atrasadas)}."
+    else:
+        datas = "as tags saíram na data planejada em todas as releases encerradas."
+    com_plano = enc[enc["sp_planejado"].notna()]
+    total = com_plano["sp_planejado"].map(_num).sum()
+    if not total:
+        return frases + [f"Leitura: {datas} O escopo planejado não pode ser comparado (sem histórico de escopo)."]
+    parte = com_plano["sp_no_prazo"].sum() / total
+    if parte >= LIMITE_NO_PRAZO:
+        return frases + [f"Leitura: {datas} {parte:.0%} do escopo planejado foi concluído até a entrega."]
+    return frases + [
+        f"Leitura: {datas} Só {parte:.0%} dos SP planejados nas releases encerradas foram concluídos até a entrega"
+        + (": o que atrasou foi a conclusão das US, não a publicação." if not (atrasadas or fechadas.empty) else ".")]
+
+
 # ───────────────────────── burndown ─────────────────────────
 
 def burndown(snap: dict, sprint: pd.Series, regras: vel.Regras | None = None,
