@@ -37,8 +37,18 @@ PRINCIPAIS = ("Velocidade média", "Cobertura de testes", "Defeitos registrados"
 def janelas(hoje, fim_atual=None) -> dict[str, tuple[pd.Timestamp, pd.Timestamp]]:
     """R1, R2 e R3, com as mesmas datas da avaliação do plano de qualidade (``qrapids.janelas``)."""
     from src.metrics import qrapids
-    j = qrapids.janelas(SimpleNamespace(hoje=pd.Timestamp(hoje)), fim_atual)
-    return {"R1": j["R1"], "R2": j["R2"], "R3": j["Atual"]}
+    h = pd.Timestamp(hoje)
+    if h.tz is not None:
+        h = h.tz_localize(None)
+    j = qrapids.janelas(SimpleNamespace(hoje=h), fim_atual)
+    base = {"R1": j["R1"], "R2": j["R2"], "R3": j["Atual"]}
+    out = {}
+    for r, (ini, fim) in base.items():
+        if ini > h:
+            continue
+        novo_fim = fim if (r == "R3" and fim_atual is not None) else min(fim, h)
+        out[r] = (ini, novo_fim)
+    return out
 
 
 def _local(ts) -> pd.Series:
@@ -128,6 +138,8 @@ def issues_de_bug(issues: pd.DataFrame | None) -> pd.DataFrame:
 
 def defeitos(issues: pd.DataFrame | None, jan: dict) -> dict[str, dict]:
     """Por janela: registrados, corrigidos e em aberto no fim (datas no horário de Brasília)."""
+    if issues is None or issues.empty:
+        return {r: {"registrados": None, "corrigidos": None, "abertos_no_fim": None} for r in jan}
     out = {r: {"registrados": 0, "corrigidos": 0, "abertos_no_fim": 0} for r in jan}
     b = issues_de_bug(issues)
     if b.empty:
@@ -222,13 +234,13 @@ def analise(df: pd.DataFrame, vel: dict | None = None, jan: dict | None = None,
         elif presentes:
             frases.append(f"Cobertura de testes: {_trajeto(v, u)}.")
     reg, abe, cor = (_serie(df, x) for x in ("Defeitos registrados", "Defeitos em aberto no fim", "Defeitos corrigidos"))
-    if reg and abe and cor:
+    if reg and abe and cor and any(not vazio(v) for s in (reg, abe, cor) for v in s[0].values()):
         frases.append(f"Defeitos registrados no GitHub: {_trajeto(reg[0], 'issues')}; corrigidos: "
                       f"{_trajeto(cor[0], 'issues')}. Em aberto no fim de cada janela: {_trajeto(abe[0], 'issues')}.")
     s = _serie(df, "Bugs do SonarCloud")
     if s and any(not vazio(x) for x in s[0].values()):
         frases.append(f"Bugs da análise estática (SonarCloud): {_trajeto(*s)}.")
-    if jan and prazo_r3 is not None and pd.Timestamp(jan["R3"][1]) < pd.Timestamp(prazo_r3):
+    if jan and "R3" in jan and prazo_r3 is not None and pd.Timestamp(jan["R3"][1]) < pd.Timestamp(prazo_r3):
         frases.append(f"A R3 ainda não fechou: os números dela vão até {jan['R3'][1]:%d/%m/%Y}.")
     return frases
 

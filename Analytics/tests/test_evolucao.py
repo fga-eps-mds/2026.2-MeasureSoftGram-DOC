@@ -36,6 +36,18 @@ class JanelasTest(unittest.TestCase):
         self.assertEqual(j["R3"], (pd.Timestamp("2026-10-27"), pd.Timestamp("2026-11-29")))
         self.assertEqual(evolucao.janelas("2026-12-15")["R3"][1], pd.Timestamp("2026-11-30"))
 
+    def test_janelas_limitadas_por_hoje_sem_r3(self):
+        j = evolucao.janelas("2026-10-10")
+        self.assertEqual(list(j), ["R1", "R2"])
+        self.assertEqual(j["R1"], (pd.Timestamp("2026-08-24"), pd.Timestamp("2026-09-28")))
+        self.assertEqual(j["R2"], (pd.Timestamp("2026-09-29"), pd.Timestamp("2026-10-10")))
+        self.assertNotIn("R3", j)
+        ctx = SimpleNamespace(hoje=pd.Timestamp("2026-10-10"), zh_sprints=pd.DataFrame(),
+                              sonar_serie=pd.DataFrame(), gh_issues_coleta=pd.DataFrame())
+        r = evolucao.calcular(ctx, {})
+        self.assertEqual(list(r["janelas"]), ["R1", "R2"])
+        self.assertEqual(len(r["tabela"]), 7)
+
 
 class VelocidadeTest(unittest.TestCase):
     def setUp(self):
@@ -109,7 +121,19 @@ class DefeitosTest(unittest.TestCase):
         self.assertEqual(d["R3"], {"registrados": 1, "corrigidos": 0, "abertos_no_fim": 2})
 
     def test_sem_issues(self):
-        self.assertEqual(evolucao.defeitos(None, JAN)["R2"]["registrados"], 0)
+        d = evolucao.defeitos(None, JAN)
+        self.assertIsNone(d["R2"]["registrados"])
+        self.assertEqual(d["R2"], {"registrados": None, "corrigidos": None, "abertos_no_fim": None})
+        d_vazio = evolucao.defeitos(pd.DataFrame(), JAN)
+        self.assertIsNone(d_vazio["R1"]["registrados"])
+        self.assertEqual(d_vazio["R1"], {"registrados": None, "corrigidos": None, "abertos_no_fim": None})
+
+    def test_issues_sem_bug_devolve_zero(self):
+        df = pd.DataFrame([issue(1, "2026-10-01", tipo="Task", titulo="Refatoração")])
+        d = evolucao.defeitos(df, JAN)
+        self.assertEqual(d["R1"], {"registrados": 0, "corrigidos": 0, "abertos_no_fim": 0})
+        self.assertEqual(d["R2"], {"registrados": 0, "corrigidos": 0, "abertos_no_fim": 0})
+        self.assertEqual(d["R3"], {"registrados": 0, "corrigidos": 0, "abertos_no_fim": 0})
 
 
 class MontagemTest(unittest.TestCase):
@@ -148,6 +172,12 @@ class MontagemTest(unittest.TestCase):
         jan = {**JAN, "R3": (JAN["R3"][0], pd.Timestamp("2026-11-30"))}
         self.assertNotIn("ainda não fechou", " ".join(evolucao.analise(self.tab, self.vel, jan, "2026-11-30")))
 
+    def test_analise_sem_frase_de_defeitos_quando_tudo_none(self):
+        dfs_none = {r: {"registrados": None, "corrigidos": None, "abertos_no_fim": None} for r in evolucao.RELEASES}
+        tab = evolucao.montar(self.vel, self.cob, dfs_none, self.bs)
+        texto = " ".join(evolucao.analise(tab, self.vel, JAN, "2026-11-30"))
+        self.assertNotIn("Defeitos registrados no GitHub", texto)
+
 
 class CalcularTest(unittest.TestCase):
     def test_contexto_vazio_nao_quebra(self):
@@ -155,7 +185,7 @@ class CalcularTest(unittest.TestCase):
                               sonar_serie=pd.DataFrame(), gh_issues_coleta=pd.DataFrame())
         r = evolucao.calcular(ctx, {})
         self.assertEqual(len(r["tabela"]), 7)
-        self.assertTrue(r["tabela"][["R1", "R2", "R3"]].iloc[2:3].isna().all().all())
+        self.assertTrue(r["tabela"][["R1", "R2", "R3"]].isna().all().all())
 
 
 if __name__ == "__main__":
