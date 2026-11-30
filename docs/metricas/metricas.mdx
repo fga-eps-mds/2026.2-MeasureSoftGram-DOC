@@ -111,11 +111,21 @@ na linha de base medida na R1.
 
 Registro das decisões gerenciais tomadas a partir das métricas. A disciplina
 exige **≥ 3 decisões documentadas na R2** e **≥ 5 na R3**, cada uma com causa,
-análise, decisão e resultado.
+análise, decisão e resultado. A análise e a evidência de cada uma estão em
+[Decisões baseadas em dados](/docs/planejamento/decisoes), e o dashboard mostra todas na página
+[Decisões gerenciais](https://20262-measuresoftgram-doc.streamlit.app/decisoes).
 
-| # | Data | Métrica que disparou | Causa identificada | Decisão | Resultado observado |
+| # | Data | Métrica que disparou | Causa identificada | Decisão | Resultado observado (29/11) |
 | --- | --- | --- | --- | --- | --- |
-| 1 | | | | | |
+| [D1](/docs/planejamento/decisoes#d1-calendário-oficial-de-sprints) | 27/09 | Calendário de sprints | Três calendários; só o do Zenhub fecha nas datas das releases | Calendário do Zenhub como linha de base | Atingido: 12 sprints com as mesmas datas no Zenhub e na planilha |
+| [D2](/docs/planejamento/decisoes#d2-critério-de-feito-e-níveis-pontuados) | 27/09 | Velocity | 0 issues da R1 no Done; issues fechadas fora dele | Feito = issue fechada | Não atingido na S4 (28%); níveis pontuados revistos pela D4 |
+| [D3](/docs/planejamento/decisoes#d3-modelo-de-custo-e-horas-reais) | 27/09 | CPI (BAC e AC) | EVM sem orçamento nem custo real | Modelo de custo de 2026.1 e registro de horas | Parcial: horas das sprints 1 a 7; CPI = SPI |
+| [D8](/docs/planejamento/decisoes#d8-squads-por-us) | 26/10 | Capacidade do time | Saída de 4 integrantes; US sem dono | Squads por US, de ponta a ponta | Atingido: as 18 US da R3 com responsável |
+| [D9](/docs/planejamento/decisoes#d9-prioridade-do-mvp-na-r3) | 26/10 | Aceite do PO | R1 e R2 sem US aceita | MVP priorizado na R3, condicionado ao aceite da R2 | Parcial: R2 aceita com 16 dias de atraso; R3 com 77% dos SP aceitos |
+| [D4](/docs/planejamento/decisoes#d4-velocity-spi-e-cpi-só-com-us-aceitas-pelo-po) | 06/11 | Velocity, SPI e CPI | Tasks e Bugs misturados às US | Só US aceita pelo PO pontua | Não atingido: SPI da R3 = 0,78 |
+| [D5](/docs/planejamento/decisoes#d5-quais-workflows-contam-como-build) | 06/11 | M10 e M8 | Deploy, coleta e dependabot contados como build | Só o `test.yml` conta como build | Adotada nas metas; validação do time pendente |
+| [D6](/docs/planejamento/decisoes#d6-arquivo-sem-função-fica-fora-da-m1) | 22/11 | M1 Complexity | Arquivos sem função contados como complexos | Arquivo sem função fora da base da M1 | Atingido: nenhum repositório abaixo de 07/11 |
+| [D7](/docs/planejamento/decisoes#d7-execuções-do-dependabot-fora-do-build) | 23/11 | M10 do Action | 2 de 3 falhas vindas de PRs do Dependabot | Branches do Dependabot fora do build | Atingido: M10 do Action = 0,96 |
 
 ## Histórico de versão
 
@@ -123,3 +133,4 @@ análise, decisão e resultado.
 | --- | --- | --- | --- | --- |
 | 1.0 | 10/09/2026 | Inclusão das dimensões de projeto e das metas do plano de ensino | [@MilenaFRocha](https://github.com/MilenaFRocha) |  |
 | 1.1 | 21/10/2026 | Padronização: título, caixas de aviso e histórico; correções de consistência | [@MilenaFRocha](https://github.com/MilenaFRocha) |  |
+| 1.2 | 29/11/2026 | Seção "Decisões baseadas em dados" com as decisões da R3 e o resultado de cada uma, TASK38.03.01 | [@gusrberto](https://github.com/gusrberto) |  |
