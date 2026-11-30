@@ -62,7 +62,7 @@ def situacao(valor, meta, operador: str = ">=", repos_abaixo=(), portao: bool | 
         ok = valor <= meta + TOL and portao is not False
     else:
         ok = valor >= meta - TOL
-    if ok and repos_abaixo:
+    if repos_abaixo:   # piso por repositório vale antes da média: abaixo dele é vermelho, como em qrapids._situacao
         return ABAIXO_PISO
     if parcial:
         return PARCIAL
@@ -142,11 +142,11 @@ def analise(t: pd.DataFrame) -> list[str]:
 
     for _, x in t.iterrows():
         s = x["situacao_Atual"]
+        tend = x["variacao_R2_Atual"]
+        mov = "" if tend is None or pd.isna(tend) else (
+            f", estável desde a R2 ({_valor(x, 'R2')})" if abs(tend) < .005 else
+            f", {'subiu' if tend > 0 else 'caiu'} desde a R2 ({_valor(x, 'R2')})")
         if s == ABAIXO:
-            tend = x["variacao_R2_Atual"]
-            mov = "" if tend is None or pd.isna(tend) else (
-                f", estável desde a R2 ({_valor(x, 'R2')})" if abs(tend) < .005 else
-                f", {'subiu' if tend > 0 else 'caiu'} desde a R2 ({_valor(x, 'R2')})")
             if x["operador"] == "<=":
                 diff = x["Atual"] - x["meta"]
                 textos.append(f"{_rotulo(x)} está em {_valor(x, 'Atual')}, acima do limite de {_num(x['meta'], 0)} min "
@@ -159,8 +159,16 @@ def analise(t: pd.DataFrame) -> list[str]:
                 textos.append(f"{_rotulo(x)} está em {_valor(x, 'Atual')}, abaixo da meta de {_num(x['meta'])} "
                               f"(faltam {_num(falta)}){mov}.{onde}")
         elif s == ABAIXO_PISO:
-            textos.append(f"{_rotulo(x)} atinge a meta na média ({_valor(x, 'Atual')}), mas fica abaixo do piso "
-                          f"por repositório em {x['detalhe_Atual']}; com isso o indicador não conta como atingido.")
+            piso = PISOS.get(x["chave"])
+            piso_txt = f"do piso de {_num(piso)} " if piso is not None else "do piso "
+            if x["Atual"] >= x["meta"] - TOL:
+                textos.append(f"{_rotulo(x)} atinge a meta na média ({_valor(x, 'Atual')}), mas fica abaixo "
+                              f"{piso_txt}por repositório em {x['detalhe_Atual']}; com isso o indicador não conta "
+                              "como atingido.")
+            else:
+                textos.append(f"{_rotulo(x)} está em {_valor(x, 'Atual')}, abaixo da meta de {_num(x['meta'])} "
+                              f"(faltam {_num(x['meta'] - x['Atual'])}){mov}, e abaixo {piso_txt}por repositório "
+                              f"em {x['detalhe_Atual']}.")
         elif s == REPROVA:
             textos.append(f"{_rotulo(x)}: mediana geral de {_valor(x, 'Atual')}, mas o portão de "
                           f"{_num(x['meta'], 0)} min por repositório reprova ({x['detalhe_Atual']}).")
@@ -168,7 +176,11 @@ def analise(t: pd.DataFrame) -> list[str]:
             acima = "já acima" if x["Atual"] >= x["meta"] - TOL else "ainda abaixo"
             textos.append(f"{_rotulo(x)} ainda é parcial: {_valor(x, 'Atual')}, {acima} da meta de "
                           f"{_num(x['meta'])}; a release em andamento só fecha na entrega da R3.")
-    sem = [_rotulo(x) for _, x in t.iterrows() if x["situacao_R1"] == SEM_DADO and x["situacao_Atual"] != SEM_DADO]
-    if sem:
-        textos.append("Sem dado na R1 (coleta começou depois): " + ", ".join(sem) + ".")
+    sem: dict[tuple, list[str]] = {}   # releases sem dado (antes da atual) → métricas
+    for _, x in t.iterrows():
+        faltam = tuple(r for r in ("R1", "R2") if x[f"situacao_{r}"] == SEM_DADO)
+        if faltam and x["situacao_Atual"] != SEM_DADO:
+            sem.setdefault(faltam, []).append(_rotulo(x))
+    for faltam, nomes in sem.items():
+        textos.append(f"Sem dado na {' e na '.join(faltam)} (sem coleta nessa janela): " + ", ".join(nomes) + ".")
     return textos

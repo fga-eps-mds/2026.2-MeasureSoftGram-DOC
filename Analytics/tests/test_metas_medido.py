@@ -84,7 +84,8 @@ class TabelaTest(unittest.TestCase):
         self.assertEqual(self.t.loc["development_task_completion", "situacao_R2"], mm.ABAIXO)
 
     def test_piso_por_repositorio_aparece_no_detalhe(self):
-        self.assertEqual(self.t.loc["build_stability", "situacao_Atual"], mm.ABAIXO)
+        # abaixo da meta e abaixo do piso por repositório é vermelho (piso), não amarelo (revisão de 30/11)
+        self.assertEqual(self.t.loc["build_stability", "situacao_Atual"], mm.ABAIXO_PISO)
         self.assertEqual(self.t.loc["build_stability", "detalhe_Atual"], "CLI 0,83; Plugin 0,88")
         self.assertEqual(self.t.loc["build_stability", "detalhe_R2"], "")
 
@@ -99,12 +100,23 @@ class TabelaTest(unittest.TestCase):
         junto = " ".join(textos)
         self.assertIn("Atual: ", textos[0])
         self.assertIn("M5 Test coverage (0,850 → 1,000)", junto)
-        self.assertIn("M10 Build stability está em 0,930, abaixo da meta de 0,95", junto)
+        self.assertIn("M10 Build stability está em 0,930, abaixo da meta de 0,95 (faltam 0,02), estável desde a "
+                      "R2 (0,930), e abaixo do piso de 0,90 por repositório em CLI 0,83; Plugin 0,88", junto)
         self.assertIn("estável desde a R2", junto)
-        self.assertIn("Abaixo do piso de 0,90 por repositório: CLI 0,83; Plugin 0,88", junto)
         self.assertIn("portão de 5 min por repositório reprova (reprovam: Front 6,8 min)", junto)
         self.assertIn("DT Development task completion ainda é parcial: 0,840, já acima da meta de 0,80", junto)
-        self.assertIn("Sem dado na R1 (coleta começou depois): M6 Non-blocking files", junto)
+        self.assertIn("Sem dado na R1 e na R2 (sem coleta nessa janela): M6 Non-blocking files", junto)
+
+    def test_abaixo_da_meta_e_do_piso_e_vermelho(self):
+        self.assertEqual(mm.situacao(.931, .95, repos_abaixo=[("CLI", .83), ("Plugin", .88), ("Service", .89)]),
+                         mm.ABAIXO_PISO)
+        self.assertEqual(mm.situacao(.931, .95), mm.ABAIXO)
+
+    def test_sem_dado_lista_as_releases(self):
+        met = metricas(non_blocking_files=(NAN, .9, 1.0), complexity=(NAN, NAN, .99))
+        textos = " ".join(mm.analise(mm.tabela(met, {}, {})))
+        self.assertIn("Sem dado na R1 (sem coleta nessa janela): M6 Non-blocking files", textos)
+        self.assertIn("Sem dado na R1 e na R2 (sem coleta nessa janela): M1", textos)
 
     def test_analise_vazia(self):
         self.assertEqual(mm.analise(pd.DataFrame(columns=mm.COLUNAS)), [])
