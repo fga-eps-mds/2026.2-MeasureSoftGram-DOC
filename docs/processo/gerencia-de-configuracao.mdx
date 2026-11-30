@@ -1,0 +1,186 @@
+---
+title: Gerência de configuração
+sidebar_label: Gerência de configuração
+description: Repositórios, política de branches, regras de merge, versionamento e tags das releases, e conformidade com padrões de software livre.
+---
+
+# Gerência de configuração
+
+Como o código do MeasureSoftGram é organizado, integrado, versionado e
+publicado no semestre 2026.2. A equipe usa esta página para criar as tags de
+cada release e para saber, ao continuar o produto, qual versão de cada
+repositório corresponde a cada entrega. O passo a passo de uma mudança está no
+[Fluxo de trabalho](/docs/processo/fluxo-de-trabalho).
+
+## 1. Itens de configuração
+
+O produto é composto por dez repositórios. Cada um tem um **fork do semestre**
+(`fga-eps-mds/2026.2-MeasureSoftGram-*`), onde a equipe trabalha, e, quando
+existe, um **repositório central** (`fga-eps-mds/MeasureSoftGram-*`), que
+acumula o histórico de todos os semestres.
+
+| Repositório | Papel | Licença | Artefato publicado |
+| --- | --- | --- | --- |
+| Service | API (Django) | AGPL-3.0 | Imagem Docker, deploy na VM |
+| Front | Interface web (Next.js, App Router) | AGPL-3.0 | Imagem Docker, deploy na VM |
+| Core | Modelo de qualidade e cálculos | AGPL-3.0 | Pacote `msgram-core` no PyPI |
+| Parser | Extração de métricas do SonarCloud | AGPL-3.0 | Pacote `msgram-parser` no PyPI |
+| CLI | Linha de comando `msgram` | AGPL-3.0 | Pacote `msgram` no PyPI |
+| Action | Coleta no GitHub Actions (e GitLab CI) | AGPL-3.0 | Action publicada por tag |
+| Plugin | Extensão do VS Code | AGPL-3.0 | Pacote `.vsix` |
+| AI | Componentes de IA | GPL-3.0 | — |
+| Platform | Orquestração local (submódulos e Docker Compose) | AGPL-3.0 | — |
+| DOC | Documentação do semestre | Apache-2.0 | Site de documentação |
+
+## 2. Política de branches
+
+```mermaid
+flowchart LR
+  B["feat/ fix/ docs/ ...<br/>(fork 2026.2-*)"] -->|PR 1| D1["develop<br/>(fork 2026.2-*)"]
+  D1 -->|PR 2| D2["develop<br/>(central)"]
+  D2 -->|PR 3 · release| M["main<br/>(central)"]
+```
+
+| Branch | Onde | Papel | Quem faz merge |
+| --- | --- | --- | --- |
+| `<tipo>/<código>-<descrição>` | Fork 2026.2 | Trabalho de uma issue; apagada depois do merge | — |
+| `develop` | Fork 2026.2 | Integração contínua do semestre; base da homologação | Revisor do PR, depois de aprovar e com a CI verde (nunca o autor) |
+| `develop` | Central | Incremento integrado ao histórico do produto | Responsável do squad, com a âncora do repositório |
+| `main` | Central | Versão liberada | Líderes da quinzena, na release |
+
+Regras que valem em todas as etapas:
+
+- Ninguém faz commit direto em `develop` ou `main`, nem no fork nem no central.
+- Todo PR passa pela CI (lint, build, testes e SonarCloud) e só é revisado com a
+  CI verde.
+- O autor não aprova nem faz merge do próprio PR; o revisor faz o merge depois
+  da aprovação e com a CI verde. A revisão não pode ser feita por IA
+  ([política da disciplina](/docs/disciplina#política-de-ia)).
+- PRs de task apontam para o `develop` do fork. As mudanças só seguem para o
+  central depois da release.
+
+## 3. Merges e integração
+
+| Etapa | De → para | Quando | Evidência |
+| --- | --- | --- | --- |
+| 1 | Branch de trabalho → `develop` do fork | Ao terminar a issue | PR com a issue referenciada (`Refs #n`) e CI verde |
+| 2 | `develop` do fork → `develop` central | Ao fechar um incremento (ao menos 1× por sprint) | PR listando as issues incluídas |
+| 3 | `develop` central → `main` central | Na release, depois da validação do PO na homologação | PR de release e tag `vX.Y.Z` |
+
+Atualizações de dependências chegam pelo Dependabot. PRs que não conseguem
+merge automático ficam na pipeline **Dependabots PR's** do ZenHub para revisão
+humana.
+
+## 4. Versionamento e tags
+
+### 4.1 Padrão
+
+As versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/)
+(`vMAJOR.MINOR.PATCH`):
+
+- **MAJOR** a cada release do semestre (R1, R2, R3, Release Final);
+- **MINOR** para entregas entre releases (por exemplo, o ajuste pós-feedback da R2);
+- **PATCH** para correções sem mudança de escopo.
+
+A tag é sempre `v` seguido do número (`v3.0.0`), sem ponto depois do `v`.
+
+### 4.2 Duas séries de versão
+
+Na prática, o projeto mantém duas séries independentes:
+
+- **Tags de release do semestre**, nos forks `2026.2-*`. Marcam o estado de cada
+  repositório em cada entrega da disciplina. Core, CLI e Plugin continuam a
+  numeração herdada de semestres anteriores; os demais recomeçaram em `v1.0.0`
+  no semestre 2026.2.
+- **Versões de pacote**, no repositório central de Core, Parser e CLI. São as
+  versões publicadas no PyPI pelo workflow `python-publish.yml`, disparado por
+  uma tag `vX.Y.Z` ou `vX.Y.ZrcN` no repositório central, incluindo as
+  *release candidates* usadas para testar a publicação. O `release.yml` existe
+  no Core e no Parser, mas não publicou nenhuma versão; a CLI não o tem.
+
+### 4.3 Tags de release por repositório
+
+| Repositório | R1 (28/09) | R2 (26/10) | R2.1 (≈07–10/11) | R3 (30/11) |
+| --- | --- | --- | --- | --- |
+| Service | `v1.0.0` | `v2.0.0` | `v2.1.0` | ⏳ |
+| Front | `v1.0.0` | `v2.0.0` | `v2.1.0` | ⏳ |
+| Parser | `v1.0.0` | `v2.0.0` | `v2.1.0` | ⏳ |
+| Action | `v1.0.0` | `v2.0.0` | `v2.1.0` | ⏳ |
+| AI | `v1.0.0` | `v2.0.0` | `v2.1.0` | ⏳ |
+| Platform | `v1.0.0` | `v2.0.0` | `v2.1.0` | ⏳ |
+| DOC | `v1.0.0` | `v2.0.0` | `v2.1.0` | ⏳ |
+| Core | `v2.3.0` | `v3.0.0` | `v3.1.0` | ⏳ |
+| CLI | `v4.0.0` | `v5.0.0` | `v5.1.0` | ⏳ |
+| Plugin | `v.4.0.0` ⚠️ | `v5.0.0` | `v5.1.0` | ⏳ |
+
+As datas são as das entregas; a data exata de cada tag está no próprio
+repositório.
+
+:::caution[A preencher]
+Tags da R3 nos 10 repositórios, depois do merge de release — líderes da
+quinzena, até a Release Final (07/12). Registrar a versão na coluna R3
+([#374](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/374)).
+:::
+
+### 4.4 Versões de pacote publicadas (repositório central)
+
+| Pacote | Última versão estável (data no PyPI) | Últimas *release candidates* |
+| --- | --- | --- |
+| `msgram-core` | `1.5.4` (24/08) | `1.5.5rc2` a `1.5.5rc7` (07/10 a 18/11) |
+| `msgram-parser` | `1.2.3` (27/09) | `1.2.4rc1` a `1.2.4rc3` (07/10 a 16/11) |
+| `msgram` (CLI) | `3.4.0` (25/08) | `3.4.1rc1` a `3.4.1rc3` (07/10 a 18/11) |
+
+### 4.5 Pontos de atenção
+
+- **Tags fora do padrão.** O Core tem `v.1.3.0` e o Plugin tem `v.3.2.0` e
+  `v.4.0.0`, com um ponto depois do `v`. Ficam como registro histórico; as
+  próximas tags seguem o padrão `vX.Y.Z`.
+- **Tag do central sem `v`.** A CLI central tem a tag `3.4.0`, sem o prefixo.
+- **Onde fica a tag de release.** O fluxo prevê a tag no `main` central depois do
+  PR de release. Neste semestre, as tags de release foram criadas nos forks
+  `2026.2-*`. O envio para o central acontece depois da release, como previsto
+  no fluxo.
+
+## 5. Processo de release
+
+1. Na review da sprint de fechamento, o PO valida as histórias na homologação.
+2. Os líderes da quinzena abrem, em cada repositório, o PR de release e fazem o
+   merge depois da aprovação.
+3. Os líderes criam a tag com a próxima versão MAJOR (ou MINOR, se for uma
+   entrega intermediária).
+4. Os pacotes do PyPI são publicados pelo `python-publish.yml`, disparado pela
+   tag no repositório central.
+5. A entrega é registrada na página da release
+   ([R1](/docs/releases/release-1), [R2](/docs/releases/release-2),
+   [R3](/docs/releases/release-3)).
+
+A publicação de uma release sempre tem validação humana: a IA pode preparar
+notas e conferências, mas não cria tag nem publica versão
+([política da disciplina](/docs/disciplina#política-de-ia)).
+
+## 6. Conformidade com padrões de software livre
+
+Conferido em 29/11/2026, na `develop` dos forks (na `main` para Platform e DOC):
+
+| Item | Situação |
+| --- | --- |
+| `LICENSE` | Presente nos 10 repositórios |
+| `CONTRIBUTING.md` | Presente nos 10 repositórios, apontando para a documentação 2026.2 |
+| Código de conduta | Presente nos 10 repositórios (em alguns, como `code_of_conduct.md`) |
+| `PUBLISHING.md` (Core, Parser, CLI) | Atualizado para o fluxo fork 2026.2 → central |
+| Templates de issue e PR | Ver [Templates](/docs/processo) |
+
+## Evidências
+
+- [#374 — Tags da R3 e documento de gerência de configuração](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/374)
+- [#375 — Conformidade com padrões de software livre](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/375)
+- [#156 — `release.yml` como Trusted Publisher no PyPI](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/156)
+- [PR Platform #9 — LICENSE (AGPL-3.0) e código de conduta](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Platform/pull/9)
+- Tags de cada repositório: aba *Tags* dos forks `fga-eps-mds/2026.2-MeasureSoftGram-*`
+
+## Histórico de versão
+
+| Versão | Data | Descrição | Autor | Revisor |
+| --- | --- | --- | --- | --- |
+| 1.0 | 30/11/2026 | Criação: itens de configuração, política de branches, merges, versionamento e tags das releases, processo de release e conformidade com software livre | [@LuizaMaluf](https://github.com/LuizaMaluf) |  |
+| 1.1 | 30/11/2026 | Correções da revisão: publicação pelo `python-publish.yml`, datas no PyPI, código de conduta nos 10 repositórios, merge pelo revisor e Front em Next.js | [@LuizaMaluf](https://github.com/LuizaMaluf) | [@bottinolucas](https://github.com/bottinolucas) |

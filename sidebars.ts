@@ -17,6 +17,7 @@ const sidebars: SidebarsConfig = {
         "releases/release-1",
         "releases/release-2",
         "releases/release-3",
+        "releases/relatorio-encerramento",
         {
           type: "category",
           label: "Homologações",
@@ -56,6 +57,7 @@ const sidebars: SidebarsConfig = {
       items: [
         "processo/templates",
         "processo/fluxo-de-trabalho",
+        "processo/gerencia-de-configuracao",
         "processo/historia-de-usuario",
         "processo/testes-e2e",
         "processo/pauta-reuniao-diaria",
