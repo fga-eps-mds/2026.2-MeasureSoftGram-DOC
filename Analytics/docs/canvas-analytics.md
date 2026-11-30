@@ -50,8 +50,8 @@ Até a entrega, a coluna R3 é **parcial**, e o Canvas precisa dizer isso.
 | 4 | Escopo | Story points planejados × entregues por release | `gestao_agil.stories_por_sprint()` → `gestao_agil.resumo_por_sprint()` → `gestao_agil.resumo_por_release()`; `data/zenhub/velocity/` | Gestão ágil |
 | 5 | Fluxo | Throughput, lead time e cycle time medianos por janela | `fluxo.throughput_semanal()`, `fluxo.lead_time()`, `fluxo.cycle_time()`, `fluxo.taxa_conclusao()` com (ini, fim) de cada janela | Fluxo |
 | 6 | Integração contínua | Taxa de sucesso da CI e tempo de build por janela, contra a meta de 95 % | linhas de CI de `resumo.indicadores()`; `qrapids.runs_de_build()`; `data/github/runs-*.json` | Integração contínua |
-| 7 | Riscos | Riscos elevados e médios e sua evolução | `resumo.contagem_riscos()`; planilha "Riscos e Decisões" | Riscos e decisões |
-| 8 | Decisões gerenciais | Decisões registradas contra a meta (R2: 3, R3: 5), com a mais recente em destaque | `ctx.decisoes` (planilha "Riscos e Decisões", aba "Decisões"); `config.METAS_DECISOES` | Riscos e decisões |
+| 7 | Riscos | Riscos elevados e médios e sua evolução | `resumo.riscos_ate()` (identificados até o fim da janela, exposição da última revisão do Monitoramento) + `resumo.contagem_riscos()`; planilha "Riscos e Decisões", abas "Riscos" e "Monitoramento" | Riscos |
+| 8 | Decisões gerenciais | Decisões registradas contra a meta (R2: 3, R3: 5), com a mais recente em destaque | `ctx.decisoes` (planilha "Riscos e Decisões", aba "Decisões"); `config.METAS_DECISOES` | Decisões gerenciais |
 | 9 | Uso de IA | Acertos, erros e casos de julgamento humano; nº de prompts aceitos e descartados | Entregue pela TASK38.04 (#364, #365) | Uso de IA |
 | 10 | Síntese do semestre | 3 a 5 frases: o que melhorou, o que piorou e o que o time aprendeu | Texto do time, lido da aba "Síntese" da planilha (como as abas Riscos e Decisões, via `planilha.ler()`); nunca fixo no código. Apoiado em `resumo.pontos_de_atencao()` | — |
 
@@ -60,7 +60,7 @@ Até a entrega, a coluna R3 é **parcial**, e o Canvas precisa dizer isso.
 | Lacuna | Impacto no Canvas | Onde resolver |
 | --- | --- | --- |
 | Bugs não tem meta em `config.METAS`, e isso é de propósito: pelo mesmo critério que exclui *Error identification* do Q-Rapids em `config.py` ("Sem direção": achar mais bugs pode significar teste melhor), bugs não tem valor bom ou ruim | O bloco 2 mostra os bugs como monitorados, só com o valor e sem cor de situação | Decisão registrada aqui; não gera trabalho |
-| `rastreio.PAGINAS` não usa os títulos do `app.py`: "Agile EVM e custos", "Riscos e decisões" e "Fluxo" não são chaves (o link fica `None`), e as entradas `./custos` e `./decisoes` apontam para `url_path` que não existem mais | Os links "ver em …" dos blocos 3, 5, 7 e 8 não abrem | resolvida no #368 |
+| `rastreio.PAGINAS` não usa os títulos do `app.py`: "Agile EVM e custos", "Riscos e decisões" e "Fluxo" não são chaves (o link fica `None`), e as entradas `./custos` e `./decisoes` apontam para `url_path` que não existem mais | Os links "ver em …" dos blocos 3, 5, 7 e 8 não abrem | resolvida: o #396 alinhou `PAGINAS` com os títulos do menu e o #368 acrescentou o Canvas Analytics |
 | Bugs e Quality Gate só aparecem quando o snapshot da API do Sonar cai dentro da janela (`api_no_periodo`); por isso R1 e R2 ficam "—" | O bloco 2 mostra "—" em bugs e Quality Gate na R1 e na R2 | #343 (retrato por release) |
 | A janela R3 existe só com o nome `"Atual"` em `qrapids.janelas()` | Renomear na exibição para "R3 (parcial)"; não exige mudar o cálculo | resolvida no #368 (`canvas.janelas` usa `qrapids.janelas()` e renomeia "Atual" para "R3") |
 | Não há tag de release da R3 nos snapshots do Sonar (a última é de 10/11) | O bloco 2 usa o snapshot mais recente da `develop` como R3 | #343 (retrato por release) |

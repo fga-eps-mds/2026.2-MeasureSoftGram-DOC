@@ -36,17 +36,17 @@ class CanvasTest(unittest.TestCase):
     def test_montar_prefixos_ausencias_e_ordem(self):
         r1 = _df_resumo([
             ("Processo", "Sucesso da CI (testes)", "80%", "warning", "leitura R1", "Integração contínua", "GITHUB"),
-            ("Entrega", "SPI da Release 01", "0,90", "warning", "meta R1", "Agile EVM", "CALCULADO"),
+            ("Entrega", "SPI da Release 01", "0,90", "warning", "meta R1", "Agile EVM e custos", "CALCULADO"),
         ])
         r2 = _df_resumo([
             ("Qualidade", "Cobertura (média dos repositórios)", "86,0%", "good", "ok R2", "Qualidade técnica", "SONAR"),
-            ("Entrega", "SPI da Release 02", "0,95", "good", "meta R2", "Agile EVM", "CALCULADO"),
+            ("Entrega", "SPI da Release 02", "0,95", "good", "meta R2", "Agile EVM e custos", "CALCULADO"),
             ("Processo", "Sucesso da CI (testes)", "90%", "warning", "leitura R2", "Integração contínua", "GITHUB"),
         ])
         r3 = _df_resumo([
             ("Qualidade", "Cobertura (média dos repositórios)", "91,2%", "good", "meta ≥ 90%",
              "Qualidade técnica", "SONAR"),
-            ("Entrega", "SPI da Release 03", "1,02", "good", "EV ÷ PV · meta ≥ 0,95", "Agile EVM", "CALCULADO"),
+            ("Entrega", "SPI da Release 03", "1,02", "good", "EV ÷ PV · meta ≥ 0,95", "Agile EVM e custos", "CALCULADO"),
         ])
         df = canvas.montar({"R1": r1, "R2": r2, "R3": r3})
 
@@ -74,8 +74,8 @@ class CanvasTest(unittest.TestCase):
                          ("unavailable", "sem dado na R3", "Integração contínua"))
 
     def test_montar_dict_sem_r2_ou_vazio_nao_quebra(self):
-        r1 = _df_resumo([("Riscos", "Decisões baseadas em dados", "2", "neutral", "l1", "Decisões", "PLANILHA")])
-        r3 = _df_resumo([("Riscos", "Decisões baseadas em dados", "5", "good", "meta ≥ 5", "Decisões", "PLANILHA")])
+        r1 = _df_resumo([("Riscos", "Decisões baseadas em dados", "2", "neutral", "l1", "Decisões gerenciais", "PLANILHA")])
+        r3 = _df_resumo([("Riscos", "Decisões baseadas em dados", "5", "good", "meta ≥ 5", "Decisões gerenciais", "PLANILHA")])
         df = canvas.montar({"R1": r1, "R3": r3})
         self.assertEqual(len(df), 1)
         self.assertEqual((df.loc[0, "R1"], df.loc[0, "R2"], df.loc[0, "R3"]), ("2", None, "5"))
@@ -159,13 +159,13 @@ class CanvasTest(unittest.TestCase):
     def test_montar_casamento_tuplas_blocos_e_indisponibilidade(self):
         r1 = _df_resumo([
             ("Qualidade", "Cobertura (média dos repositórios)", "80%", "warning", "leitura R1", "Qualidade técnica", "SONAR"),
-            ("Entrega", "SPI da Release 01", "0,90", "warning", "meta R1", "Agile EVM", "CALCULADO"),
+            ("Entrega", "SPI da Release 01", "0,90", "warning", "meta R1", "Agile EVM e custos", "CALCULADO"),
             ("Riscos", "Riscos elevados não encerrados", "1", "warning", "1 elevado", "Riscos", "PLANILHA"),
         ])
         r3 = _df_resumo([
             ("Qualidade", "Cobertura de testes", None, "unavailable", "sem métricas do SonarCloud", "Qualidade técnica", "SONAR"),
             ("Qualidade", "Segurança (pior repositório, Sonar)", "B", "warning", "rating B", "Qualidade técnica", "SONAR"),
-            ("Entrega", "SPI (prazo)", None, "unavailable", "sem sprints do Zenhub na release", "Agile EVM", "ZENHUB"),
+            ("Entrega", "SPI (prazo)", None, "unavailable", "sem sprints do Zenhub na release", "Agile EVM e custos", "ZENHUB"),
             ("Riscos", "Plano de riscos", None, "unavailable", "aba Riscos não lida", "Riscos", "PLANILHA"),
         ])
         df = canvas.montar({"R1": r1, "R3": r3})
@@ -262,10 +262,9 @@ class CanvasTest(unittest.TestCase):
                     app_texto,
                     f"Entrada rastreio.PAGINAS['{nome}'] = '{url}' não corresponde a {esperado} em app.py",
                 )
-        self.assertEqual(rastreio.PAGINAS["Decisões"], "./riscos")
-        self.assertEqual(rastreio.PAGINAS["Custos"], "./agile-evm")
+        self.assertEqual(rastreio.PAGINAS["Decisões gerenciais"], "./decisoes")
         self.assertEqual(rastreio.PAGINAS["Agile EVM e custos"], "./agile-evm")
-        self.assertEqual(rastreio.PAGINAS["Riscos e decisões"], "./riscos")
+        self.assertEqual(rastreio.PAGINAS["Canvas Analytics"], "./canvas")
 
 
 if __name__ == "__main__":

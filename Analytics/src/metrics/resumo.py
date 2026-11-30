@@ -133,15 +133,16 @@ def indicadores(ctx, filtros, av_qrapids: dict | None = None) -> pd.DataFrame:
     alvo, feitas = release_em_foco(ctx, filtros["release"])
     if feitas.empty:
         out.append(_item("Entrega", "SPI (prazo)", None, "unavailable", "sem sprints do Zenhub na release",
-                         "Agile EVM", "ZENHUB"))
+                         "Agile EVM e custos", "ZENHUB"))
     else:
         u = feitas.iloc[-1]
         out.append(_item("Entrega", f"Progresso da {alvo} (APC)", f"{pct(u['APC'])} entregue",
                          status_indice(u["SPI"]),
                          f"{num(u['RPC'])} de {num(u['PRP'])} SP do escopo atual da release · planejado até a "
-                         f"{u['sprint']}: {pct(u['PPC'])} do prazo", "Agile EVM", "ZENHUB"))
+                         f"{u['sprint']}: {pct(u['PPC'])} do prazo", "Agile EVM e custos", "ZENHUB"))
         out.append(_item("Entrega", f"SPI da {alvo}", num(u["SPI"], 2) if not vazio(u["SPI"]) else None,
-                         status_indice(u["SPI"]), f"EV ÷ PV · meta ≥ {num(config.META_INDICE_EVM, 2)}", "Agile EVM", "CALCULADO"))
+                         status_indice(u["SPI"]), f"EV ÷ PV · meta ≥ {num(config.META_INDICE_EVM, 2)}",
+                         "Agile EVM e custos", "CALCULADO"))
         base = u["prp_linha_de_base"]
         if not vazio(base) and not vazio(u["PRP"]):
             cresc = (u["PRP"] / base) if base else None
@@ -149,7 +150,8 @@ def indicadores(ctx, filtros, av_qrapids: dict | None = None) -> pd.DataFrame:
             out.append(_item("Entrega", "Escopo da release", f"{num(base)} → {num(u['PRP'])} SP",
                              "warning" if base == 0 and u["PRP"] > 0 else s,
                              "linha de base 0 SP: nada estimado na planning" if base == 0
-                             else "crescimento do escopo desde a linha de base (≤ +20%)", "Agile EVM", "ZENHUB"))
+                             else "crescimento do escopo desde a linha de base (≤ +20%)",
+                             "Agile EVM e custos", "ZENHUB"))
     v = ctx.zh_iniciadas
     concl = v[v["status"] == vel.STATUS_CONCLUIDA] if not v.empty else v
     cal = ctx.calendario
@@ -178,22 +180,22 @@ def indicadores(ctx, filtros, av_qrapids: dict | None = None) -> pd.DataFrame:
         motivo = feitas.iloc[-1].get("motivo_valor") if not feitas.empty else None
         out.append(_item("Custo", "Orçamento (BAC)", None, "unavailable",
                          motivo if isinstance(motivo, str) else "abas Custos/Planejamento não lidas",
-                         "Custos", "PLANILHA"))
+                         "Agile EVM e custos", "PLANILHA"))
     else:
         u = feitas.iloc[-1]
         out.append(_item("Custo", f"Orçamento da {alvo} (BAC)", brl(u["BAC"], 0), "neutral",
-                         f"PV até a {u['sprint']}: {brl(u['PV'], 0)}", "Agile EVM", "PLANILHA"))
+                         f"PV até a {u['sprint']}: {brl(u['PV'], 0)}", "Agile EVM e custos", "PLANILHA"))
         if vazio(u["CPI"]):
             out.append(_item("Custo", "CPI (custo)", None, "unavailable",
                              f"Actual Cost indisponível: {str(u['origem_do_ac']).replace('indisponível: ', '')}",
-                             "Agile EVM",
+                             "Agile EVM e custos",
                              "PLANILHA"))
         else:
             out.append(_item("Custo", "CPI (custo)", num(u["CPI"], 2), status_indice(u["CPI"]),
                              f"EV {brl(u['EV'], 0)} ÷ AC {brl(u['AC'], 0)} (custo do time até a {u['sprint']}, "
                              f"sem horas) · meta ≥ {num(config.META_INDICE_EVM, 2)}"
                              + (" · time inteiro, independe do filtro de repositórios"
-                                if isinstance(u.get("escopo_custo"), str) else ""), "Agile EVM", "CALCULADO"))
+                                if isinstance(u.get("escopo_custo"), str) else ""), "Agile EVM e custos", "CALCULADO"))
 
     # ── Riscos (PLANILHA) ──
     r = ctx.riscos
@@ -226,7 +228,7 @@ def indicadores(ctx, filtros, av_qrapids: dict | None = None) -> pd.DataFrame:
                      "neutral" if not meta_dec else ("good" if n_dec >= meta_dec else "warning"),
                      f"meta da {rel_meta}: ≥ {meta_dec}" if meta_dec else
                      "metas: " + ", ".join(f"≥ {v} na {k}" for k, v in config.METAS_DECISOES.items()),
-                     "Decisões", "PLANILHA"))
+                     "Decisões gerenciais", "PLANILHA"))
 
     # ── Processo (GITHUB) ──
     runs = ctx.gh_runs

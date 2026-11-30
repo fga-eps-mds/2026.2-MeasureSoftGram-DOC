@@ -26,7 +26,7 @@ ESCOPO = {
 BLOCOS_POR_EIXO = {
     "Produto": [("qrapids", "Qualidade (Q-Rapids)", "Qualidade (Q-Rapids)"),
                 ("tecnica", "Qualidade técnica (Sonar)", "Qualidade técnica")],
-    "Projeto": [("evm", "Custo e prazo (EVM)", "Agile EVM"),
+    "Projeto": [("evm", "Custo e prazo (EVM)", "Agile EVM e custos"),
                 ("escopo", "Escopo", "Gestão ágil")],
     "Processo": [("fluxo", "Fluxo", "Fluxo"),
                  ("ci", "Integração contínua", "Integração contínua")],
@@ -167,7 +167,7 @@ def pagina():
     with g_cols[0]:
         _cartao_bloco("riscos", "Riscos", "Riscos", linhas, situacoes, rotulo_r3)
     with g_cols[1]:
-        _cartao_bloco("decisoes", "Decisões gerenciais", "Decisões", linhas, situacoes, rotulo_r3)
+        _cartao_bloco("decisoes", "Decisões gerenciais", "Decisões gerenciais", linhas, situacoes, rotulo_r3)
     with g_cols[2]:
         _cartao_bloco("uso_ia", "Uso de IA", "Uso de IA", linhas, situacoes, rotulo_r3)
 
