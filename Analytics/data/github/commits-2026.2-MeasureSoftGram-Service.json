@@ -1,11 +1,38 @@
 {
  "fonte": "API do GitHub (commits)",
- "coletado_em": "2026-11-28T03:12:24+00:00",
+ "coletado_em": "2026-11-30T03:14:39+00:00",
  "organizacao": "fga-eps-mds",
  "repositorio": "2026.2-MeasureSoftGram-Service",
  "desde": "2026-08-24",
  "branch": "develop",
  "commits": [
+  {
+   "sha": "c5872fa1bb75cdc190ac6b368170b049e379b006",
+   "date": "2026-11-29T19:27:41Z",
+   "author": "DiegoCarlito",
+   "message": "fix(math_model): inclui key das características na resposta do calculate (DOC#387) (#118)",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "src/math_model/serializer.py",
+     "status": "modified",
+     "additions": 10,
+     "deletions": 1
+    },
+    {
+     "filename": "src/math_model/services.py",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 2
+    },
+    {
+     "filename": "src/math_model/tests/test_analysis_flow.py",
+     "status": "modified",
+     "additions": 12,
+     "deletions": 0
+    }
+   ]
+  },
   {
    "sha": "17a7c93cf67b4314eae3a6cf04c8d229a8e31a13",
    "date": "2026-11-27T18:38:51Z",
