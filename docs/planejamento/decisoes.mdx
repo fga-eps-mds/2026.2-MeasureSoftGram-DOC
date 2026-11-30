@@ -40,7 +40,7 @@ Cada decisão tem:
 | D6 | 10 | Técnica | Arquivo sem função fica fora da base da M1 (Complexity) | Vigente | Atingido: nenhum repositório abaixo de 07/11 |
 | D7 | 10 | Técnica | Execuções nas branches do Dependabot não contam como build (M10, M8 e Build performance) | Vigente | Atingido: Action na R3 = 0,96, sem falha na `develop` |
 | D8 | 7 | Gerencial | Squads por US, de ponta a ponta até o aceite do PO | Vigente | Atingido: as 18 US da R3 com responsável |
-| D9 | 7 | Gerencial | Prioridade do MVP na R3, condicionada ao aceite da R2 | Vigente | Parcial: R2 aceita com 16 dias de atraso; R3 com 77% dos SP aceitos |
+| D9 | 7 | Gerencial | Prioridade do MVP na R3, condicionada ao aceite da R2 | Vigente | Parcial: R2 concluída com 16 dias de atraso; R3 com 29 de 63 pontos aceitos (46%) |
 
 :::note[Situação na R3]
 A R3 exige **≥ 5 decisões com resultado medido**. São 9, 6 gerenciais e 3 técnicas, medidas com
@@ -80,7 +80,7 @@ de [Sprints](/docs/sprints) e de [Metodologia](/docs/planejamento/metodologia) u
 calendário.
 
 **Onde ver no dashboard.** [Gestão ágil](https://20262-measuresoftgram-doc.streamlit.app/zenhub) ›
-Velocity; [Agile EVM](https://20262-measuresoftgram-doc.streamlit.app/agile-evm) › Evolução da release.
+Velocity; [Agile EVM e custos](https://20262-measuresoftgram-doc.streamlit.app/agile-evm) › Evolução da release.
 
 ## D2: Critério de feito e níveis pontuados
 
@@ -180,7 +180,7 @@ fechada depois conta na sprint em que fechou, não na anterior.
 velocity passou a medir só valor aceito, e o atraso no aceite ficou visível no SPI.
 
 **Onde ver no dashboard.** [Gestão ágil](https://20262-measuresoftgram-doc.streamlit.app/zenhub) ›
-Velocity; [Agile EVM](https://20262-measuresoftgram-doc.streamlit.app/agile-evm) › Situação da release;
+Velocity; [Agile EVM e custos](https://20262-measuresoftgram-doc.streamlit.app/agile-evm) › Situação da release;
 [Fluxo](https://20262-measuresoftgram-doc.streamlit.app/fluxo).
 
 ## D5: Quais workflows contam como build
@@ -338,12 +338,14 @@ rastreabilidade).
 
 **Critério de sucesso.** Histórias da R2 aceitas pelo PO e MVP priorizado e registrado no Zenhub.
 
-**Resultado (29/11).** Parcial. As 9 US planejadas da R2 foram aceitas, mas depois da entrega: atraso
-mediano de 16 dias, a última em 12/11. Na R3, até 29/11, foram aceitos 99 dos 128 SP planejados (77%), e
-4 US (29 SP) seguem abertas.
+**Resultado (29/11).** Parcial. As 9 US planejadas da R2 foram concluídas, mas depois da entrega: atraso
+mediano de 16 dias, a última em 12/11. Na R3, pela linha de base de 09/11, foram aceitos 29 de 63 pontos (46%)
+([Release 3](/docs/releases/release-3#escopo-planejado--entregue)). No Zenhub, 55 dos 84 SP planejados pela
+primeira vez na R3 estão concluídos (65%), sem contar as 6 US herdadas da R2. A diferença vem da linha de base:
+o painel usa a planning registrada no Zenhub, e a página Release 3 usa a reunião de 09/11.
 
 **Onde ver no dashboard.** [Gestão ágil](https://20262-measuresoftgram-doc.streamlit.app/zenhub) › Tempo e
-escopo por release; [Agile EVM](https://20262-measuresoftgram-doc.streamlit.app/agile-evm) › Situação da
+escopo por release; [Agile EVM e custos](https://20262-measuresoftgram-doc.streamlit.app/agile-evm) › Situação da
 release.
 
 ## Histórico de versão
