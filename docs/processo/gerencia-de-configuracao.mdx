@@ -44,7 +44,7 @@ flowchart LR
 | Branch | Onde | Papel | Quem faz merge |
 | --- | --- | --- | --- |
 | `<tipo>/<código>-<descrição>` | Fork 2026.2 | Trabalho de uma issue; apagada depois do merge | — |
-| `develop` | Fork 2026.2 | Integração contínua do semestre; base da homologação | Autor, depois da aprovação e com a CI verde |
+| `develop` | Fork 2026.2 | Integração contínua do semestre; base da homologação | Revisor do PR, depois de aprovar e com a CI verde (nunca o autor) |
 | `develop` | Central | Incremento integrado ao histórico do produto | Responsável do squad, com a âncora do repositório |
 | `main` | Central | Versão liberada | Líderes da quinzena, na release |
 
@@ -53,8 +53,8 @@ Regras que valem em todas as etapas:
 - Ninguém faz commit direto em `develop` ou `main`, nem no fork nem no central.
 - Todo PR passa pela CI (lint, build, testes e SonarCloud) e só é revisado com a
   CI verde.
-- O autor não aprova o próprio PR. Depois da aprovação e com a CI verde, o
-  próprio autor faz o merge. A revisão não pode ser feita por IA
+- O autor não aprova nem faz merge do próprio PR; o revisor faz o merge depois
+  da aprovação e com a CI verde. A revisão não pode ser feita por IA
   ([política da disciplina](/docs/disciplina#política-de-ia)).
 - PRs de task apontam para o `develop` do fork. As mudanças só seguem para o
   central depois da release.
@@ -183,4 +183,4 @@ Conferido em 29/11/2026, na `develop` dos forks (na `main` para Platform e DOC):
 | Versão | Data | Descrição | Autor | Revisor |
 | --- | --- | --- | --- | --- |
 | 1.0 | 30/11/2026 | Criação: itens de configuração, política de branches, merges, versionamento e tags das releases, processo de release e conformidade com software livre | [@LuizaMaluf](https://github.com/LuizaMaluf) |  |
-| 1.1 | 30/11/2026 | Correções da revisão: publicação pelo `python-publish.yml`, datas no PyPI, código de conduta nos 10 repositórios, regra de merge e Front em Next.js | [@LuizaMaluf](https://github.com/LuizaMaluf) | [@bottinolucas](https://github.com/bottinolucas) |
+| 1.1 | 30/11/2026 | Correções da revisão: publicação pelo `python-publish.yml`, datas no PyPI, código de conduta nos 10 repositórios, merge pelo revisor e Front em Next.js | [@LuizaMaluf](https://github.com/LuizaMaluf) | [@bottinolucas](https://github.com/bottinolucas) |
