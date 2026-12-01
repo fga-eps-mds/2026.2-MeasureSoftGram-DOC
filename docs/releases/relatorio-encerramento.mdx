@@ -113,11 +113,14 @@ Fora da tabela da página da R2, mas na release 02 do ZenHub (épico MSG21):
 | --- | ---: |
 | Planejado na linha de base (US30.01, 30.02, 30.03, 15.01, 13.02, 14.01) | 50 |
 | Removido (US14.01, segurança) | −13 |
-| Adicionado (US13.01 e US37.01) | +26 |
+| Adicionado (US13.01 e US37.01\*) | +26 |
 | **Escopo final** | **63** |
 | Aceito | 29 (US30.01 a 30.03, fechadas em 13/11, e US15.01, validada pelo PO em 07/11) |
 | Critérios passando, issue aberta (US13.02) | 8 |
-| Em andamento (US13.01 e US37.01) | 26 |
+| Em andamento (US13.01 e US37.01\*) | 26 |
+
+\* A US37.01 não tem estimativa no ZenHub. Os 13 pontos são a estimativa proposta em 29/11,
+ainda a confirmar pelo time ([Release 3](/docs/releases/release-3#escopo-planejado--entregue)).
 
 A reestruturação do banco (MSG36) ocupou duas sprints e não tem pontos: é
 trabalho técnico, sem história de usuário.
@@ -126,7 +129,8 @@ trabalho técnico, sem história de usuário.
 
 Contando cada história uma vez (as replanejadas entram só na release de origem):
 **161 pontos** no escopo final (R1 36, R2 31, MSG21 31, R3 63) e **122 aceitos até
-30/11 (76%)**. A US14.01 (13 pontos), removida pelo PO, não entra no total.
+30/11 (76%)**. A US14.01 (13 pontos), removida pelo PO, não entra no total; os 13 pontos
+propostos para a US37.01, ainda sem estimativa no ZenHub, entram.
 
 :::note[O que os números mostram]
 A maioria das histórias foi fechada entre 10/11 e 13/11, depois das datas da R1 e
@@ -166,10 +170,14 @@ Os números estão no Dashboard Analítico, que é a fonte desta seção:
 - **AC = PV.** O custo real é o custo do time por sprint, sem horas apontadas
   ([D3](/docs/planejamento/decisoes#d3-modelo-de-custo-e-horas-reais)), por isso o CPI
   repete o SPI em todas as releases.
-- **SP do EVM × pontos da seção 2.1.** O EVM conta a US na release em que ela fechou
+- **SP do EVM × pontos da seção 2.1.** São duas contagens diferentes. A seção 2.1 parte do
+  planejado de cada release (issue ou página da release) e conta cada história uma vez, na
+  release de origem, pela data de fechamento no GitHub. O EVM usa o escopo que passou pelas
+  sprints da release no ZenHub e conta a US concluída nessas sprints
   ([D4](/docs/planejamento/decisoes#d4-velocity-spi-e-cpi-só-com-us-aceitas-pelo-po)).
-  A seção 2.1 conta cada história uma vez, na release de origem. Por isso a R3 tem 133 SP
-  no EVM e 63 pontos na 2.1: as histórias da R1 e da R2 aceitas em novembro entram no EVM da R3.
+  Por isso os números não coincidem em nenhuma release: R1 com 36 pontos na 2.1 e 28 SP no EVM;
+  R2 com 8 de 57 fechados na 2.1 e 5 de 59 no EVM; R3 com 63 pontos na 2.1 e 133 SP no EVM,
+  porque as histórias da R1 e da R2 aceitas em novembro entram no EVM da R3.
 :::
 
 #### Qualidade por release (indicadores estratégicos, branch `develop`)
@@ -181,16 +189,20 @@ Os números estão no Dashboard Analítico, que é a fonte desta seção:
 | Process Performance | 0,40 | 0,41 | 0,47 | ≥ 0,60 | Abaixo da meta |
 | Product Readiness | 0,81 | 0,86 | 0,91 | ≥ 0,91 | Atinge o valor; pisos por repositório não comprovados |
 
-Pelas métricas do plano de qualidade, a R1 atingia 3 das 9 metas da R3 com dado, a R2, 2 de 9,
-e o valor atual, 6 de 10. Abaixo da meta continuam M7 Well defined issues (0,89 contra 0,95),
+Pelas métricas do plano de qualidade, a R1 atingia 3 das 9 metas da R3 com dado (M1, M3 e M8),
+a R2, 2 de 9 (M1 e M3), e o valor atual, 6 de 10. A R2 atinge menos metas que a R1, mesmo com
+os quatro indicadores em alta, porque o M8 CI feedback time passou a reprovar no portão de 5 min
+por repositório; M2, M5 e DT só passaram a atingir a meta depois da R2. Abaixo da meta continuam M7 Well defined issues (0,89 contra 0,95),
 M8 CI feedback time (Front com 6,8 min contra o portão de 5 min), M9 Team throughput
 (0,47 contra 0,60) e M10 Build stability (0,93 contra 0,95, com CLI em 0,83 abaixo do piso de 0,90).
 
 Fonte: páginas [Agile EVM e custos](https://20262-measuresoftgram-doc.streamlit.app/agile-evm)
 (tabela "Fechamento de cada release") e
 [Qualidade (Q-Rapids)](https://20262-measuresoftgram-doc.streamlit.app/qualidade) (abas
-"Evolução dos indicadores" e "Metas × medido") do dashboard, com as coletas de 30/11. Os
-valores podem mudar até a Release Final (07/12).
+"Evolução dos indicadores" e "Metas × medido") do dashboard, com as coletas de 30/11 (SonarQube
+às 03h14, ZenHub às 03h13 e GitHub até 13h36). Um levantamento anterior do mesmo dia deu 0,52
+para Process Performance e M9; os valores desta seção são os do dashboard com as coletas acima e
+podem mudar até a Release Final (07/12).
 
 ### 2.3 Análise dos desvios
 
@@ -209,10 +221,11 @@ só conta história fechada depois do aceite do PO.
   rejeitado, por problemas que ninguém da equipe tinha visto no navegador
   ([Release 2 — O que aprendemos](/docs/releases/release-2#o-que-aprendemos)).
 - **R3:** 104 de 133 SP (SPI 0,78), a release mais próxima do plano. O EVM da R3 inclui as
-  histórias da R1 e da R2 aceitas entre 07/11 e 13/11, o que explica parte da alta. Na linha de
-  base de 09/11 (seção 2.1), foram aceitos 29 de 63 pontos. O escopo mudou no meio da release: o
-  PO removeu a US14.01 (segurança, 13 pontos) em 11/11 para liberar duas sprints para a
-  reestruturação do banco (MSG36), que não tem pontos, e entraram a US13.01 e a US37.01 (26 pontos).
+  histórias da R1 e da R2 aceitas entre 07/11 e 13/11, o que explica parte da alta. Pela seção
+  2.1, foram aceitos 29 dos 63 pontos do escopo final (50 na linha de base de 09/11). O escopo
+  mudou no meio da release: o PO removeu a US14.01 (segurança, 13 pontos) em 11/11 para liberar
+  duas sprints para a reestruturação do banco (MSG36), que não tem pontos, e entraram a US13.01
+  (13 pontos) e a US37.01 (13 pontos propostos, ainda sem estimativa no ZenHub).
 
 No semestre, o atraso de cada release se arrastou para a seguinte: até a S12 foram entregues
 R$ 21.107 de R$ 77.417 planejados (SPI 0,27).
@@ -350,7 +363,9 @@ O que o time faria diferente, com a evidência de cada ponto.
    não vê ([Release 2 — O que aprendemos](/docs/releases/release-2#o-que-aprendemos)).
 5. **Escrever a regra de negócio junto com a história.** O filtro de métricas por arquivo era
    correto, mas não estava documentado, e o PO o leu como erro do modelo; a equipe gastou duas
-   rodadas para reconstruir a explicação.
+   rodadas para reconstruir a explicação
+   ([Release 2 — O que aprendemos](/docs/releases/release-2#3-o-que-parece-dado-errado-costuma-ser-regra-não-documentada),
+   [Homologação da US07.01](/docs/releases/homologacao-us07-01#por-que-o-gráfico-de-métricas-fica-vazio)).
 6. **Planejar a qualidade desde a R1.** Cobertura acima de 85% não bastou na avaliação da R2.
    O plano com metas só veio na R3, então não há meta formal para comparar na R1 e na R2.
 7. **Medir custo por entrega, não por hora.** Hora apontada não diz quanto custou entregar
@@ -389,4 +404,4 @@ O que o time faria diferente, com a evidência de cada ponto.
 | --- | --- | --- | --- | --- |
 | 1.0 | 30/11/2026 | Versão da R3: produto entregue, escopo cortado, planejado × realizado de escopo de R1, R2 e R3, como o time usou IA (a partir da página Uso de IA do dashboard, @henriquecq) e continuidade; seções reservadas à equipe | [@LuizaMaluf](https://github.com/LuizaMaluf) |  |
 | 1.1 | 30/11/2026 | Correções da revisão: rastreabilidade (MSG23) e LGPD tinham épico, com as atas como fonte | [@LuizaMaluf](https://github.com/LuizaMaluf) | [@bottinolucas](https://github.com/bottinolucas) |
-| 1.2 | 30/11/2026 | Seção 2.2 preenchida com custo, tempo e qualidade de R1, R2 e R3 do dashboard (coleta de 30/11); decisões gerenciais (3), homologadas pela equipe em 30/11; primeira versão da análise dos desvios (2.3) e das lições aprendidas (5) | [@thegm445](https://github.com/thegm445) |  |
+| 1.2 | 30/11/2026 | Seção 2.2 preenchida com custo, tempo e qualidade de R1, R2 e R3 do dashboard (coleta de 30/11); decisões gerenciais (3), homologadas pela equipe em 30/11; primeira versão da análise dos desvios (2.3) e das lições aprendidas (5); correções da revisão: diferença entre os pontos da 2.1 e o EVM, escopo final × linha de base da R3, estimativa proposta da US37.01, horário das coletas, metas atingidas por release e fonte da lição 5 | [@thegm445](https://github.com/thegm445) |  |
