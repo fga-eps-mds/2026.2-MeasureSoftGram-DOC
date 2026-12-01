@@ -1,18 +1,142 @@
 {
  "fonte": "API do GitHub (issues)",
- "coletado_em": "2026-11-30T03:14:39+00:00",
+ "coletado_em": "2026-12-01T03:17:23+00:00",
  "organizacao": "fga-eps-mds",
  "repositorio": "2026.2-MeasureSoftGram-DOC",
  "desde": "2026-08-24",
  "issues": [
   {
+   "number": 403,
+   "title": "docs: [TASK32.02] Relatório de Encerramento: planejado × realizado, desvios, decisões gerenciais e lições",
+   "state": "closed",
+   "is_pull_request": true,
+   "created_at": "2026-12-01T00:53:27Z",
+   "closed_at": "2026-12-01T01:55:23Z",
+   "updated_at": "2026-12-01T01:55:54Z",
+   "labels": [],
+   "type": null,
+   "assignees": [
+    "thegm445"
+   ],
+   "milestone": null,
+   "milestone_due_on": null,
+   "body_chars": 3151,
+   "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/pull/403",
+   "author": "thegm445"
+  },
+  {
+   "number": 402,
+   "title": "build(deps-dev): bump @types/react from 19.3.0 to 19.3.3 in the npm-dependencies group",
+   "state": "closed",
+   "is_pull_request": true,
+   "created_at": "2026-11-30T10:07:44Z",
+   "closed_at": "2026-11-30T10:07:59Z",
+   "updated_at": "2026-11-30T10:08:33Z",
+   "labels": [
+    "dependencies",
+    "javascript"
+   ],
+   "type": null,
+   "assignees": [],
+   "milestone": null,
+   "milestone_due_on": null,
+   "body_chars": 2352,
+   "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/pull/402",
+   "author": "dependabot[bot]"
+  },
+  {
+   "number": 401,
+   "title": "docs(analytics): [TASK38.01.04] o que aprendemos na síntese do Canvas",
+   "state": "closed",
+   "is_pull_request": true,
+   "created_at": "2026-11-30T07:07:16Z",
+   "closed_at": "2026-11-30T07:10:30Z",
+   "updated_at": "2026-11-30T07:10:33Z",
+   "labels": [],
+   "type": null,
+   "assignees": [],
+   "milestone": null,
+   "milestone_due_on": null,
+   "body_chars": 1118,
+   "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/pull/401",
+   "author": "bottinolucas"
+  },
+  {
+   "number": 400,
+   "title": "feat(analytics): [TASK38.01.04] síntese do semestre no Canvas com o que melhorou e o que piorou",
+   "state": "closed",
+   "is_pull_request": true,
+   "created_at": "2026-11-30T06:55:38Z",
+   "closed_at": "2026-11-30T06:59:59Z",
+   "updated_at": "2026-11-30T07:00:02Z",
+   "labels": [],
+   "type": null,
+   "assignees": [],
+   "milestone": null,
+   "milestone_due_on": null,
+   "body_chars": 2489,
+   "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/pull/400",
+   "author": "bottinolucas"
+  },
+  {
+   "number": 399,
+   "title": "docs: [TASK32.02][TASK32.03] Relatório de Encerramento e gerência de configuração (R3)",
+   "state": "closed",
+   "is_pull_request": true,
+   "created_at": "2026-11-30T05:02:52Z",
+   "closed_at": "2026-11-30T06:21:25Z",
+   "updated_at": "2026-11-30T06:21:28Z",
+   "labels": [],
+   "type": null,
+   "assignees": [],
+   "milestone": null,
+   "milestone_due_on": null,
+   "body_chars": 1956,
+   "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/pull/399",
+   "author": "LuizaMaluf"
+  },
+  {
+   "number": 398,
+   "title": "docs(planejamento): [TASK EAP.01] EAP alinhada com o ZenHub",
+   "state": "closed",
+   "is_pull_request": true,
+   "created_at": "2026-11-30T04:55:48Z",
+   "closed_at": "2026-11-30T06:21:18Z",
+   "updated_at": "2026-11-30T06:21:21Z",
+   "labels": [],
+   "type": null,
+   "assignees": [],
+   "milestone": null,
+   "milestone_due_on": null,
+   "body_chars": 1656,
+   "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/pull/398",
+   "author": "LuizaMaluf"
+  },
+  {
+   "number": 397,
+   "title": "docs(releases): [MSG38] registra as entregas do Dashboard (DA-R3) nos critérios da Release 3",
+   "state": "closed",
+   "is_pull_request": true,
+   "created_at": "2026-11-30T04:18:08Z",
+   "closed_at": "2026-11-30T06:48:58Z",
+   "updated_at": "2026-11-30T06:49:01Z",
+   "labels": [],
+   "type": null,
+   "assignees": [],
+   "milestone": null,
+   "milestone_due_on": null,
+   "body_chars": 1196,
+   "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/pull/397",
+   "author": "thegm445"
+  },
+  {
    "number": 396,
    "title": "feat(analytics): [TASK38.03.01] decisões gerenciais em página própria, com causa, análise, decisão e resultado",
-   "state": "open",
+   "state": "closed",
    "is_pull_request": true,
    "created_at": "2026-11-30T02:22:11Z",
-   "closed_at": null,
-   "updated_at": "2026-11-30T03:10:56Z",
+   "closed_at": "2026-11-30T03:26:24Z",
+   "updated_at": "2026-11-30T03:26:27Z",
    "labels": [],
    "type": null,
    "assignees": [
@@ -27,14 +151,17 @@
   {
    "number": 395,
    "title": "feat(analytics): [TASK38.02.03] metas do plano × medido por release",
-   "state": "open",
+   "state": "closed",
    "is_pull_request": true,
    "created_at": "2026-11-30T01:54:44Z",
-   "closed_at": null,
-   "updated_at": "2026-11-30T02:31:39Z",
+   "closed_at": "2026-11-30T04:08:52Z",
+   "updated_at": "2026-11-30T04:08:54Z",
    "labels": [],
    "type": null,
-   "assignees": [],
+   "assignees": [
+    "bottinolucas",
+    "thegm445"
+   ],
    "milestone": null,
    "milestone_due_on": null,
    "body_chars": 1957,
@@ -44,14 +171,17 @@
   {
    "number": 394,
    "title": "feat(analytics): [TASK38.01.03] evolução de velocidade, cobertura e defeitos por release",
-   "state": "open",
+   "state": "closed",
    "is_pull_request": true,
    "created_at": "2026-11-30T01:54:23Z",
-   "closed_at": null,
-   "updated_at": "2026-11-30T02:31:06Z",
+   "closed_at": "2026-11-30T03:30:00Z",
+   "updated_at": "2026-11-30T03:30:03Z",
    "labels": [],
    "type": null,
-   "assignees": [],
+   "assignees": [
+    "bottinolucas",
+    "thegm445"
+   ],
    "milestone": null,
    "milestone_due_on": null,
    "body_chars": 3386,
@@ -61,11 +191,11 @@
   {
    "number": 393,
    "title": "feat(analytics): [TASK38.02.02] tempo e escopo por release: planejado × entregue e datas planejadas × reais",
-   "state": "open",
+   "state": "closed",
    "is_pull_request": true,
    "created_at": "2026-11-30T01:52:18Z",
-   "closed_at": null,
-   "updated_at": "2026-11-30T03:03:09Z",
+   "closed_at": "2026-11-30T03:26:09Z",
+   "updated_at": "2026-11-30T03:26:11Z",
    "labels": [],
    "type": null,
    "assignees": [
@@ -114,11 +244,11 @@
   {
    "number": 390,
    "title": "docs: [TASK32.01] adiciona manual de instalação e uso para o usuário",
-   "state": "open",
+   "state": "closed",
    "is_pull_request": true,
    "created_at": "2026-11-29T19:09:59Z",
-   "closed_at": null,
-   "updated_at": "2026-11-30T01:18:41Z",
+   "closed_at": "2026-11-30T09:50:05Z",
+   "updated_at": "2026-11-30T09:50:09Z",
    "labels": [],
    "type": null,
    "assignees": [
@@ -449,7 +579,7 @@
    "is_pull_request": false,
    "created_at": "2026-11-25T18:49:20Z",
    "closed_at": null,
-   "updated_at": "2026-11-25T18:49:21Z",
+   "updated_at": "2026-11-30T06:23:50Z",
    "labels": [
     "docs",
     "task"
@@ -458,18 +588,18 @@
    "assignees": [],
    "milestone": null,
    "milestone_due_on": null,
-   "body_chars": 730,
+   "body_chars": 740,
    "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/373",
    "author": "LuizaMaluf"
   },
   {
    "number": 372,
    "title": "[TASK32.01] Manual de instalação do produto para o usuário",
-   "state": "open",
+   "state": "closed",
    "is_pull_request": false,
    "created_at": "2026-11-25T18:48:33Z",
-   "closed_at": null,
-   "updated_at": "2026-11-29T19:10:01Z",
+   "closed_at": "2026-11-30T09:50:07Z",
+   "updated_at": "2026-11-30T09:50:07Z",
    "labels": [
     "docs",
     "task"
@@ -549,11 +679,11 @@
   {
    "number": 368,
    "title": "feat(analytics): [TASK38.01.02] página Canvas Analytics com R1, R2 e R3 contra a meta da R3",
-   "state": "open",
+   "state": "closed",
    "is_pull_request": true,
    "created_at": "2026-11-24T13:20:15Z",
-   "closed_at": null,
-   "updated_at": "2026-11-30T03:03:20Z",
+   "closed_at": "2026-11-30T03:56:58Z",
+   "updated_at": "2026-11-30T03:57:01Z",
    "labels": [],
    "type": null,
    "assignees": [
@@ -651,11 +781,11 @@
   {
    "number": 363,
    "title": "[TASK38.03.01] Completar as decisões gerenciais",
-   "state": "open",
+   "state": "closed",
    "is_pull_request": false,
    "created_at": "2026-11-24T12:15:35Z",
-   "closed_at": null,
-   "updated_at": "2026-11-30T02:22:13Z",
+   "closed_at": "2026-11-30T03:26:26Z",
+   "updated_at": "2026-11-30T03:26:26Z",
    "labels": [
     "task"
    ],
@@ -672,11 +802,11 @@
   {
    "number": 362,
    "title": "[TASK38.02.03] Qualidade: metas × medido",
-   "state": "open",
+   "state": "closed",
    "is_pull_request": false,
    "created_at": "2026-11-24T12:15:32Z",
-   "closed_at": null,
-   "updated_at": "2026-11-30T01:54:46Z",
+   "closed_at": "2026-11-30T04:08:53Z",
+   "updated_at": "2026-11-30T04:08:53Z",
    "labels": [
     "task"
    ],
@@ -693,11 +823,11 @@
   {
    "number": 361,
    "title": "[TASK38.02.02] Tempo e escopo: planejado × entregue",
-   "state": "open",
+   "state": "closed",
    "is_pull_request": false,
    "created_at": "2026-11-24T12:15:29Z",
-   "closed_at": null,
-   "updated_at": "2026-11-30T01:52:20Z",
+   "closed_at": "2026-11-30T03:26:11Z",
+   "updated_at": "2026-11-30T03:26:11Z",
    "labels": [
     "task"
    ],
@@ -736,11 +866,11 @@
   {
    "number": 359,
    "title": "[TASK38.01.03] Evolução no semestre: R1 × R2 × R3",
-   "state": "open",
+   "state": "closed",
    "is_pull_request": false,
    "created_at": "2026-11-24T12:15:24Z",
-   "closed_at": null,
-   "updated_at": "2026-11-30T01:54:25Z",
+   "closed_at": "2026-11-30T03:30:02Z",
+   "updated_at": "2026-11-30T03:30:02Z",
    "labels": [
     "task"
    ],
@@ -757,11 +887,11 @@
   {
    "number": 358,
    "title": "[TASK38.01.02] Implementar a página Canvas Analytics",
-   "state": "open",
+   "state": "closed",
    "is_pull_request": false,
    "created_at": "2026-11-24T12:15:22Z",
-   "closed_at": null,
-   "updated_at": "2026-11-24T13:20:38Z",
+   "closed_at": "2026-11-30T03:57:00Z",
+   "updated_at": "2026-11-30T03:57:00Z",
    "labels": [
     "task"
    ],
@@ -799,11 +929,11 @@
   {
    "number": 356,
    "title": "[TASK38.05] Pendências do feedback da R2",
-   "state": "open",
+   "state": "closed",
    "is_pull_request": false,
    "created_at": "2026-11-24T12:15:18Z",
-   "closed_at": null,
-   "updated_at": "2026-11-24T12:15:49Z",
+   "closed_at": "2026-11-30T03:43:39Z",
+   "updated_at": "2026-11-30T03:43:39Z",
    "labels": [
     "US",
     "analytics"
@@ -843,11 +973,11 @@
   {
    "number": 354,
    "title": "[TASK38.03] Decisões gerenciais",
-   "state": "open",
+   "state": "closed",
    "is_pull_request": false,
    "created_at": "2026-11-24T12:15:13Z",
-   "closed_at": null,
-   "updated_at": "2026-11-24T12:15:47Z",
+   "closed_at": "2026-11-30T03:43:38Z",
+   "updated_at": "2026-11-30T03:43:38Z",
    "labels": [
     "US",
     "analytics"
@@ -865,11 +995,11 @@
   {
    "number": 353,
    "title": "[TASK38.02] Planejado × realizado",
-   "state": "open",
+   "state": "closed",
    "is_pull_request": false,
    "created_at": "2026-11-24T12:15:10Z",
-   "closed_at": null,
-   "updated_at": "2026-11-24T12:15:46Z",
+   "closed_at": "2026-11-30T04:10:02Z",
+   "updated_at": "2026-11-30T04:10:02Z",
    "labels": [
     "US",
     "analytics"
@@ -889,11 +1019,11 @@
   {
    "number": 352,
    "title": "[TASK38.01] Canvas Analytics",
-   "state": "open",
+   "state": "closed",
    "is_pull_request": false,
    "created_at": "2026-11-24T12:15:07Z",
-   "closed_at": null,
-   "updated_at": "2026-11-24T12:15:45Z",
+   "closed_at": "2026-11-30T04:10:00Z",
+   "updated_at": "2026-11-30T04:10:01Z",
    "labels": [
     "US",
     "analytics"
@@ -912,11 +1042,11 @@
   {
    "number": 351,
    "title": "[MSG38] Dashboard Analítico: forma final da R3 (Canvas Analytics)",
-   "state": "open",
+   "state": "closed",
    "is_pull_request": false,
    "created_at": "2026-11-24T12:15:04Z",
-   "closed_at": null,
-   "updated_at": "2026-11-24T12:15:44Z",
+   "closed_at": "2026-11-30T04:10:12Z",
+   "updated_at": "2026-11-30T04:10:12Z",
    "labels": [
     "analytics",
     "epic"
@@ -1089,11 +1219,11 @@
   {
    "number": 342,
    "title": "[TASK37.01.06] Configuração remota: PRs do Weblate e workflows de template",
-   "state": "open",
+   "state": "closed",
    "is_pull_request": false,
    "created_at": "2026-11-20T19:01:40Z",
-   "closed_at": null,
-   "updated_at": "2026-11-20T20:22:24Z",
+   "closed_at": "2026-11-30T05:27:51Z",
+   "updated_at": "2026-11-30T05:27:51Z",
    "labels": [
     "task",
     "platform"
@@ -1105,18 +1235,18 @@
    ],
    "milestone": "R3",
    "milestone_due_on": "2026-11-30T00:00:00Z",
-   "body_chars": 2776,
+   "body_chars": 4247,
    "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/342",
    "author": "zzzBECK"
   },
   {
    "number": 341,
    "title": "[TASK37.01.05] Plugin: localização com vscode.l10n na extensão e no webview",
-   "state": "open",
+   "state": "closed",
    "is_pull_request": false,
    "created_at": "2026-11-20T19:01:37Z",
-   "closed_at": null,
-   "updated_at": "2026-11-22T13:56:35Z",
+   "closed_at": "2026-11-30T05:22:08Z",
+   "updated_at": "2026-11-30T05:22:39Z",
    "labels": [
     "task",
     "plugin"
@@ -1128,18 +1258,18 @@
    ],
    "milestone": "R3",
    "milestone_due_on": "2026-11-30T00:00:00Z",
-   "body_chars": 2626,
+   "body_chars": 2662,
    "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/341",
    "author": "zzzBECK"
   },
   {
    "number": 340,
    "title": "[TASK37.01.04] CLI: internacionalização com gettext",
-   "state": "open",
+   "state": "closed",
    "is_pull_request": false,
    "created_at": "2026-11-20T19:01:34Z",
-   "closed_at": null,
-   "updated_at": "2026-11-22T13:56:26Z",
+   "closed_at": "2026-11-30T05:22:05Z",
+   "updated_at": "2026-11-30T05:22:37Z",
    "labels": [
     "task",
     "cli"
@@ -1151,18 +1281,18 @@
    ],
    "milestone": "R3",
    "milestone_due_on": "2026-11-30T00:00:00Z",
-   "body_chars": 2657,
+   "body_chars": 2693,
    "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/340",
    "author": "zzzBECK"
   },
   {
    "number": 339,
    "title": "[TASK37.01.03] Front: migrar textos fixos em português para t()",
-   "state": "open",
+   "state": "closed",
    "is_pull_request": false,
    "created_at": "2026-11-20T19:01:31Z",
-   "closed_at": null,
-   "updated_at": "2026-11-20T20:22:19Z",
+   "closed_at": "2026-11-30T05:22:02Z",
+   "updated_at": "2026-11-30T05:22:35Z",
    "labels": [
     "task",
     "frontend"
@@ -1174,18 +1304,18 @@
    ],
    "milestone": "R3",
    "milestone_due_on": "2026-11-30T00:00:00Z",
-   "body_chars": 2418,
+   "body_chars": 2454,
    "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/339",
    "author": "zzzBECK"
   },
   {
    "number": 338,
    "title": "[TASK37.01.02] Front: extração de chaves do i18next e template no CI",
-   "state": "open",
+   "state": "closed",
    "is_pull_request": false,
    "created_at": "2026-11-20T19:01:27Z",
-   "closed_at": null,
-   "updated_at": "2026-11-20T20:22:17Z",
+   "closed_at": "2026-11-30T05:21:59Z",
+   "updated_at": "2026-11-30T05:21:59Z",
    "labels": [
     "task",
     "frontend"
@@ -1204,11 +1334,11 @@
   {
    "number": 337,
    "title": "[TASK37.01.01] Platform: Weblate self-hosted e projeto como código",
-   "state": "open",
+   "state": "closed",
    "is_pull_request": false,
    "created_at": "2026-11-20T19:01:23Z",
-   "closed_at": null,
-   "updated_at": "2026-11-20T20:22:16Z",
+   "closed_at": "2026-11-30T05:21:56Z",
+   "updated_at": "2026-11-30T05:21:56Z",
    "labels": [
     "task",
     "platform"
@@ -1231,7 +1361,7 @@
    "is_pull_request": false,
    "created_at": "2026-11-20T19:01:19Z",
    "closed_at": null,
-   "updated_at": "2026-11-20T20:22:31Z",
+   "updated_at": "2026-11-30T11:27:30Z",
    "labels": [
     "US",
     "frontend",
@@ -1344,7 +1474,7 @@
    "is_pull_request": false,
    "created_at": "2026-11-19T02:05:21Z",
    "closed_at": "2026-11-23T00:17:17Z",
-   "updated_at": "2026-11-30T01:59:07Z",
+   "updated_at": "2026-11-30T11:27:10Z",
    "labels": [
     "US",
     "frontend"
@@ -1366,7 +1496,7 @@
    "is_pull_request": false,
    "created_at": "2026-11-19T02:05:19Z",
    "closed_at": "2026-11-23T00:17:13Z",
-   "updated_at": "2026-11-30T01:59:07Z",
+   "updated_at": "2026-11-30T11:27:09Z",
    "labels": [
     "US",
     "frontend"
@@ -1388,7 +1518,7 @@
    "is_pull_request": false,
    "created_at": "2026-11-19T02:05:16Z",
    "closed_at": "2026-11-23T00:17:09Z",
-   "updated_at": "2026-11-30T01:59:06Z",
+   "updated_at": "2026-11-30T11:27:08Z",
    "labels": [
     "US",
     "frontend"
@@ -1410,7 +1540,7 @@
    "is_pull_request": false,
    "created_at": "2026-11-19T02:05:13Z",
    "closed_at": "2026-11-23T00:17:03Z",
-   "updated_at": "2026-11-30T01:59:05Z",
+   "updated_at": "2026-11-30T11:27:07Z",
    "labels": [
     "US",
     "frontend"
@@ -1428,11 +1558,11 @@
   {
    "number": 327,
    "title": "[Task 36.06] Release como janela de AQs (service.py + endpoints antigos) e timeline contínua",
-   "state": "open",
+   "state": "closed",
    "is_pull_request": false,
    "created_at": "2026-11-19T01:52:32Z",
-   "closed_at": null,
-   "updated_at": "2026-11-28T13:08:50Z",
+   "closed_at": "2026-11-30T23:20:07Z",
+   "updated_at": "2026-11-30T23:20:07Z",
    "labels": [],
    "type": "Task",
    "assignees": [
@@ -1530,7 +1660,7 @@
    "is_pull_request": false,
    "created_at": "2026-11-17T14:59:20Z",
    "closed_at": "2026-11-23T00:16:58Z",
-   "updated_at": "2026-11-30T01:59:11Z",
+   "updated_at": "2026-11-30T11:27:14Z",
    "labels": [
     "US",
     "frontend"
@@ -1552,7 +1682,7 @@
    "is_pull_request": false,
    "created_at": "2026-11-17T14:59:15Z",
    "closed_at": "2026-11-23T00:16:53Z",
-   "updated_at": "2026-11-30T01:59:10Z",
+   "updated_at": "2026-11-30T11:27:13Z",
    "labels": [
     "US",
     "frontend"
@@ -1574,7 +1704,7 @@
    "is_pull_request": false,
    "created_at": "2026-11-17T14:59:12Z",
    "closed_at": "2026-11-23T00:16:49Z",
-   "updated_at": "2026-11-30T01:59:09Z",
+   "updated_at": "2026-11-30T11:27:12Z",
    "labels": [
     "US",
     "frontend"
@@ -1596,7 +1726,7 @@
    "is_pull_request": false,
    "created_at": "2026-11-17T14:59:07Z",
    "closed_at": "2026-11-23T00:16:45Z",
-   "updated_at": "2026-11-30T01:59:08Z",
+   "updated_at": "2026-11-30T11:27:11Z",
    "labels": [
     "US",
     "frontend"
@@ -2123,11 +2253,11 @@
   {
    "number": 288,
    "title": "[TASK13.01.05] Testes por cenário da US13.01",
-   "state": "open",
+   "state": "closed",
    "is_pull_request": false,
    "created_at": "2026-11-11T12:35:20Z",
-   "closed_at": null,
-   "updated_at": "2026-11-25T20:04:15Z",
+   "closed_at": "2026-11-30T11:10:07Z",
+   "updated_at": "2026-11-30T11:10:07Z",
    "labels": [
     "task",
     "frontend",
@@ -2146,11 +2276,11 @@
   {
    "number": 287,
    "title": "[TASK13.01.04] Front: tela de comparações no planejamento da release",
-   "state": "open",
+   "state": "closed",
    "is_pull_request": false,
    "created_at": "2026-11-11T12:35:11Z",
-   "closed_at": null,
-   "updated_at": "2026-11-27T01:36:03Z",
+   "closed_at": "2026-11-30T11:08:03Z",
+   "updated_at": "2026-11-30T11:08:04Z",
    "labels": [
     "task",
     "frontend"
@@ -2346,7 +2476,7 @@
    "is_pull_request": false,
    "created_at": "2026-11-11T12:33:26Z",
    "closed_at": null,
-   "updated_at": "2026-11-27T03:56:55Z",
+   "updated_at": "2026-11-30T11:12:56Z",
    "labels": [
     "US",
     "frontend",
@@ -3019,7 +3149,7 @@
    "is_pull_request": false,
    "created_at": "2026-11-10T01:44:28Z",
    "closed_at": "2026-11-12T04:20:39Z",
-   "updated_at": "2026-11-30T01:59:04Z",
+   "updated_at": "2026-11-30T11:27:06Z",
    "labels": [
     "bug",
     "frontend",
@@ -3042,7 +3172,7 @@
    "is_pull_request": false,
    "created_at": "2026-11-10T01:44:07Z",
    "closed_at": "2026-11-12T03:51:27Z",
-   "updated_at": "2026-11-30T01:59:03Z",
+   "updated_at": "2026-11-30T11:27:05Z",
    "labels": [
     "bug",
     "frontend",
@@ -3453,11 +3583,11 @@
   {
    "number": 224,
    "title": "[TASK EAP.01] Revisão da EAP para Release 03",
-   "state": "open",
+   "state": "closed",
    "is_pull_request": false,
    "created_at": "2026-11-07T22:18:37Z",
-   "closed_at": null,
-   "updated_at": "2026-11-17T20:14:04Z",
+   "closed_at": "2026-11-30T06:24:07Z",
+   "updated_at": "2026-11-30T06:24:07Z",
    "labels": [
     "docs",
     "task"
@@ -3646,7 +3776,7 @@
    "is_pull_request": false,
    "created_at": "2026-11-07T21:42:58Z",
    "closed_at": null,
-   "updated_at": "2026-11-17T20:15:19Z",
+   "updated_at": "2026-11-30T06:23:48Z",
    "labels": [
     "epic"
    ],
@@ -3654,7 +3784,7 @@
    "assignees": [],
    "milestone": "Release Final",
    "milestone_due_on": "2026-12-07T00:00:00Z",
-   "body_chars": 715,
+   "body_chars": 960,
    "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/214",
    "author": "luciano-freitas-melo"
   },
@@ -4293,7 +4423,7 @@
    "is_pull_request": false,
    "created_at": "2026-11-04T01:51:28Z",
    "closed_at": "2026-11-13T03:47:32Z",
-   "updated_at": "2026-11-30T01:59:24Z",
+   "updated_at": "2026-11-30T11:27:29Z",
    "labels": [
     "US"
    ],
@@ -4319,7 +4449,7 @@
    "is_pull_request": false,
    "created_at": "2026-11-04T01:50:51Z",
    "closed_at": "2026-11-13T03:32:17Z",
-   "updated_at": "2026-11-30T01:59:23Z",
+   "updated_at": "2026-11-30T11:27:28Z",
    "labels": [
     "US"
    ],
@@ -4345,7 +4475,7 @@
    "is_pull_request": false,
    "created_at": "2026-11-04T01:50:08Z",
    "closed_at": "2026-11-13T03:32:14Z",
-   "updated_at": "2026-11-30T01:59:22Z",
+   "updated_at": "2026-11-30T11:27:27Z",
    "labels": [
     "US"
    ],
@@ -5242,7 +5372,7 @@
    "is_pull_request": false,
    "created_at": "2026-10-07T20:40:23Z",
    "closed_at": null,
-   "updated_at": "2026-11-29T20:13:35Z",
+   "updated_at": "2026-11-30T11:18:21Z",
    "labels": [
     "US",
     "core",
@@ -5288,7 +5418,7 @@
    "is_pull_request": false,
    "created_at": "2026-10-07T20:40:01Z",
    "closed_at": "2026-11-11T22:21:31Z",
-   "updated_at": "2026-11-30T01:59:14Z",
+   "updated_at": "2026-11-30T11:27:18Z",
    "labels": [
     "US",
     "frontend",
@@ -5316,7 +5446,7 @@
    "is_pull_request": false,
    "created_at": "2026-10-07T20:39:50Z",
    "closed_at": "2026-11-12T03:15:43Z",
-   "updated_at": "2026-11-30T01:59:20Z",
+   "updated_at": "2026-11-30T11:27:25Z",
    "labels": [
     "US"
    ],
@@ -5337,7 +5467,7 @@
    "is_pull_request": false,
    "created_at": "2026-10-07T20:39:46Z",
    "closed_at": "2026-11-10T02:33:45Z",
-   "updated_at": "2026-11-30T01:59:19Z",
+   "updated_at": "2026-11-30T11:27:24Z",
    "labels": [
     "US"
    ],
@@ -5358,7 +5488,7 @@
    "is_pull_request": false,
    "created_at": "2026-10-07T20:39:38Z",
    "closed_at": "2026-11-11T22:21:36Z",
-   "updated_at": "2026-11-30T01:59:18Z",
+   "updated_at": "2026-11-30T11:27:23Z",
    "labels": [
     "US"
    ],
@@ -5379,7 +5509,7 @@
    "is_pull_request": false,
    "created_at": "2026-10-07T20:39:33Z",
    "closed_at": "2026-11-07T19:14:18Z",
-   "updated_at": "2026-11-30T01:59:17Z",
+   "updated_at": "2026-11-30T11:27:22Z",
    "labels": [
     "US"
    ],
@@ -5400,7 +5530,7 @@
    "is_pull_request": false,
    "created_at": "2026-10-07T20:39:28Z",
    "closed_at": "2026-11-12T03:11:01Z",
-   "updated_at": "2026-11-30T01:59:21Z",
+   "updated_at": "2026-11-30T11:27:26Z",
    "labels": [
     "US"
    ],
@@ -5422,7 +5552,7 @@
    "is_pull_request": false,
    "created_at": "2026-10-07T20:39:22Z",
    "closed_at": "2026-11-11T22:21:33Z",
-   "updated_at": "2026-11-30T01:59:16Z",
+   "updated_at": "2026-11-30T11:27:21Z",
    "labels": [
     "US"
    ],
@@ -5495,7 +5625,7 @@
    "is_pull_request": false,
    "created_at": "2026-10-06T00:48:20Z",
    "closed_at": "2026-11-12T05:12:26Z",
-   "updated_at": "2026-11-30T01:59:16Z",
+   "updated_at": "2026-11-30T11:27:20Z",
    "labels": [
     "US",
     "frontend"
@@ -5543,7 +5673,7 @@
    "is_pull_request": false,
    "created_at": "2026-10-06T00:06:06Z",
    "closed_at": "2026-11-12T04:56:19Z",
-   "updated_at": "2026-11-30T01:59:15Z",
+   "updated_at": "2026-11-30T11:27:19Z",
    "labels": [
     "US"
    ],
@@ -5647,7 +5777,7 @@
    "is_pull_request": false,
    "created_at": "2026-09-28T10:54:25Z",
    "closed_at": "2026-09-29T02:11:12Z",
-   "updated_at": "2026-11-30T01:59:02Z",
+   "updated_at": "2026-11-30T11:27:03Z",
    "labels": [
     "bug",
     "frontend"
@@ -6173,7 +6303,7 @@
    "is_pull_request": false,
    "created_at": "2026-09-25T20:16:41Z",
    "closed_at": "2026-11-12T02:16:25Z",
-   "updated_at": "2026-11-30T01:59:13Z",
+   "updated_at": "2026-11-30T11:27:16Z",
    "labels": [
     "US",
     "frontend",
@@ -6319,8 +6449,8 @@
    "state": "closed",
    "is_pull_request": false,
    "created_at": "2026-09-24T16:43:32Z",
-   "closed_at": "2026-11-23T15:12:48Z",
-   "updated_at": "2026-11-23T15:12:48Z",
+   "closed_at": "2026-11-30T06:09:20Z",
+   "updated_at": "2026-11-30T06:09:20Z",
    "labels": [
     "epic",
     "platform"
@@ -6389,7 +6519,7 @@
    "is_pull_request": false,
    "created_at": "2026-09-24T00:57:37Z",
    "closed_at": "2026-11-11T22:28:23Z",
-   "updated_at": "2026-11-29T20:13:33Z",
+   "updated_at": "2026-11-30T11:18:20Z",
    "labels": [
     "US",
     "service",
@@ -6417,7 +6547,7 @@
    "is_pull_request": false,
    "created_at": "2026-09-24T00:34:13Z",
    "closed_at": "2026-11-11T22:35:14Z",
-   "updated_at": "2026-11-30T01:59:12Z",
+   "updated_at": "2026-11-30T11:27:15Z",
    "labels": [
     "US",
     "frontend",

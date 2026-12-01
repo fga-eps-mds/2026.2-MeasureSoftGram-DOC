@@ -1,11 +1,350 @@
 {
  "fonte": "API do GitHub (commits)",
- "coletado_em": "2026-11-30T03:14:39+00:00",
+ "coletado_em": "2026-12-01T03:17:23+00:00",
  "organizacao": "fga-eps-mds",
  "repositorio": "2026.2-MeasureSoftGram-CLI",
  "desde": "2026-08-24",
  "branch": "develop",
  "commits": [
+  {
+   "sha": "6de1394ea19f5025f62e666a5cffdc326a3cbd78",
+   "date": "2026-11-30T05:14:38Z",
+   "author": "zzzBECK",
+   "message": "test(e2e): [US37.01] cenários de aceitação dos idiomas por critério (#44)",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "src/cli/i18n.py",
+     "status": "modified",
+     "additions": 5,
+     "deletions": 2
+    },
+    {
+     "filename": "tests/e2e/acceptance-issues.json",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 1
+    },
+    {
+     "filename": "tests/e2e/test_us37_01_idiomas.py",
+     "status": "added",
+     "additions": 131,
+     "deletions": 0
+    },
+    {
+     "filename": "tests/unit/test_lang.py",
+     "status": "modified",
+     "additions": 12,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "e4c7fc330df885610ad02b552e72eff6bf48ef53",
+   "date": "2026-11-30T03:50:42Z",
+   "author": "zzzBECK",
+   "message": "feat(i18n): [TASK37.01.06] atualiza o msgram.pot e os .po pela CI, sem quebra de linha (#41)",
+   "parents": 1,
+   "files": [
+    {
+     "filename": ".github/workflows/i18n.yml",
+     "status": "added",
+     "additions": 72,
+     "deletions": 0
+    },
+    {
+     "filename": ".github/workflows/test.yml",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 1
+    },
+    {
+     "filename": ".github/workflows/weblate-pr.yml",
+     "status": "added",
+     "additions": 31,
+     "deletions": 0
+    },
+    {
+     "filename": "Makefile",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 2
+    },
+    {
+     "filename": "README.md",
+     "status": "modified",
+     "additions": 4,
+     "deletions": 0
+    },
+    {
+     "filename": "src/cli/locale/msgram.pot",
+     "status": "modified",
+     "additions": 41,
+     "deletions": 115
+    },
+    {
+     "filename": "src/cli/locale/pt_BR/LC_MESSAGES/msgram.po",
+     "status": "modified",
+     "additions": 84,
+     "deletions": 250
+    }
+   ]
+  },
+  {
+   "sha": "368751b5b783edb4893077b85f2ff0d7b98b7369",
+   "date": "2026-11-30T03:41:02Z",
+   "author": "Diogo-Barboza",
+   "message": "feat(i18n): Task/task37.01.04 internacionalização com gettext (#35)",
+   "parents": 1,
+   "files": [
+    {
+     "filename": ".github/workflows/python-publish.yml",
+     "status": "modified",
+     "additions": 4,
+     "deletions": 1
+    },
+    {
+     "filename": ".github/workflows/test.yml",
+     "status": "modified",
+     "additions": 4,
+     "deletions": 1
+    },
+    {
+     "filename": ".gitignore",
+     "status": "modified",
+     "additions": 3,
+     "deletions": 0
+    },
+    {
+     "filename": "Makefile",
+     "status": "modified",
+     "additions": 11,
+     "deletions": 3
+    },
+    {
+     "filename": "README.md",
+     "status": "modified",
+     "additions": 20,
+     "deletions": 2
+    },
+    {
+     "filename": "babel.cfg",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "pyproject.toml",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 1
+    },
+    {
+     "filename": "src/cli/aggregate_metrics.py",
+     "status": "modified",
+     "additions": 18,
+     "deletions": 11
+    },
+    {
+     "filename": "src/cli/argparse_i18n.py",
+     "status": "added",
+     "additions": 33,
+     "deletions": 0
+    },
+    {
+     "filename": "src/cli/commands/cmd_calculate.py",
+     "status": "modified",
+     "additions": 55,
+     "deletions": 34
+    },
+    {
+     "filename": "src/cli/commands/cmd_demo.py",
+     "status": "modified",
+     "additions": 17,
+     "deletions": 13
+    },
+    {
+     "filename": "src/cli/commands/cmd_diff.py",
+     "status": "modified",
+     "additions": 38,
+     "deletions": 19
+    },
+    {
+     "filename": "src/cli/commands/cmd_extract.py",
+     "status": "modified",
+     "additions": 49,
+     "deletions": 20
+    },
+    {
+     "filename": "src/cli/commands/cmd_init.py",
+     "status": "modified",
+     "additions": 25,
+     "deletions": 10
+    },
+    {
+     "filename": "src/cli/commands/cmd_lang.py",
+     "status": "added",
+     "additions": 88,
+     "deletions": 0
+    },
+    {
+     "filename": "src/cli/commands/cmd_list.py",
+     "status": "modified",
+     "additions": 34,
+     "deletions": 26
+    },
+    {
+     "filename": "src/cli/commands/cmd_norm_diff.py",
+     "status": "modified",
+     "additions": 27,
+     "deletions": 14
+    },
+    {
+     "filename": "src/cli/commands/cmd_weights.py",
+     "status": "modified",
+     "additions": 106,
+     "deletions": 46
+    },
+    {
+     "filename": "src/cli/i18n.py",
+     "status": "added",
+     "additions": 165,
+     "deletions": 0
+    },
+    {
+     "filename": "src/cli/jsonReader/jsonReader.py",
+     "status": "modified",
+     "additions": 30,
+     "deletions": 14
+    },
+    {
+     "filename": "src/cli/locale/msgram.pot",
+     "status": "added",
+     "additions": 1175,
+     "deletions": 0
+    },
+    {
+     "filename": "src/cli/locale/pt_BR/LC_MESSAGES/msgram.po",
+     "status": "added",
+     "additions": 1299,
+     "deletions": 0
+    },
+    {
+     "filename": "src/cli/parsers.py",
+     "status": "modified",
+     "additions": 117,
+     "deletions": 55
+    },
+    {
+     "filename": "src/cli/resources/measure.py",
+     "status": "modified",
+     "additions": 9,
+     "deletions": 4
+    },
+    {
+     "filename": "src/cli/resources/perf_eff_parser.py",
+     "status": "modified",
+     "additions": 4,
+     "deletions": 3
+    },
+    {
+     "filename": "src/cli/resources/weight_groups.py",
+     "status": "modified",
+     "additions": 15,
+     "deletions": 9
+    },
+    {
+     "filename": "src/cli/resources/weights.py",
+     "status": "modified",
+     "additions": 19,
+     "deletions": 7
+    },
+    {
+     "filename": "src/cli/utils.py",
+     "status": "modified",
+     "additions": 16,
+     "deletions": 10
+    },
+    {
+     "filename": "tests/conftest.py",
+     "status": "added",
+     "additions": 25,
+     "deletions": 0
+    },
+    {
+     "filename": "tests/e2e/__snapshots__/test_pipeline.ambr",
+     "status": "modified",
+     "additions": 79,
+     "deletions": 79
+    },
+    {
+     "filename": "tests/e2e/test_errors.py",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 1
+    },
+    {
+     "filename": "tests/e2e/test_us01_01_divida_tecnica.py",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 2
+    },
+    {
+     "filename": "tests/e2e/test_us13_02_pesos_ahp.py",
+     "status": "modified",
+     "additions": 6,
+     "deletions": 0
+    },
+    {
+     "filename": "tests/unit/test_diff.py",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 1
+    },
+    {
+     "filename": "tests/unit/test_i18n.py",
+     "status": "added",
+     "additions": 101,
+     "deletions": 0
+    },
+    {
+     "filename": "tests/unit/test_lang.py",
+     "status": "added",
+     "additions": 174,
+     "deletions": 0
+    },
+    {
+     "filename": "tests/unit/test_list.py",
+     "status": "modified",
+     "additions": 6,
+     "deletions": 0
+    },
+    {
+     "filename": "tests/unit/test_weight_groups.py",
+     "status": "modified",
+     "additions": 5,
+     "deletions": 0
+    },
+    {
+     "filename": "tests/unit/test_weight_validation.py",
+     "status": "modified",
+     "additions": 6,
+     "deletions": 0
+    },
+    {
+     "filename": "tests/unit/test_weights.py",
+     "status": "modified",
+     "additions": 6,
+     "deletions": 0
+    },
+    {
+     "filename": "tox.ini",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 0
+    }
+   ]
+  },
   {
    "sha": "9c12ca85bb074a65995672c444aff4aaec0ee751",
    "date": "2026-11-29T20:09:46Z",
@@ -2227,5 +2566,5 @@
    ]
   }
  ],
- "detalhes_novos": 1
+ "detalhes_novos": 3
 }

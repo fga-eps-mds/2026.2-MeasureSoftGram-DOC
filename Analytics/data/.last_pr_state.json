@@ -12,10 +12,10 @@
     "author": "LuizaMaluf"
   },
   "2026.2-MeasureSoftGram-CLI": {
-    "number": 39,
-    "last_merged_at": "2026-11-29T20:09:47Z",
-    "title": "docs: [TASK32.04] tira a referência ao fork 2026.1 do PUBLISHING",
-    "author": "LuizaMaluf"
+    "number": 44,
+    "last_merged_at": "2026-11-30T05:14:39Z",
+    "title": "test(e2e): [US37.01] cenários de aceitação dos idiomas por critério",
+    "author": "zzzBECK"
   },
   "2026.2-MeasureSoftGram-Core": {
     "number": 36,
@@ -24,10 +24,10 @@
     "author": "LuizaMaluf"
   },
   "2026.2-MeasureSoftGram-Front": {
-    "number": 176,
-    "last_merged_at": "2026-11-30T01:54:44Z",
-    "title": "feat(i18n): [TASK37.01.03] migra os textos fixos em português para t()",
-    "author": "zzzBECK"
+    "number": 183,
+    "last_merged_at": "2026-11-30T11:08:02Z",
+    "title": "feat(release-create): pesos por comparação (AHP) no planejamento da release (US13.01)",
+    "author": "storch7"
   },
   "2026.2-MeasureSoftGram-Parser": {
     "number": 24,
@@ -36,15 +36,15 @@
     "author": "LuizaMaluf"
   },
   "2026.2-MeasureSoftGram-Plugin": {
-    "number": 18,
-    "last_merged_at": "2026-11-29T20:10:02Z",
-    "title": "docs: [TASK32.04] adiciona CONTRIBUTING e código de conduta",
-    "author": "LuizaMaluf"
+    "number": 22,
+    "last_merged_at": "2026-11-30T05:14:45Z",
+    "title": "test(e2e): [US37.01] extensão no idioma do editor em VS Code real (en e pt-br)",
+    "author": "zzzBECK"
   },
   "2026.2-MeasureSoftGram-Service": {
-    "number": 118,
-    "last_merged_at": "2026-11-29T19:27:42Z",
-    "title": "fix(math_model): inclui key das características na resposta do calculate (DOC#387)",
-    "author": "DiegoCarlito"
+    "number": 119,
+    "last_merged_at": "2026-11-30T09:43:36Z",
+    "title": "feat(releases): [task36.06] Release como janela de AQs (service.py + endpoints antigos) e timeline contínua",
+    "author": "luciano-freitas-melo"
   }
 }

@@ -1,11 +1,428 @@
 {
  "fonte": "API do GitHub (commits)",
- "coletado_em": "2026-11-30T03:14:39+00:00",
+ "coletado_em": "2026-12-01T03:17:23+00:00",
  "organizacao": "fga-eps-mds",
  "repositorio": "2026.2-MeasureSoftGram-Front",
  "desde": "2026-08-24",
  "branch": "develop",
  "commits": [
+  {
+   "sha": "0bc8b9146b5d1bf0aaaefb2d4bf5983d7619ad99",
+   "date": "2026-11-30T11:08:00Z",
+   "author": "storch7",
+   "message": "feat(release-create): pesos por comparação (AHP) no planejamento da release (US13.01) (#183)",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "e2e/acceptance-issues.json",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "e2e/contract/openapi.json",
+     "status": "modified",
+     "additions": 283,
+     "deletions": 0
+    },
+    {
+     "filename": "e2e/fixtures/pesos-ahp/index.ts",
+     "status": "added",
+     "additions": 230,
+     "deletions": 0
+    },
+    {
+     "filename": "e2e/us13-01-pesos-ahp.e2e.ts",
+     "status": "added",
+     "additions": 375,
+     "deletions": 0
+    },
+    {
+     "filename": "public/locales/en/plan_release.json",
+     "status": "modified",
+     "additions": 116,
+     "deletions": 7
+    },
+    {
+     "filename": "public/locales/pt/plan_release.json",
+     "status": "modified",
+     "additions": 122,
+     "deletions": 13
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/releases/create/ReleaseCreation.tsx",
+     "status": "modified",
+     "additions": 254,
+     "deletions": 98
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/releases/create/components/AHPPairQuestion/AHPPairQuestion.tsx",
+     "status": "added",
+     "additions": 102,
+     "deletions": 0
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/releases/create/components/BasicInfoForm/BasicInfoForm.tsx",
+     "status": "modified",
+     "additions": 27,
+     "deletions": 147
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/releases/create/components/BasicInfoForm/tests/BasicInfoForm.spec.tsx",
+     "status": "modified",
+     "additions": 35,
+     "deletions": 81
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/releases/create/components/CheckboxSliderInput/CheckboxSliderInput.tsx",
+     "status": "modified",
+     "additions": 17,
+     "deletions": 11
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/releases/create/components/EntitySelectionForm/EntitySelectionForm.tsx",
+     "status": "added",
+     "additions": 130,
+     "deletions": 0
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/releases/create/components/EntitySelectionForm/tests/EntitySelectionForm.spec.tsx",
+     "status": "added",
+     "additions": 87,
+     "deletions": 0
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/releases/create/components/GroupChips/GroupChips.tsx",
+     "status": "added",
+     "additions": 60,
+     "deletions": 0
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/releases/create/components/GroupPreview/GroupPreview.tsx",
+     "status": "added",
+     "additions": 122,
+     "deletions": 0
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/releases/create/components/ModelConfigForm/ModelConfigForm.tsx",
+     "status": "modified",
+     "additions": 130,
+     "deletions": 233
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/releases/create/components/ModelConfigForm/tests/ModelConfigForm.spec.tsx",
+     "status": "modified",
+     "additions": 36,
+     "deletions": 26
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/releases/create/components/PairwiseComparisonStep/PairwiseComparisonStep.tsx",
+     "status": "added",
+     "additions": 156,
+     "deletions": 0
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/releases/create/components/PairwiseComparisonStep/tests/PairwiseComparisonStep.spec.tsx",
+     "status": "added",
+     "additions": 218,
+     "deletions": 0
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/releases/create/components/StartingPointSelector/StartingPointSelector.tsx",
+     "status": "added",
+     "additions": 184,
+     "deletions": 0
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/releases/create/components/StartingPointSelector/tests/StartingPointSelector.spec.tsx",
+     "status": "added",
+     "additions": 119,
+     "deletions": 0
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/releases/create/components/WeightMethodSelector/WeightMethodSelector.tsx",
+     "status": "added",
+     "additions": 93,
+     "deletions": 0
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/releases/create/components/WeightsComparisonTable/WeightsComparisonTable.tsx",
+     "status": "added",
+     "additions": 98,
+     "deletions": 0
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/releases/create/components/WeightsComparisonTable/tests/WeightsComparisonTable.spec.tsx",
+     "status": "added",
+     "additions": 52,
+     "deletions": 0
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/releases/create/components/WeightsSummary/WeightsSummary.tsx",
+     "status": "added",
+     "additions": 99,
+     "deletions": 0
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/releases/create/components/WeightsSummary/tests/WeightsSummary.spec.tsx",
+     "status": "added",
+     "additions": 75,
+     "deletions": 0
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/releases/create/hooks/useAhpComparison.ts",
+     "status": "added",
+     "additions": 214,
+     "deletions": 0
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/releases/create/hooks/useLeaveGuard.ts",
+     "status": "added",
+     "additions": 79,
+     "deletions": 0
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/releases/create/steps.ts",
+     "status": "added",
+     "additions": 58,
+     "deletions": 0
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/releases/create/tests/ReleaseCreation.spec.tsx",
+     "status": "modified",
+     "additions": 298,
+     "deletions": 39
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/releases/create/tests/ahp.spec.ts",
+     "status": "added",
+     "additions": 186,
+     "deletions": 0
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/releases/create/tests/steps.spec.ts",
+     "status": "added",
+     "additions": 61,
+     "deletions": 0
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/releases/create/tests/useAhpComparison.spec.tsx",
+     "status": "added",
+     "additions": 65,
+     "deletions": 0
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/releases/create/tests/useLeaveGuard.spec.tsx",
+     "status": "added",
+     "additions": 80,
+     "deletions": 0
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/releases/create/tests/weightGroups.spec.ts",
+     "status": "added",
+     "additions": 157,
+     "deletions": 0
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/releases/create/tests/weightsComparison.spec.ts",
+     "status": "added",
+     "additions": 93,
+     "deletions": 0
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/releases/create/tests/weightsFlow.spec.ts",
+     "status": "added",
+     "additions": 22,
+     "deletions": 0
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/releases/create/utils/ahp.ts",
+     "status": "added",
+     "additions": 177,
+     "deletions": 0
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/releases/create/utils/groupLabels.ts",
+     "status": "added",
+     "additions": 46,
+     "deletions": 0
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/releases/create/utils/weightGroups.ts",
+     "status": "added",
+     "additions": 160,
+     "deletions": 0
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/releases/create/utils/weightsComparison.ts",
+     "status": "added",
+     "additions": 67,
+     "deletions": 0
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/releases/create/weightsFlow.ts",
+     "status": "added",
+     "additions": 24,
+     "deletions": 0
+    },
+    {
+     "filename": "src/shared/customTypes/ahp.ts",
+     "status": "added",
+     "additions": 49,
+     "deletions": 0
+    },
+    {
+     "filename": "src/shared/customTypes/preConfig.ts",
+     "status": "modified",
+     "additions": 13,
+     "deletions": 0
+    },
+    {
+     "filename": "src/shared/hooks/tests/useRouter.spec.tsx",
+     "status": "modified",
+     "additions": 14,
+     "deletions": 1
+    },
+    {
+     "filename": "src/shared/hooks/useRouter.ts",
+     "status": "modified",
+     "additions": 3,
+     "deletions": 1
+    },
+    {
+     "filename": "src/shared/services/ahp.ts",
+     "status": "added",
+     "additions": 19,
+     "deletions": 0
+    },
+    {
+     "filename": "src/shared/services/product.ts",
+     "status": "modified",
+     "additions": 3,
+     "deletions": 1
+    },
+    {
+     "filename": "src/shared/services/tests/ahp.spec.ts",
+     "status": "added",
+     "additions": 20,
+     "deletions": 0
+    },
+    {
+     "filename": "src/shared/utils/apiError.ts",
+     "status": "added",
+     "additions": 24,
+     "deletions": 0
+    },
+    {
+     "filename": "src/shared/utils/navigationGuard.ts",
+     "status": "added",
+     "additions": 23,
+     "deletions": 0
+    },
+    {
+     "filename": "src/shared/utils/tests/apiError.spec.ts",
+     "status": "added",
+     "additions": 31,
+     "deletions": 0
+    },
+    {
+     "filename": "src/shared/utils/tests/navigationGuard.spec.ts",
+     "status": "added",
+     "additions": 44,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "f13a60b27fdb758b04b7bc3a477dcb6baec4a8f1",
+   "date": "2026-11-30T05:14:31Z",
+   "author": "zzzBECK",
+   "message": "test(e2e): [US37.01] cenários de aceitação dos idiomas por critério (#187)",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "e2e/acceptance-issues.json",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 1
+    },
+    {
+     "filename": "e2e/us37-01-idiomas.e2e.ts",
+     "status": "added",
+     "additions": 161,
+     "deletions": 0
+    },
+    {
+     "filename": "public/locales/en/repositories.json",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "public/locales/pt/repositories.json",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/components/RepositoriesList/RepositoriesTable/RepositoriesTable.tsx",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 1
+    }
+   ]
+  },
+  {
+   "sha": "04a6d02eace4c9349b669386a562a401cf57b4bc",
+   "date": "2026-11-30T03:52:36Z",
+   "author": "zzzBECK",
+   "message": "feat(i18n): [TASK37.01.06] abre o PR do template en no develop e confere as chaves no test.yml (#184)",
+   "parents": 1,
+   "files": [
+    {
+     "filename": ".github/workflows/i18n.yml",
+     "status": "added",
+     "additions": 66,
+     "deletions": 0
+    },
+    {
+     "filename": ".github/workflows/test.yml",
+     "status": "modified",
+     "additions": 25,
+     "deletions": 1
+    },
+    {
+     "filename": ".github/workflows/weblate-pr.yml",
+     "status": "added",
+     "additions": 31,
+     "deletions": 0
+    },
+    {
+     "filename": "README.md",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 1
+    },
+    {
+     "filename": "src/app/(public)/auth/test/__snapshots__/auth.spec.tsx.snap",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 2
+    },
+    {
+     "filename": "src/app/(public)/landing/components/LandingHeader.tsx",
+     "status": "modified",
+     "additions": 12,
+     "deletions": 4
+    },
+    {
+     "filename": "src/shared/components/LanguageSelector/LanguageSelector.tsx",
+     "status": "modified",
+     "additions": 8,
+     "deletions": 1
+    }
+   ]
+  },
   {
    "sha": "9e831733c893d962a42fc37c655e1067d32d1112",
    "date": "2026-11-30T01:54:43Z",
@@ -17809,5 +18226,5 @@
    ]
   }
  ],
- "detalhes_novos": 2
+ "detalhes_novos": 3
 }
