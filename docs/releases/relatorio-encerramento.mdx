@@ -144,20 +144,97 @@ Os números estão no Dashboard Analítico, que é a fonte desta seção:
 - **Qualidade:** metas do [plano de qualidade](/docs/planejamento/metas) × valores
   medidos por release, e a [evolução do plano de qualidade](/docs/planejamento/evolucao-plano-qualidade).
 
-:::caution[A preencher]
-Valores finais de SPI, CPI e EAC e das metas de qualidade na R3, depois do merge
-das TASK38.02.01 a 38.02.03 — squad do Dashboard, até a Release Final (07/12).
+#### Custo e tempo por release (Agile EVM, fechamento de cada release)
+
+| Release | Sprints | Orçamento (BAC) = PV = AC | EV | SPI = CPI | SV = CV | Escopo entregue (SP de US) | Escopo na 1ª sprint → final |
+| --- | --- | ---: | ---: | ---: | ---: | --- | --- |
+| R1 (28/09) | S1 a S3 | R$ 31.625 | R$ 0 | 0,00 | R$ −31.625 | 0 de 28 (0%) | 0 → 28 SP |
+| R2 (26/10) | S4 a S7 | R$ 21.084 | R$ 1.787 | 0,08 | R$ −19.297 | 5 de 59 (8%) | 15 → 59 SP |
+| R3 (30/11) | S8 a S12 | R$ 24.708 | R$ 19.320 | 0,78 | R$ −5.387 | 104 de 133 (78%) | 60 → 133 SP |
+| **Semestre** | S1 a S12 | **R$ 77.417** | **R$ 21.107** | **0,27** | **R$ −56.310** | | |
+
+- **Término estimado no ritmo de cada release:** a R1 não tem projeção (SPI zero); a R2
+  terminaria em 24/08/2027; a R3, em 09/12/2026, dois dias depois da Release Final (07/12).
+- **Custo total estimado (EAC):** R$ 248.788 para a R2 e R$ 31.597 para a R3, contra
+  orçamentos de R$ 21.084 e R$ 24.708. A R1 não tem EAC, porque o CPI é zero.
+- **Meta de SPI:** ≥ 0,95. Nenhuma release atingiu; as três ficaram em situação crítica.
+- A Release Final (07/12) não tem orçamento na planilha e fica fora da soma.
+
+:::note[Como ler a tabela]
+- **R1 em duas linhas no Zenhub.** O dashboard mostra a R1 como duas releases do Zenhub:
+  "R1" (S1, R$ 13.177, sem US) e "Release 01" (S2 e S3, R$ 18.448). A tabela soma as duas.
+- **AC = PV.** O custo real é o custo do time por sprint, sem horas apontadas
+  ([D3](/docs/planejamento/decisoes#d3-modelo-de-custo-e-horas-reais)), por isso o CPI
+  repete o SPI em todas as releases.
+- **SP do EVM × pontos da seção 2.1.** O EVM conta a US na release em que ela fechou
+  ([D4](/docs/planejamento/decisoes#d4-velocity-spi-e-cpi-só-com-us-aceitas-pelo-po)).
+  A seção 2.1 conta cada história uma vez, na release de origem. Por isso a R3 tem 133 SP
+  no EVM e 63 pontos na 2.1: as histórias da R1 e da R2 aceitas em novembro entram no EVM da R3.
 :::
+
+#### Qualidade por release (indicadores estratégicos, branch `develop`)
+
+| Indicador | R1 | R2 | Atual (30/11) | Meta da R3 | Situação |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Product Quality | 0,99 | 0,99 | 1,00 | ≥ 0,99 | Conforme desde a R2 |
+| Blocking | 0,81 | 0,89 | 0,96 | ≥ 0,96 | Conforme |
+| Process Performance | 0,40 | 0,41 | 0,47 | ≥ 0,60 | Abaixo da meta |
+| Product Readiness | 0,81 | 0,86 | 0,91 | ≥ 0,91 | Atinge o valor; pisos por repositório não comprovados |
+
+Pelas métricas do plano de qualidade, a R1 atingia 3 das 9 metas da R3 com dado, a R2, 2 de 9,
+e o valor atual, 6 de 10. Abaixo da meta continuam M7 Well defined issues (0,89 contra 0,95),
+M8 CI feedback time (Front com 6,8 min contra o portão de 5 min), M9 Team throughput
+(0,47 contra 0,60) e M10 Build stability (0,93 contra 0,95, com CLI em 0,83 abaixo do piso de 0,90).
+
+Fonte: páginas [Agile EVM e custos](https://20262-measuresoftgram-doc.streamlit.app/agile-evm)
+(tabela "Fechamento de cada release") e
+[Qualidade (Q-Rapids)](https://20262-measuresoftgram-doc.streamlit.app/qualidade) (abas
+"Evolução dos indicadores" e "Metas × medido") do dashboard, com as coletas de 30/11. Os
+valores podem mudar até a Release Final (07/12).
 
 ### 2.3 Análise dos desvios
 
-:::caution[A escrever pela equipe]
-Causas reais do desvio entre planejado e realizado em escopo, custo, tempo e
-qualidade. A análise exige julgamento humano sobre as causas, conforme a
-[política de IA da disciplina](/docs/disciplina#política-de-ia).
-:::
+**Escopo e tempo: o atraso medido é de aceite, não só de esforço.** Pela
+[decisão D4](/docs/planejamento/decisoes#d4-velocity-spi-e-cpi-só-com-us-aceitas-pelo-po),
+só conta história fechada depois do aceite do PO.
+
+- **R1:** nenhuma história foi fechada até 28/09 (SPI 0,00). O escopo também não foi estimado
+  na planning: os 28 SP entraram depois da primeira sprint. A R1 ficou com o maior desvio do
+  semestre (R$ 31.625, 100% do orçamento dela).
+- **R2:** 5 de 59 SP entregues até 26/10 (SPI 0,08). O escopo cresceu de 15 para 59 SP durante a
+  release, com as histórias da R1 replanejadas para ela. As histórias da R2 foram concluídas
+  com atraso mediano de 16 dias, a última em 12/11
+  ([D9](/docs/planejamento/decisoes#d9-prioridade-do-mvp-na-r3)). O aceite também teve
+  ressalvas: a [US07.01](/docs/releases/homologacao-us07-01) foi aceita com um critério
+  rejeitado, por problemas que ninguém da equipe tinha visto no navegador
+  ([Release 2 — O que aprendemos](/docs/releases/release-2#o-que-aprendemos)).
+- **R3:** 104 de 133 SP (SPI 0,78), a release mais próxima do plano. O EVM da R3 inclui as
+  histórias da R1 e da R2 aceitas entre 07/11 e 13/11, o que explica parte da alta. Na linha de
+  base de 09/11 (seção 2.1), foram aceitos 29 de 63 pontos. O escopo mudou no meio da release: o
+  PO removeu a US14.01 (segurança, 13 pontos) em 11/11 para liberar duas sprints para a
+  reestruturação do banco (MSG36), que não tem pontos, e entraram a US13.01 e a US37.01 (26 pontos).
+
+No semestre, o atraso de cada release se arrastou para a seguinte: até a S12 foram entregues
+R$ 21.107 de R$ 77.417 planejados (SPI 0,27).
+
+**Custo: acompanha o prazo.** Como o custo real (AC) é o custo do time por sprint, sem horas
+apontadas ([D3](/docs/planejamento/decisoes#d3-modelo-de-custo-e-horas-reais)), o AC é igual
+ao PV em todas as releases, e o CPI repete o SPI (0,00, 0,08 e 0,78). O time custou o previsto;
+o que ficou abaixo foi a entrega aceita. O custo que importa é o da entrega: cada R$ 1 gasto
+no semestre rendeu R$ 0,27 em histórias aceitas.
+
+**Qualidade: produto melhorou a cada release, processo ficou abaixo.** Os quatro indicadores
+subiram de R1 para R2 e de R2 para hoje. Product Quality e Blocking atingiram a meta da R3, e
+Product Readiness bateu o valor, sem os pisos por repositório comprovados. Process Performance
+(0,40 → 0,41 → 0,47) ficou abaixo da meta de 0,60 nas três releases, puxado pelo throughput do
+time (M9). O plano de qualidade com metas só foi criado na R3, depois do feedback da R2 de que a
+qualidade medida só pelo SonarQube não sustentava a avaliação: na R1 e na R2 não havia meta
+formal, e a comparação acima usa as metas da R3 como alvo.
 
 ## 3. Decisões gerenciais
+
+As decisões do semestre seguiram um caminho: primeiro tornar os números
+confiáveis, depois usar esses números para achar o gargalo e reorganizar o time em torno dele.
 
 As decisões gerenciais do semestre foram registradas pela equipe em
 [Decisões](/docs/planejamento/decisoes), cada uma com causa, análise, decisão e resultado medido:
@@ -171,20 +248,37 @@ As decisões gerenciais do semestre foram registradas pela equipe em
 | [D8: Squads por US, de ponta a ponta até o aceite do PO](/docs/planejamento/decisoes#d8-squads-por-us) | 7 |
 | [D9: Prioridade do MVP na R3, condicionada ao aceite da R2](/docs/planejamento/decisoes#d9-prioridade-do-mvp-na-r3) | 7 |
 
-:::danger[Escrita exclusiva da equipe]
-Pela [política de IA da disciplina](/docs/disciplina#política-de-ia) e pelo
-[combinado da equipe](/docs/equipe/uso-de-ia#combinados), o texto desta seção
-**não pode ser gerado por IA**. A versão da Release Final (07/12) traz a síntese
-escrita pela equipe a partir das reuniões com o PO
-([02/09](/docs/reunioes/reunioes-po/ata-po-02-09),
-[23/09](/docs/reunioes/reunioes-po/ata-po-23-09),
-[07/10](/docs/reunioes/reunioes-po/ata-po-07-10),
-[14/10](/docs/reunioes/reunioes-po/ata-po-14-10),
-[21/10](/docs/reunioes/reunioes-po/ata-po-21-10),
-[04/11](/docs/reunioes/reunioes-po/ata-po-04-11),
-[11/11](/docs/reunioes/reunioes-po/ata-po-11-11)) e do
-[feedback da R2](/docs/reunioes/feedback-release/ata-feedback-r2).
-:::
+### 3.1 Medir certo (D1 a D4)
+
+Na R1 havia três calendários de sprint, nenhuma issue no pipeline
+Done e nenhum custo definido; velocity, burndown e EVM não batiam entre si. O time adotou o
+calendário do Zenhub (D1), passou a contar ponto pela data de fechamento da issue (D2) e
+adotou o modelo de custo de 2026.1 (D3). D1 foi atingida. D2 não bateu a meta da S4 (28% de
+conclusão contra 60%). Com a D3, o time viu que hora apontada não mede
+custo de entrega: o custo ficou sendo o do time por sprint, comparado com as histórias aceitas. Depois do feedback da R2, a D4 restringiu velocity, SPI e CPI às histórias
+aceitas pelo PO. Os números caíram, e a queda mostrou o gargalo real: em 05/11, 12 histórias
+(83 SP) esperavam o aceite do PO.
+
+### 3.2 Agir sobre o gargalo (D8 e D9)
+
+Com a saída de 4 integrantes e a R2 encerrada sem
+história aceita, o time trocou os squads por release por squads por história, de ponta a ponta
+até o aceite (D8, atingida: as 18 US da R3 têm responsável). Na R3, priorizou o MVP com o PO,
+condicionado ao aceite da R2 (D9, parcial): as 9 histórias da R2 foram aceitas com atraso
+mediano de 16 dias, a última em 12/11, e a R3 fechou 29 de 63 pontos aceitos.
+
+### 3.3 Escopo negociado com o PO
+
+Para caber no semestre, o PO moveu a LGPD para o fim do backlog
+(14/10), cortou o alerta de decaimento e a rastreabilidade (04/11) e removeu a característica
+de segurança (11/11) para liberar duas sprints para a reestruturação do banco (seção 1.3).
+
+### 3.4 Resultado
+
+As decisões de medição funcionaram: hoje os números do dashboard mostram onde o
+projeto está. As decisões de organização encurtaram a fila de aceite, mas não a tempo de
+recuperar o atraso da R1 e da R2: o SPI foi de 0,00 e 0,08 nessas releases, 0,78 na R3
+e 0,27 no semestre.
 
 ## 4. Como usamos IA neste semestre
 
@@ -237,11 +331,38 @@ com "Revisão humana pendente". A liderança confere e fecha a síntese até a R
 
 ## 5. Lições aprendidas
 
-:::caution[A escrever pela equipe]
-O que o time faria diferente. Ponto de partida: os aprendizados da R2
-([Release 2 — O que aprendemos](/docs/releases/release-2#o-que-aprendemos)) e a
-retrospectiva da R3.
-:::
+O que o time faria diferente, com a evidência de cada ponto.
+
+1. **Pedir o aceite do PO junto com cada história, não no fim da release.** A R1 e a R2
+   terminaram sem nenhuma história aceita. As da R2 foram aceitas com atraso mediano de
+   16 dias, e o SPI ficou em 0,00, 0,08 e 0,78 nas três releases (0,27 no semestre)
+   ([D4](/docs/planejamento/decisoes#d4-velocity-spi-e-cpi-só-com-us-aceitas-pelo-po),
+   [D9](/docs/planejamento/decisoes#d9-prioridade-do-mvp-na-r3)).
+2. **Dar um dono a cada história desde a primeira sprint.** Com squads por release, as
+   histórias paravam na fila do PO sem ninguém para levá-las adiante. Os squads por
+   história só vieram na S8 ([D8](/docs/planejamento/decisoes#d8-squads-por-us)).
+3. **Definir no início o que conta como feito e como se mede.** Três calendários de sprint,
+   pontos em sub-tasks e tasks misturadas às histórias fizeram o time refazer as regras de
+   medição três vezes (D1, D2 e D4). Com as regras certas desde a R1, o gargalo de aceite
+   teria aparecido antes.
+4. **Homologar no navegador, com quem não implementou, antes de pedir o aceite.** Os achados
+   do aceite da US07.01 eram estado vazio, `.csv` e etiqueta sobreposta, que a suíte de testes
+   não vê ([Release 2 — O que aprendemos](/docs/releases/release-2#o-que-aprendemos)).
+5. **Escrever a regra de negócio junto com a história.** O filtro de métricas por arquivo era
+   correto, mas não estava documentado, e o PO o leu como erro do modelo; a equipe gastou duas
+   rodadas para reconstruir a explicação.
+6. **Planejar a qualidade desde a R1.** Cobertura acima de 85% não bastou na avaliação da R2.
+   O plano com metas só veio na R3, então não há meta formal para comparar na R1 e na R2.
+7. **Medir custo por entrega, não por hora.** Hora apontada não diz quanto custou entregar
+   valor: o custo que importa é o da história aceita. Por isso o EVM usa o custo do time por
+   sprint e só conta como valor a US aceita pelo PO
+   ([D3](/docs/planejamento/decisoes#d3-modelo-de-custo-e-horas-reais),
+   [D4](/docs/planejamento/decisoes#d4-velocity-spi-e-cpi-só-com-us-aceitas-pelo-po)).
+8. **Registrar a retrospectiva de toda sprint.** As retrospectivas das sprints 1 a 7 estão sem
+   registro nas páginas de [Sprints](/docs/sprints).
+9. **Conferir todo número que a IA produz.** Os erros de IA pegos na conferência humana foram
+   de dado: filtro de bots, recorte errado da taxa de CI, conclusões por suposição
+   (seção 4.3).
 
 ## 6. Para o próximo semestre
 
@@ -268,3 +389,4 @@ retrospectiva da R3.
 | --- | --- | --- | --- | --- |
 | 1.0 | 30/11/2026 | Versão da R3: produto entregue, escopo cortado, planejado × realizado de escopo de R1, R2 e R3, como o time usou IA (a partir da página Uso de IA do dashboard, @henriquecq) e continuidade; seções reservadas à equipe | [@LuizaMaluf](https://github.com/LuizaMaluf) |  |
 | 1.1 | 30/11/2026 | Correções da revisão: rastreabilidade (MSG23) e LGPD tinham épico, com as atas como fonte | [@LuizaMaluf](https://github.com/LuizaMaluf) | [@bottinolucas](https://github.com/bottinolucas) |
+| 1.2 | 30/11/2026 | Seção 2.2 preenchida com custo, tempo e qualidade de R1, R2 e R3 do dashboard (coleta de 30/11); decisões gerenciais (3), homologadas pela equipe em 30/11; primeira versão da análise dos desvios (2.3) e das lições aprendidas (5) | [@thegm445](https://github.com/thegm445) |  |
