@@ -26,7 +26,7 @@ from __future__ import annotations
 import json
 import os
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 RAIZ = Path(__file__).resolve().parents[1]
@@ -41,27 +41,85 @@ CAMPOS = ("id", "name", "status", "conclusion", "head_branch", "event", "created
           "updated_at", "html_url", "run_number", "workflow_id")
 
 
-def coletar_repo(sessao, repo: str, desde: str, max_paginas: int = 30) -> dict:
-    runs, pagina, total = [], 1, None
-    while pagina <= max_paginas:
-        r = sessao.get(f"{API}/repos/{config.GITHUB_ORG}/{repo}/actions/runs",
-                       params={"per_page": 100, "page": pagina, "created": f">={desde}"}, timeout=30)
+# Com o filtro ``created`` a API de actions/runs devolve no máximo 1000 execuções por busca (o Front passou
+# disso e o arquivo parava em 1000). Por isso o período é dividido em janelas: uma janela que bate no teto é
+# dividida ao meio até caber; abaixo de JANELA_MINIMA fica com as 1000 e registra o aviso.
+LIMITE_BUSCA = 1000
+JANELA = timedelta(days=7)
+JANELA_MINIMA = timedelta(hours=1)
+
+
+class _RepoSemActions(Exception):
+    pass
+
+
+def _iso(momento: datetime) -> str:
+    return momento.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+
+def _runs_da_janela(sessao, repo: str, ini: datetime, fim: datetime,
+                    pode_dividir: bool = True) -> tuple[int, list[dict]]:
+    """Execuções criadas em [ini, fim): (total_count da busca, execuções lidas, até 1000).
+
+    Se a janela passa do teto e ainda pode ser dividida, para na 1ª página (as execuções vêm das metades)."""
+    url = f"{API}/repos/{config.GITHUB_ORG}/{repo}/actions/runs"
+    filtro = f"{_iso(ini)}..{_iso(fim - timedelta(seconds=1))}"
+    runs, pagina, total = [], 1, 0
+    while pagina <= LIMITE_BUSCA // 100:
+        r = sessao.get(url, params={"per_page": 100, "page": pagina, "created": filtro}, timeout=30)
         if r.status_code == 404:
-            return {"erro": "repositório não encontrado ou sem Actions"}
+            raise _RepoSemActions
         r.raise_for_status()
         dados = r.json()
-        total = dados.get("total_count", total)
+        total = max(total, int(dados.get("total_count") or 0))
+        if total > LIMITE_BUSCA and pode_dividir:
+            return total, []
         lote = dados.get("workflow_runs") or []
         runs += [{k: x.get(k) for k in CAMPOS} for x in lote]
         if len(lote) < 100:
             break
         pagina += 1
+    return total, runs
+
+
+def janelas(ini: datetime, fim: datetime, passo: timedelta = JANELA) -> list[tuple[datetime, datetime]]:
+    saida = []
+    while ini < fim:
+        saida.append((ini, min(ini + passo, fim)))
+        ini += passo
+    return saida
+
+
+def coletar_repo(sessao, repo: str, desde: str, agora: datetime | None = None, log=print) -> dict:
+    ini = datetime.fromisoformat(desde).replace(tzinfo=timezone.utc)
+    fim = (agora or datetime.now(timezone.utc)) + timedelta(minutes=1)
+    pendentes = janelas(ini, fim)
+    runs, total, avisos = [], 0, []
+    try:
+        while pendentes:
+            a, b = pendentes.pop(0)
+            divisivel = b - a > JANELA_MINIMA
+            n, lote = _runs_da_janela(sessao, repo, a, b, pode_dividir=divisivel)
+            if n > LIMITE_BUSCA and divisivel:
+                meio = a + (b - a) / 2
+                pendentes[:0] = [(a, meio), (meio, b)]
+                continue
+            if n > LIMITE_BUSCA:
+                avisos.append(f"{_iso(a)}..{_iso(b)}: {n} execuções, só {len(lote)} lidas (teto da API)")
+            total += n
+            runs += lote
+    except _RepoSemActions:
+        return {"erro": "repositório não encontrado ou sem Actions"}
     vistos, unicos = set(), []
     for x in runs:                       # a API pode repetir um run entre páginas se chegar um novo no meio
         if x["id"] not in vistos:
             vistos.add(x["id"])
             unicos.append(x)
-    return {"total_count": total, "workflow_runs": unicos}
+    unicos.sort(key=lambda x: x.get("created_at") or "", reverse=True)    # como a API: mais nova primeiro
+    for aviso in avisos:
+        log(f"{repo}: aviso — {aviso}")
+        alertas.aviso(f"GitHub {repo}", f"execuções de CI: {aviso}")
+    return {"total_count": total, "workflow_runs": unicos, **({"avisos": avisos} if avisos else {})}
 
 
 def _paginas(sessao, url: str, params: dict, max_paginas: int = 30) -> list:
@@ -135,6 +193,7 @@ def coletar_commits(sessao, repo: str, desde: str, anteriores: dict | None = Non
     return {"branch": branch or "(padrão)", "commits": commits, "detalhes_novos": novos}
 
 
+from scripts import alertas  # noqa: E402
 from scripts.saneamento_dados import mesmo_payload  # noqa: E402
 from scripts.verificar_novos_prs import normalizar_repositorios  # noqa: E402
 
@@ -172,13 +231,15 @@ def executar(pasta: Path = PASTA_COLETA, repos: list[str] | str | None = None, l
 
     for repo in repos_alvo:
         try:
-            dados = coletar_repo(sessao, repo, desde)
+            dados = coletar_repo(sessao, repo, desde, log=log)
         except Exception as erro:  # noqa: BLE001 — um repositório com erro não para os outros
             log(f"{repo}: falhou ({erro.__class__.__name__})")
+            alertas.falha(f"GitHub {repo}", f"execuções de CI não coletadas ({erro.__class__.__name__})")
             falhas += 1
             continue
         if "erro" in dados:
             log(f"{repo}: {dados['erro']}")
+            alertas.falha(f"GitHub {repo}", dados["erro"])
             continue
         cab = {"coletado_em": agora, "organizacao": config.GITHUB_ORG, "repositorio": repo, "desde": desde}
         destino = pasta / f"runs-{repo}.json"
@@ -194,6 +255,7 @@ def executar(pasta: Path = PASTA_COLETA, repos: list[str] | str | None = None, l
             log(f"{repo}: {len(issues)} issues e PRs")
         except Exception as erro:  # noqa: BLE001
             log(f"{repo}: issues falharam ({erro.__class__.__name__})")
+            alertas.falha(f"GitHub {repo}", f"issues não coletadas ({erro.__class__.__name__})")
         try:
             arq = pasta / f"commits-{repo}.json"
             antes = {}
@@ -208,6 +270,7 @@ def executar(pasta: Path = PASTA_COLETA, repos: list[str] | str | None = None, l
             log(f"{repo}: {len(com['commits'])} commits na branch {com['branch']} ({com['detalhes_novos']} novos)")
         except Exception as erro:  # noqa: BLE001
             log(f"{repo}: commits falharam ({erro.__class__.__name__})")
+            alertas.falha(f"GitHub {repo}", f"commits não coletados ({erro.__class__.__name__})")
     if falhas and not gravados:
         raise SystemExit("Nenhum repositório coletado.")
     return gravados

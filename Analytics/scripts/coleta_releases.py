@@ -22,6 +22,11 @@ Como funciona:
 3. Se houver ``RELEASE_ASSETS_TOKEN`` (no workflow, o token do GitHub App da organização, msgram-bot),
    anexa o arquivo nos Assets da release com o mesmo nome. Sem o token, registra ``sem_token`` e tenta de novo nas próximas coletas.
 
+Etapas (``--etapa``): ``coletar`` só grava o JSON e o registro; ``anexar`` só anexa o que está ``coletado`` e
+ainda não foi anexado; ``tudo`` (padrão, uso local) faz as duas. O workflow coleta antes dos testes e só anexa
+depois do commit: se os testes falham, nada é anexado, e a release não fica com um JSON que o repositório não tem
+(nem com um segundo JSON quando a coleta é refeita no dia seguinte).
+
 Primeira vez de um repositório no registro: as releases que já existem entram como ``anterior``
 e NÃO são coletadas (os arquivos de R1 a R3 já estão em ``data/*.json`` e nos Assets).
 Os tokens nunca são impressos.
@@ -40,6 +45,7 @@ RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ))
 
 import config  # noqa: E402
+from scripts import alertas  # noqa: E402
 from scripts.verificar_novos_prs import normalizar_repositorios  # noqa: E402
 from src.data import sonar_api  # noqa: E402
 from src.data.sonar import ORG, PASTA_API  # noqa: E402
@@ -50,6 +56,7 @@ UPLOADS = "https://uploads.github.com"
 PASTA_RELEASES = PASTA_API / "releases"     # só o registro.json
 PASTA_DADOS = RAIZ / "data"                 # onde o metrics.yml deixava os .json
 ARQUIVO_REGISTRO = "registro.json"
+ETAPAS = ("coletar", "anexar", "tudo")
 
 # União das medidas que os 8 parser.py pediam (a do CLI, a mais completa). 15 = limite do component_tree.
 METRICAS_MSGRAM = [
@@ -175,13 +182,17 @@ def anexar_asset(sessao, repo: str, release: dict, arquivo: Path) -> str:
 
 def executar(pasta: Path = PASTA_RELEASES, repos: list[str] | str | None = None, *,
              pasta_dados: Path = PASTA_DADOS, sessao=None, sessao_assets=None, cliente=None,
-             agora: datetime | None = None, log=print) -> list[Path]:
+             agora: datetime | None = None, etapa: str = "tudo", log=print) -> list[Path]:
+    if etapa not in ETAPAS:
+        raise ValueError(f"etapa inválida: {etapa} (use {', '.join(ETAPAS)})")
+    coletar, anexar = etapa in ("coletar", "tudo"), etapa in ("anexar", "tudo")
     if sessao is None or cliente is None:
         carregar_env(RAIZ / ".env")
     sessao = sessao or _sessao(os.environ.get("GITHUB_TOKEN"))
     if sessao_assets is None and os.environ.get("RELEASE_ASSETS_TOKEN"):
         sessao_assets = _sessao(os.environ["RELEASE_ASSETS_TOKEN"])
-    cliente = cliente or sonar_api.SonarClient.do_ambiente(url=config.SONAR_URL, organizacao=config.SONAR_ORGANIZACAO)
+    if coletar:
+        cliente = cliente or sonar_api.SonarClient.do_ambiente(url=config.SONAR_URL, organizacao=config.SONAR_ORGANIZACAO)
 
     registro = carregar_registro(pasta)
     gravados: list[Path] = []
@@ -193,28 +204,33 @@ def executar(pasta: Path = PASTA_RELEASES, repos: list[str] | str | None = None,
             releases = listar_releases(sessao, repo)
         except Exception as erro:  # noqa: BLE001 — um repositório com erro não para os outros
             log(f"{repo}: não deu para listar as releases ({erro.__class__.__name__})")
+            alertas.falha(f"Releases {repo}", f"releases não listadas ({erro.__class__.__name__})")
             continue
         validas = [r for r in releases if release_valida(r)]
         por_tag = {r["tag_name"]: r for r in validas}
 
         if repo not in registro["repositorios"]:
+            if not coletar:                   # só a coleta inicia o registro de um repositório
+                continue
             registro["repositorios"][repo] = {
                 r["tag_name"]: {"situacao": "anterior", "publicada_em": r.get("published_at")} for r in validas}
             log(f"{repo}: primeira verificação; {len(validas)} releases já existentes marcadas como anteriores")
             continue
 
         registradas = registro["repositorios"][repo]
-        for rel in releases_novas(validas, registradas):
+        for rel in (releases_novas(validas, registradas) if coletar else []):
             tag = rel["tag_name"]
             momento = agora or datetime.now(timezone.utc)
             try:
                 arvore = arvore_msgram(cliente, projeto_sonar(repo))
             except sonar_api.SonarError as erro:
                 log(f"{repo} {tag}: coleta do SonarCloud falhou ({erro}); tenta de novo na próxima")
+                alertas.falha(f"Releases {repo}", f"{tag}: JSON do SonarCloud não coletado ({erro}); tenta de novo amanhã")
                 continue
             faltam = faltam_no_msgram(arvore)
             if faltam:
                 log(f"{repo} {tag}: aviso — sem {', '.join(faltam)} no projeto; o msgram vai recusar o arquivo")
+                alertas.aviso(f"Releases {repo}", f"{tag}: sem {', '.join(faltam)} no SonarCloud; o msgram vai recusar o JSON")
             pasta_dados.mkdir(parents=True, exist_ok=True)
             destino = pasta_dados / nome_arquivo(repo, tag, momento)
             destino.write_text(json.dumps(arvore), encoding="utf-8")
@@ -229,7 +245,7 @@ def executar(pasta: Path = PASTA_RELEASES, repos: list[str] | str | None = None,
                 f"{atraso} h depois da publicação)")
 
         # anexa nas releases o que ainda não foi anexado (inclusive de coletas anteriores sem token)
-        for tag, item in registradas.items():
+        for tag, item in (registradas.items() if anexar else []):
             if item.get("situacao") != "coletado" or item.get("asset") == "anexado":
                 continue
             if sessao_assets is None:
@@ -244,10 +260,12 @@ def executar(pasta: Path = PASTA_RELEASES, repos: list[str] | str | None = None,
             except Exception as erro:  # noqa: BLE001
                 item["asset"] = "falhou"
                 log(f"{repo} {tag}: não deu para anexar na release ({erro.__class__.__name__})")
+                alertas.falha(f"Releases {repo}", f"{tag}: JSON não anexado na release ({erro.__class__.__name__})")
 
-    if sessao_assets is None and any(i.get("asset") == "sem_token" for r in registro["repositorios"].values()
+    if anexar and sessao_assets is None and any(i.get("asset") == "sem_token" for r in registro["repositorios"].values()
                                      for i in r.values()):
         log("Aviso: sem RELEASE_ASSETS_TOKEN (token do App msgram-bot); os JSON não foram anexados nas releases.")
+        alertas.falha("Releases", "sem o token do App msgram-bot: os JSON coletados não foram anexados nas releases")
     salvar_registro(pasta, registro)
     return gravados
 
@@ -255,8 +273,10 @@ def executar(pasta: Path = PASTA_RELEASES, repos: list[str] | str | None = None,
 def main() -> int:
     parser = argparse.ArgumentParser(description="Grava e anexa o JSON do SonarCloud de cada release nova.")
     parser.add_argument("--repos", type=str, default="", help="Repositórios (nomes curtos ou 'todos')")
+    parser.add_argument("--etapa", choices=ETAPAS, default="tudo",
+                        help="coletar (só grava), anexar (só anexa nas releases) ou tudo")
     args = parser.parse_args()
-    executar(repos=args.repos)
+    executar(repos=args.repos, etapa=args.etapa)
     return 0
 
 

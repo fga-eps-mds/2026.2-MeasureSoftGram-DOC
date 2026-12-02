@@ -179,6 +179,40 @@ class ExecutarTest(unittest.TestCase):
         self.assertEqual(self.rodar(SessaoFalsa({SERVICE: [rel("v2.1.0")]}), cliente=SonarFalso(n=0)), [])
         self.assertNotIn("v2.1.0", cr.carregar_registro(self.pasta)["repositorios"][SERVICE])
 
+    def etapa(self, etapa, sessao, sessao_assets=None, cliente=None):
+        return cr.executar(self.pasta, "Service", pasta_dados=self.dados, sessao=sessao, sessao_assets=sessao_assets,
+                           cliente=cliente or SonarFalso(), agora=AGORA, etapa=etapa, log=lambda *_: None)
+
+    def test_etapa_coletar_nao_anexa(self):
+        # o workflow coleta antes dos testes: nada pode chegar na release antes do commit
+        self.rodar(SessaoFalsa({SERVICE: []}))
+        assets = SessaoFalsa()
+        gravados = self.etapa("coletar", SessaoFalsa({SERVICE: [rel("v2.1.0", id_=42)]}), sessao_assets=assets)
+        self.assertEqual(len(gravados), 1)
+        self.assertEqual(assets.uploads, [])
+        self.assertEqual(cr.carregar_registro(self.pasta)["repositorios"][SERVICE]["v2.1.0"]["asset"], "pendente")
+
+    def test_etapa_anexar_nao_coleta_e_anexa_o_pendente(self):
+        self.rodar(SessaoFalsa({SERVICE: []}))
+        self.etapa("coletar", SessaoFalsa({SERVICE: [rel("v2.1.0", id_=42)]}))
+        sonar, assets = SonarFalso(), SessaoFalsa()
+        sessao = SessaoFalsa({SERVICE: [rel("v2.1.0", id_=42), rel("v2.2.0", id_=43)]})   # v2.2.0 ainda não coletada
+        self.assertEqual(self.etapa("anexar", sessao, sessao_assets=assets, cliente=sonar), [])
+        self.assertEqual(sonar.chamadas, [])
+        self.assertEqual([nome for _, nome, _ in assets.uploads],
+                         [f"fga-eps-mds-{SERVICE}-11-10-2026-03-13-00-v2.1.0.json"])
+        reg = cr.carregar_registro(self.pasta)["repositorios"][SERVICE]
+        self.assertEqual(reg["v2.1.0"]["asset"], "anexado")
+        self.assertNotIn("v2.2.0", reg)
+
+    def test_etapa_anexar_nao_inicia_repositorio_novo(self):
+        self.etapa("anexar", SessaoFalsa({SERVICE: [rel("v1.0.0")]}), sessao_assets=SessaoFalsa())
+        self.assertNotIn(SERVICE, cr.carregar_registro(self.pasta)["repositorios"])
+
+    def test_etapa_invalida(self):
+        with self.assertRaises(ValueError):
+            self.etapa("publicar", SessaoFalsa())
+
 
 if __name__ == "__main__":
     unittest.main()

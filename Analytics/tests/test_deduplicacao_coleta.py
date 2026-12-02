@@ -121,6 +121,28 @@ class DeduplicacaoColetaTest(unittest.TestCase):
             self.assertNotEqual(d1, d3)
             self.assertEqual(len(list(self.pasta.glob("sonar-*.json"))), 2)
 
+    @patch("scripts.coleta_sonar.sonar_api.coletar")
+    @patch("scripts.coleta_sonar.sonar_api.SonarClient.do_ambiente")
+    def test_sonar_projeto_com_erro_grava_mas_nao_conta_como_coletado(self, mock_cliente, mock_coletar):
+        # sem a exceção o workflow avançaria o estado da develop e a mudança não seria coletada de novo
+        mock_cliente.return_value.requisicoes = 3
+        core, front = "fga-eps-mds_2026.2-MeasureSoftGram-Core", "fga-eps-mds_2026.2-MeasureSoftGram-Front"
+        mock_coletar.return_value = {"versao": 1, "projetos": [
+            {"key": core, "repositorio": "2026.2-MeasureSoftGram-Core", "medidas": {"bugs": "0"}},
+            {"key": front, "repositorio": "2026.2-MeasureSoftGram-Front", "erro": "HTTP 500"}]}
+        with self.assertRaises(coleta_sonar.ColetaIncompleta) as ctx:
+            coleta_sonar.executar(pasta=self.pasta, log=lambda _: None)
+        self.assertEqual(ctx.exception.repos, ["2026.2-MeasureSoftGram-Front"])
+        self.assertEqual(len(list(self.pasta.glob("sonar-*.json"))), 1)      # o snapshot fica gravado
+        # o mesmo erro de novo (snapshot idêntico, não regrava): continua incompleta
+        with self.assertRaises(coleta_sonar.ColetaIncompleta):
+            coleta_sonar.executar(pasta=self.pasta, log=lambda _: None)
+
+    def test_sonar_erro_de_projeto_fora_do_pedido_nao_conta(self):
+        snap = {"projetos": [{"key": "a", "erro": "x"}, {"key": "b"}]}
+        self.assertEqual(coleta_sonar.projetos_com_erro(snap, ["b"]), [])
+        self.assertEqual(coleta_sonar.projetos_com_erro(snap, ["a", "b"]), ["a"])
+
     def test_github_gravar_evita_reescrita_sem_mudanca(self):
         destino = self.pasta / "runs-2026.2-MeasureSoftGram-Core.json"
         cab1 = {"fonte": "API do GitHub", "coletado_em": "2026-11-07T10:00:00Z", "repositorio": "Core"}
