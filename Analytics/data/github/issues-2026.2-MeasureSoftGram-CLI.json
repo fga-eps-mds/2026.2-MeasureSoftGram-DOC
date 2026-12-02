@@ -1,10 +1,27 @@
 {
  "fonte": "API do GitHub (issues)",
- "coletado_em": "2026-12-01T03:17:23+00:00",
+ "coletado_em": "2026-12-02T03:16:45+00:00",
  "organizacao": "fga-eps-mds",
  "repositorio": "2026.2-MeasureSoftGram-CLI",
  "desde": "2026-08-24",
  "issues": [
+  {
+   "number": 45,
+   "title": "chore(i18n): atualiza o msgram.pot com as mensagens novas do código",
+   "state": "open",
+   "is_pull_request": true,
+   "created_at": "2026-12-01T19:31:40Z",
+   "closed_at": null,
+   "updated_at": "2026-12-01T19:31:40Z",
+   "labels": [],
+   "type": null,
+   "assignees": [],
+   "milestone": null,
+   "milestone_due_on": null,
+   "body_chars": 164,
+   "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-CLI/pull/45",
+   "author": "github-actions[bot]"
+  },
   {
    "number": 44,
    "title": "test(e2e): [US37.01] cenários de aceitação dos idiomas por critério",
@@ -82,15 +99,15 @@
   {
    "number": 40,
    "title": "fix(weights): Enter vazio repete a pergunta em vez de registrar B ou …",
-   "state": "open",
+   "state": "closed",
    "is_pull_request": true,
    "created_at": "2026-11-27T16:54:44Z",
-   "closed_at": null,
-   "updated_at": "2026-11-27T16:59:07Z",
+   "closed_at": "2026-12-01T19:31:26Z",
+   "updated_at": "2026-12-01T19:31:29Z",
    "labels": [],
    "type": null,
    "assignees": [
-    "DanielFsR"
+    "MilenaFRocha"
    ],
    "milestone": null,
    "milestone_due_on": null,

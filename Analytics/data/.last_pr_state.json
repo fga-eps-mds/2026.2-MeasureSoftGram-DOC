@@ -12,10 +12,10 @@
     "author": "LuizaMaluf"
   },
   "2026.2-MeasureSoftGram-CLI": {
-    "number": 44,
-    "last_merged_at": "2026-11-30T05:14:39Z",
-    "title": "test(e2e): [US37.01] cenários de aceitação dos idiomas por critério",
-    "author": "zzzBECK"
+    "number": 40,
+    "last_merged_at": "2026-12-01T19:31:26Z",
+    "title": "fix(weights): Enter vazio repete a pergunta em vez de registrar B ou …",
+    "author": "MilenaFRocha"
   },
   "2026.2-MeasureSoftGram-Core": {
     "number": 36,
