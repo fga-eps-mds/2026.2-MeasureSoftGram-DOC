@@ -91,7 +91,7 @@ def pagina():
     runs = ctx.gh_runs
     if runs.empty:
         layout.indisponivel("Sem execuções de CI", "nenhum arquivo `GitHub_API-Runs-*.json` encontrado.",
-                            "rodar o `metrics.yml` nos repositórios.")
+                            "rodar a coleta: Actions > Coleta de dados do dashboard > Run workflow.")
         return
     r = filters.por_periodo(filters.por_repo(runs, f["repos"]), "criado_em", f["periodo"])
     caixa = filters.da_pagina(f, ESCOPO)

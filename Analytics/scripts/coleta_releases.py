@@ -15,10 +15,15 @@ Como funciona:
 1. Lista as releases de cada repositório pela API do GitHub (rascunhos e tags que não começam
    com ``v`` ficam de fora, como no ``metrics.yml``).
 2. Compara com ``data/sonar/releases/registro.json``. Release que não está no registro é nova:
-   baixa a árvore do SonarCloud daquele projeto na **branch padrão** (sem ``branch``, como o
-   ``parser.py``; no fluxo do projeto é a ``main``, que só muda na release, então coletar horas
-   depois ainda retrata o código da tag), com as medidas de ``METRICAS_MSGRAM`` e todas as páginas
-   (o ``parser.py`` lia só as 500 primeiras), e grava em ``data/`` junto dos .json do pipeline.
+   baixa a árvore do SonarCloud daquele projeto na branch principal do projeto no SonarCloud (sem
+   ``branch``, como o ``parser.py``), com as medidas de ``METRICAS_MSGRAM`` e todas as páginas (o
+   ``parser.py`` lia só as 500 primeiras), e grava em ``data/`` junto dos .json do pipeline.
+
+   A branch principal dos projetos no SonarCloud é a ``develop``, e o SonarCloud só devolve o estado
+   da última análise. As tags saem de commits da ``develop``: se ela andou entre a tag e a coleta, o
+   retrato já não é do código da release. Por isso o registro guarda o commit da tag
+   (``commit_tag``) e o da análise lida (``revisao_sonar``); ``confere`` diz se são o mesmo e, quando
+   não são, a coleta registra um aviso. Na noite da release, rodar o workflow à mão logo depois da tag.
 3. Se houver ``RELEASE_ASSETS_TOKEN`` (no workflow, o token do GitHub App da organização, msgram-bot),
    anexa o arquivo nos Assets da release com o mesmo nome. Sem o token, registra ``sem_token`` e tenta de novo nas próximas coletas.
 
@@ -156,6 +161,35 @@ def _sessao(token: str | None):
     return s
 
 
+def commit_da_tag(sessao, repo: str, tag: str) -> str | None:
+    """SHA do commit da tag (``commits/<tag>`` já resolve tag anotada). ``None`` se não der para saber."""
+    try:
+        r = sessao.get(f"{API}/repos/{config.GITHUB_ORG}/{repo}/commits/{tag}", timeout=30)
+        if r.status_code != 200:
+            return None
+        d = r.json()
+    except Exception:  # noqa: BLE001 — sem o SHA o retrato vale igual, só não dá para conferir
+        return None
+    return d.get("sha") if isinstance(d, dict) else None
+
+
+def analise_sonar(cliente, projeto: str) -> dict:
+    """Commit (``revision``) e data da última análise da branch principal, a que o component_tree devolve."""
+    try:
+        d = cliente.get("api/project_analyses/search", {"project": projeto, "ps": 1})
+    except sonar_api.SonarError:
+        return {}
+    a = ((d or {}).get("analyses") or [{}])[0] if isinstance(d, dict) else {}
+    return {"revisao": a.get("revision"), "data": a.get("date")}
+
+
+def confere(commit_tag: str | None, revisao: str | None) -> bool | None:
+    """O retrato é do commit da tag? ``None`` quando falta um dos dois."""
+    if not commit_tag or not revisao:
+        return None
+    return commit_tag == revisao
+
+
 def listar_releases(sessao, repo: str) -> list[dict]:
     r = sessao.get(f"{API}/repos/{config.GITHUB_ORG}/{repo}/releases", params={"per_page": 100}, timeout=30)
     if r.status_code == 404:
@@ -227,6 +261,15 @@ def executar(pasta: Path = PASTA_RELEASES, repos: list[str] | str | None = None,
                 log(f"{repo} {tag}: coleta do SonarCloud falhou ({erro}); tenta de novo na próxima")
                 alertas.falha(f"Releases {repo}", f"{tag}: JSON do SonarCloud não coletado ({erro}); tenta de novo amanhã")
                 continue
+            analise = analise_sonar(cliente, projeto_sonar(repo))
+            sha_tag = commit_da_tag(sessao, repo, tag)
+            bate = confere(sha_tag, analise.get("revisao"))
+            if bate is False:
+                log(f"{repo} {tag}: aviso — retrato da análise {analise['revisao'][:7]} ({analise.get('data')}), "
+                    f"não do commit da tag {sha_tag[:7]}")
+                alertas.aviso(f"Releases {repo}", f"{tag}: o SonarCloud já analisou {analise['revisao'][:7]}, depois "
+                              f"da tag ({sha_tag[:7]}); o JSON não é exatamente o código da release. Na noite da "
+                              "release, rodar a coleta à mão logo depois da tag.")
             faltam = faltam_no_msgram(arvore)
             if faltam:
                 log(f"{repo} {tag}: aviso — sem {', '.join(faltam)} no projeto; o msgram vai recusar o arquivo")
@@ -239,7 +282,9 @@ def executar(pasta: Path = PASTA_RELEASES, repos: list[str] | str | None = None,
                                 "publicada_em": rel.get("published_at"), "url": rel.get("html_url"),
                                 "coletado_em": momento.astimezone(timezone.utc).isoformat(timespec="seconds"),
                                 "atraso_horas": atraso, "componentes": len(arvore["components"]),
-                                "faltam_no_msgram": faltam, "asset": "pendente"}
+                                "faltam_no_msgram": faltam, "commit_tag": sha_tag,
+                                "revisao_sonar": analise.get("revisao"), "analise_sonar_em": analise.get("data"),
+                                "confere": bate, "asset": "pendente"}
             gravados.append(destino)
             log(f"{repo} {tag}: {destino.name} gravado ({len(arvore['components'])} componentes, "
                 f"{atraso} h depois da publicação)")

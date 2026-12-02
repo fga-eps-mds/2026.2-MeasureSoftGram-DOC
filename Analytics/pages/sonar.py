@@ -186,7 +186,7 @@ def pagina():
     if ctx.sonar_serie.empty and ctx.sonar_atual.empty:
         layout.indisponivel("Nenhuma métrica do SonarCloud encontrada",
                             "não há arquivos do pipeline em `Analytics/data/` nem snapshot em `Analytics/data/sonar/`.",
-                            "rodar o workflow `metrics.yml` em cada repositório ou `scripts/coleta_sonar.py`.")
+                            "rodar a coleta (Actions > Coleta de dados do dashboard > Run workflow, com forcar_coleta) ou `scripts/coleta_sonar.py`.")
         return
 
     # ── filtros: globais (período, repositórios, branch) + os da página, todos na barra lateral ──
@@ -226,7 +226,7 @@ def pagina():
             layout.indisponivel(f"Sem métricas: {', '.join(sem)}",
                                 "o pipeline roda nesses repositórios, mas a API do SonarCloud responde erro "
                                 "(projeto não encontrado). Não é ausência de valor: é ausência de projeto.",
-                                "criar o projeto no SonarCloud e rodar o `metrics.yml`.")
+                                "criar o projeto no SonarCloud e rodar a coleta (Actions > Coleta de dados do dashboard > Run workflow).")
 
     # ── resumo ──
     layout.secao("Resumo", "Como está a qualidade técnica agora, e mudou desde a última coleta?", ["SONAR"])

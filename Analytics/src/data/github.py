@@ -1,4 +1,4 @@
-"""Fonte GITHUB — issues e execuções de CI coletadas pelo ``metrics.yml``.
+"""Fonte GITHUB — issues e execuções de CI: coleta própria (``data/github/``) e o histórico do ``metrics.yml``.
 
 ``GitHub_API-Issues-<org>-<repo>.json`` (lista de issues) e
 ``GitHub_API-Runs-<org>-<repo>-<data>.json`` (``{total_count, workflow_runs[]}``).
