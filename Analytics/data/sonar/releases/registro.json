@@ -1,0 +1,148 @@
+{
+ "repositorios": {
+  "2026.2-MeasureSoftGram-AI": {
+   "v1.0.0": {
+    "publicada_em": "2026-09-29T02:43:12Z",
+    "situacao": "anterior"
+   },
+   "v2.0.0": {
+    "publicada_em": "2026-10-26T16:43:17Z",
+    "situacao": "anterior"
+   },
+   "v2.1.0": {
+    "publicada_em": "2026-11-10T02:14:28Z",
+    "situacao": "anterior"
+   },
+   "v3.0.0": {
+    "publicada_em": "2026-11-30T07:11:52Z",
+    "situacao": "anterior"
+   }
+  },
+  "2026.2-MeasureSoftGram-Action": {
+   "v1.0.0": {
+    "publicada_em": "2026-09-29T02:34:46Z",
+    "situacao": "anterior"
+   },
+   "v2.0.0": {
+    "publicada_em": "2026-10-26T16:25:06Z",
+    "situacao": "anterior"
+   },
+   "v2.1.0": {
+    "publicada_em": "2026-11-10T02:35:05Z",
+    "situacao": "anterior"
+   },
+   "v3.0.0": {
+    "publicada_em": "2026-11-30T07:11:25Z",
+    "situacao": "anterior"
+   }
+  },
+  "2026.2-MeasureSoftGram-CLI": {
+   "v4.0.0": {
+    "publicada_em": "2026-09-29T02:39:04Z",
+    "situacao": "anterior"
+   },
+   "v5.0.0": {
+    "publicada_em": "2026-10-26T16:33:09Z",
+    "situacao": "anterior"
+   },
+   "v5.1.0": {
+    "publicada_em": "2026-11-10T02:16:20Z",
+    "situacao": "anterior"
+   },
+   "v6.0.0": {
+    "publicada_em": "2026-11-30T07:13:26Z",
+    "situacao": "anterior"
+   }
+  },
+  "2026.2-MeasureSoftGram-Core": {
+   "v2.3.0": {
+    "publicada_em": "2026-09-29T02:32:49Z",
+    "situacao": "anterior"
+   },
+   "v3.0.0": {
+    "publicada_em": "2026-10-26T16:39:58Z",
+    "situacao": "anterior"
+   },
+   "v3.1.0": {
+    "publicada_em": "2026-11-10T02:17:18Z",
+    "situacao": "anterior"
+   },
+   "v4.0.0": {
+    "publicada_em": "2026-11-30T07:12:54Z",
+    "situacao": "anterior"
+   }
+  },
+  "2026.2-MeasureSoftGram-Front": {
+   "v1.0.0": {
+    "publicada_em": "2026-09-29T02:36:40Z",
+    "situacao": "anterior"
+   },
+   "v2.0.0": {
+    "publicada_em": "2026-10-26T16:22:28Z",
+    "situacao": "anterior"
+   },
+   "v2.1.0": {
+    "publicada_em": "2026-11-10T02:10:56Z",
+    "situacao": "anterior"
+   },
+   "v3.0.0": {
+    "publicada_em": "2026-11-30T07:13:42Z",
+    "situacao": "anterior"
+   }
+  },
+  "2026.2-MeasureSoftGram-Parser": {
+   "v1.0.0": {
+    "publicada_em": "2026-09-29T02:42:56Z",
+    "situacao": "anterior"
+   },
+   "v2.0.0": {
+    "publicada_em": "2026-10-26T16:41:21Z",
+    "situacao": "anterior"
+   },
+   "v2.1.0": {
+    "publicada_em": "2026-11-10T02:19:27Z",
+    "situacao": "anterior"
+   },
+   "v3.0.0": {
+    "publicada_em": "2026-11-30T07:13:58Z",
+    "situacao": "anterior"
+   }
+  },
+  "2026.2-MeasureSoftGram-Plugin": {
+   "v.4.0.0": {
+    "publicada_em": "2026-09-29T02:44:06Z",
+    "situacao": "anterior"
+   },
+   "v5.0.0": {
+    "publicada_em": "2026-10-26T16:42:22Z",
+    "situacao": "anterior"
+   },
+   "v5.1.0": {
+    "publicada_em": "2026-11-10T02:20:12Z",
+    "situacao": "anterior"
+   },
+   "v6.0.0": {
+    "publicada_em": "2026-11-30T07:14:29Z",
+    "situacao": "anterior"
+   }
+  },
+  "2026.2-MeasureSoftGram-Service": {
+   "v1.0.0": {
+    "publicada_em": "2026-09-29T02:26:03Z",
+    "situacao": "anterior"
+   },
+   "v2.0.0": {
+    "publicada_em": "2026-10-26T16:30:21Z",
+    "situacao": "anterior"
+   },
+   "v2.1.0": {
+    "publicada_em": "2026-11-10T02:13:30Z",
+    "situacao": "anterior"
+   },
+   "v3.0.0": {
+    "publicada_em": "2026-11-30T07:14:44Z",
+    "situacao": "anterior"
+   }
+  }
+ }
+}

@@ -1,6 +1,6 @@
 {
  "fonte": "API do GitHub (issues)",
- "coletado_em": "2026-12-02T03:16:45+00:00",
+ "coletado_em": "2026-12-02T18:31:31+00:00",
  "organizacao": "fga-eps-mds",
  "repositorio": "2026.2-MeasureSoftGram-DOC",
  "desde": "2026-08-24",
@@ -1202,11 +1202,11 @@
   {
    "number": 343,
    "title": "feat(analytics): grava o retrato do SonarCloud de cada release nova",
-   "state": "open",
+   "state": "closed",
    "is_pull_request": true,
    "created_at": "2026-11-22T15:38:41Z",
-   "closed_at": null,
-   "updated_at": "2026-11-27T18:40:25Z",
+   "closed_at": "2026-12-02T18:28:37Z",
+   "updated_at": "2026-12-02T18:28:40Z",
    "labels": [],
    "type": null,
    "assignees": [],

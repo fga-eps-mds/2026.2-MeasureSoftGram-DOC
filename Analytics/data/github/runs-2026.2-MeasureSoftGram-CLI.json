@@ -1,6 +1,6 @@
 {
  "fonte": "API do GitHub (actions/runs)",
- "coletado_em": "2026-12-02T03:16:45+00:00",
+ "coletado_em": "2026-12-02T18:31:31+00:00",
  "organizacao": "fga-eps-mds",
  "repositorio": "2026.2-MeasureSoftGram-CLI",
  "desde": "2026-08-24",
@@ -119,20 +119,6 @@
    "workflow_id": 368530720
   },
   {
-   "id": 46718020425,
-   "name": "Rodar Testes",
-   "status": "completed",
-   "conclusion": "success",
-   "head_branch": "fix/weights-enter-vazio",
-   "event": "pull_request",
-   "created_at": "2026-12-01T18:43:12Z",
-   "run_started_at": "2026-12-01T18:43:12Z",
-   "updated_at": "2026-12-01T18:47:25Z",
-   "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-CLI/actions/runs/46718020425",
-   "run_number": 128,
-   "workflow_id": 346797058
-  },
-  {
    "id": 46718020499,
    "name": "Dependabot Auto-merge",
    "status": "completed",
@@ -145,6 +131,20 @@
    "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-CLI/actions/runs/46718020499",
    "run_number": 81,
    "workflow_id": 368530720
+  },
+  {
+   "id": 46718020425,
+   "name": "Rodar Testes",
+   "status": "completed",
+   "conclusion": "success",
+   "head_branch": "fix/weights-enter-vazio",
+   "event": "pull_request",
+   "created_at": "2026-12-01T18:43:12Z",
+   "run_started_at": "2026-12-01T18:43:12Z",
+   "updated_at": "2026-12-01T18:47:25Z",
+   "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-CLI/actions/runs/46718020425",
+   "run_number": 128,
+   "workflow_id": 346797058
   },
   {
    "id": 46716842861,
