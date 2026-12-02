@@ -19,7 +19,7 @@ Texto do plano: o Dashboard Gerencial e Analítico é um **artefato dinâmico**,
 |---|---|---|
 | Feito em **Streamlit** | `Analytics/app.py` | ✅ |
 | Mantido no **repositório de documentação** | `2026.2-MeasureSoftGram-docs-eps/Analytics` | ✅ |
-| Consome **direto os .json gerados pelos pipelines de CI/CD a partir do SonarCloud** | `metrics.yml` → `Analytics/data/*.json` → aba Produto | ✅ (AI e Plugin sem projeto no SonarCloud: risco R11) |
+| Consome **direto os .json gerados pelos pipelines de CI/CD a partir do SonarCloud** | workflow `coleta-dados.yml` (pipeline do GitHub Actions) → `Analytics/data/*.json` e `data/sonar/` → aba Produto; até 12/2026 também o `metrics.yml` de cada repositório | ✅ (AI e Plugin sem projeto no SonarCloud: risco R11) |
 | Medidas de **projeto: EVM Ágil e Planilha de Riscos** | Planilhas "Custos e AgileEVM" e "Riscos e Decisões" → abas Custos, AgileEVM, Velocity e Burndown, Riscos | ✅ (falta publicar as planilhas no Google e colar os links no `config.py`) |
 | Medidas de **processo: GitHub-Zenhub** | aba Processo (GitHub) + conferência com o Zenhub (snapshot `data/zenhub`) | ✅ |
 | **Rastreabilidade e reprodutibilidade** | cada aba tem "📌 De onde vêm os dados e como cada número é calculado"; fórmulas nas planilhas com nota em cada coluna | ✅ |
@@ -31,8 +31,8 @@ Texto do plano: o Dashboard Gerencial e Analítico é um **artefato dinâmico**,
 ```mermaid
 flowchart LR
   subgraph Automático
-    SC[SonarCloud] -->|metrics.yml| J[.json em Analytics/data]
-    GH[GitHub API] -->|metrics.yml| J
+    SC[SonarCloud] -->|coleta-dados.yml| J[.json em Analytics/data]
+    GH[GitHub API] -->|coleta-dados.yml| J
     ZH[Zenhub API] -->|coleta_zenhub.mjs| Z[data/zenhub/*.json]
   end
   subgraph Planilhas do time

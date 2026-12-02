@@ -3,11 +3,14 @@
 from __future__ import annotations
 
 import json
+import os
 import tempfile
 import unittest
 from datetime import datetime, timezone
 from pathlib import Path
+from unittest.mock import patch
 
+from scripts import alertas
 from scripts import coleta_releases as cr
 
 SERVICE = "2026.2-MeasureSoftGram-Service"
@@ -33,12 +36,15 @@ class Resp:
 class SessaoFalsa:
     """GET devolve as releases por repositório; POST registra o upload."""
 
-    def __init__(self, releases_por_repo=None):
+    def __init__(self, releases_por_repo=None, commit_tag="abc1234def"):
         self.releases = releases_por_repo or {}
         self.uploads = []
+        self.commit_tag = commit_tag
 
     def get(self, url, params=None, timeout=None):
-        repo = url.split("/repos/fga-eps-mds/")[1].split("/")[0]
+        repo, resto = url.split("/repos/fga-eps-mds/")[1].split("/", 1)
+        if resto.startswith("commits/"):
+            return Resp(200, {"sha": self.commit_tag}) if self.commit_tag else Resp(404, {})
         return Resp(200, self.releases.get(repo, []))
 
     def post(self, url, params=None, data=None, headers=None, timeout=None):
@@ -53,10 +59,13 @@ def medidas(*nomes):
 class SonarFalso:
     """component_tree cru: ``n`` arquivos, paginados de 500 em 500; ``erro`` simula falha."""
 
-    def __init__(self, n=2, erro=None, base_medidas=("files", "ncloc", "test_errors", "test_failures")):
-        self.n, self.erro, self.base, self.chamadas = n, erro, base_medidas, []
+    def __init__(self, n=2, erro=None, base_medidas=("files", "ncloc", "test_errors", "test_failures"),
+                 revisao="abc1234def"):
+        self.n, self.erro, self.base, self.chamadas, self.revisao = n, erro, base_medidas, [], revisao
 
     def get(self, caminho, params):
+        if caminho == "api/project_analyses/search":
+            return {"analyses": [{"date": "2026-11-10T02:20:00+0000", "revision": self.revisao}]}
         self.chamadas.append((caminho, dict(params)))
         if self.erro:
             raise cr.sonar_api.SonarError(self.erro)
@@ -178,6 +187,31 @@ class ExecutarTest(unittest.TestCase):
         self.rodar(SessaoFalsa({SERVICE: []}))
         self.assertEqual(self.rodar(SessaoFalsa({SERVICE: [rel("v2.1.0")]}), cliente=SonarFalso(n=0)), [])
         self.assertNotIn("v2.1.0", cr.carregar_registro(self.pasta)["repositorios"][SERVICE])
+
+    def test_registra_se_o_retrato_e_do_commit_da_tag(self):
+        self.rodar(SessaoFalsa({SERVICE: []}))
+        self.rodar(SessaoFalsa({SERVICE: [rel("v2.1.0")]}, commit_tag="abc1234def"), cliente=SonarFalso(revisao="abc1234def"))
+        item = cr.carregar_registro(self.pasta)["repositorios"][SERVICE]["v2.1.0"]
+        self.assertEqual((item["commit_tag"], item["revisao_sonar"], item["confere"]), ("abc1234def", "abc1234def", True))
+
+    def test_develop_andou_depois_da_tag_vira_aviso(self):
+        self.rodar(SessaoFalsa({SERVICE: []}))
+        with tempfile.TemporaryDirectory() as d, patch.dict(os.environ, {alertas.VARIAVEL: f"{d}/a.jsonl",
+                                                                          "GITHUB_ACTIONS": ""}):
+            gravados = self.rodar(SessaoFalsa({SERVICE: [rel("v2.1.0")]}, commit_tag="aaaaaaa111"),
+                                  cliente=SonarFalso(revisao="bbbbbbb222"))
+            registros = alertas.ler(f"{d}/a.jsonl")
+        self.assertEqual(len(gravados), 1)                                   # grava assim mesmo
+        item = cr.carregar_registro(self.pasta)["repositorios"][SERVICE]["v2.1.0"]
+        self.assertIs(item["confere"], False)
+        avisos = [r for r in registros if r["nivel"] == "aviso"]     # a falha é a do token do App, à parte
+        self.assertEqual(len(avisos), 1)
+        self.assertIn("bbbbbbb", avisos[0]["mensagem"])
+
+    def test_sem_commit_da_tag_nao_da_para_conferir(self):
+        self.rodar(SessaoFalsa({SERVICE: []}))
+        self.rodar(SessaoFalsa({SERVICE: [rel("v2.1.0")]}, commit_tag=None))
+        self.assertIsNone(cr.carregar_registro(self.pasta)["repositorios"][SERVICE]["v2.1.0"]["confere"])
 
     def etapa(self, etapa, sessao, sessao_assets=None, cliente=None):
         return cr.executar(self.pasta, "Service", pasta_dados=self.dados, sessao=sessao, sessao_assets=sessao_assets,

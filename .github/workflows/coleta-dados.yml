@@ -105,7 +105,8 @@ jobs:
           fi
 
       # JSON do SonarCloud de cada release nova (tag v*), no formato e com o nome que o metrics.yml + parser.py
-      # de cada repositório gravavam (entrada do msgram), tirado da branch padrão. Roda todo dia, com ou sem
+      # de cada repositório gravavam (entrada do msgram), da branch principal no SonarCloud (a develop: na noite
+      # da release, rodar este workflow à mão logo depois da tag). Roda todo dia, com ou sem
       # mudança na develop. Aqui só grava: o anexo na release vem depois do commit (passo "Anexar nas releases").
       - name: JSON das releases novas
         id: releases

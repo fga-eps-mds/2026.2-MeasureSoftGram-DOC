@@ -3,8 +3,9 @@
 Duas entradas, as duas geradas automaticamente (nada digitado à mão):
 
 1. **Pipeline** — ``<org>-<repo>-MM-DD-YYYY-HH-MM-SS-<branch>.json`` em
-   ``Analytics/data/``, gravados pelo ``metrics.yml`` de cada
-   repositório. ``baseComponent.measures`` = agregado do repositório;
+   ``Analytics/data/``: gravados pelo ``metrics.yml`` de cada repositório a cada
+   push até 12/2026 (histórico) e, desde então, só na release, pela coleta central
+   (``scripts/coleta_releases.py``, com a tag no lugar da branch). ``baseComponent.measures`` = agregado do repositório;
    ``components`` = detalhe por arquivo/pasta. A data sai do nome do arquivo.
 2. **API do SonarCloud** — ``data/sonar/sonar-AAAA-MM-DDTHHMM.json``, gravado por
    ``scripts/coleta_sonar.py``. Traz o que o pipeline não pede: bugs,
