@@ -150,7 +150,11 @@ quinzena, até a Release Final (07/12). Registrar a versão na coluna R3
    entrega intermediária).
 4. Os pacotes do PyPI são publicados pelo `python-publish.yml`, disparado pela
    tag no repositório central.
-5. A entrega é registrada na página da release
+5. Depois que o SonarCloud analisar as tags, alguém roda a coleta de dados no DOC
+   (*Actions > Coleta de dados do dashboard > Run workflow*). Ela grava o JSON do
+   SonarCloud de cada release e o anexa nos *Assets* (ver
+   [Coleta de dados](/docs/metricas/coleta-de-dados#3-noite-da-release)).
+6. A entrega é registrada na página da release
    ([R1](/docs/releases/release-1), [R2](/docs/releases/release-2),
    [R3](/docs/releases/release-3)).
 
@@ -184,3 +188,4 @@ Conferido em 29/11/2026, na `develop` dos forks (na `main` para Platform e DOC):
 | --- | --- | --- | --- | --- |
 | 1.0 | 30/11/2026 | Criação: itens de configuração, política de branches, merges, versionamento e tags das releases, processo de release e conformidade com software livre | [@LuizaMaluf](https://github.com/LuizaMaluf) |  |
 | 1.1 | 30/11/2026 | Correções da revisão: publicação pelo `python-publish.yml`, datas no PyPI, código de conduta nos 10 repositórios, merge pelo revisor e Front em Next.js | [@LuizaMaluf](https://github.com/LuizaMaluf) | [@bottinolucas](https://github.com/bottinolucas) |
+| 1.2 | 02/12/2026 | Processo de release: rodar a coleta de dados depois das tags (fim do `metrics.yml` nos repositórios) | [@MilenaFRocha](https://github.com/MilenaFRocha) |  |
