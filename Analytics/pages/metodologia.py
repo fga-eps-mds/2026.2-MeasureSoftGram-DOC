@@ -36,7 +36,7 @@ def pagina():
     if ctx.repos_ignorados:
         st.caption("Repositórios ignorados por não serem do semestre 2026.2 (`config.PREFIXO_REPOS_PROJETO`): "
                    + " · ".join(f"{fonte}: {', '.join(sorted(r))}" for fonte, r in ctx.repos_ignorados.items())
-                   + ". Os `.json` dos repositórios centrais chegam em `data/` pelo `metrics.yml` deles, e as issues "
+                   + ". Os `.json` dos repositórios centrais chegavam em `data/` pelo `metrics.yml` deles (até 12/2026), e as issues "
                      "deles aparecem no Zenhub, mas nada disso entra em nenhuma métrica do painel.")
 
     layout.secao("Como os filtros funcionam", "Onde cada filtro da barra lateral vale?")
@@ -82,10 +82,10 @@ a implementação não registra aprovação das decisões D6 a D9 pela equipe.
     st.markdown(f"""
 | Fonte | Cor | Usada para | Como chega ao painel | Atualização |
 |---|---|---|---|---|
-| **SonarCloud** | {layout.etiqueta('SONAR')} | qualidade técnica: cobertura, duplicação, bugs, vulnerabilidades, code smells, hotspots, dívida técnica, ratings, Quality Gate, testes; medidas por arquivo (complexidade, comentários, duplicação, cobertura, violações bloqueantes/críticas) para o modelo Q-Rapids | `metrics.yml` de cada repositório → `data/*.json`; API do SonarCloud → `scripts/coleta_sonar.py` → `data/sonar/` | a cada execução do pipeline; API diária (workflow `coleta-dados.yml`) |
+| **SonarCloud** | {layout.etiqueta('SONAR')} | qualidade técnica: cobertura, duplicação, bugs, vulnerabilidades, code smells, hotspots, dívida técnica, ratings, Quality Gate, testes; medidas por arquivo (complexidade, comentários, duplicação, cobertura, violações bloqueantes/críticas) para o modelo Q-Rapids | `data/*.json`: histórico do `metrics.yml` de cada repositório (até 12/2026) e o JSON de cada release (`scripts/coleta_releases.py`); API do SonarCloud → `scripts/coleta_sonar.py` → `data/sonar/` | diária (workflow `coleta-dados.yml`) |
 | **Zenhub** | {layout.etiqueta('ZENHUB')} | gestão ágil: sprints, story points, velocity, backlog, pipelines, épicos, releases, throughput | API GraphQL → `scripts/coleta_velocity.py` → `data/zenhub/velocity/` | diária (workflow `coleta-dados.yml`) ou botão na página do Zenhub |
 | **Planilha** | {layout.etiqueta('PLANILHA')} | só o que não existe nas outras: custos, time por semana, riscos, monitoramento, decisões | abas publicadas no Google em CSV (`config.PLANILHAS`); sem cópia local | a cada {config.CACHE_PLANILHAS_S // 60} min (local) ou a cada deploy (GitHub Pages) |
-| **GitHub** | {layout.etiqueta('GITHUB')} | processo: execuções e resultado da CI; issues (labels, descrição, milestone) e commits com arquivos alterados para o modelo Q-Rapids | API do GitHub → `scripts/coleta_github.py` → `data/github/` (`runs-`, `issues-`, `commits-`); `metrics.yml` → `GitHub_API-Runs-*.json` | diária (workflow `coleta-dados.yml`) e a cada execução do pipeline |
+| **GitHub** | {layout.etiqueta('GITHUB')} | processo: execuções e resultado da CI; issues (labels, descrição, milestone) e commits com arquivos alterados para o modelo Q-Rapids | API do GitHub → `scripts/coleta_github.py` → `data/github/` (`runs-`, `issues-`, `commits-`); `GitHub_API-Runs-*.json`: último arquivo do `metrics.yml` (até 12/2026) | diária (workflow `coleta-dados.yml`) |
 | **Calculado** | {layout.etiqueta('CALCULADO')} | indicadores derivados (EVM, variações, status) | `src/metrics/` — funções puras, com testes em `tests/` | a cada abertura do painel |
 """, unsafe_allow_html=True)
     st.markdown("A planilha **não repete** nenhum dado do Sonar ou do Zenhub: nenhum ponto, sprint ou métrica de "

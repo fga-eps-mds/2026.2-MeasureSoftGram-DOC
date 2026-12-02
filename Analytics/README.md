@@ -31,11 +31,11 @@ da fonte (`SONAR`, `ZENHUB`, `PLANILHA`, `GITHUB`, `CALCULADO`).
 
 | Informação | Fonte | Como chega |
 | --- | --- | --- |
-| Cobertura, duplicação, LOC, testes, ratings | SonarCloud | `metrics.yml` de cada repositório → `data/*.json` |
+| Cobertura, duplicação, LOC, testes, ratings | SonarCloud | `data/*.json`: histórico do `metrics.yml` de cada repositório (até 12/2026) e JSON de cada release (`scripts/coleta_releases.py`); série atual pela API → `data/sonar/` |
 | Bugs, vulnerabilidades, code smells, hotspots, dívida técnica, Quality Gate, severidade, histórico | SonarCloud | `scripts/coleta_sonar.py` → `data/sonar/` (workflow `coleta-dados.yml`: diário e sob demanda) |
 | Sprints, story points, velocity, backlog, pipelines, épicos, releases | Zenhub | `scripts/coleta_velocity.py` → `data/zenhub/velocity/` (workflow `coleta-dados.yml`: diário e sob demanda) |
 | Custos, time por semana, horas, riscos, monitoramento, decisões | Planilha | abas publicadas no Google em CSV (`config.PLANILHAS`), sem cópia local |
-| Execuções da CI | GitHub | `metrics.yml` → `GitHub_API-Runs-*.json` |
+| Execuções da CI, issues, commits | GitHub | `scripts/coleta_github.py` → `data/github/` (workflow `coleta-dados.yml`) |
 
 A planilha **não repete** nada que o Sonar ou o Zenhub têm, e não há cópia local em CSV:
 aba sem URL ou que não responde aparece como indisponível. As regras do cálculo da velocity
@@ -85,7 +85,7 @@ Analytics/
 │   ├── components/         # kpi.py, charts.py, filters.py, tables.py, layout.py
 │   └── theme.py            # IDV da documentação (cores, tipografia, CSS)
 ├── planilhas/              # planilhas-fonte (.xlsx); os CSVs são lidos direto da versão publicada
-├── data/                   # ← TODOS os .json: pipeline (metrics.yml), sonar/ e zenhub/velocity/
+├── data/                   # ← TODOS os .json: pipeline e releases, sonar/, github/ e zenhub/velocity/
 ├── scripts/                # coleta_velocity.py, coleta_sonar.py, diagnostico_zenhub.py
 └── tests/                  # python -m unittest discover -s tests -v
 ```

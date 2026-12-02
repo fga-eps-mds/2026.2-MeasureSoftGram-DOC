@@ -23,6 +23,7 @@ from pathlib import Path
 RAIZ = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(RAIZ))
 
+from scripts import alertas  # noqa: E402
 from src.data import planilha  # noqa: E402
 from src.metrics.velocity import Regras, congelar_linhas_de_base  # noqa: E402
 from src.zenhub import coleta  # noqa: E402
@@ -52,6 +53,7 @@ def executar(pasta: Path = coleta.PASTA, log=_log) -> Path:
         log("Linha de base congelada agora: " + ", ".join(congeladas))
     for aviso in snapshot["avisos"]:
         log(f"Aviso: {aviso}")
+        alertas.aviso("Zenhub", aviso)
     return destino
 
 
