@@ -1,0 +1,34 @@
+{
+ "fga-eps-mds_2026.2-MeasureSoftGram-AI": {
+  "data": "2026-11-29T20:10:25+0000",
+  "revisao": "a38f94a3e38d67583dd7948f33a49266e29b0fed"
+ },
+ "fga-eps-mds_2026.2-MeasureSoftGram-Action": {
+  "data": "2026-11-29T19:36:59+0000",
+  "revisao": "52aa010e494f69b8d468f34b9811a1187231e768"
+ },
+ "fga-eps-mds_2026.2-MeasureSoftGram-CLI": {
+  "data": "2026-12-01T19:36:02+0000",
+  "revisao": "e9dcc8b1e2cd6d909e1cc13e404549968b5b2c09"
+ },
+ "fga-eps-mds_2026.2-MeasureSoftGram-Core": {
+  "data": "2026-11-29T20:10:48+0000",
+  "revisao": "2be9d2ae88e28919769128fdb3bb88b68b241864"
+ },
+ "fga-eps-mds_2026.2-MeasureSoftGram-Front": {
+  "data": "2026-12-03T01:51:33+0000",
+  "revisao": "da5ed41c9676938b8ceef0c12438aaa0428a6eb0"
+ },
+ "fga-eps-mds_2026.2-MeasureSoftGram-Parser": {
+  "data": "2026-11-29T20:10:39+0000",
+  "revisao": "e64cd0deba37bb12a44662e00783734fb057fc10"
+ },
+ "fga-eps-mds_2026.2-MeasureSoftGram-Plugin": {
+  "data": "2026-11-30T05:17:03+0000",
+  "revisao": "844413cde27d64151ef6aa0068aa92abb432ac9e"
+ },
+ "fga-eps-mds_2026.2-MeasureSoftGram-Service": {
+  "data": "2026-12-03T12:38:08+0000",
+  "revisao": "f4a5b791ee62158a46bbbd5d4071cfb8cb9388e8"
+ }
+}
