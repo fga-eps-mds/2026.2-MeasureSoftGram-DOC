@@ -1,0 +1,123 @@
+name: Coleta por evento
+
+on:
+  repository_dispatch:
+    types: [coleta]
+
+permissions:
+  contents: write
+
+env:
+  REPOSITORIO: ${{ github.event.client_payload.repositorio }}
+  SHA: ${{ github.event.client_payload.sha }}
+  TAG: ${{ github.event.client_payload.tag }}
+
+jobs:
+  develop:
+    if: github.event.client_payload.evento == 'develop'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependências
+        run: pip install -r Analytics/requirements.txt
+
+      - name: Coletar o commit avisado
+        working-directory: Analytics
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python scripts/coleta_evento.py --repositorio "$REPOSITORIO" --sha "$SHA"
+
+      - name: Testes dos cálculos
+        working-directory: Analytics
+        run: python -m unittest discover -s tests
+
+      - name: Commitar os dados
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Analytics/data/sonar/eventos
+          git add -- 'Analytics/data/fga-eps-mds-*-develop.json'
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "chore(dados): coleta do commit ${SHA:0:7} de ${REPOSITORIO#*/}"
+          for tentativa in 1 2 3; do
+            if git pull --rebase origin main && git push; then exit 0; fi
+            git rebase --abort 2>/dev/null || true
+            sleep $((tentativa * 15))
+          done
+          exit 1
+
+  release:
+    if: github.event.client_payload.evento == 'release'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: coleta-dados
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependências
+        run: pip install -r Analytics/requirements.txt
+
+      - name: Validar o aviso
+        id: aviso
+        working-directory: Analytics
+        run: |
+          python -c 'import os; from scripts.coleta_evento import validar_aviso
+          repo, _ = validar_aviso(os.environ["REPOSITORIO"], os.environ["SHA"]); print(f"repo={repo}")' >> "$GITHUB_OUTPUT"
+
+      - name: JSON da release
+        working-directory: Analytics
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPO: ${{ steps.aviso.outputs.repo }}
+        run: python scripts/coleta_releases.py --etapa coletar --repos "$REPO"
+
+      - name: Testes dos cálculos
+        working-directory: Analytics
+        run: python -m unittest discover -s tests
+
+      - name: Commitar os dados
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Analytics/data/sonar/releases
+          git add -- 'Analytics/data/fga-eps-mds-*.json'
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "chore(dados): JSON da release ${TAG} de ${REPOSITORIO#*/}"
+          git pull --rebase origin main
+          git push
+
+      - name: Gerar token do App para a release
+        id: app-token
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.DOC_APP_CLIENT_ID }}
+          private-key: ${{ secrets.DOC_APP_PRIVATE_KEY }}
+          owner: fga-eps-mds
+          repositories: ${{ steps.aviso.outputs.repo }}
+          permission-contents: write
+
+      - name: Anexar na release
+        working-directory: Analytics
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_ASSETS_TOKEN: ${{ steps.app-token.outputs.token }}
+          REPO: ${{ steps.aviso.outputs.repo }}
+        run: |
+          python scripts/coleta_releases.py --etapa anexar --repos "$REPO"
+          git add data/sonar/releases
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "chore(dados): anexo da release ${TAG} de ${REPOSITORIO#*/}"
+          git pull --rebase origin main
+          git push

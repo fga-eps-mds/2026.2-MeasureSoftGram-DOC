@@ -23,7 +23,7 @@ Como funciona:
    da última análise. As tags saem de commits da ``develop``: se ela andou entre a tag e a coleta, o
    retrato já não é do código da release. Por isso o registro guarda o commit da tag
    (``commit_tag``) e o da análise lida (``revisao_sonar``); ``confere`` diz se são o mesmo e, quando
-   não são, a coleta registra um aviso. Na noite da release, rodar o workflow à mão logo depois da tag.
+   não são, a coleta registra um aviso.
 3. Se houver ``RELEASE_ASSETS_TOKEN`` (no workflow, o token do GitHub App da organização, msgram-bot),
    anexa o arquivo nos Assets da release com o mesmo nome. Sem o token, registra ``sem_token`` e tenta de novo nas próximas coletas.
 
@@ -268,8 +268,7 @@ def executar(pasta: Path = PASTA_RELEASES, repos: list[str] | str | None = None,
                 log(f"{repo} {tag}: aviso — retrato da análise {analise['revisao'][:7]} ({analise.get('data')}), "
                     f"não do commit da tag {sha_tag[:7]}")
                 alertas.aviso(f"Releases {repo}", f"{tag}: o SonarCloud já analisou {analise['revisao'][:7]}, depois "
-                              f"da tag ({sha_tag[:7]}); o JSON não é exatamente o código da release. Na noite da "
-                              "release, rodar a coleta à mão logo depois da tag.")
+                              f"da tag ({sha_tag[:7]}); o JSON não é exatamente o código da release.")
             faltam = faltam_no_msgram(arvore)
             if faltam:
                 log(f"{repo} {tag}: aviso — sem {', '.join(faltam)} no projeto; o msgram vai recusar o arquivo")

@@ -1,4 +1,4 @@
-"""Integração contínua — fonte GITHUB (execuções de workflow coletadas pelo metrics.yml)."""
+"""Integração contínua — fonte GITHUB (execuções de workflow do GitHub Actions)."""
 
 from __future__ import annotations
 

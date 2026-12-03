@@ -57,8 +57,8 @@ Cuidados com o conteúdo:
 - Diagramas devem usar blocos ` ```mermaid `. O build não valida a sintaxe do Mermaid, então
   confira a renderização no `npm start`.
 - Imagens vão em `static/img/`.
-- Os arquivos em `Analytics/` e `analytics-raw-data/` são gerados pelos pipelines de métricas
-  dos repositórios do produto. Não os edite manualmente.
+- Os arquivos em `Analytics/data/` são gerados pelos workflows de coleta deste repositório
+  (`coleta-dados.yml` e `coleta-evento.yml`). Não os edite manualmente.
 
 ## 4. Faça commits no padrão Conventional Commits
 
