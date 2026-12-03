@@ -51,7 +51,7 @@ sys.path.insert(0, str(RAIZ))
 
 import config  # noqa: E402
 from scripts import alertas  # noqa: E402
-from scripts.verificar_novos_prs import normalizar_repositorios  # noqa: E402
+from scripts.repositorios import normalizar_repositorios  # noqa: E402
 from src.data import sonar_api  # noqa: E402
 from src.data.sonar import ORG, PASTA_API  # noqa: E402
 from src.zenhub.client import carregar_env  # noqa: E402

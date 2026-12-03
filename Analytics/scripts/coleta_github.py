@@ -195,7 +195,7 @@ def coletar_commits(sessao, repo: str, desde: str, anteriores: dict | None = Non
 
 from scripts import alertas  # noqa: E402
 from scripts.saneamento_dados import mesmo_payload  # noqa: E402
-from scripts.verificar_novos_prs import normalizar_repositorios  # noqa: E402
+from scripts.repositorios import normalizar_repositorios  # noqa: E402
 
 
 def _gravar(destino: Path, cabecalho: dict, dados: dict) -> bool:

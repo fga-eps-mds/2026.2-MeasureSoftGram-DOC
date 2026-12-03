@@ -24,23 +24,15 @@ if str(RAIZ) not in sys.path:
 
 from scripts import alertas  # noqa: E402
 
-# id do passo no workflow -> (nome do passo, o que conferir)
 PASSOS = {
     "deps": ("Instalar dependências", "Analytics/requirements.txt ou o PyPI fora do ar. Nada foi coletado."),
-    "verificar": ("Verificar mudanças na develop", "API do GitHub e o GITHUB_TOKEN. Sem esse passo nada foi coletado."),
     "zenhub": ("Coletar do Zenhub", "secret ZENHUB_API_KEY (chave pessoal: deixa de valer quando quem a gerou sai "
                                     "do workspace) e variável ZENHUB_WORKSPACE_ID."),
-    "sonar": ("Coletar do SonarCloud", "secret SONAR_TOKEN e as chaves em config.SONAR_PROJETOS. O estado da develop "
-                                       "não avançou: a coleta é refeita na próxima execução."),
-    "releases": ("JSON das releases novas", "secret SONAR_TOKEN e data/sonar/releases/registro.json."),
     "github": ("Coletar execuções do GitHub Actions", "limite de requisições do GITHUB_TOKEN e o nome dos "
                                                       "repositórios em config.GITHUB_REPOS."),
     "testes": ("Testes dos cálculos", "os dados desta coleta NÃO foram commitados: estão no artefato "
                                       "dados-coleta-<id da execução>, guardado por 7 dias."),
     "commit": ("Commitar os dados", "push recusado (proteção da main ou conflito). A próxima execução coleta de novo."),
-    "app_token": ("Gerar token do App para as releases", "variável DOC_APP_CLIENT_ID, secret DOC_APP_PRIVATE_KEY e se "
-                                                         "o App msgram-bot está instalado nos repositórios."),
-    "anexos": ("Anexar nas releases", "permissão Contents: write do App msgram-bot nos repositórios."),
 }
 
 

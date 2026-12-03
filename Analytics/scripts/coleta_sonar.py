@@ -5,10 +5,14 @@ Uso (na pasta Analytics/):
     python scripts/coleta_sonar.py                          # coleta todos os projetos
     python scripts/coleta_sonar.py --repos Service          # coleta apenas o Service
     python scripts/coleta_sonar.py --repos "Service, Front"  # coleta apenas os indicados
+    python scripts/coleta_sonar.py --pendentes              # só os projetos com análise nova no SonarCloud
 
 Grava ``data/sonar/sonar-AAAA-MM-DDTHHMM.json`` com as métricas atuais, por componente,
 histórico, Quality Gate e issues abertas. Se rodado para um subconjunto de repositórios,
 mescla com o snapshot anterior para não perder os dados dos demais.
+
+Com ``--pendentes``, compara a última análise de cada projeto no SonarCloud com a registrada em
+``data/sonar/analises.json`` e coleta só os que mudaram (``--forcar`` coleta todos os pedidos).
 
 O token nunca é impresso.
 """
@@ -27,7 +31,8 @@ sys.path.insert(0, str(RAIZ))
 import config  # noqa: E402
 from scripts import alertas  # noqa: E402
 from scripts.saneamento_dados import mesmo_payload  # noqa: E402
-from scripts.verificar_novos_prs import normalizar_repositorios  # noqa: E402
+from scripts.coleta_releases import analise_sonar  # noqa: E402
+from scripts.repositorios import normalizar_repositorios  # noqa: E402
 from src.data import sonar_api  # noqa: E402
 from src.data.sonar import PASTA_API, ultimo_snapshot  # noqa: E402
 from src.zenhub.client import carregar_env  # noqa: E402
@@ -62,9 +67,13 @@ def projetos_com_erro(snap: dict, projetos_alvo: list[str]) -> list[str]:
             if p.get("key") in alvo and p.get("erro")]
 
 
-def executar(pasta: Path = PASTA_API, repos: list[str] | str | None = None, log=print) -> Path:
+def _cliente():
     carregar_env(RAIZ / ".env")
-    cliente = sonar_api.SonarClient.do_ambiente(url=config.SONAR_URL, organizacao=config.SONAR_ORGANIZACAO)
+    return sonar_api.SonarClient.do_ambiente(url=config.SONAR_URL, organizacao=config.SONAR_ORGANIZACAO)
+
+
+def executar(pasta: Path = PASTA_API, repos: list[str] | str | None = None, log=print, cliente=None) -> Path:
+    cliente = cliente or _cliente()
 
     projetos_alvo = filtrar_projetos_sonar(repos)
     log(f"Projetos SonarCloud a coletar ({len(projetos_alvo)}): {', '.join(projetos_alvo)}")
@@ -109,13 +118,60 @@ def executar(pasta: Path = PASTA_API, repos: list[str] | str | None = None, log=
     return destino
 
 
+ARQUIVO_ANALISES = PASTA_API / "analises.json"
+
+
+def carregar_analises(arquivo: Path) -> dict:
+    try:
+        return json.loads(arquivo.read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return {}
+
+
+def pendentes(analises_atuais: dict, registradas: dict, forcar: bool = False) -> dict:
+    return {projeto: analise for projeto, analise in analises_atuais.items()
+            if analise.get("revisao") and (forcar or (registradas.get(projeto) or {}).get("revisao") != analise["revisao"])}
+
+
+def executar_pendentes(pasta: Path = PASTA_API, arquivo: Path = ARQUIVO_ANALISES, repos: list[str] | str | None = None,
+                       forcar: bool = False, log=print, cliente=None) -> list[str]:
+    cliente = cliente or _cliente()
+    registradas = carregar_analises(arquivo)
+    atuais = {projeto: analise_sonar(cliente, projeto) for projeto in filtrar_projetos_sonar(repos)}
+    novos = pendentes(atuais, registradas, forcar)
+    if not novos:
+        log("Nenhuma análise nova no SonarCloud")
+        return []
+    nomes = [projeto.split("_", 1)[1] for projeto in novos]
+    log(f"Análises novas: {', '.join(nomes)}")
+    falha = None
+    try:
+        executar(pasta, repos=nomes, log=log, cliente=cliente)
+    except ColetaIncompleta as erro:
+        falha = erro
+    com_erro = set(falha.repos) if falha else set()
+    for projeto, analise in novos.items():
+        if projeto.split("_", 1)[1] not in com_erro:
+            registradas[projeto] = analise
+    arquivo.parent.mkdir(parents=True, exist_ok=True)
+    arquivo.write_text(json.dumps(registradas, ensure_ascii=False, indent=1, sort_keys=True) + "\n", encoding="utf-8")
+    if falha:
+        raise falha
+    return nomes
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Coleta métricas da API do SonarCloud.")
     parser.add_argument("--repos", type=str, default="", help="Repositórios a coletar (ou 'todos')")
+    parser.add_argument("--pendentes", action="store_true", help="Só os projetos com análise nova")
+    parser.add_argument("--forcar", action="store_true", help="Com --pendentes, coleta todos os pedidos")
     args = parser.parse_args()
 
     try:
-        executar(repos=args.repos)
+        if args.pendentes:
+            executar_pendentes(repos=args.repos, forcar=args.forcar)
+        else:
+            executar(repos=args.repos)
     except sonar_api.SonarAuthError as erro:
         print(f"Erro de autenticação: {erro}", file=sys.stderr)
         return 2

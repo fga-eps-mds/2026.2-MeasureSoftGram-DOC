@@ -2,130 +2,109 @@
 title: Coleta de dados
 sidebar_position: 3
 sidebar_label: Coleta de dados
-description: Como o dashboard recebe os dados do SonarCloud, do GitHub e do Zenhub, como funciona a coleta por evento, como ler uma falha e o que trocar ao passar o projeto para a próxima turma.
+description: Como o dashboard recebe os dados do SonarCloud, do GitHub e do Zenhub, como ler uma falha e o que trocar ao passar o projeto para a próxima turma.
 ---
 
 # Coleta de dados
 
-Os dados do [dashboard](/docs/dashboard) são coletados neste repositório por dois
-workflows: `coleta-dados.yml` (diário) e `coleta-evento.yml` (a cada aviso de um
-repositório do produto). Os repositórios do produto só avisam: toda a regra de coleta
-fica aqui. Desde 12/2026 não existe mais o `metrics.yml` nem o `parser.py` em cada
-repositório.
+Os dados do [dashboard](/docs/dashboard) são coletados neste repositório por dois workflows.
+Os repositórios do produto só avisam: toda a regra de coleta fica aqui. Desde 12/2026 não
+existe mais o `metrics.yml` nem o `parser.py` em cada repositório.
 
 :::tip[Resumo]
-- A coleta roda sozinha **todo dia às 23:59** (Brasília) e grava tudo em `Analytics/data/`.
-- O dashboard é republicado a cada commit desse workflow na `main`.
-- **A cada merge na `develop` e a cada release**, o repositório avisa o DOC e a coleta daquele commit roda na hora (ver [seção 3](#3-coleta-por-evento)).
-- **Execução vermelha em Actions = algo não foi coletado.** O resumo da execução diz o quê e o que conferir (ver [seção 4](#4-quando-a-coleta-falha)).
+- **SonarCloud**: só pelos avisos dos repositórios (`coleta-evento.yml`), a cada merge na `develop` com CI verde e a cada release publicada.
+- **Zenhub e GitHub**: coleta diária às 23:59 de Brasília (`coleta-dados.yml`).
+- Tudo é gravado em `Analytics/data/`, e o dashboard é republicado a cada commit na `main`.
+- **Execução vermelha em Actions = algo não foi coletado** (ver [seção 4](#4-quando-a-coleta-falha)).
 :::
 
 ## 1. O que é coletado
 
 | Fonte | O que traz | Script (`Analytics/scripts/`) | Onde grava | Quando |
 | --- | --- | --- | --- | --- |
-| SonarCloud | métricas atuais, histórico, Quality Gate, problemas e medidas por arquivo da `develop` | `coleta_sonar.py` | `data/sonar/sonar-AAAA-MM-DDTHHMM.json` | só quando a `develop` de algum repositório mudou |
-| SonarCloud (commit) | o JSON do commit da `develop`, no formato que o `msgram extract` lê | `coleta_evento.py` | `data/fga-eps-mds-<repo>-<data>-develop.json` e `data/sonar/eventos/<repo>/<sha>.json` | a cada merge na `develop` com CI verde |
-| SonarCloud (release) | o JSON de cada release nova (tag `v*`), no formato que o `msgram extract` lê, também anexado nos Assets da release | `coleta_releases.py` | `data/fga-eps-mds-<repo>-<data>-<tag>.json` e `data/sonar/releases/registro.json` | ao publicar a release, e todo dia para o que ficou pendente |
+| SonarCloud (commit) | o JSON do commit da `develop`, no formato que o `msgram extract` lê | `coleta_evento.py` | `data/fga-eps-mds-<repo>-<data>-develop.json` e `data/sonar/eventos/<repo>/<sha>.json` | aviso de merge na `develop` |
+| SonarCloud (painel) | métricas atuais, histórico, Quality Gate, problemas e medidas por arquivo | `coleta_sonar.py --pendentes` | `data/sonar/sonar-AAAA-MM-DDTHHMM.json` e `data/sonar/analises.json` | aviso de merge na `develop` |
+| SonarCloud (release) | o JSON de cada release nova (tag `v*`), também anexado nos *Assets* da release | `coleta_releases.py` | `data/fga-eps-mds-<repo>-<data>-<tag>.json` e `data/sonar/releases/registro.json` | aviso de release |
 | GitHub | execuções de CI, issues e PRs, commits da `develop` com os arquivos alterados | `coleta_github.py` | `data/github/{runs,issues,commits}-<repo>.json` | todo dia |
 | Zenhub | sprints, pontos, backlog, histórico de escopo e de pipelines | `coleta_velocity.py` | `data/zenhub/velocity/` | todo dia |
 
-A planilha do time (custos, riscos, decisões) não passa por este workflow: o dashboard
-lê as abas publicadas direto do Google (ver [Modelo de gestão](/docs/metricas/modelo-de-gestao)).
+A planilha do time (custos, riscos, decisões) não passa por estes workflows: o dashboard lê as
+abas publicadas direto do Google (ver [Modelo de gestão](/docs/metricas/modelo-de-gestao)).
 
-Os arquivos `fga-eps-mds-2026.2-*-<branch>.json` e `GitHub_API-*.json` de antes de
-12/2026 vieram do `metrics.yml` de cada repositório. Eles ficam como histórico, e o
-dashboard continua lendo esses arquivos.
+Os arquivos `fga-eps-mds-2026.2-*-<branch>.json` e `GitHub_API-*.json` de antes de 12/2026
+vieram do `metrics.yml` de cada repositório. Eles ficam como histórico, e o dashboard continua
+lendo esses arquivos.
 
 ## 2. Coleta diária
 
-Os passos rodam em sequência. Um passo que falha **não impede os outros**.
+Roda às 23:59 (Brasília) ou em *Actions > Coleta de dados do dashboard > Run workflow*
+(`repositorios` limita o GitHub, por exemplo `Service, Front`).
 
-1. **Verificar mudanças na `develop`** (`verificar_novos_prs.py`). Compara o último commit
-   da `develop` de cada repositório com o registrado em `data/.last_pr_state.json`. Pega
-   merge de PR e push direto.
-2. **Zenhub.**
-3. **SonarCloud**, só se a `develop` mudou. O registro do passo 1 **só avança se esta
-   coleta der certo**. Se ela falhar, a mudança continua pendente e é coletada no dia
-   seguinte.
-4. **JSON das releases novas.** Grava o JSON de cada tag nova.
-5. **GitHub.**
-6. **Testes dos cálculos.** Se algum teste falhar, **nada é commitado**. Os dados da
-   coleta ficam no artefato `dados-coleta-<id da execução>` por 7 dias.
-7. **Commit** em `Analytics/data/` na `main`.
-8. **Anexar nas releases.** Só depois do commit, com um token do GitHub App da
-   organização (msgram-bot). Um anexo que não deu certo é tentado de novo nos dias
-   seguintes.
-9. **Verificar falhas** (ver [seção 4](#4-quando-a-coleta-falha)).
+1. **Zenhub.**
+2. **GitHub.**
+3. **Saneamento** dos snapshots repetidos.
+4. **Testes dos cálculos.** Se algum falhar, **nada é commitado**, e os dados ficam no artefato
+   `dados-coleta-<id da execução>` por 7 dias.
+5. **Commit** em `Analytics/data/` na `main`.
+6. **Verificar falhas** (ver [seção 4](#4-quando-a-coleta-falha)).
 
-**Rodar à mão:** *Actions > Coleta de dados do dashboard > Run workflow*.
-- `forcar_coleta`: coleta o SonarCloud mesmo sem mudança na `develop`.
-- `repositorios`: limita a coleta a alguns repositórios, por exemplo `Service, Front`.
-
-Para rodar na sua máquina, entre em `Analytics/` e rode `python scripts/<script>.py`,
-com as chaves em `Analytics/.env` (modelo em `.env.example`).
+Um passo que falha não impede os outros.
 
 ## 3. Coleta por evento
 
-Cada repositório do produto tem o `.github/workflows/avisar-doc.yml`, que só chama o
-workflow reutilizável `avisar.yml` deste repositório. Ele avisa o DOC em dois momentos:
+Cada repositório do produto tem o `.github/workflows/avisar-doc.yml`, que só chama o workflow
+reutilizável `avisar.yml` deste repositório. Ele avisa o DOC quando:
 
-- **develop**: quando o "Rodar Testes" de um push na `develop` termina com sucesso. Nesse
-  momento a análise do SonarCloud daquele commit já existe.
-- **release**: quando uma release é publicada.
+- o "Rodar Testes" de um push na `develop` termina com sucesso. A análise do SonarCloud daquele
+  commit já existe nesse momento;
+- uma release é publicada.
 
 O aviso (`repository_dispatch`) leva só `repositorio`, `evento`, `sha` e `tag`. O
-`coleta-evento.yml` recebe e coleta só aquele repositório:
+`coleta-evento.yml` recebe e roda:
 
-- **develop** (`coleta_evento.py`): o SonarCloud só guarda a **última** análise. Se ela
-  for do mesmo commit do aviso, grava o JSON. Se a `develop` já andou, registra
-  `substituido` e não grava, porque o aviso do commit novo coleta o estado atual. O
-  registro `data/sonar/eventos/<repo>/<sha>.json` guarda o commit, o PR e a situação, e
-  um aviso repetido não coleta de novo.
-- **release** (`coleta_releases.py`): grava o JSON da release, commita e anexa nos
-  *Assets*. Confira em `data/sonar/releases/registro.json` que `confere` está `true`.
+- **commit** (`coleta_evento.py`): o SonarCloud só guarda a **última** análise. Se ela for do
+  commit do aviso, grava o JSON. Se a `develop` já andou, registra `substituido` e não grava,
+  porque o aviso do commit novo coleta o estado atual. Avisos repetidos não coletam de novo.
+  Roda em paralelo, sem fila, para nenhum aviso ser descartado.
+- **painel** (`coleta_sonar.py --pendentes`): compara a última análise de **cada** projeto com
+  `data/sonar/analises.json` e atualiza só os que mudaram. Roda em fila única para os snapshots
+  não se sobrescreverem. Se a fila descartar um aviso, a execução seguinte pega a mudança.
+- **release** (`coleta_releases.py`): grava o JSON da release, commita e anexa nos *Assets*.
+  Confira em `data/sonar/releases/registro.json` que `confere` está `true`.
 
-Os avisos de commit rodam em paralelo, sem fila, para nenhum ser descartado. Os de
-release esperam a coleta diária, porque os dois alteram o `registro.json`.
+**Rodar à mão:** *Actions > Coleta por evento > Run workflow*, com `acao` = `painel` (e `forcar`
+para coletar mesmo sem análise nova) ou `release` (para refazer um JSON ou anexo que falhou).
 
 ## 4. Quando a coleta falha
 
-A execução fica **vermelha** em *Actions* quando:
-- um passo falhou; ou
-- um script registrou que um repositório não foi coletado. Isso vale mesmo que o passo
-  tenha terminado verde.
+A execução fica **vermelha** em *Actions* quando um passo falhou ou quando um script registrou
+que um repositório não foi coletado. O **resumo** da execução lista o que conferir. Avisos (⚠️)
+não deixam a execução vermelha.
 
-O dado que veio já está commitado. O **resumo** da execução lista o que falhou e o que
-conferir, e cada falha também aparece como anotação ❌ na execução. Avisos (⚠️) não
-deixam a execução vermelha.
-
-| Passo que falhou | O que conferir |
+| O que falhou | O que conferir |
 | --- | --- |
 | Coletar do Zenhub | secret `ZENHUB_API_KEY`: a chave é **pessoal** e deixa de valer quando quem a gerou sai do workspace. Também a variável `ZENHUB_WORKSPACE_ID` |
-| Coletar do SonarCloud | secret `SONAR_TOKEN` e as chaves em `config.SONAR_PROJETOS` |
-| JSON das releases novas | secret `SONAR_TOKEN` e `data/sonar/releases/registro.json` |
 | Coletar execuções do GitHub Actions | limite de requisições do `GITHUB_TOKEN`; nomes em `config.GITHUB_REPOS` |
 | Testes dos cálculos | o teste que quebrou. Os dados estão no artefato da execução |
-| Commitar os dados | push recusado (proteção da `main` ou conflito). A próxima execução coleta de novo |
-| Gerar token do App / Anexar nas releases | variável `DOC_APP_CLIENT_ID`, secret `DOC_APP_PRIVATE_KEY` e o App msgram-bot instalado nos repositórios com *Contents: write* |
-| Avisar o DOC (no repositório do produto) | o mesmo App instalado no DOC com *Contents: write* e a variável e o secret liberados para o repositório |
-| Coleta por evento | o resumo da execução em *Actions > Coleta por evento*; `Aviso recusado` = repositório fora de `config.SONAR_PROJETOS` ou SHA inválido |
+| Commitar os dados | push recusado (proteção da `main` ou conflito) |
+| Coleta por evento: commit ou painel | secret `SONAR_TOKEN` e as chaves em `config.SONAR_PROJETOS`; `Aviso recusado` = repositório fora do config ou SHA inválido |
+| Coleta por evento: release | `SONAR_TOKEN`, variável `DOC_APP_CLIENT_ID`, secret `DOC_APP_PRIVATE_KEY` e o App msgram-bot com *Contents: write* no repositório |
+| Avisar o DOC (no repositório do produto) | o App msgram-bot instalado no DOC com *Contents: write* e a variável e o secret liberados para o repositório |
 
 ## 5. Para a próxima turma
 
 | O que | Onde | O que fazer |
 | --- | --- | --- |
-| Repositórios, organização e projetos do SonarCloud | `Analytics/config.py` (`SONAR_PROJETOS`, `GITHUB_ORG`, `PREFIXO_REPOS_PROJETO`), a lista `repositories:` do passo "Gerar token do App" no `coleta-dados.yml` e o nome do DOC no `avisar.yml` | trocar `2026.2` pelo novo semestre |
+| Repositórios, organização e projetos do SonarCloud | `Analytics/config.py` (`SONAR_PROJETOS`, `GITHUB_ORG`, `PREFIXO_REPOS_PROJETO`) e o nome do DOC no `avisar.yml` | trocar `2026.2` pelo novo semestre |
 | Aviso nos repositórios do produto | `.github/workflows/avisar-doc.yml` de cada repositório (linha `uses:`) | trocar o nome do DOC pelo do novo semestre |
 | Datas do semestre e das releases | `Analytics/config.py` (`INICIO_SEMESTRE`, `RELEASES`, `RELEASE_FINAL`) | datas do novo plano de ensino |
-| Chave do Zenhub | secret `ZENHUB_API_KEY` e variável `ZENHUB_WORKSPACE_ID` (Settings > Secrets and variables > Actions) | gerar a chave com uma conta da nova turma |
-| Releases já existentes | `Analytics/data/sonar/releases/registro.json` | nada: na primeira execução, as releases que já existem ficam como `anterior` |
-| Estado da `develop` | `Analytics/data/.last_pr_state.json` | nada: a primeira execução coleta tudo |
-| GitHub App msgram-bot | organização `fga-eps-mds` | instalar o App nos repositórios novos |
+| Chave do Zenhub | secret `ZENHUB_API_KEY` e variável `ZENHUB_WORKSPACE_ID` | gerar a chave com uma conta da nova turma |
+| Releases e análises já existentes | `data/sonar/releases/registro.json` e `data/sonar/analises.json` | nada: na primeira execução, as releases que já existem ficam como `anterior` e o painel coleta tudo |
+| GitHub App msgram-bot | organização `fga-eps-mds` | instalar o App nos repositórios novos e no DOC |
 
 ## Histórico de versão
 
 | Versão | Data | Descrição | Autor | Revisor |
 | --- | --- | --- | --- | --- |
 | 1.0 | 02/12/2026 | Criação: coleta central no lugar do `metrics.yml` dos repositórios, noite da release, falhas e passagem de turma | [@MilenaFRocha](https://github.com/MilenaFRocha) |  |
-| 1.1 | 02/12/2026 | Coleta por evento: aviso dos repositórios a cada merge na `develop` e a cada release, no lugar da coleta à mão na noite da release | [@MilenaFRocha](https://github.com/MilenaFRocha) |  |
+| 1.1 | 02/12/2026 | Coleta por evento: SonarCloud só pelos avisos dos repositórios (commit, painel e release); coleta diária só com Zenhub e GitHub | [@MilenaFRocha](https://github.com/MilenaFRocha) |  |
