@@ -107,6 +107,12 @@ const config: Config = {
           label: 'Documentação',
         },
         {
+          type: 'docSidebar',
+          sidebarId: 'funcionalSidebar',
+          position: 'left',
+          label: 'Comportamento funcional',
+        },
+        {
           // Dashboard Streamlit no Streamlit Community Cloud (Analytics/app.py).
           href: 'https://20262-measuresoftgram-doc.streamlit.app/',
           label: 'Dashboard',
