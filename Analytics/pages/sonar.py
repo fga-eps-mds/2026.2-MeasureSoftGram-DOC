@@ -186,7 +186,7 @@ def pagina():
     if ctx.sonar_serie.empty and ctx.sonar_atual.empty:
         layout.indisponivel("Nenhuma métrica do SonarCloud encontrada",
                             "não há arquivos do pipeline em `Analytics/data/` nem snapshot em `Analytics/data/sonar/`.",
-                            "rodar a coleta (Actions > Coleta de dados do dashboard > Run workflow, com forcar_coleta) ou `scripts/coleta_sonar.py`.")
+                            "rodar a coleta (Actions > Coleta por evento > Run workflow, ação painel, com forcar) ou `scripts/coleta_sonar.py`.")
         return
 
     # ── filtros: globais (período, repositórios, branch) + os da página, todos na barra lateral ──

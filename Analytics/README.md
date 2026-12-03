@@ -31,8 +31,8 @@ da fonte (`SONAR`, `ZENHUB`, `PLANILHA`, `GITHUB`, `CALCULADO`).
 
 | Informação | Fonte | Como chega |
 | --- | --- | --- |
-| Cobertura, duplicação, LOC, testes, ratings | SonarCloud | `data/*.json`: histórico do `metrics.yml` de cada repositório (até 12/2026) e JSON de cada release (`scripts/coleta_releases.py`); série atual pela API → `data/sonar/` |
-| Bugs, vulnerabilidades, code smells, hotspots, dívida técnica, Quality Gate, severidade, histórico | SonarCloud | `scripts/coleta_sonar.py` → `data/sonar/` (workflow `coleta-dados.yml`: diário e sob demanda) |
+| Cobertura, duplicação, LOC, testes, ratings | SonarCloud | `data/*.json`: histórico do `metrics.yml` de cada repositório (até 12/2026) e JSON de cada release (`scripts/coleta_releases.py`); série atual pela API → `data/sonar/` (workflow `coleta-evento.yml`) |
+| Bugs, vulnerabilidades, code smells, hotspots, dívida técnica, Quality Gate, severidade, histórico | SonarCloud | `scripts/coleta_sonar.py --pendentes` → `data/sonar/` (workflow `coleta-evento.yml`: a cada aviso dos repositórios e sob demanda) |
 | Sprints, story points, velocity, backlog, pipelines, épicos, releases | Zenhub | `scripts/coleta_velocity.py` → `data/zenhub/velocity/` (workflow `coleta-dados.yml`: diário e sob demanda) |
 | Custos, time por semana, horas, riscos, monitoramento, decisões | Planilha | abas publicadas no Google em CSV (`config.PLANILHAS`), sem cópia local |
 | Execuções da CI, issues, commits | GitHub | `scripts/coleta_github.py` → `data/github/` (workflow `coleta-dados.yml`) |

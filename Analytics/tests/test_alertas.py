@@ -39,9 +39,9 @@ class RegistroTest(unittest.TestCase):
         self.assertEqual(alertas.ler(None), [])
 
     def test_passos_com_falha(self):
-        amb = {"PASSO_ZENHUB": "failure", "PASSO_SONAR": "skipped", "PASSO_APP_TOKEN": "failure",
+        amb = {"PASSO_ZENHUB": "failure", "PASSO_TESTES": "skipped", "PASSO_COMMIT": "failure",
                "PASSO_GITHUB": "success"}
-        self.assertEqual(af.passos_com_falha(amb), ["zenhub", "app_token"])
+        self.assertEqual(af.passos_com_falha(amb), ["zenhub", "commit"])
 
 
 class VerificarFalhasTest(unittest.TestCase):

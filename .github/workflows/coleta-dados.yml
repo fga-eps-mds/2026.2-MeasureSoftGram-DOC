@@ -1,47 +1,18 @@
 name: Coleta de dados do dashboard
 
-# Atualiza sozinho os dados do dashboard e commita em Analytics/data/:
-#   - Zenhub (sprints, pontos, backlog)   -> Analytics/data/zenhub/velocity/
-#   - SonarCloud (bugs, code smells, Quality Gate, histórico...) -> Analytics/data/sonar/
-#   - JSON do SonarCloud de cada release nova (tag v*), formato do msgram -> Analytics/data/ (+ Assets da release)
-#   - GitHub Actions (execuções de CI de cada repositório)     -> Analytics/data/github/
-# O Streamlit Community Cloud republica o dashboard a cada commit na main.
-#
-# Quando roda:
-#   - 1 vez por dia (23:59 em Brasília);
-#   - manual sob demanda: Actions > Coleta de dados do dashboard > Run workflow.
-#
-# Regra do SonarCloud:
-#   - Só coleta do SonarCloud se a branch develop de algum repositório mudou (merge de PR ou push direto; compara o
-#     SHA do último commit com data/.last_pr_state.json) ou se 'forcar_coleta' for true.
-#   - O estado da develop só é atualizado depois que a coleta do SonarCloud deu certo: se ela falhar, a mudança
-#     continua pendente e é coletada na próxima execução.
-#   - Zenhub e GitHub rodam continuamente em cada ciclo para manter sprints e CI atualizados.
-#
-# Releases: o JSON é gravado antes dos testes, mas só é anexado na release depois do commit dos dados.
-#
-# Falhas: os passos de coleta não derrubam uns aos outros, mas o último passo deixa a execução vermelha quando
-# um deles falhou ou quando um script registrou que um repositório não foi coletado (scripts/alertas.py). O resumo
-# da execução diz o que falhou e o que conferir. Ver scripts/alerta_falhas.py.
-
 on:
   schedule:
-    - cron: "59 2 * * *"   # 23:59 em Brasília (UTC-3)
+    - cron: "59 2 * * *"
   workflow_dispatch:
     inputs:
-      forcar_coleta:
-        description: "Forçar coleta do SonarCloud mesmo sem mudança na branch develop"
-        type: boolean
-        default: false
       repositorios:
-        description: "Repositórios para coletar (deixe 'todos' ou informe separados por vírgula, ex: Service, Front)"
+        description: "Repositórios do GitHub (todos ou separados por vírgula, ex: Service, Front)"
         type: string
         default: "todos"
-        required: false
 
 permissions:
   contents: write
-  actions: read          # ler as execuções de workflow (scripts/coleta_github.py)
+  actions: read
 
 concurrency:
   group: coleta-dados
@@ -57,7 +28,6 @@ jobs:
         with:
           python-version: "3.12"
 
-      # Falhas e avisos que os scripts registram (scripts/alertas.py), lidos pelo passo "Alerta de falha".
       - name: Preparar o registro de alertas
         run: echo "ALERTAS_COLETA=$RUNNER_TEMP/alertas.jsonl" >> "$GITHUB_ENV"
 
@@ -65,18 +35,9 @@ jobs:
         id: deps
         run: pip install -r Analytics/requirements.txt
 
-      # O novo estado vai para o RUNNER_TEMP e só substitui data/.last_pr_state.json se o SonarCloud der certo.
-      - name: Verificar mudanças na develop
-        id: verificar
-        working-directory: Analytics
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          python scripts/verificar_novos_prs.py --repos "${{ inputs.repositorios || 'todos' }}" --estado-saida "$RUNNER_TEMP/estado-develop.json" ${{ (inputs.forcar_coleta == true) && '--force' || '' }}
-
       - name: Coletar do Zenhub
         id: zenhub
-        continue-on-error: true      # sem a chave ou com o Zenhub fora do ar, a coleta segue
+        continue-on-error: true
         working-directory: Analytics
         env:
           ZENHUB_API_KEY: ${{ secrets.ZENHUB_API_KEY }}
@@ -88,44 +49,16 @@ jobs:
           fi
           python scripts/coleta_velocity.py
 
-      - name: Coletar do SonarCloud
-        if: steps.verificar.outputs.houve_novo_pr == 'true' || inputs.forcar_coleta == true
-        id: sonar
-        continue-on-error: true
-        working-directory: Analytics
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-        run: python scripts/coleta_sonar.py --repos "${{ steps.verificar.outputs.repos_alvo }}"
-
-      - name: Atualizar o estado da develop
-        if: steps.sonar.outcome == 'success'
-        run: |
-          if [ -f "$RUNNER_TEMP/estado-develop.json" ]; then
-            cp "$RUNNER_TEMP/estado-develop.json" Analytics/data/.last_pr_state.json
-          fi
-
-      # JSON do SonarCloud de cada release nova (tag v*), no formato e com o nome que o metrics.yml + parser.py
-      # de cada repositório gravavam (entrada do msgram), da branch principal no SonarCloud (a develop: na noite
-      # da release, rodar este workflow à mão logo depois da tag). Roda todo dia, com ou sem
-      # mudança na develop. Aqui só grava: o anexo na release vem depois do commit (passo "Anexar nas releases").
-      - name: JSON das releases novas
-        id: releases
-        continue-on-error: true
-        working-directory: Analytics
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python scripts/coleta_releases.py --etapa coletar --repos "${{ inputs.repositorios || 'todos' }}"
-
       - name: Coletar execuções do GitHub Actions
         id: github
         continue-on-error: true
         working-directory: Analytics
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python scripts/coleta_github.py --repos "${{ steps.verificar.outputs.repos_alvo }}"
+          REPOS: ${{ inputs.repositorios || 'todos' }}
+        run: python scripts/coleta_github.py --repos "$REPOS"
 
-      - name: Saneamento de snapshots duplicados (hashing)
+      - name: Saneamento de snapshots duplicados
         working-directory: Analytics
         run: python scripts/saneamento_dados.py
 
@@ -134,7 +67,6 @@ jobs:
         working-directory: Analytics
         run: python -m unittest discover -s tests
 
-      # Com teste falhando os dados não são commitados; o artefato guarda só o que esta coleta mudou.
       - name: Separar os dados desta coleta
         if: failure() && steps.testes.outcome == 'failure'
         run: |
@@ -157,76 +89,25 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -u Analytics/data
-          git add Analytics/data/zenhub Analytics/data/sonar Analytics/data/.last_pr_state.json $(ls -d Analytics/data/github 2>/dev/null)
-          git add -- 'Analytics/data/fga-eps-mds-*.json'   # JSON das releases novas (coleta_releases.py)
-          if git diff --cached --quiet; then echo "Sem dados novos"; exit 0; fi
-          git commit -m "chore(dados): coleta automática do Zenhub, SonarCloud e GitHub Actions"
-          git pull --rebase origin main
-          git push
-
-      # Token de curta duração do GitHub App da organização (msgram-bot), só com Contents: write nos 8
-      # repositórios, para anexar o JSON nas releases. Mesma variável DOC_APP_CLIENT_ID e secret
-      # DOC_APP_PRIVATE_KEY (organização fga-eps-mds) que o e2e do Front e do CLI usam. Sem o token, a coleta
-      # grava o JSON e anexa numa próxima execução.
-      - name: Gerar token do App para as releases
-        id: app-token
-        continue-on-error: true
-        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
-        with:
-          client-id: ${{ vars.DOC_APP_CLIENT_ID }}
-          private-key: ${{ secrets.DOC_APP_PRIVATE_KEY }}
-          owner: fga-eps-mds
-          repositories: |
-            2026.2-MeasureSoftGram-Front
-            2026.2-MeasureSoftGram-Service
-            2026.2-MeasureSoftGram-Core
-            2026.2-MeasureSoftGram-CLI
-            2026.2-MeasureSoftGram-Parser
-            2026.2-MeasureSoftGram-AI
-            2026.2-MeasureSoftGram-Action
-            2026.2-MeasureSoftGram-Plugin
-          permission-contents: write
-
-      # Só depois do commit: se os testes falham, nada chega na release. Tenta todo dia o que ficou pendente.
-      - name: Anexar nas releases
-        id: anexos
-        continue-on-error: true
-        working-directory: Analytics
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          RELEASE_ASSETS_TOKEN: ${{ steps.app-token.outputs.token }}
-        run: |
-          python scripts/coleta_releases.py --etapa anexar --repos "${{ inputs.repositorios || 'todos' }}"
-          git add data/sonar/releases
+          git add Analytics/data/zenhub $(ls -d Analytics/data/github 2>/dev/null)
           if git diff --cached --quiet; then exit 0; fi
-          git commit -m "chore(dados): situação dos anexos das releases"
+          git commit -m "chore(dados): coleta diária do Zenhub e do GitHub Actions"
           git pull --rebase origin main
           git push
 
       - name: Resumo
         if: always()
         run: |
-          echo "### Coleta de dados" >> "$GITHUB_STEP_SUMMARY"
-          echo "- **Mudança na develop**: \`${{ steps.verificar.outputs.houve_novo_pr || 'não verificado' }}\`" >> "$GITHUB_STEP_SUMMARY"
-          echo "- **Repositórios avaliados**: \`${{ steps.verificar.outputs.repos_alvo || 'todos' }}\`" >> "$GITHUB_STEP_SUMMARY"
-          echo "- **Detalhes**: ${{ steps.verificar.outputs.resumo_prs || '-' }}" >> "$GITHUB_STEP_SUMMARY"
+          echo "### Coleta diária" >> "$GITHUB_STEP_SUMMARY"
           echo "- **Zenhub**: ${{ steps.zenhub.outcome }}" >> "$GITHUB_STEP_SUMMARY"
-          echo "- **SonarCloud**: ${{ steps.sonar.outcome || 'pulado (develop sem mudança)' }}" >> "$GITHUB_STEP_SUMMARY"
-          echo "- **JSON das releases**: ${{ steps.releases.outcome }}; anexos: ${{ steps.anexos.outcome || 'não rodou' }} (token do App: ${{ steps.app-token.outcome || 'não gerado' }})" >> "$GITHUB_STEP_SUMMARY"
           echo "- **GitHub Actions**: ${{ steps.github.outcome }}" >> "$GITHUB_STEP_SUMMARY"
 
-      # Depois do commit (os dados que vieram já estão salvos): execução vermelha se algo falhou.
       - name: Verificar falhas
         if: always()
         env:
           PASSO_DEPS: ${{ steps.deps.outcome }}
-          PASSO_VERIFICAR: ${{ steps.verificar.outcome }}
           PASSO_ZENHUB: ${{ steps.zenhub.outcome }}
-          PASSO_SONAR: ${{ steps.sonar.outcome }}
-          PASSO_RELEASES: ${{ steps.releases.outcome }}
           PASSO_GITHUB: ${{ steps.github.outcome }}
           PASSO_TESTES: ${{ steps.testes.outcome }}
           PASSO_COMMIT: ${{ steps.commit.outcome }}
-          PASSO_APP_TOKEN: ${{ steps.app-token.outcome }}
-          PASSO_ANEXOS: ${{ steps.anexos.outcome }}
         run: python3 Analytics/scripts/alerta_falhas.py
