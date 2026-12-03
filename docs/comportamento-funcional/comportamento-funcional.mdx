@@ -1,0 +1,37 @@
+---
+id: comportamento-funcional
+slug: /comportamento-funcional
+title: Comportamento funcional
+sidebar_label: Comportamento funcional
+---
+
+import VideosUS from '@site/src/components/VideosUS';
+
+# Comportamento funcional
+
+Um vídeo por história de usuário, gravado pelos testes E2E do
+[Front](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Front) que verificam cada critério de aceitação.
+Cada vídeo percorre os CAs da US em ordem; os tempos ao lado de cada CA levam ao trecho em que ele é verificado, e a
+etiqueta mostra o resultado do teste no run gravado.
+
+Os E2E rodam com a API simulada: o vídeo mostra o comportamento do Front com dados de teste, não o sistema integrado
+com o Service.
+
+<VideosUS />
+
+## Como regenerar
+
+No repositório do Front:
+
+```bash
+pnpm e2e:videos
+```
+
+O comando roda os E2E com gravação (`E2E_VIDEO=1`, um teste por vez) e junta os vídeos de cada US em
+`e2e-videos/`. Depois, copie a pasta para esta documentação:
+
+```bash
+cp e2e-videos/* ../2026.2-MeasureSoftGram-docs-eps/static/videos/comportamento-funcional/
+```
+
+Para incluir os bugs e as US de semestres anteriores, rode `node scripts/e2e-videos.mjs --all` depois dos testes.

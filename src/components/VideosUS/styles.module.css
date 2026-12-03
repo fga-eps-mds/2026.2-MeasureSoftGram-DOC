@@ -1,0 +1,58 @@
+.us {
+  margin-bottom: 3rem;
+}
+
+.issue {
+  margin-left: 0.75rem;
+  font-size: 0.8rem;
+  font-weight: normal;
+}
+
+.video {
+  width: 100%;
+  max-width: 960px;
+  border-radius: 8px;
+  background: #000;
+}
+
+.criterios li {
+  margin: 0.25rem 0;
+}
+
+.tempo {
+  margin-right: 0.5rem;
+  padding: 0 0.4rem;
+  border: 1px solid var(--ifm-color-emphasis-400);
+  border-radius: 4px;
+  background: none;
+  color: var(--ifm-color-primary);
+  font-family: var(--ifm-font-family-monospace);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.status,
+.passou,
+.instável,
+.falhou,
+.pulado {
+  font-size: 0.75rem;
+  padding: 0 0.35rem;
+  border-radius: 4px;
+  background: var(--ifm-color-emphasis-200);
+}
+
+.passou {
+  background: var(--ifm-color-success-contrast-background);
+  color: var(--ifm-color-success-contrast-foreground);
+}
+
+.instável {
+  background: var(--ifm-color-warning-contrast-background);
+  color: var(--ifm-color-warning-contrast-foreground);
+}
+
+.falhou {
+  background: var(--ifm-color-danger-contrast-background);
+  color: var(--ifm-color-danger-contrast-foreground);
+}

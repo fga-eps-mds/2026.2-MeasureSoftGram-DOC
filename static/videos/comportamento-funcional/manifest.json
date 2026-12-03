@@ -1,0 +1,2605 @@
+{
+  "geradoEm": "2026-12-03T00:48:38.864Z",
+  "us": [
+    {
+      "id": "US01.02",
+      "issue": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/77",
+      "video": "US01.02.mp4",
+      "duracao": 19,
+      "criterios": [
+        {
+          "ca": 1,
+          "titulo": "A medida de dívida técnica aparece, associada à característica e à subcaracterística",
+          "inicio": 0,
+          "testes": [
+            {
+              "titulo": "no nível medida, a coluna da medida fica sob Maintainability e Modifiability",
+              "status": "passou",
+              "inicio": 0
+            }
+          ]
+        },
+        {
+          "ca": 2,
+          "titulo": "Ao ver a subcaracterística, o valor atual da medida aparece",
+          "inicio": 1,
+          "testes": [
+            {
+              "titulo": "a composição de Modifiability traz a medida com o valor da release",
+              "status": "passou",
+              "inicio": 1
+            }
+          ]
+        },
+        {
+          "ca": 3,
+          "titulo": "A evolução da medida ao longo das releases",
+          "inicio": 4,
+          "testes": [
+            {
+              "titulo": "o CSV do gráfico de Medidas traz a medida em datas diferentes",
+              "status": "passou",
+              "inicio": 4
+            }
+          ]
+        },
+        {
+          "ca": 4,
+          "titulo": "A medida está no gráfico da subcaracterística",
+          "inicio": 7,
+          "testes": [
+            {
+              "titulo": "com o filtro em Modifiability, a medida é opção e entra no gráfico de Medidas",
+              "status": "passou",
+              "inicio": 7
+            }
+          ]
+        },
+        {
+          "ca": 5,
+          "titulo": "Sem cálculo, a medida aparece como indisponível e as demais continuam",
+          "inicio": 12,
+          "testes": [
+            {
+              "titulo": "no nível medida, a célula diz \"sem dado\" e as outras medidas do repositório têm valor",
+              "status": "passou",
+              "inicio": 12
+            },
+            {
+              "titulo": "na composição de Modifiability, a medida diz \"sem dado\" e a outra medida tem valor",
+              "status": "passou",
+              "inicio": 13
+            },
+            {
+              "titulo": "na Evolução Temporal › o gráfico de Medidas avisa que a medida não tem valores e segue com a outra",
+              "status": "passou",
+              "inicio": 16
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "US06.01",
+      "issue": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/67",
+      "video": "US06.01.mp4",
+      "duracao": 24,
+      "criterios": [
+        {
+          "ca": 1,
+          "titulo": "Um ponto por release em cada repositório, no eixo dos marcos das releases",
+          "inicio": 0,
+          "testes": [
+            {
+              "titulo": "o rodapé conta os repositórios, as medições e as releases do período",
+              "status": "passou",
+              "inicio": 0
+            },
+            {
+              "titulo": "desenho do pulso com os marcadores e os pontos de R1 e R2 (snapshot)",
+              "status": "pulado",
+              "inicio": 1
+            },
+            {
+              "titulo": "a legenda mostra as cinco faixas do indicador, cada uma com a sua cor",
+              "status": "passou",
+              "inicio": 2
+            },
+            {
+              "titulo": "o último indicador de cada repositório aparece na cor da faixa",
+              "status": "passou",
+              "inicio": 3
+            },
+            {
+              "titulo": "\"Exportar .csv\" baixa as medições de cada repositório, com o grau de cada uma",
+              "status": "passou",
+              "inicio": 5
+            },
+            {
+              "titulo": "\"Exportar .csv\" fica na mesma linha, logo depois do filtro De/Até",
+              "status": "passou",
+              "inicio": 7
+            },
+            {
+              "titulo": "o filtro de período (De/Até) fica abaixo do gráfico",
+              "status": "passou",
+              "inicio": 8
+            },
+            {
+              "titulo": "indicador que muda de faixa uma vez só › o gráfico aparece quando o indicador de um repositório muda de faixa uma única vez",
+              "status": "passou",
+              "inicio": 9
+            }
+          ]
+        },
+        {
+          "ca": 2,
+          "titulo": "Um único valor por release, sem um ponto por commit ou PR",
+          "inicio": 11,
+          "testes": [
+            {
+              "titulo": "seis medições do Service e um ponto em cada uma das duas releases (snapshot)",
+              "status": "pulado",
+              "inicio": 11
+            }
+          ]
+        },
+        {
+          "ca": 3,
+          "titulo": "Uma série por repositório sobre o mesmo eixo de releases",
+          "inicio": 12,
+          "testes": [
+            {
+              "titulo": "uma faixa por repositório, com o nome, o último indicador e a variação desde R1",
+              "status": "passou",
+              "inicio": 12
+            },
+            {
+              "titulo": "o seletor tem \"Todos\" e um item por repositório",
+              "status": "passou",
+              "inicio": 13
+            },
+            {
+              "titulo": "ao escolher um repositório, só a série dele; \"Todos\" volta às duas",
+              "status": "passou",
+              "inicio": 15
+            }
+          ]
+        },
+        {
+          "ca": 6,
+          "titulo": "Produto sem releases: empty state orientativo",
+          "inicio": 18,
+          "testes": [
+            {
+              "titulo": "explica por que o histórico não aparece e leva às releases, sem gráfico nem erro",
+              "status": "passou",
+              "inicio": 18
+            }
+          ]
+        },
+        {
+          "ca": 7,
+          "titulo": "Produto passa a ter releases: o empty state dá lugar ao histórico",
+          "inicio": 20,
+          "testes": [
+            {
+              "titulo": "com as releases cadastradas, ao recarregar a tela o pulso aparece no lugar do empty state",
+              "status": "passou",
+              "inicio": 20
+            },
+            {
+              "titulo": "com as releases cadastradas, ao ir às Releases e voltar pelo menu o pulso aparece no lugar do empty state",
+              "status": "passou",
+              "inicio": 22
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "US07.01",
+      "issue": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/131",
+      "video": "US07.01.mp4",
+      "duracao": 82,
+      "criterios": [
+        {
+          "ca": 1,
+          "titulo": "Visão Geral da release: totais, indicador por repositório, planejado × realizado e radar",
+          "inicio": 0,
+          "testes": [
+            {
+              "titulo": "abre na release atual com os totais do modelo, de repositórios e de arquivos",
+              "status": "passou",
+              "inicio": 0
+            },
+            {
+              "titulo": "o Indicador Total da Qualidade de cada repositório analisado, com o grau, e a legenda das faixas",
+              "status": "passou",
+              "inicio": 1
+            },
+            {
+              "titulo": "desenho das barras com a cor da faixa de cada valor (snapshot)",
+              "status": "pulado",
+              "inicio": 3
+            },
+            {
+              "titulo": "o planejado × realizado é o equalizador da tela da release, no repositório escolhido",
+              "status": "passou",
+              "inicio": 4
+            },
+            {
+              "titulo": "o radar tem os mesmos valores do realizado (Rd), e os dois seguem o seletor de repositório",
+              "status": "passou",
+              "inicio": 6
+            },
+            {
+              "titulo": "a troca de release atualiza os totais, o indicador e o planejado × realizado",
+              "status": "passou",
+              "inicio": 9
+            }
+          ]
+        },
+        {
+          "ca": 2,
+          "titulo": "Evolução Temporal: 4 gráficos, filtros em cascata e eixo em dias ou meses",
+          "inicio": 12,
+          "testes": [
+            {
+              "titulo": "os 4 gráficos ficam um abaixo do outro, no primeiro repositório e na primeira característica",
+              "status": "passou",
+              "inicio": 12
+            },
+            {
+              "titulo": "cada filtro só oferece as filhas do que foi escolhido no nível anterior",
+              "status": "passou",
+              "inicio": 13
+            },
+            {
+              "titulo": "o que é escolhido num nível define os gráficos dos níveis seguintes",
+              "status": "passou",
+              "inicio": 21
+            },
+            {
+              "titulo": "a troca de repositório mostra os históricos do repositório escolhido",
+              "status": "passou",
+              "inicio": 27
+            },
+            {
+              "titulo": "o eixo do tempo abre em dias e troca para meses, com a última medição de cada mês",
+              "status": "passou",
+              "inicio": 30
+            }
+          ]
+        },
+        {
+          "ca": 3,
+          "titulo": "Tela do repositório: pulso de cada característica, como o pulso do produto",
+          "inicio": 33,
+          "testes": [
+            {
+              "titulo": "uma faixa por característica medida, com o último valor e a faixa",
+              "status": "passou",
+              "inicio": 33
+            },
+            {
+              "titulo": "a legenda das faixas e o \"Exportar .csv\" com as medições de cada característica",
+              "status": "passou",
+              "inicio": 35
+            },
+            {
+              "titulo": "o filtro de período De/Até limita o gráfico e o CSV",
+              "status": "passou",
+              "inicio": 37
+            },
+            {
+              "titulo": "desenho do pulso: marcadores das releases e cores das faixas (snapshot)",
+              "status": "pulado",
+              "inicio": 39
+            },
+            {
+              "titulo": "característica que troca de faixa uma vez só › o pulso é desenhado e o período pode ser trocado",
+              "status": "passou",
+              "inicio": 40
+            }
+          ]
+        },
+        {
+          "ca": 4,
+          "titulo": "Carregando, sem dados e erro com \"Tentar novamente\", sem detalhes técnicos",
+          "inicio": 43,
+          "testes": [
+            {
+              "titulo": "Visão Geral › carregando › cada card mostra o selo \"Carregando\" e depois os dados",
+              "status": "passou",
+              "inicio": 43
+            },
+            {
+              "titulo": "Visão Geral › sem análise na release › o indicador e o planejado × realizado explicam o que fazer",
+              "status": "passou",
+              "inicio": 44
+            },
+            {
+              "titulo": "Visão Geral › repositório sem realizado › o radar avisa que o repositório ainda não tem características calculadas",
+              "status": "passou",
+              "inicio": 45
+            },
+            {
+              "titulo": "Visão Geral › release sem modelo de qualidade › os totais do modelo ficam com travessão e o aviso explica por quê",
+              "status": "passou",
+              "inicio": 48
+            },
+            {
+              "titulo": "Visão Geral › erro 500 › cada card mostra o erro com \"Tentar novamente\", que carrega os dados de novo",
+              "status": "passou",
+              "inicio": 49
+            },
+            {
+              "titulo": "Visão Geral › erro na lista de releases › mostra o erro com \"Tentar novamente\", que abre a release atual",
+              "status": "passou",
+              "inicio": 51
+            },
+            {
+              "titulo": "Visão Geral › produto sem release › convida a criar a primeira release",
+              "status": "passou",
+              "inicio": 53
+            },
+            {
+              "titulo": "Evolução Temporal › carregando › cada gráfico mostra o selo \"Carregando\" e depois os dados",
+              "status": "passou",
+              "inicio": 55
+            },
+            {
+              "titulo": "Evolução Temporal › repositório sem medições › cada gráfico diz que ainda não há valores e o que fazer",
+              "status": "passou",
+              "inicio": 56
+            },
+            {
+              "titulo": "Evolução Temporal › medida só com métricas por arquivo › o gráfico de métricas avisa que as métricas por arquivo não aparecem nele",
+              "status": "passou",
+              "inicio": 57
+            },
+            {
+              "titulo": "Evolução Temporal › erro 500 › cada gráfico mostra o erro com \"Tentar novamente\", que carrega os dados de novo",
+              "status": "passou",
+              "inicio": 60
+            },
+            {
+              "titulo": "Evolução Temporal › produto sem repositório › diz que o produto não tem repositórios e o que fazer",
+              "status": "passou",
+              "inicio": 62
+            },
+            {
+              "titulo": "Evolução Temporal › erro na lista de repositórios › mostra o erro com \"Tentar novamente\"",
+              "status": "passou",
+              "inicio": 63
+            },
+            {
+              "titulo": "Repositório › carregando › o pulso mostra o selo \"Carregando\" e depois as medições",
+              "status": "passou",
+              "inicio": 65
+            },
+            {
+              "titulo": "Repositório › repositório sem medições › o pulso diz que ainda não há medições e o que fazer",
+              "status": "passou",
+              "inicio": 66
+            },
+            {
+              "titulo": "Repositório › erro 500 › o pulso mostra o erro com \"Tentar novamente\", que carrega as medições de novo",
+              "status": "passou",
+              "inicio": 68
+            },
+            {
+              "titulo": "Repositório › sem acesso ao repositório no provedor › avisa que o usuário não tem acesso, sem o erro do servidor",
+              "status": "passou",
+              "inicio": 70
+            }
+          ]
+        },
+        {
+          "ca": 5,
+          "titulo": "A sessão de um membro da organização abre os dashboards",
+          "inicio": 71,
+          "testes": [
+            {
+              "titulo": "a sessão de um membro abre as três telas com os dados",
+              "status": "passou",
+              "inicio": 71
+            }
+          ]
+        },
+        {
+          "ca": 6,
+          "titulo": "Nenhuma tela do produto mostra o Grafana",
+          "inicio": 74,
+          "testes": [
+            {
+              "titulo": "nenhum iframe e nenhum pedido ao Grafana no produto, na Visão Geral, na Evolução Temporal e no repositório",
+              "status": "passou",
+              "inicio": 74
+            }
+          ]
+        },
+        {
+          "ca": 7,
+          "titulo": "Cores dos gráficos do guia de IDV",
+          "inicio": 77,
+          "testes": [
+            {
+              "titulo": "legendas e valores › a legenda das faixas da Visão Geral usa as cores do guia",
+              "status": "passou",
+              "inicio": 77
+            },
+            {
+              "titulo": "legendas e valores › a legenda do pulso e o último valor de cada característica usam as cores do guia",
+              "status": "passou",
+              "inicio": 79
+            },
+            {
+              "titulo": "desenho › linhas da Evolução Temporal (snapshot)",
+              "status": "pulado",
+              "inicio": 80
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "US11.01",
+      "issue": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/112",
+      "video": "US11.01.mp4",
+      "duracao": 45,
+      "criterios": [
+        {
+          "ca": 1,
+          "titulo": "Botão \"Login com GitLab\" na tela de login",
+          "inicio": 0,
+          "testes": [
+            {
+              "titulo": "a tela de login, sem sessão, mostra o botão habilitado",
+              "status": "passou",
+              "inicio": 0
+            }
+          ]
+        },
+        {
+          "ca": 2,
+          "titulo": "Autorizar no GitLab entra logado na página inicial",
+          "inicio": 1,
+          "testes": [
+            {
+              "titulo": "o botão valida o client id e leva à autorização oficial do GitLab",
+              "status": "passou",
+              "inicio": 1
+            },
+            {
+              "titulo": "ao autorizar, troca o code pelo token e abre a página inicial com o usuário do GitLab",
+              "status": "passou",
+              "inicio": 3
+            }
+          ]
+        },
+        {
+          "ca": 3,
+          "titulo": "Entrar com o GitLab abre a conta existente, sem perfil duplicado",
+          "inicio": 5,
+          "testes": [
+            {
+              "titulo": "dois logins seguidos com o mesmo usuário do GitLab caem na mesma conta",
+              "status": "passou",
+              "inicio": 5
+            }
+          ]
+        },
+        {
+          "ca": 4,
+          "titulo": "Cancelar no GitLab volta ao login com \"Login cancelado\"",
+          "inicio": 9,
+          "testes": [
+            {
+              "titulo": "o \"Deny\" do GitLab (error=access_denied) volta a /auth com o aviso",
+              "status": "passou",
+              "inicio": 9
+            }
+          ]
+        },
+        {
+          "ca": 5,
+          "titulo": "Falha, sessão expirada ou GitLab fora do ar: mensagem sem detalhe técnico e nova tentativa",
+          "inicio": 11,
+          "testes": [
+            {
+              "titulo": "o Service não valida o client id › leva a /auth/error sem detalhe técnico, e \"Voltar para o Login\" reabre o login",
+              "status": "passou",
+              "inicio": 11
+            },
+            {
+              "titulo": "o Service não valida o client id › mostra \"Sua sessão expirou. Por favor, faça login novamente!\"",
+              "status": "passou",
+              "inicio": 13
+            },
+            {
+              "titulo": "o Service recusa o code do GitLab (400) › mostra \"Sua sessão expirou. Por favor, faça login novamente!\" e volta ao login",
+              "status": "passou",
+              "inicio": 15
+            },
+            {
+              "titulo": "o GitLab está fora do ar (502 ao trocar o code) › mostra \"Sua sessão expirou. Por favor, faça login novamente!\" sem detalhe técnico e volta ao login",
+              "status": "passou",
+              "inicio": 17
+            },
+            {
+              "titulo": "a sessão passou de 2 h › mostra \"Sua sessão expirou. Por favor, faça login novamente!\"",
+              "status": "passou",
+              "inicio": 19
+            }
+          ]
+        },
+        {
+          "ca": 6,
+          "titulo": "\"Finalizar Sessão\" no menu do usuário encerra a sessão",
+          "inicio": 22,
+          "testes": [
+            {
+              "titulo": "encerra a sessão no Service e volta à página pública",
+              "status": "passou",
+              "inicio": 22
+            },
+            {
+              "titulo": "depois de sair, as telas autenticadas voltam à página pública",
+              "status": "passou",
+              "inicio": 25
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "US11.03",
+      "issue": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/114",
+      "video": "US11.03.mp4",
+      "duracao": 160,
+      "criterios": [
+        {
+          "ca": 1,
+          "titulo": "Termos do provedor da sessão em vez dos do outro",
+          "inicio": 0,
+          "testes": [
+            {
+              "titulo": "GitLab › o menu lateral fala em Projetos, e a importação em Projetos e Grupos",
+              "status": "passou",
+              "inicio": 0
+            },
+            {
+              "titulo": "GitHub › o menu lateral fala em Repositórios, e a importação em Repositórios e Organizações",
+              "status": "passou",
+              "inicio": 2
+            }
+          ]
+        },
+        {
+          "ca": 2,
+          "titulo": "Termos consistentes em cada tipo de elemento (GitLab)",
+          "inicio": 4,
+          "testes": [
+            {
+              "titulo": "filtro: o seletor da Distribuição se chama Projeto",
+              "status": "passou",
+              "inicio": 4
+            },
+            {
+              "titulo": "tooltip: o item do menu explica \"Projetos do Produto\"",
+              "status": "passou",
+              "inicio": 5
+            },
+            {
+              "titulo": "gráfico: o Gráfico MSG sem releases descreve o acompanhamento dos projetos",
+              "status": "passou",
+              "inicio": 7
+            },
+            {
+              "titulo": "relatório: o CSV da Distribuição tem a coluna Projeto, e não Repositório",
+              "status": "passou",
+              "inicio": 8
+            },
+            {
+              "titulo": "mensagem de estado vazio › o produto sem projetos diz \"projetos\" na Distribuição",
+              "status": "passou",
+              "inicio": 10
+            },
+            {
+              "titulo": "notificação de erro › a falha ao listar os grupos do GitLab avisa com \"grupos\"",
+              "status": "passou",
+              "inicio": 11
+            }
+          ]
+        },
+        {
+          "ca": 3,
+          "titulo": "Nenhuma tela mistura termos de provedores diferentes",
+          "inicio": 13,
+          "testes": [
+            {
+              "titulo": "gitlab, pt › Organizações",
+              "status": "passou",
+              "inicio": 13
+            },
+            {
+              "titulo": "gitlab, pt › Produtos",
+              "status": "passou",
+              "inicio": 14
+            },
+            {
+              "titulo": "gitlab, pt › Cadastro de produto",
+              "status": "passou",
+              "inicio": 16
+            },
+            {
+              "titulo": "gitlab, pt › Home",
+              "status": "passou",
+              "inicio": 17
+            },
+            {
+              "titulo": "gitlab, pt › Sobre",
+              "status": "passou",
+              "inicio": 18
+            },
+            {
+              "titulo": "gitlab, pt › Visão Geral do produto",
+              "status": "passou",
+              "inicio": 19
+            },
+            {
+              "titulo": "gitlab, pt › Repositórios",
+              "status": "passou",
+              "inicio": 21
+            },
+            {
+              "titulo": "gitlab, pt › Cadastro de repositório",
+              "status": "passou",
+              "inicio": 22
+            },
+            {
+              "titulo": "gitlab, pt › Tela do repositório",
+              "status": "passou",
+              "inicio": 24
+            },
+            {
+              "titulo": "gitlab, pt › Releases",
+              "status": "passou",
+              "inicio": 25
+            },
+            {
+              "titulo": "gitlab, pt › Planejar release",
+              "status": "passou",
+              "inicio": 26
+            },
+            {
+              "titulo": "gitlab, pt › Dashboard Visão Geral",
+              "status": "passou",
+              "inicio": 28
+            },
+            {
+              "titulo": "gitlab, pt › Dashboard Evolução Temporal",
+              "status": "passou",
+              "inicio": 30
+            },
+            {
+              "titulo": "gitlab, pt › Dashboard Metamodelo",
+              "status": "passou",
+              "inicio": 31
+            },
+            {
+              "titulo": "gitlab, pt › Dashboard Análise por Entidade",
+              "status": "passou",
+              "inicio": 32
+            },
+            {
+              "titulo": "gitlab, pt › Dashboard Distribuição Estatística",
+              "status": "passou",
+              "inicio": 34
+            },
+            {
+              "titulo": "gitlab, pt › Dashboard Relações e Correlações",
+              "status": "passou",
+              "inicio": 36
+            },
+            {
+              "titulo": "gitlab, en › Organizações",
+              "status": "passou",
+              "inicio": 37
+            },
+            {
+              "titulo": "gitlab, en › Produtos",
+              "status": "passou",
+              "inicio": 38
+            },
+            {
+              "titulo": "gitlab, en › Cadastro de produto",
+              "status": "passou",
+              "inicio": 40
+            },
+            {
+              "titulo": "gitlab, en › Home",
+              "status": "passou",
+              "inicio": 41
+            },
+            {
+              "titulo": "gitlab, en › Sobre",
+              "status": "passou",
+              "inicio": 42
+            },
+            {
+              "titulo": "gitlab, en › Visão Geral do produto",
+              "status": "passou",
+              "inicio": 44
+            },
+            {
+              "titulo": "gitlab, en › Repositórios",
+              "status": "passou",
+              "inicio": 45
+            },
+            {
+              "titulo": "gitlab, en › Cadastro de repositório",
+              "status": "passou",
+              "inicio": 46
+            },
+            {
+              "titulo": "gitlab, en › Tela do repositório",
+              "status": "passou",
+              "inicio": 48
+            },
+            {
+              "titulo": "gitlab, en › Releases",
+              "status": "passou",
+              "inicio": 49
+            },
+            {
+              "titulo": "gitlab, en › Planejar release",
+              "status": "passou",
+              "inicio": 51
+            },
+            {
+              "titulo": "gitlab, en › Dashboard Visão Geral",
+              "status": "passou",
+              "inicio": 52
+            },
+            {
+              "titulo": "gitlab, en › Dashboard Evolução Temporal",
+              "status": "passou",
+              "inicio": 54
+            },
+            {
+              "titulo": "gitlab, en › Dashboard Metamodelo",
+              "status": "passou",
+              "inicio": 55
+            },
+            {
+              "titulo": "gitlab, en › Dashboard Análise por Entidade",
+              "status": "passou",
+              "inicio": 57
+            },
+            {
+              "titulo": "gitlab, en › Dashboard Distribuição Estatística",
+              "status": "passou",
+              "inicio": 58
+            },
+            {
+              "titulo": "gitlab, en › Dashboard Relações e Correlações",
+              "status": "passou",
+              "inicio": 60
+            },
+            {
+              "titulo": "github, pt › Organizações",
+              "status": "passou",
+              "inicio": 61
+            },
+            {
+              "titulo": "github, pt › Produtos",
+              "status": "passou",
+              "inicio": 62
+            },
+            {
+              "titulo": "github, pt › Cadastro de produto",
+              "status": "passou",
+              "inicio": 64
+            },
+            {
+              "titulo": "github, pt › Home",
+              "status": "passou",
+              "inicio": 65
+            },
+            {
+              "titulo": "github, pt › Sobre",
+              "status": "passou",
+              "inicio": 67
+            },
+            {
+              "titulo": "github, pt › Visão Geral do produto",
+              "status": "passou",
+              "inicio": 68
+            },
+            {
+              "titulo": "github, pt › Repositórios",
+              "status": "passou",
+              "inicio": 69
+            },
+            {
+              "titulo": "github, pt › Cadastro de repositório",
+              "status": "passou",
+              "inicio": 70
+            },
+            {
+              "titulo": "github, pt › Tela do repositório",
+              "status": "passou",
+              "inicio": 72
+            },
+            {
+              "titulo": "github, pt › Releases",
+              "status": "passou",
+              "inicio": 74
+            },
+            {
+              "titulo": "github, pt › Planejar release",
+              "status": "passou",
+              "inicio": 75
+            },
+            {
+              "titulo": "github, pt › Dashboard Visão Geral",
+              "status": "passou",
+              "inicio": 77
+            },
+            {
+              "titulo": "github, pt › Dashboard Evolução Temporal",
+              "status": "passou",
+              "inicio": 78
+            },
+            {
+              "titulo": "github, pt › Dashboard Metamodelo",
+              "status": "passou",
+              "inicio": 79
+            },
+            {
+              "titulo": "github, pt › Dashboard Análise por Entidade",
+              "status": "passou",
+              "inicio": 81
+            },
+            {
+              "titulo": "github, pt › Dashboard Distribuição Estatística",
+              "status": "passou",
+              "inicio": 83
+            },
+            {
+              "titulo": "github, pt › Dashboard Relações e Correlações",
+              "status": "passou",
+              "inicio": 84
+            },
+            {
+              "titulo": "github, en › Organizações",
+              "status": "passou",
+              "inicio": 85
+            },
+            {
+              "titulo": "github, en › Produtos",
+              "status": "passou",
+              "inicio": 87
+            },
+            {
+              "titulo": "github, en › Cadastro de produto",
+              "status": "passou",
+              "inicio": 88
+            },
+            {
+              "titulo": "github, en › Home",
+              "status": "passou",
+              "inicio": 90
+            },
+            {
+              "titulo": "github, en › Sobre",
+              "status": "passou",
+              "inicio": 91
+            },
+            {
+              "titulo": "github, en › Visão Geral do produto",
+              "status": "passou",
+              "inicio": 92
+            },
+            {
+              "titulo": "github, en › Repositórios",
+              "status": "passou",
+              "inicio": 94
+            },
+            {
+              "titulo": "github, en › Cadastro de repositório",
+              "status": "passou",
+              "inicio": 95
+            },
+            {
+              "titulo": "github, en › Tela do repositório",
+              "status": "passou",
+              "inicio": 97
+            },
+            {
+              "titulo": "github, en › Releases",
+              "status": "passou",
+              "inicio": 98
+            },
+            {
+              "titulo": "github, en › Planejar release",
+              "status": "passou",
+              "inicio": 100
+            },
+            {
+              "titulo": "github, en › Dashboard Visão Geral",
+              "status": "passou",
+              "inicio": 101
+            },
+            {
+              "titulo": "github, en › Dashboard Evolução Temporal",
+              "status": "passou",
+              "inicio": 103
+            },
+            {
+              "titulo": "github, en › Dashboard Metamodelo",
+              "status": "passou",
+              "inicio": 104
+            },
+            {
+              "titulo": "github, en › Dashboard Análise por Entidade",
+              "status": "passou",
+              "inicio": 106
+            },
+            {
+              "titulo": "github, en › Dashboard Distribuição Estatística",
+              "status": "passou",
+              "inicio": 107
+            },
+            {
+              "titulo": "github, en › Dashboard Relações e Correlações",
+              "status": "passou",
+              "inicio": 109
+            }
+          ]
+        },
+        {
+          "ca": 5,
+          "titulo": "Sem termo equivalente no provedor, o vocabulário neutro é consistente",
+          "inicio": 110,
+          "testes": [
+            {
+              "titulo": "pt › Organizações: vocabulário padrão, sem termos do GitLab",
+              "status": "passou",
+              "inicio": 110
+            },
+            {
+              "titulo": "pt › Produtos: vocabulário padrão, sem termos do GitLab",
+              "status": "passou",
+              "inicio": 111
+            },
+            {
+              "titulo": "pt › Cadastro de produto: vocabulário padrão, sem termos do GitLab",
+              "status": "passou",
+              "inicio": 113
+            },
+            {
+              "titulo": "pt › Home: vocabulário padrão, sem termos do GitLab",
+              "status": "passou",
+              "inicio": 114
+            },
+            {
+              "titulo": "pt › Sobre: vocabulário padrão, sem termos do GitLab",
+              "status": "passou",
+              "inicio": 115
+            },
+            {
+              "titulo": "pt › Visão Geral do produto: vocabulário padrão, sem termos do GitLab",
+              "status": "passou",
+              "inicio": 117
+            },
+            {
+              "titulo": "pt › Repositórios: vocabulário padrão, sem termos do GitLab",
+              "status": "passou",
+              "inicio": 118
+            },
+            {
+              "titulo": "pt › Cadastro de repositório: vocabulário padrão, sem termos do GitLab",
+              "status": "passou",
+              "inicio": 119
+            },
+            {
+              "titulo": "pt › Tela do repositório: vocabulário padrão, sem termos do GitLab",
+              "status": "passou",
+              "inicio": 121
+            },
+            {
+              "titulo": "pt › Releases: vocabulário padrão, sem termos do GitLab",
+              "status": "passou",
+              "inicio": 123
+            },
+            {
+              "titulo": "pt › Planejar release: vocabulário padrão, sem termos do GitLab",
+              "status": "passou",
+              "inicio": 124
+            },
+            {
+              "titulo": "pt › Dashboard Visão Geral: vocabulário padrão, sem termos do GitLab",
+              "status": "passou",
+              "inicio": 126
+            },
+            {
+              "titulo": "pt › Dashboard Evolução Temporal: vocabulário padrão, sem termos do GitLab",
+              "status": "passou",
+              "inicio": 127
+            },
+            {
+              "titulo": "pt › Dashboard Metamodelo: vocabulário padrão, sem termos do GitLab",
+              "status": "passou",
+              "inicio": 128
+            },
+            {
+              "titulo": "pt › Dashboard Análise por Entidade: vocabulário padrão, sem termos do GitLab",
+              "status": "passou",
+              "inicio": 130
+            },
+            {
+              "titulo": "pt › Dashboard Distribuição Estatística: vocabulário padrão, sem termos do GitLab",
+              "status": "passou",
+              "inicio": 132
+            },
+            {
+              "titulo": "pt › Dashboard Relações e Correlações: vocabulário padrão, sem termos do GitLab",
+              "status": "passou",
+              "inicio": 133
+            },
+            {
+              "titulo": "en › Organizações: vocabulário padrão, sem termos do GitLab",
+              "status": "passou",
+              "inicio": 134
+            },
+            {
+              "titulo": "en › Produtos: vocabulário padrão, sem termos do GitLab",
+              "status": "passou",
+              "inicio": 136
+            },
+            {
+              "titulo": "en › Cadastro de produto: vocabulário padrão, sem termos do GitLab",
+              "status": "passou",
+              "inicio": 137
+            },
+            {
+              "titulo": "en › Home: vocabulário padrão, sem termos do GitLab",
+              "status": "passou",
+              "inicio": 139
+            },
+            {
+              "titulo": "en › Sobre: vocabulário padrão, sem termos do GitLab",
+              "status": "passou",
+              "inicio": 140
+            },
+            {
+              "titulo": "en › Visão Geral do produto: vocabulário padrão, sem termos do GitLab",
+              "status": "passou",
+              "inicio": 141
+            },
+            {
+              "titulo": "en › Repositórios: vocabulário padrão, sem termos do GitLab",
+              "status": "passou",
+              "inicio": 143
+            },
+            {
+              "titulo": "en › Cadastro de repositório: vocabulário padrão, sem termos do GitLab",
+              "status": "passou",
+              "inicio": 144
+            },
+            {
+              "titulo": "en › Tela do repositório: vocabulário padrão, sem termos do GitLab",
+              "status": "passou",
+              "inicio": 146
+            },
+            {
+              "titulo": "en › Releases: vocabulário padrão, sem termos do GitLab",
+              "status": "passou",
+              "inicio": 147
+            },
+            {
+              "titulo": "en › Planejar release: vocabulário padrão, sem termos do GitLab",
+              "status": "passou",
+              "inicio": 149
+            },
+            {
+              "titulo": "en › Dashboard Visão Geral: vocabulário padrão, sem termos do GitLab",
+              "status": "passou",
+              "inicio": 150
+            },
+            {
+              "titulo": "en › Dashboard Evolução Temporal: vocabulário padrão, sem termos do GitLab",
+              "status": "passou",
+              "inicio": 152
+            },
+            {
+              "titulo": "en › Dashboard Metamodelo: vocabulário padrão, sem termos do GitLab",
+              "status": "passou",
+              "inicio": 153
+            },
+            {
+              "titulo": "en › Dashboard Análise por Entidade: vocabulário padrão, sem termos do GitLab",
+              "status": "passou",
+              "inicio": 155
+            },
+            {
+              "titulo": "en › Dashboard Distribuição Estatística: vocabulário padrão, sem termos do GitLab",
+              "status": "passou",
+              "inicio": 156
+            },
+            {
+              "titulo": "en › Dashboard Relações e Correlações: vocabulário padrão, sem termos do GitLab",
+              "status": "passou",
+              "inicio": 158
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "US12.01",
+      "issue": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/124",
+      "video": "US12.01.mp4",
+      "duracao": 37,
+      "criterios": [
+        {
+          "ca": 1,
+          "titulo": "Termos e ícone do provedor nas telas de Repositórios, Importação e Edição",
+          "inicio": 0,
+          "testes": [
+            {
+              "titulo": "conta do GitLab › importação › fala em Projetos e Grupos, com o ícone e o link de permissões do GitLab",
+              "status": "passou",
+              "inicio": 0
+            },
+            {
+              "titulo": "conta do GitLab › lista e edição › a lista de Projetos e a edição falam em Projeto e mostram o ícone do GitLab",
+              "status": "passou",
+              "inicio": 1
+            },
+            {
+              "titulo": "conta do GitHub › o fluxo atual continua: Repositórios, Organizações, ícone e repositórios do GitHub",
+              "status": "passou",
+              "inicio": 4
+            }
+          ]
+        },
+        {
+          "ca": 2,
+          "titulo": "Seletor de grupos e projetos do grupo escolhido, com paginação",
+          "inicio": 6,
+          "testes": [
+            {
+              "titulo": "o seletor \"Grupos do GitLab\" lista a conta pessoal, o grupo e o subgrupo",
+              "status": "passou",
+              "inicio": 6
+            },
+            {
+              "titulo": "sem organização salva, só busca os grupos depois de a lista de organizações chegar",
+              "status": "passou",
+              "inicio": 8
+            },
+            {
+              "titulo": "\"A Importar\" mostra os projetos do grupo, dez por página, e busca a página 2",
+              "status": "passou",
+              "inicio": 10
+            },
+            {
+              "titulo": "outro grupo › ao escolher o subgrupo, importa o grupo e lista os projetos dele",
+              "status": "passou",
+              "inicio": 12
+            }
+          ]
+        },
+        {
+          "ca": 3,
+          "titulo": "Busca pelo nome do projeto",
+          "inicio": 14,
+          "testes": [
+            {
+              "titulo": "a busca pede ao Service os projetos com o nome e mostra só eles",
+              "status": "passou",
+              "inicio": 14
+            },
+            {
+              "titulo": "sem resultado, diz que nenhum projeto foi encontrado",
+              "status": "passou",
+              "inicio": 16
+            }
+          ]
+        },
+        {
+          "ca": 4,
+          "titulo": "\"Importar\" vincula o projeto ao produto selecionado",
+          "inicio": 19,
+          "testes": [
+            {
+              "titulo": "o projeto vai para o produto escolhido e o aviso de sucesso aparece",
+              "status": "passou",
+              "inicio": 19
+            }
+          ]
+        },
+        {
+          "ca": 5,
+          "titulo": "Projeto já vinculado com o selo \"Importado\", sem importar de novo",
+          "inicio": 21,
+          "testes": [
+            {
+              "titulo": "em \"Importados\" e em \"Todos\", o parser tem o selo e nenhum botão \"Importar\"",
+              "status": "passou",
+              "inicio": 21
+            }
+          ]
+        },
+        {
+          "ca": 6,
+          "titulo": "Projeto salvo com plataforma, imported, URL e id; na lista; edição bloqueada",
+          "inicio": 23,
+          "testes": [
+            {
+              "titulo": "importação › o POST leva platform gitlab, imported e a URL, e o projeto aparece na lista de Projetos",
+              "status": "passou",
+              "inicio": 23
+            },
+            {
+              "titulo": "importação › o POST leva o identificador do projeto no GitLab",
+              "status": "passou",
+              "inicio": 25
+            },
+            {
+              "titulo": "edição › nome, URL e plataforma do projeto importado ficam bloqueados",
+              "status": "passou",
+              "inicio": 27
+            },
+            {
+              "titulo": "edição › o lápis da lista de Projetos abre a edição",
+              "status": "passou",
+              "inicio": 29
+            }
+          ]
+        },
+        {
+          "ca": 7,
+          "titulo": "Falha na API do GitLab e token expirado, sem detalhes técnicos",
+          "inicio": 31,
+          "testes": [
+            {
+              "titulo": "falha ao listar os projetos › mostra \"Não foi possível carregar os projetos\" e \"Tentar Novamente\" carrega a lista",
+              "status": "passou",
+              "inicio": 31
+            },
+            {
+              "titulo": "token expirado ao listar os projetos › mostra \"Token do GitLab expirado ou inválido\" e \"Autorizar GitLab\" leva ao OAuth do GitLab",
+              "status": "passou",
+              "inicio": 33
+            },
+            {
+              "titulo": "token expirado ao listar os grupos › mostra o mesmo aviso, com \"Autorizar GitLab\", no lugar da lista",
+              "status": "passou",
+              "inicio": 35
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "US13.01",
+      "issue": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/276",
+      "video": "US13.01.mp4",
+      "duracao": 81,
+      "criterios": [
+        {
+          "ca": 1,
+          "titulo": "Comparação em andamento: a prévia espera todos os pares do grupo",
+          "inicio": 0,
+          "testes": [
+            {
+              "titulo": "mostra quantos pares faltam e não deixa passar de grupo",
+              "status": "passou",
+              "inicio": 0
+            }
+          ]
+        },
+        {
+          "ca": 2,
+          "titulo": "Grupo concluído: prévia com o CR e os pesos antes → depois",
+          "inicio": 6,
+          "testes": [
+            {
+              "titulo": "pede a prévia ao Service com as respostas no formato do Core e mostra 43 / 43 / 14 com CR 0,00",
+              "status": "passou",
+              "inicio": 6
+            }
+          ]
+        },
+        {
+          "ca": 3,
+          "titulo": "Resumo dos pesos: como cada grupo foi definido, e Avançar leva ao balanceamento",
+          "inicio": 13,
+          "testes": [
+            {
+              "titulo": "mostra os selos dos grupos e grava a configuração com as comparações ao finalizar",
+              "status": "passou",
+              "inicio": 13
+            }
+          ]
+        },
+        {
+          "ca": 4,
+          "titulo": "Grupo com uma única entidade: peso 100, sem perguntas",
+          "inicio": 27,
+          "testes": [
+            {
+              "titulo": "mostra o peso 100 sem comparação, e \"Próximo grupo\" pula os grupos de uma entidade",
+              "status": "passou",
+              "inicio": 27
+            }
+          ]
+        },
+        {
+          "ca": 5,
+          "titulo": "Respostas contraditórias: CR acima de 0,10, revisar ou aceitar",
+          "inicio": 33,
+          "testes": [
+            {
+              "titulo": "avisa o CR e o ciclo, só libera após aceitar e mostra o aceite no resumo",
+              "status": "passou",
+              "inicio": 33
+            }
+          ]
+        },
+        {
+          "ca": 6,
+          "titulo": "Quantitativa: porcentagens como hoje, sem comparação registrada",
+          "inicio": 48,
+          "testes": [
+            {
+              "titulo": "o resumo mostra \"Quantitativa\" e a configuração vai sem comparações",
+              "status": "passou",
+              "inicio": 48
+            }
+          ]
+        },
+        {
+          "ca": 7,
+          "titulo": "Entidades mudaram depois de comparar: a comparação é pedida de novo",
+          "inicio": 54,
+          "testes": [
+            {
+              "titulo": "descarta as respostas do grupo, avisa o que mudou e tira os grupos da entidade removida",
+              "status": "passou",
+              "inicio": 54
+            }
+          ]
+        },
+        {
+          "ca": 8,
+          "titulo": "Sair sem salvar: confirma a saída e não grava nada",
+          "inicio": 61,
+          "testes": [
+            {
+              "titulo": "pelo menu, \"Voltar\" continua no planejamento e \"Sair sem salvar\" sai sem gravar",
+              "status": "passou",
+              "inicio": 61
+            }
+          ]
+        },
+        {
+          "ca": 9,
+          "titulo": "Soma diferente de 100: mensagem de erro e Avançar bloqueado",
+          "inicio": 66,
+          "testes": [
+            {
+              "titulo": "mostra quantos pontos sobram e libera quando a soma volta a 100",
+              "status": "passou",
+              "inicio": 66
+            }
+          ]
+        },
+        {
+          "ca": 10,
+          "titulo": "Última configuração: vai direto ao balanceamento",
+          "inicio": 72,
+          "testes": [
+            {
+              "titulo": "descreve a última configuração, compara com o padrão e não regrava a configuração",
+              "status": "passou",
+              "inicio": 72
+            }
+          ]
+        },
+        {
+          "ca": 11,
+          "titulo": "Padrão do MeasureSoftGram: vai direto ao balanceamento",
+          "inicio": 76,
+          "testes": [
+            {
+              "titulo": "destaca o padrão na tabela e grava a configuração padrão",
+              "status": "passou",
+              "inicio": 76
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "US21.01",
+      "issue": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/126",
+      "video": "US21.01.mp4",
+      "duracao": 22,
+      "criterios": [
+        {
+          "ca": 1,
+          "titulo": "Item \"3. Estrutura das Medidas e Indicadores (Metamodelo)\" no submenu Dashboards",
+          "inicio": 0,
+          "testes": [
+            {
+              "titulo": "aparece com um produto selecionado e leva à página",
+              "status": "passou",
+              "inicio": 0
+            },
+            {
+              "titulo": "sem produto › não aparece sem produto selecionado",
+              "status": "passou",
+              "inicio": 2
+            }
+          ]
+        },
+        {
+          "ca": 2,
+          "titulo": "Árvore TSQMI → métricas da configuração da release, na release atual",
+          "inicio": 3,
+          "testes": [
+            {
+              "titulo": "abre na release atual com a árvore inteira da configuração dela",
+              "status": "passou",
+              "inicio": 3
+            },
+            {
+              "titulo": "desenho da árvore com TSQMI e características abertos (snapshot)",
+              "status": "pulado",
+              "inicio": 6
+            }
+          ]
+        },
+        {
+          "ca": 3,
+          "titulo": "Nome e peso em cada nó, referência nas medidas e descrição ao clicar",
+          "inicio": 7,
+          "testes": [
+            {
+              "titulo": "o TSQMI não tem peso; os outros níveis têm; as medidas trazem mínimo e máximo",
+              "status": "passou",
+              "inicio": 7
+            },
+            {
+              "titulo": "com a tela larga › desenho com a árvore toda aberta: peso em cada nó e mínimo e máximo nas medidas (snapshot)",
+              "status": "pulado",
+              "inicio": 9
+            }
+          ]
+        },
+        {
+          "ca": 4,
+          "titulo": "Expandir e colapsar os níveis do modelo",
+          "inicio": 10,
+          "testes": [
+            {
+              "titulo": "\"Expandir tudo\" abre medidas e métricas e \"Recolher tudo\" volta ao padrão",
+              "status": "passou",
+              "inicio": 10
+            }
+          ]
+        },
+        {
+          "ca": 5,
+          "titulo": "Trocar a release troca a árvore sem recarregar a página",
+          "inicio": 13,
+          "testes": [
+            {
+              "titulo": "na R1, a árvore é a da configuração da R1",
+              "status": "passou",
+              "inicio": 13
+            }
+          ]
+        },
+        {
+          "ca": 6,
+          "titulo": "Só entidades da configuração; métrica repetida sob cada medida",
+          "inicio": 16,
+          "testes": [
+            {
+              "titulo": "total_builds aparece sob CI Feedback Time e sob Build Stability",
+              "status": "passou",
+              "inicio": 16
+            }
+          ]
+        },
+        {
+          "ca": 7,
+          "titulo": "Estados sem release e erro com \"Tentar novamente\"",
+          "inicio": 18,
+          "testes": [
+            {
+              "titulo": "produto sem release › orienta a planejar a primeira release",
+              "status": "passou",
+              "inicio": 18
+            },
+            {
+              "titulo": "erro 500 na árvore › mostra a falha sem detalhes técnicos, e \"Tentar novamente\" carrega a árvore",
+              "status": "passou",
+              "inicio": 19
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "US21.02",
+      "issue": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/127",
+      "video": "US21.02.mp4",
+      "duracao": 38,
+      "criterios": [
+        {
+          "ca": 1,
+          "titulo": "Item \"4. Análise por Entidade\" no submenu Dashboards",
+          "inicio": 0,
+          "testes": [
+            {
+              "titulo": "aparece com um produto selecionado e leva à página",
+              "status": "passou",
+              "inicio": 0
+            },
+            {
+              "titulo": "sem produto › não aparece sem produto selecionado",
+              "status": "passou",
+              "inicio": 2
+            }
+          ]
+        },
+        {
+          "ca": 2,
+          "titulo": "Release (padrão a atual), nível e caminho na hierarquia do modelo",
+          "inicio": 3,
+          "testes": [
+            {
+              "titulo": "abre na release atual e no nível medida, com o caminho até as medidas",
+              "status": "passou",
+              "inicio": 3
+            },
+            {
+              "titulo": "a troca de nível muda o caminho e as colunas do mapa",
+              "status": "passou",
+              "inicio": 5
+            },
+            {
+              "titulo": "a troca de release atualiza o mapa",
+              "status": "passou",
+              "inicio": 7
+            }
+          ]
+        },
+        {
+          "ca": 3,
+          "titulo": "Mapa de calor repositório × entidade, com as faixas A a E",
+          "inicio": 10,
+          "testes": [
+            {
+              "titulo": "as colunas ficam agrupadas pelas entidades de cima, com o nome e o peso",
+              "status": "passou",
+              "inicio": 10
+            },
+            {
+              "titulo": "cada célula mostra o valor de 0 a 1 e o grau, com a cor da faixa",
+              "status": "passou",
+              "inicio": 11
+            },
+            {
+              "titulo": "as linhas vão do pior para o melhor TSQMI, e a última coluna tem o TSQMI, o grau e a Δ",
+              "status": "passou",
+              "inicio": 13
+            },
+            {
+              "titulo": "a legenda mostra as 5 faixas",
+              "status": "passou",
+              "inicio": 15
+            }
+          ]
+        },
+        {
+          "ca": 4,
+          "titulo": "As 3 células que mais puxaram a queda ficam destacadas, com a frase de leitura",
+          "inicio": 16,
+          "testes": [
+            {
+              "titulo": "destaca as 3 maiores contribuições negativas",
+              "status": "passou",
+              "inicio": 16
+            },
+            {
+              "titulo": "a leitura diz a entidade mais fraca e a de maior dispersão, com o menor e o maior valor",
+              "status": "passou",
+              "inicio": 18
+            }
+          ]
+        },
+        {
+          "ca": 5,
+          "titulo": "\"O que puxa a qualidade total para baixo\", da maior piora à maior melhora",
+          "inicio": 20,
+          "testes": [
+            {
+              "titulo": "os pares vão da maior piora para a maior melhora, com piora e melhora em cores diferentes",
+              "status": "passou",
+              "inicio": 20
+            }
+          ]
+        },
+        {
+          "ca": 6,
+          "titulo": "\"Ranking dos piores pares\", do menor valor para o maior, com o grau e a Δ",
+          "inicio": 21,
+          "testes": [
+            {
+              "titulo": "lista os pares do menor para o maior valor, no máximo 10",
+              "status": "passou",
+              "inicio": 21
+            }
+          ]
+        },
+        {
+          "ca": 7,
+          "titulo": "Ao clicar numa célula, os filhos da entidade com o peso e o valor",
+          "inicio": 23,
+          "testes": [
+            {
+              "titulo": "no nível característica, a célula abre as subcaracterísticas do repositório",
+              "status": "passou",
+              "inicio": 23
+            }
+          ]
+        },
+        {
+          "ca": 8,
+          "titulo": "\"sem dado\" no lugar de zero e a primeira release sem variação",
+          "inicio": 26,
+          "testes": [
+            {
+              "titulo": "a célula sem valor mostra \"sem dado\", sem número nem grau",
+              "status": "passou",
+              "inicio": 26
+            },
+            {
+              "titulo": "na primeira release, a Δ é \"—\" e o quadro de contribuição explica a falta da anterior",
+              "status": "passou",
+              "inicio": 28
+            }
+          ]
+        },
+        {
+          "ca": 9,
+          "titulo": "Estados vazios e erro com \"Tentar novamente\"",
+          "inicio": 30,
+          "testes": [
+            {
+              "titulo": "produto sem release › convida a planejar a primeira release",
+              "status": "passou",
+              "inicio": 30
+            },
+            {
+              "titulo": "release sem análise › explica a falta e diz quando os valores aparecem",
+              "status": "passou",
+              "inicio": 31
+            },
+            {
+              "titulo": "erro 500 na matriz › mostra a falha com \"Tentar novamente\", sem detalhes técnicos, e carrega ao tentar de novo",
+              "status": "passou",
+              "inicio": 33
+            },
+            {
+              "titulo": "erro 500 na composição da célula › o diálogo mostra a falha com \"Tentar novamente\", sem detalhes técnicos, que carrega a composição",
+              "status": "passou",
+              "inicio": 35
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "US21.03",
+      "issue": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/128",
+      "video": "US21.03.mp4",
+      "duracao": 45,
+      "criterios": [
+        {
+          "ca": 1,
+          "titulo": "Item \"5. Distribuição Estatística\" no submenu Dashboards",
+          "inicio": 0,
+          "testes": [
+            {
+              "titulo": "aparece com um produto selecionado e leva à página",
+              "status": "passou",
+              "inicio": 0
+            },
+            {
+              "titulo": "sem produto › não aparece sem produto selecionado",
+              "status": "passou",
+              "inicio": 2
+            }
+          ]
+        },
+        {
+          "ca": 2,
+          "titulo": "Seleção de release, repositório, nível e entidade em cascata",
+          "inicio": 3,
+          "testes": [
+            {
+              "titulo": "abre na release atual, no primeiro repositório com análise e no TSQMI",
+              "status": "passou",
+              "inicio": 3
+            },
+            {
+              "titulo": "a troca de repositório e de release atualiza a página",
+              "status": "passou",
+              "inicio": 5
+            },
+            {
+              "titulo": "o repositório sem análise na release fica avisado na lista",
+              "status": "passou",
+              "inicio": 8
+            },
+            {
+              "titulo": "no nível característica, só as características da configuração da release",
+              "status": "passou",
+              "inicio": 10
+            },
+            {
+              "titulo": "no nível métrica, só as métricas com valor por análise, e cada escolha atualiza os gráficos",
+              "status": "passou",
+              "inicio": 13
+            }
+          ]
+        },
+        {
+          "ca": 3,
+          "titulo": "Release, repositório, quantidade de análises e período",
+          "inicio": 15,
+          "testes": [
+            {
+              "titulo": "a linha abaixo dos filtros resume a release, o repositório e as análises",
+              "status": "passou",
+              "inicio": 15
+            }
+          ]
+        },
+        {
+          "ca": 4,
+          "titulo": "Histograma por faixa de valor, com a régua A–E só de 0 a 1",
+          "inicio": 17,
+          "testes": [
+            {
+              "titulo": "de 0 a 1: faixas de 0,10 e a régua das faixas A a E",
+              "status": "passou",
+              "inicio": 17
+            },
+            {
+              "titulo": "nas métricas: eixo na escala da métrica, sem a régua A–E",
+              "status": "passou",
+              "inicio": 19
+            },
+            {
+              "titulo": "desenho do histograma: barras coladas, nomes dos eixos e régua (snapshot)",
+              "status": "pulado",
+              "inicio": 21
+            }
+          ]
+        },
+        {
+          "ca": 5,
+          "titulo": "Curva de densidade no eixo do histograma, com a mediana",
+          "inicio": 22,
+          "testes": [
+            {
+              "titulo": "no mesmo eixo de 0 a 1, com a régua A–E e a linha da mediana",
+              "status": "passou",
+              "inicio": 22
+            },
+            {
+              "titulo": "nas métricas, sem a régua A–E",
+              "status": "passou",
+              "inicio": 24
+            }
+          ]
+        },
+        {
+          "ca": 6,
+          "titulo": "Boxplot da entidade e dos filhos, com os percentis ao lado",
+          "inicio": 27,
+          "testes": [
+            {
+              "titulo": "no TSQMI: uma linha para o TSQMI e uma por característica, com P10 a discrepantes",
+              "status": "passou",
+              "inicio": 27
+            },
+            {
+              "titulo": "numa característica: a característica e as subcaracterísticas dela",
+              "status": "passou",
+              "inicio": 28
+            },
+            {
+              "titulo": "numa métrica, que não tem filhos, só a linha dela",
+              "status": "passou",
+              "inicio": 30
+            }
+          ]
+        },
+        {
+          "ca": 7,
+          "titulo": "Dispersão das análises no tempo",
+          "inicio": 33,
+          "testes": [
+            {
+              "titulo": "um ponto por análise, com os quartis e os discrepantes descritos, na altura do resumo",
+              "status": "passou",
+              "inicio": 33
+            }
+          ]
+        },
+        {
+          "ca": 8,
+          "titulo": "Resumo estatístico com duas casas, nota e assimetria",
+          "inicio": 35,
+          "testes": [
+            {
+              "titulo": "as estatísticas batem com QUARTIL.INC, DESVPAD.A, VAR.A e DISTORÇÃO",
+              "status": "passou",
+              "inicio": 35
+            },
+            {
+              "titulo": "exporta o resumo em CSV e todos os quadros em .zip",
+              "status": "passou",
+              "inicio": 36
+            }
+          ]
+        },
+        {
+          "ca": 9,
+          "titulo": "Estados vazios, poucas análises e erro com \"Tentar novamente\"",
+          "inicio": 39,
+          "testes": [
+            {
+              "titulo": "repositório sem análise na release › mostra o estado sem análise, com o período da release e a orientação",
+              "status": "passou",
+              "inicio": 39
+            },
+            {
+              "titulo": "produto sem release › convida a planejar a primeira release",
+              "status": "passou",
+              "inicio": 40
+            },
+            {
+              "titulo": "menos de 3 análises › a densidade e a assimetria explicam a falta, e os outros quadros continuam",
+              "status": "passou",
+              "inicio": 42
+            },
+            {
+              "titulo": "erro 500 na distribuição › mostra a falha com \"Tentar novamente\", sem detalhes técnicos",
+              "status": "passou",
+              "inicio": 43
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "US21.04",
+      "issue": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/129",
+      "video": "US21.04.mp4",
+      "duracao": 33,
+      "criterios": [
+        {
+          "ca": 1,
+          "titulo": "Item \"6. Relações e Correlações\" no submenu Dashboards e a frase da página",
+          "inicio": 0,
+          "testes": [
+            {
+              "titulo": "aparece com um produto selecionado e leva à página com a frase do repositório",
+              "status": "passou",
+              "inicio": 0
+            },
+            {
+              "titulo": "sem produto › não aparece sem produto selecionado",
+              "status": "passou",
+              "inicio": 2
+            }
+          ]
+        },
+        {
+          "ca": 2,
+          "titulo": "Escolha do repositório e do nível, que atualiza os dois gráficos",
+          "inicio": 3,
+          "testes": [
+            {
+              "titulo": "abre no primeiro repositório e no nível característica",
+              "status": "passou",
+              "inicio": 3
+            },
+            {
+              "titulo": "a troca de repositório e de nível atualiza a frase, a linha das releases e as duas matrizes",
+              "status": "passou",
+              "inicio": 5
+            }
+          ]
+        },
+        {
+          "ca": 3,
+          "titulo": "Releases usadas, entidades, coeficiente, colunas não normais e releases de fora",
+          "inicio": 8,
+          "testes": [
+            {
+              "titulo": "a linha abaixo dos filtros resume a RD usada na correlação",
+              "status": "passou",
+              "inicio": 8
+            },
+            {
+              "titulo": "\"Ver releases da análise\" mostra cada release com o valor das características e se entrou na RD",
+              "status": "passou",
+              "inicio": 10
+            }
+          ]
+        },
+        {
+          "ca": 4,
+          "titulo": "Matriz de correlação: triângulo de baixo, duas casas, escala divergente e notas",
+          "inicio": 12,
+          "testes": [
+            {
+              "titulo": "cada par com o coeficiente em duas casas, o não significativo marcado, a legenda e as notas",
+              "status": "passou",
+              "inicio": 12
+            },
+            {
+              "titulo": "desenho da matriz: triângulo de baixo, diagonal, cores e itálico (snapshot)",
+              "status": "pulado",
+              "inicio": 13
+            }
+          ]
+        },
+        {
+          "ca": 5,
+          "titulo": "Matriz de bolhas: tamanho |r|, cor pelo sinal e círculo vazado",
+          "inicio": 14,
+          "testes": [
+            {
+              "titulo": "a mesma RD_Corr, com a legenda das cores e dos tamanhos",
+              "status": "passou",
+              "inicio": 14
+            },
+            {
+              "titulo": "desenho das bolhas: tamanho, cor e círculo vazado (snapshot)",
+              "status": "pulado",
+              "inicio": 16
+            }
+          ]
+        },
+        {
+          "ca": 7,
+          "titulo": "\"Exportar .csv\" por matriz e .zip no topo, seguindo os filtros",
+          "inicio": 17,
+          "testes": [
+            {
+              "titulo": "o CSV da matriz traz os pares, os coeficientes e p-valores sem arredondar e a significância",
+              "status": "passou",
+              "inicio": 17
+            },
+            {
+              "titulo": "depois de trocar o repositório e o nível, o CSV das bolhas e o .zip seguem a nova escolha",
+              "status": "passou",
+              "inicio": 19
+            }
+          ]
+        },
+        {
+          "ca": 9,
+          "titulo": "Poucas releases, entidade sem variação, estados vazios e erro com \"Tentar novamente\"",
+          "inicio": 23,
+          "testes": [
+            {
+              "titulo": "menos de 3 releases com valor › explica que faltam releases, sem as matrizes",
+              "status": "passou",
+              "inicio": 23
+            },
+            {
+              "titulo": "entidade com o mesmo valor em todas as releases › os pares dela ficam sem correlação, na matriz e no CSV",
+              "status": "passou",
+              "inicio": 24
+            },
+            {
+              "titulo": "repositório sem análise › mostra o estado sem análise, com a orientação da coleta",
+              "status": "passou",
+              "inicio": 28
+            },
+            {
+              "titulo": "produto sem release › convida a planejar a primeira release",
+              "status": "passou",
+              "inicio": 29
+            },
+            {
+              "titulo": "erro 500 na correlação › mostra a falha sem detalhes técnicos, e \"Tentar novamente\" carrega as matrizes",
+              "status": "passou",
+              "inicio": 30
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "US22.01",
+      "issue": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/125",
+      "video": "US22.01.mp4",
+      "duracao": 23,
+      "criterios": [
+        {
+          "ca": 1,
+          "titulo": "Mesmo equalizador do planejamento, um trilho por característica planejada",
+          "inicio": 0,
+          "testes": [
+            {
+              "titulo": "mostra um trilho para cada característica planejada",
+              "status": "passou",
+              "inicio": 0
+            },
+            {
+              "titulo": "desenho dos trilhos, das curvas e da legenda (snapshot)",
+              "status": "pulado",
+              "inicio": 1
+            }
+          ]
+        },
+        {
+          "ca": 2,
+          "titulo": "Cursor de cada trilho no valor planejado (Rp)",
+          "inicio": 2,
+          "testes": [
+            {
+              "titulo": "o cursor vertical de cada trilho marca o Rp da característica",
+              "status": "passou",
+              "inicio": 2
+            }
+          ]
+        },
+        {
+          "ca": 3,
+          "titulo": "Curvas do planejado (azul) e do realizado (laranja) sobre o equalizador",
+          "inicio": 3,
+          "testes": [
+            {
+              "titulo": "as duas curvas são desenhadas com as cores do planejado e do realizado",
+              "status": "passou",
+              "inicio": 3
+            },
+            {
+              "titulo": "com duas características › as curvas acompanham os trilhos quando a tradução chega depois do equalizador",
+              "status": "passou",
+              "inicio": 4
+            }
+          ]
+        },
+        {
+          "ca": 4,
+          "titulo": "Legenda do planejado, do realizado e do cursor",
+          "inicio": 6,
+          "testes": [
+            {
+              "titulo": "a legenda identifica as duas curvas e o cursor",
+              "status": "passou",
+              "inicio": 6
+            }
+          ]
+        },
+        {
+          "ca": 5,
+          "titulo": "Vetores Rp, Rd, Rc e Rp−Rd abaixo do equalizador, na ordem das características",
+          "inicio": 7,
+          "testes": [
+            {
+              "titulo": "as colunas seguem a ordem dos trilhos e cada vetor tem um valor por característica",
+              "status": "passou",
+              "inicio": 7
+            }
+          ]
+        },
+        {
+          "ca": 6,
+          "titulo": "Valores calculados conforme as funções do modelo",
+          "inicio": 9,
+          "testes": [
+            {
+              "titulo": "Rc = max(0, Rp − Rd), a diferença com sinal e o desvio geral do repositório",
+              "status": "passou",
+              "inicio": 9
+            }
+          ]
+        },
+        {
+          "ca": 7,
+          "titulo": "Ao passar o mouse numa característica, planejado, realizado, diferença e situação",
+          "inicio": 10,
+          "testes": [
+            {
+              "titulo": "o tooltip do trilho traz os quatro valores",
+              "status": "passou",
+              "inicio": 10
+            }
+          ]
+        },
+        {
+          "ca": 8,
+          "titulo": "A situação não é indicada só por cor",
+          "inicio": 12,
+          "testes": [
+            {
+              "titulo": "cada situação tem símbolo e texto, na tabela e no nome acessível do trilho",
+              "status": "passou",
+              "inicio": 12
+            }
+          ]
+        },
+        {
+          "ca": 9,
+          "titulo": "Com poucas características, proporções legíveis sem ocupar a tela inteira",
+          "inicio": 14,
+          "testes": [
+            {
+              "titulo": "com duas características, cada trilho fica com no máximo 120 px de largura",
+              "status": "passou",
+              "inicio": 14
+            },
+            {
+              "titulo": "desenho do equalizador com duas características (snapshot)",
+              "status": "pulado",
+              "inicio": 15
+            }
+          ]
+        },
+        {
+          "ca": 10,
+          "titulo": "Release planejada sem análise: só o planejado e o aviso",
+          "inicio": 16,
+          "testes": [
+            {
+              "titulo": "mostra o planejado, sem a curva e a situação do realizado, e explica a falta",
+              "status": "passou",
+              "inicio": 16
+            }
+          ]
+        },
+        {
+          "ca": 11,
+          "titulo": "Release sem planejamento: sem equalizador e com o pedido para planejar",
+          "inicio": 17,
+          "testes": [
+            {
+              "titulo": "não mostra os trilhos e orienta a planejar a release",
+              "status": "passou",
+              "inicio": 17
+            }
+          ]
+        },
+        {
+          "ca": 12,
+          "titulo": "Característica sem realizado aparece como sem dado, e não como zero",
+          "inicio": 18,
+          "testes": [
+            {
+              "titulo": "no repositório sem Manutenibilidade, o Rd fica \"Sem dado\" e o Rc e a diferença ficam vazios",
+              "status": "passou",
+              "inicio": 18
+            }
+          ]
+        },
+        {
+          "ca": 13,
+          "titulo": "A falta de dado numa característica não impede as demais",
+          "inicio": 20,
+          "testes": [
+            {
+              "titulo": "as outras características do repositório continuam com valor e situação",
+              "status": "passou",
+              "inicio": 20
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "US30.01",
+      "issue": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/178",
+      "video": "US30.01.mp4",
+      "duracao": 25,
+      "criterios": [
+        {
+          "ca": 1,
+          "titulo": "Aba \"Faixas de qualidade\" com as 5 faixas, a régua de 0 a 1 e os valores padrão",
+          "inicio": 0,
+          "testes": [
+            {
+              "titulo": "o item \"Configurações\" do menu abre a aba \"Faixas de qualidade\"",
+              "status": "passou",
+              "inicio": 0
+            },
+            {
+              "titulo": "as 5 faixas da pior para a melhor, cada uma com a cor, o nome e os limites padrão",
+              "status": "passou",
+              "inicio": 2
+            },
+            {
+              "titulo": "a régua de 0 a 1 mostra o trecho de cada faixa",
+              "status": "passou",
+              "inicio": 3
+            }
+          ]
+        },
+        {
+          "ca": 2,
+          "titulo": "O administrador altera um limite e salva",
+          "inicio": 5,
+          "testes": [
+            {
+              "titulo": "o fim de uma faixa é o início da seguinte, e a régua muda enquanto ele digita",
+              "status": "passou",
+              "inicio": 5
+            },
+            {
+              "titulo": "ao salvar aparece \"Faixas salvas\", e os limites continuam lá ao recarregar",
+              "status": "passou",
+              "inicio": 7
+            }
+          ]
+        },
+        {
+          "ca": 3,
+          "titulo": "Limite inválido mostra a mensagem no campo e desabilita o \"Salvar\"",
+          "inicio": 10,
+          "testes": [
+            {
+              "titulo": "um limite menor ou igual ao da faixa anterior",
+              "status": "passou",
+              "inicio": 10
+            },
+            {
+              "titulo": "um limite fora do intervalo de 0 a 1",
+              "status": "passou",
+              "inicio": 12
+            }
+          ]
+        },
+        {
+          "ca": 4,
+          "titulo": "\"Restaurar padrão\" pede confirmação, volta aos valores padrão e salva",
+          "inicio": 14,
+          "testes": [
+            {
+              "titulo": "\"Cancelar\" fecha a confirmação sem mudar nada",
+              "status": "passou",
+              "inicio": 14
+            },
+            {
+              "titulo": "confirmado, volta aos valores padrão e salva",
+              "status": "passou",
+              "inicio": 16
+            }
+          ]
+        },
+        {
+          "ca": 5,
+          "titulo": "Quem não é administrador vê as faixas sem poder editar",
+          "inicio": 19,
+          "testes": [
+            {
+              "titulo": "os limites atuais aparecem, sem campos editáveis e sem \"Salvar\" e \"Restaurar padrão\"",
+              "status": "passou",
+              "inicio": 19
+            }
+          ]
+        },
+        {
+          "ca": 6,
+          "titulo": "Falha ao salvar: a mensagem do guia de IDV e os valores digitados ficam",
+          "inicio": 20,
+          "testes": [
+            {
+              "titulo": "aparece o erro, o que foi digitado continua na tela e os gráficos não mudam",
+              "status": "passou",
+              "inicio": 20
+            }
+          ]
+        },
+        {
+          "ca": 7,
+          "titulo": "As cores e os nomes das faixas não são editáveis e seguem o guia de IDV",
+          "inicio": 23,
+          "testes": [
+            {
+              "titulo": "só os limites são campos; as cores e os nomes são os do guia de IDV",
+              "status": "passou",
+              "inicio": 23
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "US30.02",
+      "issue": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/179",
+      "video": "US30.02.mp4",
+      "duracao": 27,
+      "criterios": [
+        {
+          "ca": 1,
+          "titulo": "Os gráficos usam as faixas do produto nas cores, nos nomes e nas legendas",
+          "inicio": 0,
+          "testes": [
+            {
+              "titulo": "pulso do produto › a legenda mostra \"0,85 a 1,00\" na faixa A, e o 0,84 do Service fica em B",
+              "status": "passou",
+              "inicio": 0
+            },
+            {
+              "titulo": "Visão Geral de Qualidade › a legenda das faixas usa os limites do produto",
+              "status": "passou",
+              "inicio": 1
+            },
+            {
+              "titulo": "Distribuição Estatística › a régua do histograma acompanha os limites do produto: a faixa A vale 0,15 do eixo",
+              "status": "passou",
+              "inicio": 2
+            },
+            {
+              "titulo": "Análise por Entidade › o 0,81 do Service em Test Coverage fica em B, e a legenda mostra a faixa A a partir de 0,85",
+              "status": "passou",
+              "inicio": 4
+            },
+            {
+              "titulo": "pulso do repositório › a legenda do pulso das características usa os limites do produto",
+              "status": "passou",
+              "inicio": 6
+            }
+          ]
+        },
+        {
+          "ca": 2,
+          "titulo": "Depois de alterar as faixas, o dashboard aberto ou recarregado já usa os novos limites",
+          "inicio": 7,
+          "testes": [
+            {
+              "titulo": "salvar nas configurações muda a régua do pulso, sem recalcular os indicadores",
+              "status": "passou",
+              "inicio": 7
+            }
+          ]
+        },
+        {
+          "ca": 3,
+          "titulo": "O CSV do pulso e da Visão Geral traz a faixa segundo os limites do produto",
+          "inicio": 11,
+          "testes": [
+            {
+              "titulo": "pulso do produto › 0,82 e 0,84 saem com o grau B",
+              "status": "passou",
+              "inicio": 11
+            },
+            {
+              "titulo": "Visão Geral de Qualidade › o indicador de 0,82 sai com o grau B",
+              "status": "passou",
+              "inicio": 14
+            },
+            {
+              "titulo": "pulso do repositório › o 0,82 de Maintainability sai com o grau B",
+              "status": "passou",
+              "inicio": 16
+            }
+          ]
+        },
+        {
+          "ca": 4,
+          "titulo": "Sem as faixas do produto, a régua padrão e um aviso discreto",
+          "inicio": 18,
+          "testes": [
+            {
+              "titulo": "pulso do produto › o aviso aparece, o pulso fica com a régua padrão e \"Tentar novamente\" carrega as faixas",
+              "status": "passou",
+              "inicio": 18
+            },
+            {
+              "titulo": "Visão Geral de Qualidade › mostra o aviso, sem impedir a leitura dos dados",
+              "status": "passou",
+              "inicio": 20
+            },
+            {
+              "titulo": "Distribuição Estatística › mostra o aviso, sem impedir a leitura dos dados",
+              "status": "passou",
+              "inicio": 21
+            },
+            {
+              "titulo": "Análise por Entidade › mostra o aviso, sem impedir a leitura dos dados",
+              "status": "passou",
+              "inicio": 23
+            },
+            {
+              "titulo": "tela do repositório › mostra o aviso, sem impedir a leitura dos dados",
+              "status": "passou",
+              "inicio": 25
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "US30.03",
+      "issue": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/180",
+      "video": "US30.03.mp4",
+      "duracao": 5,
+      "criterios": [
+        {
+          "ca": 2,
+          "titulo": "O velocímetro mostra as 5 faixas do produto e o ponteiro no indicador atual",
+          "inicio": 0,
+          "testes": [
+            {
+              "titulo": "desenho do velocímetro com a régua do produto e o ponteiro em 0,62 (snapshot)",
+              "status": "pulado",
+              "inicio": 0
+            }
+          ]
+        },
+        {
+          "ca": 3,
+          "titulo": "Sem o modal antigo: o link \"Ajustar faixas\" leva à aba de faixas do produto",
+          "inicio": 1,
+          "testes": [
+            {
+              "titulo": "a tela do repositório não tem mais a engrenagem do modal de faixas",
+              "status": "passou",
+              "inicio": 1
+            },
+            {
+              "titulo": "\"Ajustar faixas\" abre a aba \"Faixas de qualidade\" das configurações do produto",
+              "status": "passou",
+              "inicio": 2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "US37.01",
+      "issue": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/336",
+      "video": "US37.01.mp4",
+      "duracao": 37,
+      "criterios": [
+        {
+          "ca": 1,
+          "titulo": "Dashboard em inglês",
+          "inicio": 0,
+          "testes": [
+            {
+              "titulo": "Organizações em inglês, sem trechos do outro idioma",
+              "status": "passou",
+              "inicio": 0
+            },
+            {
+              "titulo": "Produtos em inglês, sem trechos do outro idioma",
+              "status": "passou",
+              "inicio": 2
+            },
+            {
+              "titulo": "Repositórios em inglês, sem trechos do outro idioma",
+              "status": "passou",
+              "inicio": 4
+            },
+            {
+              "titulo": "Releases em inglês, sem trechos do outro idioma",
+              "status": "passou",
+              "inicio": 7
+            },
+            {
+              "titulo": "a troca vale sem recarregar a tela",
+              "status": "passou",
+              "inicio": 9
+            }
+          ]
+        },
+        {
+          "ca": 2,
+          "titulo": "Dashboard em português",
+          "inicio": 12,
+          "testes": [
+            {
+              "titulo": "Organizações em português, sem trechos do outro idioma",
+              "status": "passou",
+              "inicio": 12
+            },
+            {
+              "titulo": "Produtos em português, sem trechos do outro idioma",
+              "status": "passou",
+              "inicio": 14
+            },
+            {
+              "titulo": "Repositórios em português, sem trechos do outro idioma",
+              "status": "passou",
+              "inicio": 17
+            },
+            {
+              "titulo": "Releases em português, sem trechos do outro idioma",
+              "status": "passou",
+              "inicio": 19
+            },
+            {
+              "titulo": "a troca vale sem recarregar a tela",
+              "status": "passou",
+              "inicio": 21
+            },
+            {
+              "titulo": "português escolhido no seletor da home continua no login",
+              "status": "passou",
+              "inicio": 23
+            }
+          ]
+        },
+        {
+          "ca": 5,
+          "titulo": "Nenhuma tela mostra chave crua ou texto vazio",
+          "inicio": 26,
+          "testes": [
+            {
+              "titulo": "en › Organizações",
+              "status": "passou",
+              "inicio": 26
+            },
+            {
+              "titulo": "en › Produtos",
+              "status": "passou",
+              "inicio": 27
+            },
+            {
+              "titulo": "en › Repositórios",
+              "status": "passou",
+              "inicio": 29
+            },
+            {
+              "titulo": "en › Releases",
+              "status": "passou",
+              "inicio": 30
+            },
+            {
+              "titulo": "pt › Organizações",
+              "status": "passou",
+              "inicio": 32
+            },
+            {
+              "titulo": "pt › Produtos",
+              "status": "passou",
+              "inicio": 33
+            },
+            {
+              "titulo": "pt › Repositórios",
+              "status": "passou",
+              "inicio": 35
+            },
+            {
+              "titulo": "pt › Releases",
+              "status": "passou",
+              "inicio": 36
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

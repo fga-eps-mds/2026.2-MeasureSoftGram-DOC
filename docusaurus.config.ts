@@ -113,6 +113,12 @@ const config: Config = {
           position: 'left',
         },
         {
+          type: 'docSidebar',
+          sidebarId: 'funcionalSidebar',
+          position: 'right',
+          label: 'Comportamento funcional',
+        },
+        {
           href: 'https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC',
           label: 'GitHub',
           position: 'right',
