@@ -1,10 +1,27 @@
 {
  "fonte": "API do GitHub (issues)",
- "coletado_em": "2026-12-02T22:49:14+00:00",
+ "coletado_em": "2026-12-03T03:16:26+00:00",
  "organizacao": "fga-eps-mds",
  "repositorio": "2026.2-MeasureSoftGram-Front",
  "desde": "2026-08-24",
  "issues": [
+  {
+   "number": 189,
+   "title": "feat(e2e): vídeo corrido por US a partir dos E2E por critério",
+   "state": "closed",
+   "is_pull_request": true,
+   "created_at": "2026-12-03T01:43:38Z",
+   "closed_at": "2026-12-03T01:49:26Z",
+   "updated_at": "2026-12-03T01:49:29Z",
+   "labels": [],
+   "type": null,
+   "assignees": [],
+   "milestone": null,
+   "milestone_due_on": null,
+   "body_chars": 1238,
+   "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Front/pull/189",
+   "author": "LuizaMaluf"
+  },
   {
    "number": 188,
    "title": "chore(ci): remove o metrics.yml e o parser.py; a coleta central do DOC assume",
@@ -120,7 +137,7 @@
    "is_pull_request": true,
    "created_at": "2026-11-24T14:36:27Z",
    "closed_at": null,
-   "updated_at": "2026-11-29T23:32:12Z",
+   "updated_at": "2026-12-03T02:34:48Z",
    "labels": [
     "dependencies",
     "javascript"
@@ -157,7 +174,7 @@
    "is_pull_request": true,
    "created_at": "2026-11-24T07:32:57Z",
    "closed_at": null,
-   "updated_at": "2026-11-29T23:32:15Z",
+   "updated_at": "2026-12-03T02:35:59Z",
    "labels": [
     "dependencies",
     "javascript"

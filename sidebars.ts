@@ -163,6 +163,7 @@ const sidebars: SidebarsConfig = {
       ],
     },
   ],
+  funcionalSidebar: ['comportamento-funcional/comportamento-funcional'],
 };
 
 export default sidebars;
