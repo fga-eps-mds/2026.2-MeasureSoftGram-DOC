@@ -59,6 +59,21 @@ reutilizável `avisar.yml` deste repositório. Ele avisa o DOC quando:
   commit já existe nesse momento;
 - uma release é publicada.
 
+```mermaid
+flowchart LR
+  T["push na develop<br/>Rodar Testes + SonarCloud"] --> A["avisar-doc.yml<br/>(fork 2026.2-*)"]
+  R["release publicada"] --> A
+  A --> W["avisar.yml<br/>(DOC)"]
+  W -->|"repository_dispatch<br/>repositorio, evento, sha, tag"| E["coleta-evento.yml"]
+  E --> C["commit"]
+  E --> P["painel"]
+  E --> L["release"]
+  C --> D["Analytics/data/"]
+  P --> D
+  L --> D
+  L --> AS["Assets da release"]
+```
+
 O aviso (`repository_dispatch`) leva só `repositorio`, `evento`, `sha` e `tag`. O
 `coleta-evento.yml` recebe e roda:
 
@@ -74,6 +89,18 @@ O aviso (`repository_dispatch`) leva só `repositorio`, `evento`, `sha` e `tag`.
 
 **Rodar à mão:** *Actions > Coleta por evento > Run workflow*, com `acao` = `painel` (e `forcar`
 para coletar mesmo sem análise nova) ou `release` (para refazer um JSON ou anexo que falhou).
+
+### Forks do semestre e repositórios centrais
+
+O `avisar-doc.yml` vai para o repositório central (`fga-eps-mds/MeasureSoftGram-*`) junto com o
+resto do código, no PR da `develop` do fork para a `develop` central
+([Gerência de configuração](/docs/processo/gerencia-de-configuracao)). Lá o aviso **fica
+pulado**: a condição `startsWith(github.event.repository.name, '2026.2-')` só é verdadeira nos
+forks do semestre.
+
+- O central é permanente e este DOC é do semestre: o central não deve depender dele.
+- Mesmo que um aviso do central chegue, o DOC recusa (`Aviso recusado`), porque só aceita os
+  repositórios de `config.SONAR_PROJETOS`. Dados do central nunca se misturam com os do semestre.
 
 ## 4. Quando a coleta falha
 
@@ -96,7 +123,7 @@ não deixam a execução vermelha.
 | O que | Onde | O que fazer |
 | --- | --- | --- |
 | Repositórios, organização e projetos do SonarCloud | `Analytics/config.py` (`SONAR_PROJETOS`, `GITHUB_ORG`, `PREFIXO_REPOS_PROJETO`) e o nome do DOC no `avisar.yml` | trocar `2026.2` pelo novo semestre |
-| Aviso nos repositórios do produto | `.github/workflows/avisar-doc.yml` de cada repositório (linha `uses:`) | trocar o nome do DOC pelo do novo semestre |
+| Aviso nos repositórios do produto | `.github/workflows/avisar-doc.yml` de cada repositório (linhas `if:` e `uses:`) | trocar o prefixo `2026.2-` e o nome do DOC pelos do novo semestre |
 | Datas do semestre e das releases | `Analytics/config.py` (`INICIO_SEMESTRE`, `RELEASES`, `RELEASE_FINAL`) | datas do novo plano de ensino |
 | Chave do Zenhub | secret `ZENHUB_API_KEY` e variável `ZENHUB_WORKSPACE_ID` | gerar a chave com uma conta da nova turma |
 | Releases e análises já existentes | `data/sonar/releases/registro.json` e `data/sonar/analises.json` | nada: na primeira execução, as releases que já existem ficam como `anterior` e o painel coleta tudo |
@@ -108,3 +135,4 @@ não deixam a execução vermelha.
 | --- | --- | --- | --- | --- |
 | 1.0 | 02/12/2026 | Criação: coleta central no lugar do `metrics.yml` dos repositórios, noite da release, falhas e passagem de turma | [@MilenaFRocha](https://github.com/MilenaFRocha) |  |
 | 1.1 | 02/12/2026 | Coleta por evento: SonarCloud só pelos avisos dos repositórios (commit, painel e release); coleta diária só com Zenhub e GitHub | [@MilenaFRocha](https://github.com/MilenaFRocha) |  |
+| 1.2 | 03/12/2026 | Diagrama da coleta por evento; aviso pulado nos repositórios centrais | [@MilenaFRocha](https://github.com/MilenaFRocha) |  |
