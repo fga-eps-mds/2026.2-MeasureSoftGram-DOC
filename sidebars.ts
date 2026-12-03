@@ -18,6 +18,7 @@ const sidebars: SidebarsConfig = {
         "releases/release-2",
         "releases/release-3",
         "releases/relatorio-encerramento",
+        "releases/post-mortem",
         {
           type: "category",
           label: "Homologações",
