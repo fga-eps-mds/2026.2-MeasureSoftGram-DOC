@@ -257,19 +257,13 @@ existente roda dentro do processo do Service.
 
 ### Concorrência dentro do Service
 
-Existem dois mecanismos, ambos internos ao processo Django:
+Existe um mecanismo interno ao processo Django:
 
-1. **Job agendado diário (APScheduler).** O app `releases` registra um `BackgroundScheduler`
-   no boot de cada worker. O job `get_releases_and_create_results` roda à meia-noite
-   (`America/Sao_Paulo`) e calcula as características das releases que terminam no dia. Para
-   não rodar uma vez por worker, o primeiro worker que obtém um advisory lock do PostgreSQL
-   (`pg_try_advisory_lock`, em `releases/jobs.py`) vira o dono do scheduler; os demais não
-   agendam nada.
-2. **Thread de onboarding na criação de repositório.** Ao cadastrar um repositório, o Service
-   dispara uma `threading.Thread` com `daemon=True` (`organizations/views.py`). Ela tenta
-   acionar um workflow do GitHub Actions do usuário pela API do GitHub e, se não conseguir,
-   gera métricas simuladas para a interface não ficar vazia. Não há fila, persistência nem
-   retentativa: se o worker reiniciar durante a execução, a tarefa se perde.
+- **Thread de onboarding na criação de repositório.** Ao cadastrar um repositório, o Service
+  dispara uma `threading.Thread` com `daemon=True` (`organizations/views.py`). Ela tenta
+  acionar um workflow do GitHub Actions do usuário pela API do GitHub e, se não conseguir,
+  gera métricas simuladas para a interface não ficar vazia. Não há fila, persistência nem
+  retentativa: se o worker reiniciar durante a execução, a tarefa se perde.
 
 ### Fluxo de coleta e cálculo
 
@@ -294,21 +288,6 @@ sequenceDiagram
     Svc->>DB: grava métricas coletadas e valores calculados
     Svc-->>Act: resultado
     Act->>PR: cria ou atualiza comentário com o resultado (em PR/MR)
-```
-
-### Job diário de releases
-
-```mermaid
-sequenceDiagram
-    participant Sched as APScheduler (worker líder)
-    participant DB as PostgreSQL
-    participant Core as Core (in-process)
-
-    Note over Sched: todo dia à meia-noite
-    Sched->>DB: pg_try_advisory_lock
-    Sched->>DB: busca releases que terminam hoje
-    Sched->>Core: calculate_characteristics por repositório
-    Sched->>DB: grava CalculatedCharacteristic vinculada à release
 ```
 
 ### Processos efêmeros
@@ -376,7 +355,7 @@ Projeto Django em `src/`, com um app por entidade do domínio:
 | `measures`, `subcharacteristics`, `characteristics` | Entidades suportadas e valores calculados de cada nível do modelo; matriz de balanceamento |
 | `tsqmi` | Nota final de qualidade |
 | `goals` | Metas de qualidade (equalizador) |
-| `releases` | Releases, job diário de cálculo e dados dos dashboards por release |
+| `releases` | Releases (janelas temporais contínuas) e dados dos dashboards por release |
 | `release_configuration` | Configuração do modelo por produto |
 | `math_model` | Endpoint de cálculo usado pela Action |
 | `entity_trees` | Árvore de relacionamento entre entidades de qualidade |
