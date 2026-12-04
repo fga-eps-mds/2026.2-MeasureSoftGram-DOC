@@ -58,9 +58,9 @@
             }
         ],
         "milestone": null,
-        "comments": 1,
+        "comments": 0,
         "created_at": "2026-12-04T01:58:38Z",
-        "updated_at": "2026-12-04T02:01:12Z",
+        "updated_at": "2026-12-04T02:33:05Z",
         "closed_at": null,
         "assignee": {
             "login": "luciano-freitas-melo",
@@ -690,7 +690,7 @@
             "site_admin": false
         },
         "labels": [],
-        "state": "open",
+        "state": "closed",
         "locked": false,
         "assignees": [
             {
@@ -718,8 +718,8 @@
         "milestone": null,
         "comments": 1,
         "created_at": "2026-11-29T19:15:28Z",
-        "updated_at": "2026-12-04T01:01:45Z",
-        "closed_at": null,
+        "updated_at": "2026-12-04T02:41:48Z",
+        "closed_at": "2026-12-04T02:41:45Z",
         "assignee": {
             "login": "DiegoCarlito",
             "id": 118839301,
@@ -751,10 +751,30 @@
             "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Front/pull/185",
             "diff_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Front/pull/185.diff",
             "patch_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Front/pull/185.patch",
-            "merged_at": null
+            "merged_at": "2026-12-04T02:41:45Z"
         },
         "body": "## Motiva\u00e7\u00e3o\n\nAtender ao crit\u00e9rio de aceite da issue `[TASK32.01]` ([fga-eps-mds/2026.2-MeasureSoftGram-DOC#372](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/372), pacote EAP 1.2.2.6 / `#219`), adicionando no `README.md` do Frontend o link direto para o **Manual de instala\u00e7\u00e3o e uso** voltado ao usu\u00e1rio final.\n\nRefs fga-eps-mds/2026.2-MeasureSoftGram-DOC#372\n\n## Mudan\u00e7as\n\n- Adicionado item **Manual de instala\u00e7\u00e3o e uso (2026.2)** na se\u00e7\u00e3o `## Documenta\u00e7\u00e3o` do `README.md`, apontando para `https://fga-eps-mds.github.io/2026.2-MeasureSoftGram-DOC/docs/produto/manual-instalacao/`.\n\n## Status Checklist\n\n- [ ] Test (N/A \u2014 altera\u00e7\u00e3o exclusiva em `README.md`)\n- [ ] Lint (N/A \u2014 altera\u00e7\u00e3o exclusiva em `README.md`)\n- [x] Development\n\n## Screenshots\n\nN/A (apenas altera\u00e7\u00e3o de documenta\u00e7\u00e3o no `README.md`).\n\n## Execu\u00e7\u00e3o\n\n- Conferir o `README.md` renderizado na branch `docs/372-link-manual-instalacao` e verificar o link para o manual na se\u00e7\u00e3o **Documenta\u00e7\u00e3o**.",
-        "closed_by": null,
+        "closed_by": {
+            "login": "Marcosatc147",
+            "id": 130991577,
+            "node_id": "U_kgDOB87F2Q",
+            "avatar_url": "https://avatars.githubusercontent.com/u/130991577?v=4",
+            "gravatar_id": "",
+            "url": "https://api.github.com/users/Marcosatc147",
+            "html_url": "https://github.com/Marcosatc147",
+            "followers_url": "https://api.github.com/users/Marcosatc147/followers",
+            "following_url": "https://api.github.com/users/Marcosatc147/following{/other_user}",
+            "gists_url": "https://api.github.com/users/Marcosatc147/gists{/gist_id}",
+            "starred_url": "https://api.github.com/users/Marcosatc147/starred{/owner}{/repo}",
+            "subscriptions_url": "https://api.github.com/users/Marcosatc147/subscriptions",
+            "organizations_url": "https://api.github.com/users/Marcosatc147/orgs",
+            "repos_url": "https://api.github.com/users/Marcosatc147/repos",
+            "events_url": "https://api.github.com/users/Marcosatc147/events{/privacy}",
+            "received_events_url": "https://api.github.com/users/Marcosatc147/received_events",
+            "type": "User",
+            "user_view_type": "public",
+            "site_admin": false
+        },
         "reactions": {
             "url": "https://api.github.com/repos/fga-eps-mds/2026.2-MeasureSoftGram-Front/issues/185/reactions",
             "total_count": 0,
