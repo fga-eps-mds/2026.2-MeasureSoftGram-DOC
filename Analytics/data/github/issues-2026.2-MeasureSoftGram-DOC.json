@@ -1,10 +1,27 @@
 {
  "fonte": "API do GitHub (issues)",
- "coletado_em": "2026-12-03T03:16:26+00:00",
+ "coletado_em": "2026-12-04T03:13:27+00:00",
  "organizacao": "fga-eps-mds",
  "repositorio": "2026.2-MeasureSoftGram-DOC",
  "desde": "2026-08-24",
  "issues": [
+  {
+   "number": 410,
+   "title": "Ci/coleta por evento",
+   "state": "closed",
+   "is_pull_request": true,
+   "created_at": "2026-12-03T12:00:42Z",
+   "closed_at": "2026-12-03T12:26:13Z",
+   "updated_at": "2026-12-03T12:26:16Z",
+   "labels": [],
+   "type": null,
+   "assignees": [],
+   "milestone": null,
+   "milestone_due_on": null,
+   "body_chars": 4154,
+   "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/pull/410",
+   "author": "MilenaFRocha"
+  },
   {
    "number": 409,
    "title": "Adicionando o arquivo de post mortem do projeto",
@@ -42,11 +59,11 @@
   {
    "number": 407,
    "title": "docs(metricas): Coleta de dados no menu lateral",
-   "state": "open",
+   "state": "closed",
    "is_pull_request": true,
    "created_at": "2026-12-02T23:01:17Z",
-   "closed_at": null,
-   "updated_at": "2026-12-02T23:02:06Z",
+   "closed_at": "2026-12-03T12:19:33Z",
+   "updated_at": "2026-12-03T12:19:37Z",
    "labels": [],
    "type": null,
    "assignees": [],
@@ -369,7 +386,7 @@
    "is_pull_request": true,
    "created_at": "2026-11-29T13:14:34Z",
    "closed_at": null,
-   "updated_at": "2026-11-29T13:16:35Z",
+   "updated_at": "2026-12-04T02:07:42Z",
    "labels": [],
    "type": null,
    "assignees": [
@@ -388,12 +405,14 @@
    "is_pull_request": false,
    "created_at": "2026-11-29T12:30:50Z",
    "closed_at": null,
-   "updated_at": "2026-11-29T13:14:36Z",
+   "updated_at": "2026-12-04T02:10:25Z",
    "labels": [
     "documentation"
    ],
    "type": null,
-   "assignees": [],
+   "assignees": [
+    "luciano-freitas-melo"
+   ],
    "milestone": null,
    "milestone_due_on": null,
    "body_chars": 505,
@@ -1174,7 +1193,7 @@
    "is_pull_request": false,
    "created_at": "2026-11-24T11:27:26Z",
    "closed_at": null,
-   "updated_at": "2026-11-24T17:09:52Z",
+   "updated_at": "2026-12-03T12:04:35Z",
    "labels": [],
    "type": null,
    "assignees": [
@@ -1183,7 +1202,7 @@
    ],
    "milestone": null,
    "milestone_due_on": null,
-   "body_chars": 7680,
+   "body_chars": 7634,
    "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/350",
    "author": "MilenaFRocha"
   },
@@ -1463,7 +1482,7 @@
    "is_pull_request": false,
    "created_at": "2026-11-20T19:01:19Z",
    "closed_at": "2026-12-02T23:11:28Z",
-   "updated_at": "2026-12-03T01:54:49Z",
+   "updated_at": "2026-12-04T02:47:47Z",
    "labels": [
     "US",
     "frontend",
@@ -1489,7 +1508,7 @@
    "is_pull_request": false,
    "created_at": "2026-11-20T19:01:15Z",
    "closed_at": null,
-   "updated_at": "2026-11-20T20:22:13Z",
+   "updated_at": "2026-12-03T05:16:50Z",
    "labels": [
     "epic",
     "frontend",
@@ -1576,7 +1595,7 @@
    "is_pull_request": false,
    "created_at": "2026-11-19T02:05:21Z",
    "closed_at": "2026-11-23T00:17:17Z",
-   "updated_at": "2026-12-03T01:54:25Z",
+   "updated_at": "2026-12-04T02:47:29Z",
    "labels": [
     "US",
     "frontend"
@@ -1598,7 +1617,7 @@
    "is_pull_request": false,
    "created_at": "2026-11-19T02:05:19Z",
    "closed_at": "2026-11-23T00:17:13Z",
-   "updated_at": "2026-12-03T01:54:24Z",
+   "updated_at": "2026-12-04T02:47:28Z",
    "labels": [
     "US",
     "frontend"
@@ -1620,7 +1639,7 @@
    "is_pull_request": false,
    "created_at": "2026-11-19T02:05:16Z",
    "closed_at": "2026-11-23T00:17:09Z",
-   "updated_at": "2026-12-03T01:54:23Z",
+   "updated_at": "2026-12-04T02:47:27Z",
    "labels": [
     "US",
     "frontend"
@@ -1642,7 +1661,7 @@
    "is_pull_request": false,
    "created_at": "2026-11-19T02:05:13Z",
    "closed_at": "2026-11-23T00:17:03Z",
-   "updated_at": "2026-12-03T01:54:22Z",
+   "updated_at": "2026-12-04T02:47:26Z",
    "labels": [
     "US",
     "frontend"
@@ -1663,8 +1682,8 @@
    "state": "closed",
    "is_pull_request": false,
    "created_at": "2026-11-19T01:52:32Z",
-   "closed_at": "2026-11-30T23:20:07Z",
-   "updated_at": "2026-11-30T23:20:07Z",
+   "closed_at": "2026-12-04T02:28:58Z",
+   "updated_at": "2026-12-04T02:28:58Z",
    "labels": [],
    "type": "Task",
    "assignees": [
@@ -1762,7 +1781,7 @@
    "is_pull_request": false,
    "created_at": "2026-11-17T14:59:20Z",
    "closed_at": "2026-11-23T00:16:58Z",
-   "updated_at": "2026-12-03T01:54:30Z",
+   "updated_at": "2026-12-04T02:47:32Z",
    "labels": [
     "US",
     "frontend"
@@ -1784,7 +1803,7 @@
    "is_pull_request": false,
    "created_at": "2026-11-17T14:59:15Z",
    "closed_at": "2026-11-23T00:16:53Z",
-   "updated_at": "2026-12-03T01:54:29Z",
+   "updated_at": "2026-12-04T02:47:32Z",
    "labels": [
     "US",
     "frontend"
@@ -1806,7 +1825,7 @@
    "is_pull_request": false,
    "created_at": "2026-11-17T14:59:12Z",
    "closed_at": "2026-11-23T00:16:49Z",
-   "updated_at": "2026-12-03T01:54:28Z",
+   "updated_at": "2026-12-04T02:47:31Z",
    "labels": [
     "US",
     "frontend"
@@ -1828,7 +1847,7 @@
    "is_pull_request": false,
    "created_at": "2026-11-17T14:59:07Z",
    "closed_at": "2026-11-23T00:16:45Z",
-   "updated_at": "2026-12-03T01:54:27Z",
+   "updated_at": "2026-12-04T02:47:30Z",
    "labels": [
     "US",
     "frontend"
@@ -2578,7 +2597,7 @@
    "is_pull_request": false,
    "created_at": "2026-11-11T12:33:26Z",
    "closed_at": null,
-   "updated_at": "2026-12-03T01:54:38Z",
+   "updated_at": "2026-12-04T02:47:39Z",
    "labels": [
     "US",
     "frontend",
@@ -3251,7 +3270,7 @@
    "is_pull_request": false,
    "created_at": "2026-11-10T01:44:28Z",
    "closed_at": "2026-11-12T04:20:39Z",
-   "updated_at": "2026-12-03T01:54:21Z",
+   "updated_at": "2026-12-04T02:47:25Z",
    "labels": [
     "bug",
     "frontend",
@@ -3274,7 +3293,7 @@
    "is_pull_request": false,
    "created_at": "2026-11-10T01:44:07Z",
    "closed_at": "2026-11-12T03:51:27Z",
-   "updated_at": "2026-12-03T01:54:20Z",
+   "updated_at": "2026-12-04T02:47:24Z",
    "labels": [
     "bug",
     "frontend",
@@ -4525,7 +4544,7 @@
    "is_pull_request": false,
    "created_at": "2026-11-04T01:51:28Z",
    "closed_at": "2026-11-13T03:47:32Z",
-   "updated_at": "2026-12-03T01:54:48Z",
+   "updated_at": "2026-12-04T02:47:46Z",
    "labels": [
     "US"
    ],
@@ -4551,7 +4570,7 @@
    "is_pull_request": false,
    "created_at": "2026-11-04T01:50:51Z",
    "closed_at": "2026-11-13T03:32:17Z",
-   "updated_at": "2026-12-03T01:54:47Z",
+   "updated_at": "2026-12-04T02:47:45Z",
    "labels": [
     "US"
    ],
@@ -4577,7 +4596,7 @@
    "is_pull_request": false,
    "created_at": "2026-11-04T01:50:08Z",
    "closed_at": "2026-11-13T03:32:14Z",
-   "updated_at": "2026-12-03T01:54:46Z",
+   "updated_at": "2026-12-04T02:47:44Z",
    "labels": [
     "US"
    ],
@@ -5189,7 +5208,7 @@
    "is_pull_request": false,
    "created_at": "2026-10-14T15:14:46Z",
    "closed_at": null,
-   "updated_at": "2026-11-06T12:19:31Z",
+   "updated_at": "2026-12-03T17:37:39Z",
    "labels": [
     "task",
     "all repos"
@@ -5474,7 +5493,7 @@
    "is_pull_request": false,
    "created_at": "2026-10-07T20:40:23Z",
    "closed_at": "2026-12-03T01:28:17Z",
-   "updated_at": "2026-12-03T01:28:17Z",
+   "updated_at": "2026-12-04T02:39:27Z",
    "labels": [
     "US",
     "core",
@@ -5520,7 +5539,7 @@
    "is_pull_request": false,
    "created_at": "2026-10-07T20:40:01Z",
    "closed_at": "2026-11-11T22:21:31Z",
-   "updated_at": "2026-12-03T01:54:34Z",
+   "updated_at": "2026-12-04T02:47:35Z",
    "labels": [
     "US",
     "frontend",
@@ -5548,7 +5567,7 @@
    "is_pull_request": false,
    "created_at": "2026-10-07T20:39:50Z",
    "closed_at": "2026-11-12T03:15:43Z",
-   "updated_at": "2026-12-03T01:54:43Z",
+   "updated_at": "2026-12-04T02:47:42Z",
    "labels": [
     "US"
    ],
@@ -5569,7 +5588,7 @@
    "is_pull_request": false,
    "created_at": "2026-10-07T20:39:46Z",
    "closed_at": "2026-11-10T02:33:45Z",
-   "updated_at": "2026-12-03T01:54:42Z",
+   "updated_at": "2026-12-04T02:47:42Z",
    "labels": [
     "US"
    ],
@@ -5590,7 +5609,7 @@
    "is_pull_request": false,
    "created_at": "2026-10-07T20:39:38Z",
    "closed_at": "2026-11-11T22:21:36Z",
-   "updated_at": "2026-12-03T01:54:41Z",
+   "updated_at": "2026-12-04T02:47:41Z",
    "labels": [
     "US"
    ],
@@ -5611,7 +5630,7 @@
    "is_pull_request": false,
    "created_at": "2026-10-07T20:39:33Z",
    "closed_at": "2026-11-07T19:14:18Z",
-   "updated_at": "2026-12-03T01:54:39Z",
+   "updated_at": "2026-12-04T02:47:40Z",
    "labels": [
     "US"
    ],
@@ -5632,7 +5651,7 @@
    "is_pull_request": false,
    "created_at": "2026-10-07T20:39:28Z",
    "closed_at": "2026-11-12T03:11:01Z",
-   "updated_at": "2026-12-03T01:54:45Z",
+   "updated_at": "2026-12-04T02:47:43Z",
    "labels": [
     "US"
    ],
@@ -5654,7 +5673,7 @@
    "is_pull_request": false,
    "created_at": "2026-10-07T20:39:22Z",
    "closed_at": "2026-11-11T22:21:33Z",
-   "updated_at": "2026-12-03T01:54:37Z",
+   "updated_at": "2026-12-04T02:47:38Z",
    "labels": [
     "US"
    ],
@@ -5727,7 +5746,7 @@
    "is_pull_request": false,
    "created_at": "2026-10-06T00:48:20Z",
    "closed_at": "2026-11-12T05:12:26Z",
-   "updated_at": "2026-12-03T01:54:36Z",
+   "updated_at": "2026-12-04T02:47:37Z",
    "labels": [
     "US",
     "frontend"
@@ -5775,7 +5794,7 @@
    "is_pull_request": false,
    "created_at": "2026-10-06T00:06:06Z",
    "closed_at": "2026-11-12T04:56:19Z",
-   "updated_at": "2026-12-03T01:54:35Z",
+   "updated_at": "2026-12-04T02:47:36Z",
    "labels": [
     "US"
    ],
@@ -5879,7 +5898,7 @@
    "is_pull_request": false,
    "created_at": "2026-09-28T10:54:25Z",
    "closed_at": "2026-09-29T02:11:12Z",
-   "updated_at": "2026-12-03T01:54:19Z",
+   "updated_at": "2026-12-04T02:47:23Z",
    "labels": [
     "bug",
     "frontend"
@@ -6405,7 +6424,7 @@
    "is_pull_request": false,
    "created_at": "2026-09-25T20:16:41Z",
    "closed_at": "2026-11-12T02:16:25Z",
-   "updated_at": "2026-12-03T01:54:32Z",
+   "updated_at": "2026-12-04T02:47:34Z",
    "labels": [
     "US",
     "frontend",
@@ -6621,7 +6640,7 @@
    "is_pull_request": false,
    "created_at": "2026-09-24T00:57:37Z",
    "closed_at": "2026-11-11T22:28:23Z",
-   "updated_at": "2026-12-01T19:35:46Z",
+   "updated_at": "2026-12-04T02:39:25Z",
    "labels": [
     "US",
     "service",
@@ -6649,7 +6668,7 @@
    "is_pull_request": false,
    "created_at": "2026-09-24T00:34:13Z",
    "closed_at": "2026-11-11T22:35:14Z",
-   "updated_at": "2026-12-03T01:54:31Z",
+   "updated_at": "2026-12-04T02:47:33Z",
    "labels": [
     "US",
     "frontend",

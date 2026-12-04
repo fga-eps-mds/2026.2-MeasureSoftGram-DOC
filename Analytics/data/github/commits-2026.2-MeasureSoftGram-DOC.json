@@ -1,11 +1,821 @@
 {
  "fonte": "API do GitHub (commits)",
- "coletado_em": "2026-12-03T03:16:26+00:00",
+ "coletado_em": "2026-12-04T03:13:27+00:00",
  "organizacao": "fga-eps-mds",
  "repositorio": "2026.2-MeasureSoftGram-DOC",
  "desde": "2026-08-24",
  "branch": "(padrão)",
  "commits": [
+  {
+   "sha": "f1645fafa3c61c2cdc976fac8ebf58b6970b5cdd",
+   "date": "2026-12-04T02:42:18Z",
+   "author": "github-actions[bot]",
+   "message": "Adicionando métricas do repositório 2026.2-MeasureSoftGram-Front develop",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "Analytics/data/GitHub_API-Issues-fga-eps-mds-2026.2-MeasureSoftGram-Front.json",
+     "status": "modified",
+     "additions": 27,
+     "deletions": 7
+    },
+    {
+     "filename": "Analytics/data/GitHub_API-Runs-fga-eps-mds-2026.2-MeasureSoftGram-Front-12-04-2026-02-41-57.json",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "Analytics/data/fga-eps-mds-2026.2-MeasureSoftGram-Front-12-04-2026-02-41-57-develop.json",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "f06185e43c754488344e73c35e71128b9aae3d0f",
+   "date": "2026-12-04T02:36:33Z",
+   "author": "github-actions[bot]",
+   "message": "Adicionando métricas do repositório 2026.2-MeasureSoftGram-Plugin develop",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "Analytics/data/fga-eps-mds-2026.2-MeasureSoftGram-Plugin-12-04-2026-02-36-29-develop.json",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "b0fbb41120b5846612f8272e1b40d6e497cbf036",
+   "date": "2026-12-04T02:35:48Z",
+   "author": "github-actions[bot]",
+   "message": "Adicionando métricas do repositório 2026.2-MeasureSoftGram-CLI develop",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "Analytics/data/GitHub_API-Issues-fga-eps-mds-2026.2-MeasureSoftGram-CLI.json",
+     "status": "modified",
+     "additions": 192,
+     "deletions": 8
+    },
+    {
+     "filename": "Analytics/data/GitHub_API-Runs-fga-eps-mds-2026.2-MeasureSoftGram-CLI-12-04-2026-02-35-38.json",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "Analytics/data/fga-eps-mds-2026.2-MeasureSoftGram-CLI-12-04-2026-02-35-38-develop.json",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "660ce7aa7dcef3eddd87018492576b771dfd7fb3",
+   "date": "2026-12-04T02:29:30Z",
+   "author": "github-actions[bot]",
+   "message": "Adicionando métricas do repositório 2026.2-MeasureSoftGram-Front develop",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "Analytics/data/GitHub_API-Issues-fga-eps-mds-2026.2-MeasureSoftGram-Front.json",
+     "status": "modified",
+     "additions": 518,
+     "deletions": 62
+    },
+    {
+     "filename": "Analytics/data/GitHub_API-Runs-fga-eps-mds-2026.2-MeasureSoftGram-Front-12-04-2026-02-29-09.json",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "Analytics/data/fga-eps-mds-2026.2-MeasureSoftGram-Front-12-04-2026-02-29-09-develop.json",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "449b64b05dcd1eea3df304549681952a7ed85799",
+   "date": "2026-12-04T02:13:32Z",
+   "author": "github-actions[bot]",
+   "message": "chore(dados): painel do SonarCloud",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "Analytics/data/sonar/analises.json",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 2
+    },
+    {
+     "filename": "Analytics/data/sonar/sonar-2026-12-04T0212.json",
+     "status": "added",
+     "additions": 34099,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "faef2c2776d74f0e6b78e8de3f10b4f0262ab422",
+   "date": "2026-12-04T02:13:26Z",
+   "author": "github-actions[bot]",
+   "message": "chore(dados): coleta do commit 8d62709 de 2026.2-MeasureSoftGram-Parser",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "Analytics/data/fga-eps-mds-2026.2-MeasureSoftGram-Parser-12-04-2026-02-12-10-develop.json",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "Analytics/data/sonar/eventos/2026.2-MeasureSoftGram-Parser/8d627090a13a4aee22363a5608a4d174b7be0666.json",
+     "status": "added",
+     "additions": 13,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "c622705ef360658b17ccd49c6a0bdd7f15f3b63e",
+   "date": "2026-12-04T02:03:24Z",
+   "author": "github-actions[bot]",
+   "message": "chore(dados): painel do SonarCloud",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "Analytics/data/sonar/analises.json",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 2
+    },
+    {
+     "filename": "Analytics/data/sonar/sonar-2026-12-04T0202.json",
+     "status": "added",
+     "additions": 34011,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "fd457600096ff499be49412ed8c2e5e389de1ffa",
+   "date": "2026-12-04T02:03:18Z",
+   "author": "github-actions[bot]",
+   "message": "chore(dados): coleta do commit b88a03d de 2026.2-MeasureSoftGram-Service",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "Analytics/data/fga-eps-mds-2026.2-MeasureSoftGram-Service-12-04-2026-02-02-01-develop.json",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "Analytics/data/sonar/eventos/2026.2-MeasureSoftGram-Service/b88a03d1985c175a2353c6176956f1f8e65e3a96.json",
+     "status": "added",
+     "additions": 13,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "c144261d4e63dfe6d673f0e83c9b57bb45e22b41",
+   "date": "2026-12-04T00:33:57Z",
+   "author": "github-actions[bot]",
+   "message": "chore(dados): painel do SonarCloud",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "Analytics/data/sonar/analises.json",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 2
+    },
+    {
+     "filename": "Analytics/data/sonar/sonar-2026-12-04T0032.json",
+     "status": "added",
+     "additions": 33881,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "dca323008f16cd3fe9c9c304a9ddcdfc590e0407",
+   "date": "2026-12-04T00:32:44Z",
+   "author": "github-actions[bot]",
+   "message": "chore(dados): coleta do commit 344e3e4 de 2026.2-MeasureSoftGram-Service",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "Analytics/data/fga-eps-mds-2026.2-MeasureSoftGram-Service-12-04-2026-00-31-54-develop.json",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "Analytics/data/sonar/eventos/2026.2-MeasureSoftGram-Service/344e3e4745c89682bdf26307e0c5e2b827de4ceb.json",
+     "status": "added",
+     "additions": 13,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "8a2021c89f46a1164fa9aaaad3ccf5f8241fa6e4",
+   "date": "2026-12-03T12:41:57Z",
+   "author": "github-actions[bot]",
+   "message": "chore(dados): painel do SonarCloud",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "Analytics/data/sonar/analises.json",
+     "status": "added",
+     "additions": 34,
+     "deletions": 0
+    },
+    {
+     "filename": "Analytics/data/sonar/sonar-2026-12-03T1240.json",
+     "status": "added",
+     "additions": 33793,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "3dd120db9761e1ae3946b2f342193fb93aebcc49",
+   "date": "2026-12-03T12:41:00Z",
+   "author": "github-actions[bot]",
+   "message": "chore(dados): coleta do commit f4a5b79 de 2026.2-MeasureSoftGram-Service",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "Analytics/data/fga-eps-mds-2026.2-MeasureSoftGram-Service-12-03-2026-12-39-33-develop.json",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "Analytics/data/sonar/eventos/2026.2-MeasureSoftGram-Service/f4a5b791ee62158a46bbbd5d4071cfb8cb9388e8.json",
+     "status": "added",
+     "additions": 13,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "41ea5e626fb3db734575e99dae744f959d0ad958",
+   "date": "2026-12-03T12:26:12Z",
+   "author": "MilenaFRocha",
+   "message": "Merge pull request #410 from fga-eps-mds/ci/coleta-por-evento",
+   "parents": 2,
+   "files": [
+    {
+     "filename": ".github/workflows/avisar.yml",
+     "status": "added",
+     "additions": 34,
+     "deletions": 0
+    },
+    {
+     "filename": ".github/workflows/coleta-dados.yml",
+     "status": "modified",
+     "additions": 10,
+     "deletions": 129
+    },
+    {
+     "filename": ".github/workflows/coleta-evento.yml",
+     "status": "added",
+     "additions": 188,
+     "deletions": 0
+    },
+    {
+     "filename": "Analytics/README.md",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 2
+    },
+    {
+     "filename": "Analytics/data/.last_pr_state.json",
+     "status": "removed",
+     "additions": 0,
+     "deletions": 50
+    },
+    {
+     "filename": "Analytics/data/sonar/LEIAME.txt",
+     "status": "modified",
+     "additions": 5,
+     "deletions": 1
+    },
+    {
+     "filename": "Analytics/pages/processo.py",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 1
+    },
+    {
+     "filename": "Analytics/pages/sonar.py",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 1
+    },
+    {
+     "filename": "Analytics/scripts/alerta_falhas.py",
+     "status": "modified",
+     "additions": 0,
+     "deletions": 8
+    },
+    {
+     "filename": "Analytics/scripts/coleta_evento.py",
+     "status": "added",
+     "additions": 121,
+     "deletions": 0
+    },
+    {
+     "filename": "Analytics/scripts/coleta_github.py",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 1
+    },
+    {
+     "filename": "Analytics/scripts/coleta_releases.py",
+     "status": "modified",
+     "additions": 3,
+     "deletions": 4
+    },
+    {
+     "filename": "Analytics/scripts/coleta_sonar.py",
+     "status": "modified",
+     "additions": 60,
+     "deletions": 4
+    },
+    {
+     "filename": "Analytics/scripts/repositorios.py",
+     "status": "added",
+     "additions": 52,
+     "deletions": 0
+    },
+    {
+     "filename": "Analytics/scripts/verificar_novos_prs.py",
+     "status": "removed",
+     "additions": 0,
+     "deletions": 249
+    },
+    {
+     "filename": "Analytics/tests/test_alertas.py",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 2
+    },
+    {
+     "filename": "Analytics/tests/test_coleta_evento.py",
+     "status": "added",
+     "additions": 109,
+     "deletions": 0
+    },
+    {
+     "filename": "Analytics/tests/test_coleta_sonar_pendentes.py",
+     "status": "added",
+     "additions": 72,
+     "deletions": 0
+    },
+    {
+     "filename": "Analytics/tests/test_repositorios.py",
+     "status": "added",
+     "additions": 27,
+     "deletions": 0
+    },
+    {
+     "filename": "Analytics/tests/test_verificar_novos_prs.py",
+     "status": "removed",
+     "additions": 0,
+     "deletions": 160
+    },
+    {
+     "filename": "CONTRIBUTING.md",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 2
+    },
+    {
+     "filename": "docs/metricas/coleta-de-dados.mdx",
+     "status": "modified",
+     "additions": 99,
+     "deletions": 79
+    },
+    {
+     "filename": "docs/metricas/modelo-de-gestao.mdx",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 1
+    },
+    {
+     "filename": "docs/processo/gerencia-de-configuracao.mdx",
+     "status": "modified",
+     "additions": 4,
+     "deletions": 4
+    }
+   ]
+  },
+  {
+   "sha": "c320143807dd3d843cddfbd1331b835d53778a2d",
+   "date": "2026-12-03T12:21:38Z",
+   "author": "MilenaFRocha",
+   "message": "Merge branch 'main' into ci/coleta-por-evento",
+   "parents": 2,
+   "files": [
+    {
+     "filename": "Analytics/data/github/commits-2026.2-MeasureSoftGram-DOC.json",
+     "status": "modified",
+     "additions": 272,
+     "deletions": 2
+    },
+    {
+     "filename": "Analytics/data/github/commits-2026.2-MeasureSoftGram-Front.json",
+     "status": "modified",
+     "additions": 35,
+     "deletions": 2
+    },
+    {
+     "filename": "Analytics/data/github/issues-2026.2-MeasureSoftGram-DOC.json",
+     "status": "modified",
+     "additions": 84,
+     "deletions": 33
+    },
+    {
+     "filename": "Analytics/data/github/issues-2026.2-MeasureSoftGram-Front.json",
+     "status": "modified",
+     "additions": 20,
+     "deletions": 3
+    },
+    {
+     "filename": "Analytics/data/github/runs-2026.2-MeasureSoftGram-DOC.json",
+     "status": "modified",
+     "additions": 78,
+     "deletions": 8
+    },
+    {
+     "filename": "Analytics/data/github/runs-2026.2-MeasureSoftGram-Front.json",
+     "status": "modified",
+     "additions": 254,
+     "deletions": 2
+    },
+    {
+     "filename": "Analytics/data/sonar/sonar-2026-12-03T0316.json",
+     "status": "added",
+     "additions": 33705,
+     "deletions": 0
+    },
+    {
+     "filename": "Analytics/data/zenhub/velocity/zenhub-velocity-2026-12-03T0314.json",
+     "status": "added",
+     "additions": 20465,
+     "deletions": 0
+    },
+    {
+     "filename": "docs/comportamento-funcional/comportamento-funcional.mdx",
+     "status": "added",
+     "additions": 37,
+     "deletions": 0
+    },
+    {
+     "filename": "docusaurus.config.ts",
+     "status": "modified",
+     "additions": 6,
+     "deletions": 0
+    },
+    {
+     "filename": "sidebars.ts",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "src/components/VideosUS/index.tsx",
+     "status": "added",
+     "additions": 70,
+     "deletions": 0
+    },
+    {
+     "filename": "src/components/VideosUS/styles.module.css",
+     "status": "added",
+     "additions": 58,
+     "deletions": 0
+    },
+    {
+     "filename": "static/videos/comportamento-funcional/US01.02.mp4",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "static/videos/comportamento-funcional/US06.01.mp4",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "static/videos/comportamento-funcional/US07.01.mp4",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "static/videos/comportamento-funcional/US11.01.mp4",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "static/videos/comportamento-funcional/US11.03.mp4",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "static/videos/comportamento-funcional/US12.01.mp4",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "static/videos/comportamento-funcional/US13.01.mp4",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "static/videos/comportamento-funcional/US21.01.mp4",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "static/videos/comportamento-funcional/US21.02.mp4",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "static/videos/comportamento-funcional/US21.03.mp4",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "static/videos/comportamento-funcional/US21.04.mp4",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "static/videos/comportamento-funcional/US22.01.mp4",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "static/videos/comportamento-funcional/US30.01.mp4",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "static/videos/comportamento-funcional/US30.02.mp4",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "static/videos/comportamento-funcional/US30.03.mp4",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "static/videos/comportamento-funcional/US37.01.mp4",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "static/videos/comportamento-funcional/manifest.json",
+     "status": "added",
+     "additions": 2605,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "8d5f5e18472cefa5dc8f0075672e0e8ae13b50c9",
+   "date": "2026-12-03T12:19:33Z",
+   "author": "MilenaFRocha",
+   "message": "Merge pull request #407 from fga-eps-mds/docs/coleta-no-menu",
+   "parents": 2,
+   "files": [
+    {
+     "filename": "sidebars.ts",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "0a70d149d215a11f8cb06bff929bb7db3b2bced7",
+   "date": "2026-12-03T12:15:48Z",
+   "author": "MilenaFRocha",
+   "message": "docs(metricas): diagrama da coleta por evento e aviso nos repositórios centrais",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "docs/metricas/coleta-de-dados.mdx",
+     "status": "modified",
+     "additions": 29,
+     "deletions": 1
+    }
+   ]
+  },
+  {
+   "sha": "b815bbe3080751c3dcdb4f5ef80150bcc7d9f869",
+   "date": "2026-12-03T03:20:55Z",
+   "author": "github-actions[bot]",
+   "message": "chore(dados): coleta automática do Zenhub, SonarCloud e GitHub Actions",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "Analytics/data/.last_pr_state.json",
+     "status": "modified",
+     "additions": 4,
+     "deletions": 4
+    },
+    {
+     "filename": "Analytics/data/github/commits-2026.2-MeasureSoftGram-DOC.json",
+     "status": "modified",
+     "additions": 272,
+     "deletions": 2
+    },
+    {
+     "filename": "Analytics/data/github/commits-2026.2-MeasureSoftGram-Front.json",
+     "status": "modified",
+     "additions": 35,
+     "deletions": 2
+    },
+    {
+     "filename": "Analytics/data/github/issues-2026.2-MeasureSoftGram-DOC.json",
+     "status": "modified",
+     "additions": 84,
+     "deletions": 33
+    },
+    {
+     "filename": "Analytics/data/github/issues-2026.2-MeasureSoftGram-Front.json",
+     "status": "modified",
+     "additions": 20,
+     "deletions": 3
+    },
+    {
+     "filename": "Analytics/data/github/runs-2026.2-MeasureSoftGram-DOC.json",
+     "status": "modified",
+     "additions": 78,
+     "deletions": 8
+    },
+    {
+     "filename": "Analytics/data/github/runs-2026.2-MeasureSoftGram-Front.json",
+     "status": "modified",
+     "additions": 254,
+     "deletions": 2
+    },
+    {
+     "filename": "Analytics/data/sonar/sonar-2026-12-03T0316.json",
+     "status": "added",
+     "additions": 33705,
+     "deletions": 0
+    },
+    {
+     "filename": "Analytics/data/zenhub/velocity/zenhub-velocity-2026-12-03T0314.json",
+     "status": "added",
+     "additions": 20465,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "4a997f12f1bebdb95e4e9a1ec326d2a505eb0895",
+   "date": "2026-12-03T01:53:00Z",
+   "author": "MilenaFRocha",
+   "message": "ci(coleta): SonarCloud só pelos avisos; coleta diária com Zenhub e GitHub",
+   "parents": 1,
+   "files": [
+    {
+     "filename": ".github/workflows/coleta-dados.yml",
+     "status": "modified",
+     "additions": 10,
+     "deletions": 125
+    },
+    {
+     "filename": ".github/workflows/coleta-evento.yml",
+     "status": "modified",
+     "additions": 84,
+     "deletions": 19
+    },
+    {
+     "filename": "Analytics/README.md",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 2
+    },
+    {
+     "filename": "Analytics/data/.last_pr_state.json",
+     "status": "removed",
+     "additions": 0,
+     "deletions": 50
+    },
+    {
+     "filename": "Analytics/data/sonar/LEIAME.txt",
+     "status": "modified",
+     "additions": 5,
+     "deletions": 1
+    },
+    {
+     "filename": "Analytics/pages/sonar.py",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 1
+    },
+    {
+     "filename": "Analytics/scripts/alerta_falhas.py",
+     "status": "modified",
+     "additions": 0,
+     "deletions": 8
+    },
+    {
+     "filename": "Analytics/scripts/coleta_github.py",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 1
+    },
+    {
+     "filename": "Analytics/scripts/coleta_releases.py",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 1
+    },
+    {
+     "filename": "Analytics/scripts/coleta_sonar.py",
+     "status": "modified",
+     "additions": 60,
+     "deletions": 4
+    },
+    {
+     "filename": "Analytics/scripts/repositorios.py",
+     "status": "added",
+     "additions": 52,
+     "deletions": 0
+    },
+    {
+     "filename": "Analytics/scripts/verificar_novos_prs.py",
+     "status": "removed",
+     "additions": 0,
+     "deletions": 249
+    },
+    {
+     "filename": "Analytics/tests/test_alertas.py",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 2
+    },
+    {
+     "filename": "Analytics/tests/test_coleta_sonar_pendentes.py",
+     "status": "added",
+     "additions": 72,
+     "deletions": 0
+    },
+    {
+     "filename": "Analytics/tests/test_repositorios.py",
+     "status": "added",
+     "additions": 27,
+     "deletions": 0
+    },
+    {
+     "filename": "Analytics/tests/test_verificar_novos_prs.py",
+     "status": "removed",
+     "additions": 0,
+     "deletions": 160
+    },
+    {
+     "filename": "docs/metricas/coleta-de-dados.mdx",
+     "status": "modified",
+     "additions": 58,
+     "deletions": 79
+    }
+   ]
+  },
   {
    "sha": "60125a4adb75df7c1508077aac381d34cd21269e",
    "date": "2026-12-03T01:46:43Z",
@@ -143,6 +953,96 @@
      "filename": "static/videos/comportamento-funcional/manifest.json",
      "status": "added",
      "additions": 2605,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "dbc7944f1147413fd3b816b276005a9ccda6b1eb",
+   "date": "2026-12-03T01:39:27Z",
+   "author": "MilenaFRocha",
+   "message": "ci(coleta): coleta por evento a cada merge na develop e release",
+   "parents": 1,
+   "files": [
+    {
+     "filename": ".github/workflows/avisar.yml",
+     "status": "added",
+     "additions": 34,
+     "deletions": 0
+    },
+    {
+     "filename": ".github/workflows/coleta-dados.yml",
+     "status": "modified",
+     "additions": 0,
+     "deletions": 4
+    },
+    {
+     "filename": ".github/workflows/coleta-evento.yml",
+     "status": "added",
+     "additions": 123,
+     "deletions": 0
+    },
+    {
+     "filename": "Analytics/pages/processo.py",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 1
+    },
+    {
+     "filename": "Analytics/scripts/coleta_evento.py",
+     "status": "added",
+     "additions": 121,
+     "deletions": 0
+    },
+    {
+     "filename": "Analytics/scripts/coleta_releases.py",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 3
+    },
+    {
+     "filename": "Analytics/tests/test_coleta_evento.py",
+     "status": "added",
+     "additions": 109,
+     "deletions": 0
+    },
+    {
+     "filename": "CONTRIBUTING.md",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 2
+    },
+    {
+     "filename": "docs/metricas/coleta-de-dados.mdx",
+     "status": "modified",
+     "additions": 34,
+     "deletions": 21
+    },
+    {
+     "filename": "docs/metricas/modelo-de-gestao.mdx",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 1
+    },
+    {
+     "filename": "docs/processo/gerencia-de-configuracao.mdx",
+     "status": "modified",
+     "additions": 4,
+     "deletions": 4
+    }
+   ]
+  },
+  {
+   "sha": "be75d9b3bd7a3a5930a5b5fb7815bc804ad4b341",
+   "date": "2026-12-02T23:00:08Z",
+   "author": "MilenaFRocha",
+   "message": "docs(metricas): Coleta de dados no menu lateral",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "sidebars.ts",
+     "status": "modified",
+     "additions": 1,
      "deletions": 0
     }
    ]
@@ -56638,5 +57538,5 @@
    ]
   }
  ],
- "detalhes_novos": 2
+ "detalhes_novos": 20
 }

@@ -1,11 +1,26 @@
 {
  "fonte": "API do GitHub (commits)",
- "coletado_em": "2026-12-02T03:16:45+00:00",
+ "coletado_em": "2026-12-04T03:13:27+00:00",
  "organizacao": "fga-eps-mds",
  "repositorio": "2026.2-MeasureSoftGram-CLI",
  "desde": "2026-08-24",
  "branch": "develop",
  "commits": [
+  {
+   "sha": "89beb6a6fd29029d027d4122fc9c718c33c822b2",
+   "date": "2026-12-04T02:35:24Z",
+   "author": "DiegoCarlito",
+   "message": "docs(readme): adiciona link para o manual de instalação e uso (#42)",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "README.md",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 0
+    }
+   ]
+  },
   {
    "sha": "e9dcc8b1e2cd6d909e1cc13e404549968b5b2c09",
    "date": "2026-12-01T19:31:24Z",

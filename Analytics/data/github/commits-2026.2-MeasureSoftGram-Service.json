@@ -1,11 +1,134 @@
 {
  "fonte": "API do GitHub (commits)",
- "coletado_em": "2026-12-01T03:17:23+00:00",
+ "coletado_em": "2026-12-04T03:13:27+00:00",
  "organizacao": "fga-eps-mds",
  "repositorio": "2026.2-MeasureSoftGram-Service",
  "desde": "2026-08-24",
  "branch": "develop",
  "commits": [
+  {
+   "sha": "b88a03d1985c175a2353c6176956f1f8e65e3a96",
+   "date": "2026-12-04T01:56:34Z",
+   "author": "Marcosatc147",
+   "message": "feat(seed): reconstrói dados de demonstração com análises completas (36.05) (#120)",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "Makefile",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 2
+    },
+    {
+     "filename": "README.md",
+     "status": "modified",
+     "additions": 60,
+     "deletions": 11
+    },
+    {
+     "filename": "src/organizations/management/commands/check_demo_analyses.py",
+     "status": "added",
+     "additions": 123,
+     "deletions": 0
+    },
+    {
+     "filename": "src/organizations/management/commands/load_initial_data.py",
+     "status": "modified",
+     "additions": 32,
+     "deletions": 35
+    },
+    {
+     "filename": "src/organizations/management/commands/seed_demo_data.py",
+     "status": "modified",
+     "additions": 14,
+     "deletions": 1
+    },
+    {
+     "filename": "src/organizations/tests/test_check_demo_analyses.py",
+     "status": "added",
+     "additions": 92,
+     "deletions": 0
+    },
+    {
+     "filename": "src/organizations/tests/test_load_initial_data.py",
+     "status": "modified",
+     "additions": 48,
+     "deletions": 10
+    },
+    {
+     "filename": "src/organizations/tests/test_seed_demo_data.py",
+     "status": "modified",
+     "additions": 14,
+     "deletions": 0
+    },
+    {
+     "filename": "src/utils/demo_payload.py",
+     "status": "modified",
+     "additions": 55,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "344e3e4745c89682bdf26307e0c5e2b827de4ceb",
+   "date": "2026-12-04T00:25:43Z",
+   "author": "luciano-freitas-melo",
+   "message": "fix(releases): [BUG36.01] valida sobreposicao parcial e encerramento atomico de release ativa (#122)",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "src/releases/response_serializers.py",
+     "status": "modified",
+     "additions": 5,
+     "deletions": 0
+    },
+    {
+     "filename": "src/releases/serializers.py",
+     "status": "modified",
+     "additions": 45,
+     "deletions": 2
+    },
+    {
+     "filename": "src/releases/tests/test_release_aq_window.py",
+     "status": "modified",
+     "additions": 159,
+     "deletions": 0
+    },
+    {
+     "filename": "src/releases/views.py",
+     "status": "modified",
+     "additions": 3,
+     "deletions": 1
+    }
+   ]
+  },
+  {
+   "sha": "f4a5b791ee62158a46bbbd5d4071cfb8cb9388e8",
+   "date": "2026-12-03T12:33:55Z",
+   "author": "MilenaFRocha",
+   "message": "chore(ci): remove parser.py e metrics.yml locais (#116)",
+   "parents": 1,
+   "files": [
+    {
+     "filename": ".github/workflows/avisar-doc.yml",
+     "status": "added",
+     "additions": 20,
+     "deletions": 0
+    },
+    {
+     "filename": ".github/workflows/metrics.yml",
+     "status": "removed",
+     "additions": 0,
+     "deletions": 53
+    },
+    {
+     "filename": "parser.py",
+     "status": "removed",
+     "additions": 0,
+     "deletions": 126
+    }
+   ]
+  },
   {
    "sha": "6e6872423d2c858c00018937ea09d74ff4666a17",
    "date": "2026-11-30T09:43:34Z",
@@ -5100,5 +5223,5 @@
    ]
   }
  ],
- "detalhes_novos": 1
+ "detalhes_novos": 3
 }

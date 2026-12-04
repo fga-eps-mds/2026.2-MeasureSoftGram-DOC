@@ -1,11 +1,101 @@
 {
  "fonte": "API do GitHub (commits)",
- "coletado_em": "2026-12-03T03:16:26+00:00",
+ "coletado_em": "2026-12-04T03:13:27+00:00",
  "organizacao": "fga-eps-mds",
  "repositorio": "2026.2-MeasureSoftGram-Front",
  "desde": "2026-08-24",
  "branch": "develop",
  "commits": [
+  {
+   "sha": "1c5d332706899fd08485378b74469aa07b6d4334",
+   "date": "2026-12-04T02:41:44Z",
+   "author": "DiegoCarlito",
+   "message": "docs(readme): adiciona link para o manual de instalação e uso (#185)",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "README.md",
+     "status": "modified",
+     "additions": 4,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "7b0bef6e4926ad4b46b2ec536d6976636764c3bf",
+   "date": "2026-12-04T02:28:52Z",
+   "author": "luciano-freitas-melo",
+   "message": "feat(releases): [Task36.06] trava data de inicio automatica via next-… (#190)",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "e2e/contract/openapi.json",
+     "status": "modified",
+     "additions": 56,
+     "deletions": 5
+    },
+    {
+     "filename": "e2e/fixtures/pesos-ahp/index.ts",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "e2e/fixtures/planejamento-release/index.ts",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "e2e/fixtures/termos/index.ts",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 1
+    },
+    {
+     "filename": "public/locales/en/plan_release.json",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "public/locales/pt/plan_release.json",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/releases/create/ReleaseCreation.tsx",
+     "status": "modified",
+     "additions": 49,
+     "deletions": 17
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/releases/create/components/BasicInfoForm/BasicInfoForm.tsx",
+     "status": "modified",
+     "additions": 4,
+     "deletions": 1
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/releases/create/tests/ReleaseCreation.spec.tsx",
+     "status": "modified",
+     "additions": 88,
+     "deletions": 0
+    },
+    {
+     "filename": "src/shared/services/product.ts",
+     "status": "modified",
+     "additions": 5,
+     "deletions": 0
+    },
+    {
+     "filename": "src/shared/services/tests/product.spec.ts",
+     "status": "modified",
+     "additions": 10,
+     "deletions": 0
+    }
+   ]
+  },
   {
    "sha": "da5ed41c9676938b8ceef0c12438aaa0428a6eb0",
    "date": "2026-12-03T01:49:25Z",
@@ -18259,5 +18349,5 @@
    ]
   }
  ],
- "detalhes_novos": 1
+ "detalhes_novos": 2
 }

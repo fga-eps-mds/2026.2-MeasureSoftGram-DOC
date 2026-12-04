@@ -1,10 +1,48 @@
 {
  "fonte": "API do GitHub (issues)",
- "coletado_em": "2026-12-03T03:16:26+00:00",
+ "coletado_em": "2026-12-04T03:13:27+00:00",
  "organizacao": "fga-eps-mds",
  "repositorio": "2026.2-MeasureSoftGram-Front",
  "desde": "2026-08-24",
  "issues": [
+  {
+   "number": 191,
+   "title": "fix(releases): [BUG36.01][BUG36.02] integra close_active_release e revalida lista de releases",
+   "state": "open",
+   "is_pull_request": true,
+   "created_at": "2026-12-04T01:58:38Z",
+   "closed_at": null,
+   "updated_at": "2026-12-04T02:33:05Z",
+   "labels": [],
+   "type": null,
+   "assignees": [
+    "luciano-freitas-melo"
+   ],
+   "milestone": null,
+   "milestone_due_on": null,
+   "body_chars": 4183,
+   "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Front/pull/191",
+   "author": "luciano-freitas-melo"
+  },
+  {
+   "number": 190,
+   "title": "feat(releases): [Task36.06] trava data de inicio automatica via next-…",
+   "state": "closed",
+   "is_pull_request": true,
+   "created_at": "2026-12-03T12:56:25Z",
+   "closed_at": "2026-12-04T02:28:53Z",
+   "updated_at": "2026-12-04T02:28:55Z",
+   "labels": [],
+   "type": null,
+   "assignees": [
+    "luciano-freitas-melo"
+   ],
+   "milestone": null,
+   "milestone_due_on": null,
+   "body_chars": 1572,
+   "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Front/pull/190",
+   "author": "luciano-freitas-melo"
+  },
   {
    "number": 189,
    "title": "feat(e2e): vídeo corrido por US a partir dos E2E por critério",
@@ -78,11 +116,11 @@
   {
    "number": 185,
    "title": "docs: [TASK32.01] adiciona link para o manual de instalação e uso",
-   "state": "open",
+   "state": "closed",
    "is_pull_request": true,
    "created_at": "2026-11-29T19:15:28Z",
-   "closed_at": null,
-   "updated_at": "2026-11-30T00:59:59Z",
+   "closed_at": "2026-12-04T02:41:45Z",
+   "updated_at": "2026-12-04T02:41:48Z",
    "labels": [],
    "type": null,
    "assignees": [
@@ -232,7 +270,7 @@
    "is_pull_request": true,
    "created_at": "2026-11-22T15:39:43Z",
    "closed_at": null,
-   "updated_at": "2026-12-02T22:37:31Z",
+   "updated_at": "2026-12-03T12:15:42Z",
    "labels": [],
    "type": null,
    "assignees": [],
@@ -306,7 +344,7 @@
    "is_pull_request": false,
    "created_at": "2026-11-19T02:07:31Z",
    "closed_at": null,
-   "updated_at": "2026-11-23T15:01:47Z",
+   "updated_at": "2026-12-04T01:58:41Z",
    "labels": [],
    "type": "Bug",
    "assignees": [
@@ -325,7 +363,7 @@
    "is_pull_request": false,
    "created_at": "2026-11-19T02:07:22Z",
    "closed_at": null,
-   "updated_at": "2026-11-29T19:38:52Z",
+   "updated_at": "2026-12-04T01:58:40Z",
    "labels": [],
    "type": null,
    "assignees": [
@@ -359,15 +397,15 @@
   {
    "number": 170,
    "title": "[Task 36.06 - Front] Travar data de início automática (start_at) na criação de Release",
-   "state": "open",
+   "state": "closed",
    "is_pull_request": false,
    "created_at": "2026-11-19T01:52:51Z",
-   "closed_at": null,
-   "updated_at": "2026-11-29T19:39:43Z",
+   "closed_at": "2026-12-04T02:28:55Z",
+   "updated_at": "2026-12-04T02:28:55Z",
    "labels": [],
    "type": null,
    "assignees": [
-    "storch7"
+    "luciano-freitas-melo"
    ],
    "milestone": "R3",
    "milestone_due_on": "2026-11-30T00:00:00Z",
