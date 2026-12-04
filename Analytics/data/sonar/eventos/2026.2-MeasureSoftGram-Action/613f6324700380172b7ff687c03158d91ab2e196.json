@@ -1,0 +1,13 @@
+{
+ "repositorio": "2026.2-MeasureSoftGram-Action",
+ "sha": "613f6324700380172b7ff687c03158d91ab2e196",
+ "pr": 28,
+ "coletado_em": "2026-12-04T13:56:22+00:00",
+ "revisao_sonar": "613f6324700380172b7ff687c03158d91ab2e196",
+ "analise_sonar_em": "2026-12-04T13:55:09+0000",
+ "confere": true,
+ "situacao": "coletado",
+ "arquivo": "fga-eps-mds-2026.2-MeasureSoftGram-Action-12-04-2026-13-56-22-develop.json",
+ "componentes": 23,
+ "faltam_no_msgram": []
+}
