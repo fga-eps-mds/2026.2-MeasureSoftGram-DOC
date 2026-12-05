@@ -1,0 +1,13 @@
+{
+ "repositorio": "2026.2-MeasureSoftGram-Front",
+ "sha": "8d923ff862092980f856f4a3b2066d07689655cb",
+ "pr": 177,
+ "coletado_em": "2026-12-05T20:03:35+00:00",
+ "revisao_sonar": "8d923ff862092980f856f4a3b2066d07689655cb",
+ "analise_sonar_em": "2026-12-05T20:01:09+0000",
+ "confere": true,
+ "situacao": "coletado",
+ "arquivo": "fga-eps-mds-2026.2-MeasureSoftGram-Front-12-05-2026-20-03-35-develop.json",
+ "componentes": 753,
+ "faltam_no_msgram": []
+}
