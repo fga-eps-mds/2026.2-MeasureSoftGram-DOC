@@ -1,0 +1,281 @@
+---
+title: Post Mortem
+sidebar_label: Post Mortem
+description: O que o semestre 2026.2 deixou sem fazer ou sem resolver, por que, em que estado o código ficou e por onde o próximo time começa.
+---
+
+# Post Mortem
+
+Registro do que **não** foi feito ou ficou sem solução no semestre 2026.2: problemas técnicos
+encontrados e não resolvidos, funcionalidades cortadas e decisões adiadas. Cada item diz
+o contexto, por que não foi feito, em que estado o código ficou e o caminho sugerido para o
+próximo time. A página é a pasta de pós-morte decidida na
+[reunião do time de 09/11](/docs/reunioes/reunioes-time/ata-reuniao-time-09-11#2-plano-de-qualidade)
+([TASK32.07, #378](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/378)).
+
+:::note[Diferença para o Relatório de Encerramento]
+O [Relatório de Encerramento](/docs/releases/relatorio-encerramento) mostra o que foi
+**entregue**, os números do semestre e as decisões gerenciais. Esta página não repete
+esses dados: trata só do que ficou **para trás** e de como retomar cada item.
+:::
+
+## Como ler
+
+Cada item tem um código (**PM-nn**) e os mesmos campos:
+
+- **Contexto:** o que é e de onde veio.
+- **Por que não foi feito:** a decisão ou o bloqueio, com a fonte.
+- **Estado em 02/12:** o que está no código ou na doc nesta data.
+- **Caminho sugerido:** primeiro passo concreto para o próximo time.
+
+O **tipo** separa três situações: *dívida técnica* (problema conhecido no que já existe),
+*corte* (funcionalidade planejada que o PO retirou) e *adiado* (decisão consciente de não mexer
+agora).
+
+## Visão geral
+
+| Código | Item | Tipo | Prioridade sugerida |
+| --- | --- | --- | --- |
+| [PM-01](#pm-01-modelo-do-banco-e-gravação-das-métricas) | Modelo do banco e gravação das métricas | Dívida técnica | Alta |
+| [PM-02](#pm-02-nota-de-característica-sem-filtro-por-repositório) | Nota de característica sem filtro por repositório | Dívida técnica | Alta (verificar) |
+| [PM-03](#pm-03-versões-do-core-e-entrega-contínua-entre-repositórios) | Versões do Core e entrega contínua entre repositórios | Dívida técnica | Alta |
+| [PM-04](#pm-04-exclusão-de-repositório-sem-soft-delete) | Exclusão de repositório sem soft delete | Dívida técnica | Média |
+| [PM-05](#pm-05-exclusão-de-releases) | Exclusão de releases | Adiado | Baixa |
+| [PM-06](#pm-06-crud-de-releases-pela-web) | CRUD de releases pela web | Adiado | Média |
+| [PM-07](#pm-07-característica-segurança-msg14) | Característica Segurança (MSG14) | Corte | Média |
+| [PM-08](#pm-08-rastreabilidade-entre-arquivos-e-métricas-msg23) | Rastreabilidade entre arquivos e métricas (MSG23) | Corte | Baixa |
+| [PM-09](#pm-09-alerta-de-decaimento-antes-do-merge-msg24) | Alerta de decaimento antes do merge (MSG24) | Corte | Média |
+| [PM-10](#pm-10-adequação-à-lgpd) | Adequação à LGPD | Corte | Alta antes de abrir para usuários externos |
+| [PM-11](#pm-11-continuidade-e-onboarding) | Continuidade e onboarding | Adiado | Início do semestre |
+
+A prioridade é a sugestão desta equipe para o próximo time, não uma decisão do PO.
+
+## Linha do tempo
+
+Quando cada item apareceu ou foi decidido. Ajuda a entender por que vários cortes se
+concentraram em novembro.
+
+| Data | O que aconteceu | Itens |
+| --- | --- | --- |
+| 14/10 | PO move a LGPD para o fim do backlog do MVP | PM-10 |
+| 04/11 | PO corta rastreabilidade e alerta de decaimento; time identifica interferência de métricas entre repositórios no banco | PM-08, PM-09, PM-02 |
+| 09/11 | Time decide corrigir agora o cálculo da nota e deixar os problemas estruturais do banco para o próximo semestre; cria a pasta de pós-morte | PM-01, PM-02, PM-03 |
+| 11/11 | PO corta a segurança para liberar duas sprints para o banco e adia o CRUD de releases pela web | PM-07, PM-06 |
+| 15/11–16/11 | Segurança integrada ao Service (#107) e revertida no dia seguinte (#108) | PM-07 |
+| 25/11 | Reunião com o professor: soft delete de repositório, não mexer na exclusão de releases, onboarding do próximo time | PM-04, PM-05, PM-11 |
+| 27/11 | Service #114 vincula as análises às releases e remove o cron de fechamento | PM-01, PM-02 |
+
+## Dívidas técnicas
+
+### PM-01 Modelo do banco e gravação das métricas
+
+**Contexto.** Na análise do banco feita por Marcos, o time viu que o modelo não atende ao que o
+produto precisa: os jobs gravavam dados de forma atípica, a tabela de análise tinha uma chave
+opcional solta e as métricas de **todos os arquivos** são salvas a cada PR, sem limite.
+
+**Por que não foi feito.** Em 09/11 o time separou o bug de cálculo (PM-02), corrigido no
+semestre, dos problemas estruturais, que não cabiam nas sprints restantes
+([ata de 09/11, seção 3](/docs/reunioes/reunioes-time/ata-reuniao-time-09-11#3-problemas-do-banco-marcos)).
+Em 11/11 o PO decidiu manter as métricas brutas para auditoria e histórico
+([ata de 11/11](/docs/reunioes/reunioes-po/ata-po-11-11)), então o volume de gravação continua.
+
+**Estado em 02/12.** O
+[Service #114](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/114)
+(MSG36) criou a `QualityAnalysis`, ligou as cinco camadas de valores calculados a uma análise,
+removeu o cron de fechamento de releases e migrou o histórico. A release da análise é
+resolvida pelo **período** da release ativa no momento do cálculo (`resolve_active_release`),
+e a FK para a release é opcional (`SET_NULL`). Não há política de retenção nem de limite para as
+métricas por arquivo.
+
+**Caminho sugerido.**
+1. Medir o crescimento real da tabela de métricas por arquivo em produção antes de decidir.
+2. Definir uma política de retenção (por exemplo: métricas brutas só da última análise de cada
+   release, agregados para o histórico) e levar ao PO, já que a decisão de 11/11 foi dele.
+3. Revisar o vínculo por período: análise feita fora de qualquer release fica sem release, e
+   mudar as datas de uma release não reassocia análises antigas.
+
+### PM-02 Nota de característica sem filtro por repositório
+
+**Contexto.** A função do Service que buscava os últimos valores de característica
+(`releases/jobs.py`) não filtrava por repositório. Se o usuário analisava A, depois B e voltava
+a A para fechar a release, a nota usada era a mais recente de **qualquer** repositório. Esse bug
+afeta o objetivo central do produto
+([ata de 09/11, seção 3](/docs/reunioes/reunioes-time/ata-reuniao-time-09-11#3-problemas-do-banco-marcos)).
+
+**Por que entrou aqui.** A [#378](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/378)
+pedia o registro caso a correção não saísse até a entrega; em 25/11 o código ainda estava em
+`releases/jobs.py`.
+
+**Estado em 02/12.** O `jobs.py` não existe mais na `develop` do Service: o #114 passou a
+consultar as releases pela identidade da análise (Task 36.03), "evitando misturar valores de
+execuções diferentes". Os dados **anteriores** à migração foram preservados pelo backfill
+(`0002_backfill_legacy_analyses`), então notas antigas podem ter sido calculadas com o bug.
+
+**Caminho sugerido.**
+1. Escrever um teste de regressão do cenário A → B → A, se ainda não houver um.
+2. Ao comparar releases antigas com novas, tratar as anteriores a 27/11 como suspeitas ou
+   recalculá-las a partir das métricas brutas.
+
+### PM-03 Versões do Core e entrega contínua entre repositórios
+
+**Contexto.** O Core é usado pelo Service e pelo CLI, e a versão é fixada à mão em cada um. No
+início do semestre havia três versões do Core rodando ao mesmo tempo, e o CLI (fonte da verdade,
+roda local) e o Service podiam chegar a resultados diferentes
+([ata de 09/11, seção 4](/docs/reunioes/reunioes-time/ata-reuniao-time-09-11#4-entrega-contínua-entre-repositórios-luciano)).
+
+**Por que não foi feito.** Mudar o fluxo de deploy faltando uma release foi considerado
+arriscado. O recorte acordado foi documentar os passos manuais de atualização e criar smoke
+tests no Platform só para Core, Parser e CLI.
+
+**Estado em 02/12.** Nos checkouts locais desta data, o Service fixa `msgram-core==1.5.5rc7` e
+o CLI aceita `msgram-core~=1.5.5rc3`: as versões continuam desalinhadas. O Platform tem os
+workflows `compose-smoke.yml` (sobe a stack e testa) e `e2e-system.yml` (E2E de sistema
+reutilizável pelo Front e pelo Service). Não há `repository_dispatch` nem smoke test específico
+de Core, Parser e CLI.
+
+**Caminho sugerido.**
+1. Alinhar a versão do Core no Service e no CLI e publicar uma versão estável (não rc).
+2. Criar no Platform um teste que rode o mesmo repositório de exemplo pelo CLI e pelo Service e
+   compare as notas: é a forma direta de detectar a divergência.
+3. Só depois automatizar a propagação de versões (Dependabot já cobre seis repositórios; o
+   dispatch pelo Platform foi a proposta de Lucas).
+
+### PM-04 Exclusão de repositório sem soft delete
+
+**Contexto.** Excluir um repositório apaga as análises dele, o que distorce o histórico. O botão
+de excluir também tem bug (reunião com o professor de 25/11, registrada na
+[#378](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/378)).
+
+**Por que não foi feito.** Surgiu em 25/11, depois da R3, sem tempo para mudar modelo e
+interface antes da Release Final.
+
+**Estado em 02/12.** `QualityAnalysis.repository` usa `on_delete=CASCADE`: a exclusão do
+repositório leva as análises junto. O modelo `Repository` não tem campo de ativo/inativo.
+
+**Caminho sugerido.** Adicionar um estado de "desativado" ao repositório, esconder os
+desativados das listagens e manter as análises; corrigir o botão de excluir junto.
+
+:::caution[A preencher]
+Descrição do bug do botão de excluir e registro completo da proposta de soft delete —
+Luciano, responsável pelo registro segundo a #378.
+:::
+
+### PM-05 Exclusão de releases
+
+**Contexto e decisão.** Na reunião de 25/11 ficou decidido **não mexer** na exclusão de releases.
+Como a análise é vinculada à release pelo período, excluir uma release não apaga as análises
+(a FK vira nula com `SET_NULL`).
+
+**Caminho sugerido.** Revisitar só se o vínculo por período mudar (PM-01): se a análise passar a
+depender da release, a exclusão precisa da mesma lógica de soft delete do PM-04.
+
+## Funcionalidades adiadas ou cortadas
+
+### PM-06 CRUD de releases pela web
+
+**Contexto.** Em 04/11 o PO sugeriu avaliar consulta e edição de release planejada pela web
+([ata de 04/11](/docs/reunioes/reunioes-po/ata-po-04-11)).
+
+**Por que não foi feito.** Postergado para turmas futuras na reunião de 11/11, junto com o corte
+da segurança ([ata de 11/11](/docs/reunioes/reunioes-po/ata-po-11-11)).
+
+**Caminho sugerido.** Começar pela edição de datas, que é o que hoje mais afeta as análises (o
+vínculo é por período). Com o banco do PM-01 resolvido, consulta e exclusão ficam simples.
+
+### PM-07 Característica Segurança (MSG14)
+
+**Contexto.** Inclusão da característica Segurança no modelo de qualidade (EAP 1.4.3.1,
+[US14.01, #132](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/132)). Em 04/11
+o PO indicou que, se entrasse, o foco seria análise estática no pipeline (SAST e SCM), com os TCCs
+do Chaydson e do Arthur Sena como base ([ata de 04/11](/docs/reunioes/reunioes-po/ata-po-04-11)).
+
+**Por que não foi feito.** Em 09/11 a estimativa era de 3 sprints, com escopo pouco claro (qual
+ferramenta usar) e sem critérios de aceitação. Em 11/11 o PO removeu o épico da R3 para liberar
+duas sprints para o banco ([ata de 11/11](/docs/reunioes/reunioes-po/ata-po-11-11)).
+
+**Estado em 02/12.** O trabalho chegou a ser integrado ao Service em 15/11
+([#107](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/107)): métricas SAST
+do SonarQube (`security_rating`, `security_review_rating`, `vulnerabilities`, `ncloc`), alertas de
+segurança do GitHub, subcaracterísticas `confidentiality` e `integrity` e Core 1.5.5rc5. Foi
+revertido em 16/11 ([#108](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/108))
+porque o épico não estava previsto para o semestre.
+
+**Caminho sugerido.** Partir do diff do #107 em vez de recomeçar: ele já mapeia as medidas e a
+configuração de release. Antes, escrever a US com critérios de aceitação e validar com o PO, que
+foi o que faltou neste semestre. Conferir se a versão do Core com as medidas de segurança ainda é
+compatível (PM-03).
+
+### PM-08 Rastreabilidade entre arquivos e métricas (MSG23)
+
+**Contexto.** A partir de uma medida, chegar aos arquivos de código que a compõem (EAP 1.4.2.2).
+
+**Por que não foi feito.** Cortado pelo PO em 04/11 pelo alto risco arquitetural: mexe no modelo
+do Core e em toda a cadeia de repositórios ([ata de 04/11](/docs/reunioes/reunioes-po/ata-po-04-11)).
+A página `rastreabilidade-us130.mdx` não foi mergeada.
+
+**Caminho sugerido.** Retomar só depois do PM-01 e do PM-03: sem métricas por arquivo bem
+armazenadas e sem Core alinhado entre CLI e Service, a rastreabilidade herda as mesmas
+inconsistências.
+
+:::caution[A preencher]
+Estudos e análises matemáticas sobre a rastreabilidade — Luciano e Alexandre, encaminhamento da
+ata de 04/11 com prazo no fim da R3.
+:::
+
+### PM-09 Alerta de decaimento antes do merge (MSG24)
+
+**Contexto.** Aviso no Pull Request quando a mudança reduz a qualidade do repositório, antes do
+merge (EAP 1.4.3.2).
+
+**Por que não foi feito.** Cortado pelo PO em 04/11 para priorizar qualidade, testes funcionais,
+CI do GitLab e faixas configuráveis ([ata de 04/11](/docs/reunioes/reunioes-po/ata-po-04-11)).
+
+**Caminho sugerido.** A base já existe: a coleta roda no CI do GitHub (Action) e do GitLab
+(componente `measure.yml`, MSG15) e as faixas de qualidade são configuráveis (MSG30). O alerta
+pode comparar a nota da análise do PR com a última da branch principal e comentar no PR quando
+cair de faixa.
+
+### PM-10 Adequação à LGPD
+
+**Contexto.** Tratamento de dados pessoais em conformidade com a LGPD (EAP 1.4.2.7).
+
+**Por que não foi feito.** Em 14/10 o PO moveu o épico para o fim do backlog do MVP: a
+criptografia de usuário e e-mail já estava feita na R1, os tokens não ficam expostos no Front e a
+aplicação web só entra em produção para usuários externos no próximo semestre
+([ata de 14/10](/docs/reunioes/reunioes-po/ata-po-14-10)). A tarja de projeto acadêmico, aprovada
+em 11/11, avisa para não usar dados reais.
+
+**Caminho sugerido.** Fazer **antes** de abrir o produto para usuários externos: inventário dos
+dados pessoais guardados (inclusive os que vêm do GitHub e do GitLab), base legal, termo de uso e
+fluxo de exclusão de conta. A exclusão de conta conversa com o PM-04.
+
+## Continuidade
+
+### PM-11 Continuidade e onboarding
+
+Na reunião de 25/11, Luciano se ofereceu para fazer o onboarding do próximo time. Sugestão de
+ordem para o primeiro mês:
+
+1. Ler esta página e a [Arquitetura](/docs/produto/arquitetura).
+2. Subir a stack pelo Platform e rodar o `compose-smoke` e o E2E de sistema.
+3. Resolver o PM-03 (versões do Core) antes de qualquer funcionalidade nova: ele afeta a confiança
+   em todas as notas.
+4. Decidir com o PO o PM-01 (retenção) e o PM-10 (LGPD) antes de abrir para usuários externos.
+
+## Evidências
+
+- [#378 — Pasta de pós-morte na documentação do semestre](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/378)
+- Atas: [time 09/11](/docs/reunioes/reunioes-time/ata-reuniao-time-09-11) ·
+  [PO 14/10](/docs/reunioes/reunioes-po/ata-po-14-10) ·
+  [PO 04/11](/docs/reunioes/reunioes-po/ata-po-04-11) ·
+  [PO 11/11](/docs/reunioes/reunioes-po/ata-po-11-11)
+- Service: [#107](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/107) ·
+  [#108](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/108) ·
+  [#114](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/114)
+- [EAP — pacotes cortados](/docs/planejamento/eap) · [Relatório de Encerramento](/docs/releases/relatorio-encerramento)
+
+## Histórico de versão
+
+| Versão | Data | Descrição | Autor | Revisor |
+| --- | --- | --- | --- | --- |
+| 1.0 | 02/12/2026 | Criação da página com os itens da #378, estado do código em 02/12 e caminho sugerido | [@storch7](https://github.com/storch7) |  |
