@@ -1,11 +1,39 @@
 {
  "fonte": "API do GitHub (actions/runs)",
- "coletado_em": "2026-12-04T03:13:27+00:00",
+ "coletado_em": "2026-12-05T03:11:54+00:00",
  "organizacao": "fga-eps-mds",
  "repositorio": "2026.2-MeasureSoftGram-AI",
  "desde": "2026-08-24",
- "total_count": 80,
+ "total_count": 82,
  "workflow_runs": [
+  {
+   "id": 47348525881,
+   "name": "Avisar o DOC",
+   "status": "completed",
+   "conclusion": "success",
+   "head_branch": "develop",
+   "event": "workflow_run",
+   "created_at": "2026-12-04T13:55:16Z",
+   "run_started_at": "2026-12-04T13:55:16Z",
+   "updated_at": "2026-12-04T13:55:24Z",
+   "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-AI/actions/runs/47348525881",
+   "run_number": 1,
+   "workflow_id": 440958269
+  },
+  {
+   "id": 47348333015,
+   "name": "Rodar Testes",
+   "status": "completed",
+   "conclusion": "success",
+   "head_branch": "develop",
+   "event": "push",
+   "created_at": "2026-12-04T13:54:07Z",
+   "run_started_at": "2026-12-04T13:54:07Z",
+   "updated_at": "2026-12-04T13:55:11Z",
+   "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-AI/actions/runs/47348333015",
+   "run_number": 20,
+   "workflow_id": 371444079
+  },
   {
    "id": 47103447199,
    "name": "Rodar Testes",

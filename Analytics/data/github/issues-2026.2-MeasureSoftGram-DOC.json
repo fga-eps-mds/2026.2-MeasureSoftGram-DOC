@@ -1,6 +1,6 @@
 {
  "fonte": "API do GitHub (issues)",
- "coletado_em": "2026-12-04T03:13:27+00:00",
+ "coletado_em": "2026-12-05T03:11:54+00:00",
  "organizacao": "fga-eps-mds",
  "repositorio": "2026.2-MeasureSoftGram-DOC",
  "desde": "2026-08-24",
@@ -386,7 +386,7 @@
    "is_pull_request": true,
    "created_at": "2026-11-29T13:14:34Z",
    "closed_at": null,
-   "updated_at": "2026-12-04T02:07:42Z",
+   "updated_at": "2026-12-05T01:07:22Z",
    "labels": [],
    "type": null,
    "assignees": [

@@ -1,11 +1,254 @@
 {
  "fonte": "API do GitHub (commits)",
- "coletado_em": "2026-12-04T03:13:27+00:00",
+ "coletado_em": "2026-12-05T03:11:54+00:00",
  "organizacao": "fga-eps-mds",
  "repositorio": "2026.2-MeasureSoftGram-DOC",
  "desde": "2026-08-24",
  "branch": "(padrão)",
  "commits": [
+  {
+   "sha": "d95d96a5769df5864d18baa5d285a80d8d006375",
+   "date": "2026-12-04T13:59:03Z",
+   "author": "github-actions[bot]",
+   "message": "chore(dados): painel do SonarCloud",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "Analytics/data/sonar/sonar-2026-12-04T1357.json",
+     "status": "added",
+     "additions": 34451,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "e737227d8e13c653dcd13215d8324ad8d46e7dbc",
+   "date": "2026-12-04T13:57:41Z",
+   "author": "github-actions[bot]",
+   "message": "chore(dados): coleta do commit a69ed8f de 2026.2-MeasureSoftGram-AI",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "Analytics/data/fga-eps-mds-2026.2-MeasureSoftGram-AI-12-04-2026-13-55-50-develop.json",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "Analytics/data/sonar/eventos/2026.2-MeasureSoftGram-AI/a69ed8f5a73e78bc4764ea607c9976f912224512.json",
+     "status": "added",
+     "additions": 13,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "62babf484208ba19197d14875d2fb8683cd4338a",
+   "date": "2026-12-04T13:57:40Z",
+   "author": "github-actions[bot]",
+   "message": "chore(dados): coleta do commit 613f632 de 2026.2-MeasureSoftGram-Action",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "Analytics/data/fga-eps-mds-2026.2-MeasureSoftGram-Action-12-04-2026-13-56-22-develop.json",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "Analytics/data/sonar/eventos/2026.2-MeasureSoftGram-Action/613f6324700380172b7ff687c03158d91ab2e196.json",
+     "status": "added",
+     "additions": 13,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "1893c57171a900fb7004ed84f4f325b44cfd579e",
+   "date": "2026-12-04T13:56:47Z",
+   "author": "github-actions[bot]",
+   "message": "chore(dados): painel do SonarCloud",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "Analytics/data/sonar/analises.json",
+     "status": "modified",
+     "additions": 10,
+     "deletions": 10
+    },
+    {
+     "filename": "Analytics/data/sonar/sonar-2026-12-04T1356.json",
+     "status": "added",
+     "additions": 34451,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "6887ebbc363768fd1a5b4c768e90feb86d0e2ffe",
+   "date": "2026-12-04T03:16:56Z",
+   "author": "github-actions[bot]",
+   "message": "chore(dados): coleta diária do Zenhub e do GitHub Actions",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "Analytics/data/github/commits-2026.2-MeasureSoftGram-Action.json",
+     "status": "modified",
+     "additions": 16,
+     "deletions": 1
+    },
+    {
+     "filename": "Analytics/data/github/commits-2026.2-MeasureSoftGram-CLI.json",
+     "status": "modified",
+     "additions": 16,
+     "deletions": 1
+    },
+    {
+     "filename": "Analytics/data/github/commits-2026.2-MeasureSoftGram-DOC.json",
+     "status": "modified",
+     "additions": 902,
+     "deletions": 2
+    },
+    {
+     "filename": "Analytics/data/github/commits-2026.2-MeasureSoftGram-Front.json",
+     "status": "modified",
+     "additions": 92,
+     "deletions": 2
+    },
+    {
+     "filename": "Analytics/data/github/commits-2026.2-MeasureSoftGram-Parser.json",
+     "status": "modified",
+     "additions": 28,
+     "deletions": 1
+    },
+    {
+     "filename": "Analytics/data/github/commits-2026.2-MeasureSoftGram-Plugin.json",
+     "status": "modified",
+     "additions": 17,
+     "deletions": 2
+    },
+    {
+     "filename": "Analytics/data/github/commits-2026.2-MeasureSoftGram-Service.json",
+     "status": "modified",
+     "additions": 125,
+     "deletions": 2
+    },
+    {
+     "filename": "Analytics/data/github/issues-2026.2-MeasureSoftGram-AI.json",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 2
+    },
+    {
+     "filename": "Analytics/data/github/issues-2026.2-MeasureSoftGram-Action.json",
+     "status": "modified",
+     "additions": 5,
+     "deletions": 5
+    },
+    {
+     "filename": "Analytics/data/github/issues-2026.2-MeasureSoftGram-CLI.json",
+     "status": "modified",
+     "additions": 5,
+     "deletions": 5
+    },
+    {
+     "filename": "Analytics/data/github/issues-2026.2-MeasureSoftGram-Core.json",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 2
+    },
+    {
+     "filename": "Analytics/data/github/issues-2026.2-MeasureSoftGram-DOC.json",
+     "status": "modified",
+     "additions": 61,
+     "deletions": 42
+    },
+    {
+     "filename": "Analytics/data/github/issues-2026.2-MeasureSoftGram-Front.json",
+     "status": "modified",
+     "additions": 49,
+     "deletions": 11
+    },
+    {
+     "filename": "Analytics/data/github/issues-2026.2-MeasureSoftGram-Parser.json",
+     "status": "modified",
+     "additions": 4,
+     "deletions": 4
+    },
+    {
+     "filename": "Analytics/data/github/issues-2026.2-MeasureSoftGram-Plugin.json",
+     "status": "modified",
+     "additions": 5,
+     "deletions": 5
+    },
+    {
+     "filename": "Analytics/data/github/issues-2026.2-MeasureSoftGram-Service.json",
+     "status": "modified",
+     "additions": 29,
+     "deletions": 10
+    },
+    {
+     "filename": "Analytics/data/github/runs-2026.2-MeasureSoftGram-AI.json",
+     "status": "modified",
+     "additions": 58,
+     "deletions": 2
+    },
+    {
+     "filename": "Analytics/data/github/runs-2026.2-MeasureSoftGram-Action.json",
+     "status": "modified",
+     "additions": 128,
+     "deletions": 2
+    },
+    {
+     "filename": "Analytics/data/github/runs-2026.2-MeasureSoftGram-CLI.json",
+     "status": "modified",
+     "additions": 114,
+     "deletions": 2
+    },
+    {
+     "filename": "Analytics/data/github/runs-2026.2-MeasureSoftGram-Core.json",
+     "status": "modified",
+     "additions": 58,
+     "deletions": 2
+    },
+    {
+     "filename": "Analytics/data/github/runs-2026.2-MeasureSoftGram-DOC.json",
+     "status": "modified",
+     "additions": 186,
+     "deletions": 4
+    },
+    {
+     "filename": "Analytics/data/github/runs-2026.2-MeasureSoftGram-Front.json",
+     "status": "modified",
+     "additions": 604,
+     "deletions": 2
+    },
+    {
+     "filename": "Analytics/data/github/runs-2026.2-MeasureSoftGram-Parser.json",
+     "status": "modified",
+     "additions": 86,
+     "deletions": 2
+    },
+    {
+     "filename": "Analytics/data/github/runs-2026.2-MeasureSoftGram-Plugin.json",
+     "status": "modified",
+     "additions": 72,
+     "deletions": 2
+    },
+    {
+     "filename": "Analytics/data/github/runs-2026.2-MeasureSoftGram-Service.json",
+     "status": "modified",
+     "additions": 254,
+     "deletions": 2
+    },
+    {
+     "filename": "Analytics/data/zenhub/velocity/zenhub-velocity-2026-12-04T0312.json",
+     "status": "added",
+     "additions": 20483,
+     "deletions": 0
+    }
+   ]
+  },
   {
    "sha": "f1645fafa3c61c2cdc976fac8ebf58b6970b5cdd",
    "date": "2026-12-04T02:42:18Z",
@@ -57538,5 +57781,5 @@
    ]
   }
  ],
- "detalhes_novos": 20
+ "detalhes_novos": 5
 }

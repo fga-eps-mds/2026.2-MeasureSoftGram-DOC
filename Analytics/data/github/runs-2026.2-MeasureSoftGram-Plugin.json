@@ -1,11 +1,25 @@
 {
  "fonte": "API do GitHub (actions/runs)",
- "coletado_em": "2026-12-04T03:13:27+00:00",
+ "coletado_em": "2026-12-05T03:11:54+00:00",
  "organizacao": "fga-eps-mds",
  "repositorio": "2026.2-MeasureSoftGram-Plugin",
  "desde": "2026-08-24",
- "total_count": 132,
+ "total_count": 133,
  "workflow_runs": [
+  {
+   "id": 47348948012,
+   "name": "Rodar Testes",
+   "status": "completed",
+   "conclusion": "success",
+   "head_branch": "chore/remover-parser-local",
+   "event": "pull_request",
+   "created_at": "2026-12-04T13:57:50Z",
+   "run_started_at": "2026-12-04T13:57:50Z",
+   "updated_at": "2026-12-04T14:00:47Z",
+   "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Plugin/actions/runs/47348948012",
+   "run_number": 62,
+   "workflow_id": 361536815
+  },
   {
    "id": 47252879468,
    "name": "Export de métricas",
