@@ -21,8 +21,8 @@ esses dados: trata só do que ficou **para trás** e de como retomar cada item.
 
 ## Resumo
 
-Ficaram **11 itens** em aberto: 4 dívidas técnicas (PM-01 a PM-04), 4 cortes (PM-07 a PM-10)
-e 3 adiamentos (PM-05, PM-06 e PM-11). Os mais críticos para o próximo time são o
+Ficaram **12 itens** em aberto: 4 dívidas técnicas (PM-01 a PM-04), 4 cortes (PM-07 a PM-10)
+e 4 adiamentos (PM-05, PM-06, PM-11 e PM-12). Os mais críticos para o próximo time são o
 [PM-03](#pm-03-versões-do-core-e-entrega-contínua-entre-repositórios), porque nada garante que o CLI e
 o Service usem a mesma versão do Core, o que compromete a confiança em todas as notas; o
 [PM-01](#pm-01-modelo-do-banco-e-gravação-das-métricas), porque o modelo do banco não tem
@@ -62,6 +62,7 @@ agora).
 | [PM-09](#pm-09-alerta-de-decaimento-antes-do-merge-msg24) | Alerta de decaimento antes do merge (MSG24) | Corte | Média |
 | [PM-10](#pm-10-adequação-à-lgpd) | Adequação à LGPD | Corte | Alta antes de abrir para usuários externos |
 | [PM-11](#pm-11-continuidade-e-onboarding) | Continuidade e onboarding | Adiado | Início do semestre |
+| [PM-12](#pm-12-reforço-de-segurança-do-produto-msg31) | Reforço de segurança do produto (MSG31) | Adiado | Alta antes de abrir para usuários externos |
 
 A prioridade é a sugestão desta equipe para o próximo time, não uma decisão do PO.
 
@@ -72,6 +73,7 @@ concentraram em novembro.
 
 | Data | O que aconteceu | Itens |
 | --- | --- | --- |
+| 07/10 | Abertura do MSG31 (#121) para espelhar o pacote 1.4.4.1 da EAP com escopo a detalhar com o PO | PM-12 |
 | 14/10 | PO move a LGPD para o fim do backlog do MVP | PM-10 |
 | 04/11 | PO corta rastreabilidade e alerta de decaimento, sugere avaliar o CRUD de releases pela web e indica o foco da segurança; time identifica interferência de métricas entre repositórios no banco | PM-08, PM-09, PM-02, PM-06, PM-07 |
 | 09/11 | Time decide corrigir agora o cálculo da nota e deixar os problemas estruturais do banco para o próximo semestre; cria a pasta de pós-morte | PM-01, PM-02, PM-03 |
@@ -80,6 +82,7 @@ concentraram em novembro.
 | 25/11 | Reunião com o professor: soft delete de repositório, não mexer na exclusão de releases, onboarding do próximo time | PM-04, PM-05, PM-11 |
 | 27/11 | Service #114 vincula as análises às releases e remove o cron de fechamento | PM-01, PM-02 |
 | 30/11 | Service #119 remove a FK da análise para a release: a release vira janela de tempo e as releases formam uma linha do tempo contínua | PM-01, PM-05 |
+| 06/12 | Encerramento atômico de release ativa (`close_active_release`) integrado (Service #122, Front #191) e confirmação de que o MSG31 não foi detalhado pelo PO | PM-06, PM-12 |
 
 ## Padrões entre os itens
 
@@ -229,12 +232,15 @@ depender da release, a exclusão precisa da mesma lógica de soft delete do PM-0
 **Por que não foi feito.** Postergado para turmas futuras na reunião de 11/11, junto com o corte
 da segurança ([ata de 11/11](/docs/reunioes/reunioes-po/ata-po-11-11)).
 
-**Estado em 02/12.** No Service, o `ReleaseModelViewSet` é um `ModelViewSet` completo (listar,
-consultar, criar, editar e excluir), com mais duas ações: `update-end-at`, que altera só a data
-de fim, e `next-start-date`, que devolve o início esperado da próxima release. No Front há
-listagem, detalhe e criação de releases, mas não há tela de edição nem de exclusão. A única
-edição é indireta: ao criar uma release com período que conflita com outra, o Front oferece
-encurtar a data de fim da release existente (`updateReleaseEndDate`, em `ReleaseCreation.tsx`).
+**Estado em 02/12 (atualizado em 06/12).** No Service, o `ReleaseModelViewSet` é um `ModelViewSet`
+completo (listar, consultar, criar, editar e excluir), com mais duas ações: `update-end-at`, que
+altera só a data de fim, e `next-start-date`, que devolve o início esperado da próxima release. No
+Front há listagem, detalhe e criação de releases, mas não há tela de edição nem de exclusão. A
+única alteração indireta ocorre na criação: com o
+[Service #122](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/122) e o
+[Front #191](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Front/pull/191) (06/12), quando
+já existe uma release ativa em conflito, o Front permite encerrá-la atomicamente via
+`close_active_release` no próprio POST de criação da nova release.
 
 **Caminho sugerido.** Começar pela edição de datas, que é o que hoje mais afeta as análises (o
 vínculo é por período). Com o banco do PM-01 resolvido, consulta e exclusão ficam simples.
@@ -319,6 +325,29 @@ Fazer **antes** de abrir o produto para usuários externos: inventário dos
 dados pessoais guardados (inclusive os que vêm do GitHub e do GitLab), base legal, termo de uso e
 fluxo de exclusão de conta. A exclusão de conta conversa com o PM-04.
 
+### PM-12 Reforço de segurança do produto (MSG31)
+
+**Contexto.** Épico previsto para a Release Final na EAP (1.4.4.1,
+[MSG31, #121](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/121)), voltado à
+revisão e correção de vulnerabilidades antes da entrega final. Foi aberto em 07/10 apenas para
+espelhar a EAP no ZenHub, com escopo a detalhar com o PO.
+
+**Por que não foi feito.** O épico nunca chegou a ser detalhado em histórias ou tarefas com o PO;
+na reta final (R3/RF), a capacidade do time foi redirecionada para a reestruturação do banco
+(MSG36) e para o fechamento das entregas do MVP.
+
+**Estado em 06/12.** Não houve rodada formal de auditoria de vulnerabilidades ou pentest sob o
+MSG31 (nenhuma sub-issue foi criada). Ainda assim, ações concretas de segurança entraram de forma
+transversal em `MSG05` e saneamento dos repositórios: criptografia de tokens OAuth (GitHub/GitLab),
+invalidação de token no logout (`BUG05.03`), remoção de `admin/admin` e massa de demonstração em
+produção (`BUG05.04`, `docs/seguranca.md` no Service), atualizações de dependências vulneráveis
+(Dependabot) e conformidade no Quality Gate do SonarCloud.
+
+**Caminho sugerido.** Executar uma auditoria formal de dependências e vulnerabilidades (`pip-audit`,
+`npm audit`, alertas do Dependabot e revisão do `docs/seguranca.md`), detalhar os achados com o PO
+e tratá-los em conjunto com a adequação à LGPD (PM-10) antes de abrir o produto para usuários
+externos.
+
 ## Continuidade
 
 ### PM-11 Continuidade e onboarding
@@ -371,12 +400,13 @@ Lições que valem para outros projetos, cada uma ligada aos itens que a evidenc
    [PM-08](#pm-08-rastreabilidade-entre-arquivos-e-métricas-msg23),
    [PM-09](#pm-09-alerta-de-decaimento-antes-do-merge-msg24))
 
-5. **Registrar a pendência no dia da decisão.** A pasta de pós-morte foi criada em 09/11 e
-   consolidada em 02/12; nesta data, dois registros (PM-04 e PM-08) ainda dependem de quem
-   participou da decisão, um deles com prazo no fim da R3. Abrir o item PM no mesmo dia, mesmo
-   incompleto.
+5. **Registrar a pendência no dia da decisão.** A pasta de pós-morte foi decidida em 09/11 e
+   consolidada apenas em 02/12, exigindo reconstruir o contexto de decisões tomadas semanas antes
+   (como PM-04, PM-08 e PM-12) a partir de atas, PRs e consulta à equipe. Abrir o item PM no mesmo
+   dia da decisão, mesmo incompleto.
    ([PM-04](#pm-04-exclusão-de-repositório-sem-soft-delete),
-   [PM-08](#pm-08-rastreabilidade-entre-arquivos-e-métricas-msg23))
+   [PM-08](#pm-08-rastreabilidade-entre-arquivos-e-métricas-msg23),
+   [PM-12](#pm-12-reforço-de-segurança-do-produto-msg31))
 
 ## O que deu certo
 
@@ -395,7 +425,8 @@ Práticas que o próximo time deve manter:
 
 ## Evidências
 
-- [#378 — Pasta de pós-morte na documentação do semestre](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/378)
+- [#378 — Pasta de pós-morte na documentação do semestre](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/378) ·
+  [#121 — Reforço de segurança do produto (MSG31)](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/121)
 - Atas: [time 09/11](/docs/reunioes/reunioes-time/ata-reuniao-time-09-11) ·
   [PO 14/10](/docs/reunioes/reunioes-po/ata-po-14-10) ·
   [PO 04/11](/docs/reunioes/reunioes-po/ata-po-04-11) ·
@@ -414,3 +445,4 @@ Práticas que o próximo time deve manter:
 | --- | --- | --- | --- | --- |
 | 1.0 | 02/12/2026 | Criação da página com os itens da #378, estado do código em 02/12 e caminho sugerido | [@storch7](https://github.com/storch7) | [@DiegoCarlito](https://github.com/DiegoCarlito) |
 | 1.1 | 06/12/2026 | Resumo, padrões entre os itens (causa de fundo), lições aprendidas e o que deu certo; PM-05 movido para "Funcionalidades adiadas ou cortadas"; campo "Estado em 02/12" padronizado; link para o levantamento da LGPD no PM-10; estado em 02/12 conferido na `develop` remota (PM-01, PM-03, PM-05, PM-06, PM-09, PM-10) | [@storch7](https://github.com/storch7) | [@DiegoCarlito](https://github.com/DiegoCarlito) |
+| 1.2 | 06/12/2026 | Inclusão do PM-12 (MSG31 — Reforço de segurança do produto), atualização do PM-06 após `Service#122`/`Front#191` (`close_active_release`) e ajuste na Lição 5 | [@DiegoCarlito](https://github.com/DiegoCarlito) | [@storch7](https://github.com/storch7) |
