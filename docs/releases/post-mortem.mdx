@@ -23,8 +23,8 @@ esses dados: trata só do que ficou **para trás** e de como retomar cada item.
 
 Ficaram **11 itens** em aberto: 4 dívidas técnicas (PM-01 a PM-04), 4 cortes (PM-07 a PM-10)
 e 3 adiamentos (PM-05, PM-06 e PM-11). Os mais críticos para o próximo time são o
-[PM-03](#pm-03-versões-do-core-e-entrega-contínua-entre-repositórios), porque o Core em versões
-diferentes no CLI e no Service compromete a confiança em todas as notas; o
+[PM-03](#pm-03-versões-do-core-e-entrega-contínua-entre-repositórios), porque nada garante que o CLI e
+o Service usem a mesma versão do Core, o que compromete a confiança em todas as notas; o
 [PM-01](#pm-01-modelo-do-banco-e-gravação-das-métricas), porque o modelo do banco não tem
 política de retenção e as notas anteriores a 27/11 estão sob suspeita pelo
 [PM-02](#pm-02-nota-de-característica-sem-filtro-por-repositório); e o
@@ -79,6 +79,7 @@ concentraram em novembro.
 | 15/11–16/11 | Segurança integrada ao Service (#107) e revertida no dia seguinte (#108) | PM-07 |
 | 25/11 | Reunião com o professor: soft delete de repositório, não mexer na exclusão de releases, onboarding do próximo time | PM-04, PM-05, PM-11 |
 | 27/11 | Service #114 vincula as análises às releases e remove o cron de fechamento | PM-01, PM-02 |
+| 30/11 | Service #119 remove a FK da análise para a release: a release vira janela de tempo e as releases formam uma linha do tempo contínua | PM-01, PM-05 |
 
 ## Padrões entre os itens
 
@@ -96,8 +97,7 @@ mostram quatro causas de fundo que se repetem:
   3 sprints, com escopo pouco claro e sem critérios de aceitação.
 - **Decisão registrada que não chegou ao código.** A segurança foi cortada em 11/11, integrada em
   15/11 (#107) e revertida em 16/11 (#108). O soft delete de repositório foi decidido em 25/11, e o
-  #114, integrado em 27/11, criou a `QualityAnalysis` com `on_delete=CASCADE` (PM-04)
-  [A CONFIRMAR se o #114 já estava em revisão antes de 25/11].
+  #114, integrado em 27/11, criou a `QualityAnalysis` com `on_delete=CASCADE` (PM-04).
 
 ## Dívidas técnicas
 
@@ -113,23 +113,24 @@ semestre, dos problemas estruturais, que não cabiam nas sprints restantes
 Em 11/11 o PO decidiu manter as métricas brutas para auditoria e histórico
 ([ata de 11/11](/docs/reunioes/reunioes-po/ata-po-11-11)), então o volume de gravação continua.
 Causa de fundo: o modelo não foi revisado contra os casos de uso centrais (vários repositórios,
-histórico por release) antes de as funcionalidades serem construídas sobre ele
-[A CONFIRMAR com o time].
+histórico por release) antes de as funcionalidades serem construídas sobre ele.
 
 **Estado em 02/12.** O
 [Service #114](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/114)
 (MSG36) criou a `QualityAnalysis`, ligou as cinco camadas de valores calculados a uma análise,
-removeu o cron de fechamento de releases e migrou o histórico. A release da análise é
-resolvida pelo **período** da release ativa no momento do cálculo (`resolve_active_release`),
-e a FK para a release é opcional (`SET_NULL`). Não há política de retenção nem de limite para as
-métricas por arquivo.
+removeu o cron de fechamento de releases e migrou o histórico. Em 30/11 o
+[Service #119](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/119) removeu a
+FK da `QualityAnalysis` para a release: a release passou a ser uma janela de tempo
+(`start_at`–`end_at`) sobre o `created_at` das análises, avaliada na hora da consulta, e as
+releases de um produto formam uma linha do tempo contínua (a próxima começa no dia seguinte ao
+fim da anterior). Não há política de retenção nem de limite para as métricas por arquivo.
 
 **Caminho sugerido.**
 1. Medir o crescimento real da tabela de métricas por arquivo em produção antes de decidir.
 2. Definir uma política de retenção (por exemplo: métricas brutas só da última análise de cada
    release, agregados para o histórico) e levar ao PO, já que a decisão de 11/11 foi dele.
-3. Revisar o vínculo por período: análise feita fora de qualquer release fica sem release, e
-   mudar as datas de uma release não reassocia análises antigas.
+3. Revisar o vínculo por janela de tempo: análise feita antes da primeira release fica sem
+   release, e editar as datas de uma release muda, sem aviso, quais análises ela contém.
 
 ### PM-02 Nota de característica sem filtro por repositório
 
@@ -166,14 +167,20 @@ tests no Platform só para Core, Parser e CLI. Causa de fundo: a versão do Core
 cada repositório, sem nada que avise quando elas divergem; o problema era conhecido desde o
 início do semestre e só ganhou recorte em 09/11.
 
-**Estado em 02/12.** Nos checkouts locais desta data, o Service fixa `msgram-core==1.5.5rc7` e
-o CLI aceita `msgram-core~=1.5.5rc3`: as versões continuam desalinhadas. O Platform tem os
+**Estado em 02/12.** Na `develop` desta data, o Service fixa `msgram-core==1.5.5rc7` e o CLI
+pede `msgram-core~=1.5.5rc7`. Os dois partem da mesma versão, mas o alinhamento não está
+garantido: o `~=` do CLI aceita qualquer `1.5.x` a partir da rc7, então uma instalação nova do
+CLI pode usar um Core mais recente que o do Service; e as duas versões ainda são rc. Depois de
+02/12, os dois subiram juntos para a rc8
+([Service #123](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/123),
+[CLI #47](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-CLI/pull/47)), ainda à mão em
+cada repositório. O Platform tem os
 workflows `compose-smoke.yml` (sobe a stack e testa) e `e2e-system.yml` (E2E de sistema
 reutilizável pelo Front e pelo Service). Não há `repository_dispatch` nem smoke test específico
 de Core, Parser e CLI.
 
 **Caminho sugerido.**
-1. Alinhar a versão do Core no Service e no CLI e publicar uma versão estável (não rc).
+1. Publicar uma versão estável do Core (não rc) e fixá-la do mesmo jeito no Service e no CLI.
 2. Criar no Platform um teste que rode o mesmo repositório de exemplo pelo CLI e pelo Service e
    compare as notas: é a forma direta de detectar a divergência.
 3. Só depois automatizar a propagação de versões (Dependabot já cobre seis repositórios; o
@@ -187,19 +194,13 @@ de excluir também tem bug (reunião com o professor de 25/11, registrada na
 
 **Por que não foi feito.** Surgiu em 25/11, depois da R3, sem tempo para mudar modelo e
 interface antes da Release Final. A decisão de 25/11 também não chegou ao #114, integrado em
-27/11 já com `CASCADE` na `QualityAnalysis` [A CONFIRMAR se o PR já estava em revisão antes de
-25/11].
+27/11 já com `CASCADE` na `QualityAnalysis`.
 
 **Estado em 02/12.** `QualityAnalysis.repository` usa `on_delete=CASCADE`: a exclusão do
 repositório leva as análises junto. O modelo `Repository` não tem campo de ativo/inativo.
 
 **Caminho sugerido.** Adicionar um estado de "desativado" ao repositório, esconder os
 desativados das listagens e manter as análises; corrigir o botão de excluir junto.
-
-:::caution[A preencher]
-Descrição do bug do botão de excluir e registro completo da proposta de soft delete —
-Luciano, responsável pelo registro segundo a #378.
-:::
 
 ## Funcionalidades adiadas ou cortadas
 
@@ -210,8 +211,12 @@ Luciano, responsável pelo registro segundo a #378.
 **Por que não foi feito.** Na reunião de 25/11 ficou decidido **não mexer** na exclusão de
 releases.
 
-**Estado em 02/12.** Como a análise é vinculada à release pelo período, excluir uma release não
-apaga as análises (a FK vira nula com `SET_NULL`).
+**Estado em 02/12.** Desde o
+[Service #119](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/119) (30/11),
+a `QualityAnalysis` não tem mais FK para a release: a release é uma janela de tempo
+(`start_at`–`end_at`) aplicada ao `created_at` das análises na hora da consulta. Excluir uma
+release não apaga análises, mas abre uma lacuna na linha do tempo contínua de releases que o
+#119 passou a garantir; as análises dessa lacuna deixam de aparecer em qualquer release.
 
 **Caminho sugerido.** Revisitar só se o vínculo por período mudar (PM-01): se a análise passar a
 depender da release, a exclusão precisa da mesma lógica de soft delete do PM-04.
@@ -224,7 +229,12 @@ depender da release, a exclusão precisa da mesma lógica de soft delete do PM-0
 **Por que não foi feito.** Postergado para turmas futuras na reunião de 11/11, junto com o corte
 da segurança ([ata de 11/11](/docs/reunioes/reunioes-po/ata-po-11-11)).
 
-**Estado em 02/12.** [A CONFIRMAR]
+**Estado em 02/12.** No Service, o `ReleaseModelViewSet` é um `ModelViewSet` completo (listar,
+consultar, criar, editar e excluir), com mais duas ações: `update-end-at`, que altera só a data
+de fim, e `next-start-date`, que devolve o início esperado da próxima release. No Front há
+listagem, detalhe e criação de releases, mas não há tela de edição nem de exclusão. A única
+edição é indireta: ao criar uma release com período que conflita com outra, o Front oferece
+encurtar a data de fim da release existente (`updateReleaseEndDate`, em `ReleaseCreation.tsx`).
 
 **Caminho sugerido.** Começar pela edição de datas, que é o que hoje mais afeta as análises (o
 vínculo é por período). Com o banco do PM-01 resolvido, consulta e exclusão ficam simples.
@@ -267,11 +277,6 @@ do Core e em toda a cadeia de repositórios ([ata de 04/11](/docs/reunioes/reuni
 armazenadas e sem Core alinhado entre CLI e Service, a rastreabilidade herda as mesmas
 inconsistências.
 
-:::caution[A preencher]
-Estudos e análises matemáticas sobre a rastreabilidade — Luciano e Alexandre, encaminhamento da
-ata de 04/11 com prazo no fim da R3.
-:::
-
 ### PM-09 Alerta de decaimento antes do merge (MSG24)
 
 **Contexto.** Aviso no Pull Request quando a mudança reduz a qualidade do repositório, antes do
@@ -280,7 +285,10 @@ merge (EAP 1.4.3.2).
 **Por que não foi feito.** Cortado pelo PO em 04/11 para priorizar qualidade, testes funcionais,
 CI do GitLab e faixas configuráveis ([ata de 04/11](/docs/reunioes/reunioes-po/ata-po-04-11)).
 
-**Estado em 02/12.** [A CONFIRMAR]
+**Estado em 02/12.** A Action publica (ou atualiza) um comentário "MeasureSoftGram Analysis
+Results" no Pull Request do GitHub e uma Note no Merge Request do GitLab com o TSQMI e as notas de
+característica da análise atual (`github-comment.ts`, `gitlab.ts`). O comentário não compara
+com nenhuma análise anterior nem com as faixas de qualidade, e não há alerta de queda.
 
 **Caminho sugerido.** A base já existe: a coleta roda no CI do GitHub (Action) e do GitLab
 (componente `measure.yml`, MSG15) e as faixas de qualidade são configuráveis (MSG30). O alerta
@@ -297,8 +305,10 @@ aplicação web só entra em produção para usuários externos no próximo seme
 ([ata de 14/10](/docs/reunioes/reunioes-po/ata-po-14-10)). A tarja de projeto acadêmico, aprovada
 em 11/11, avisa para não usar dados reais.
 
-**Estado em 02/12.** [A CONFIRMAR, inclusive se a tarja de projeto acadêmico está no ar]
-Em 06/12 foi publicado na
+**Estado em 02/12.** A tarja de ambiente acadêmico está na `develop` do Front desde 16/11
+([Front #157](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Front/pull/157)): aparece
+como faixa no topo e selo flutuante na landing e como caixa no card de login
+(`AcademicNotice`). Em 06/12 foi publicado na
 [#378](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/378#issuecomment-7457822453)
 o levantamento da adequação à LGPD (EAP 1.4.2.7):
 [LGPD-levantamento-MeasureSoftGram.pdf](https://github.com/user-attachments/files/35937911/LGPD-levantamento-MeasureSoftGram.pdf).
@@ -345,9 +355,10 @@ Lições que valem para outros projetos, cada uma ligada aos itens que a evidenc
 
 3. **Alinhar as dependências compartilhadas antes de criar funcionalidades.** O Core é fixado à
    mão em cada repositório; no início do semestre havia três versões rodando, e em 02/12 o Service
-   e o CLI ainda usam versões diferentes. Como o CLI é a fonte da verdade, qualquer divergência
-   compromete a confiança nas notas do Service. Fixar uma versão estável e testar que CLI e Service
-   chegam à mesma nota antes de evoluir o produto.
+   e o CLI ainda fixavam o Core de formas diferentes (`==` e `~=`), sem nada que garanta a mesma
+   versão nos dois. Como o CLI é a fonte da verdade, qualquer divergência compromete a confiança
+   nas notas do Service. Fixar uma versão estável e testar que CLI e Service chegam à mesma nota
+   antes de evoluir o produto.
    ([PM-03](#pm-03-versões-do-core-e-entrega-contínua-entre-repositórios),
    [PM-08](#pm-08-rastreabilidade-entre-arquivos-e-métricas-msg23))
 
@@ -391,7 +402,8 @@ Práticas que o próximo time deve manter:
   [PO 11/11](/docs/reunioes/reunioes-po/ata-po-11-11)
 - Service: [#107](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/107) ·
   [#108](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/108) ·
-  [#114](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/114)
+  [#114](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/114) ·
+  [#119](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/119)
 - [Levantamento da adequação à LGPD (PDF)](https://github.com/user-attachments/files/35937911/LGPD-levantamento-MeasureSoftGram.pdf),
   publicado na [#378](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/378#issuecomment-7457822453)
 - [EAP — pacotes cortados](/docs/planejamento/eap) · [Relatório de Encerramento](/docs/releases/relatorio-encerramento)
@@ -400,5 +412,5 @@ Práticas que o próximo time deve manter:
 
 | Versão | Data | Descrição | Autor | Revisor |
 | --- | --- | --- | --- | --- |
-| 1.0 | 02/12/2026 | Criação da página com os itens da #378, estado do código em 02/12 e caminho sugerido | [@storch7](https://github.com/storch7) |  |
-| 1.1 | 06/12/2026 | Resumo, padrões entre os itens (causa de fundo), lições aprendidas e o que deu certo; PM-05 movido para "Funcionalidades adiadas ou cortadas"; campo "Estado em 02/12" padronizado; link para o levantamento da LGPD no PM-10 | [@storch7](https://github.com/storch7) | [A CONFIRMAR] |
+| 1.0 | 02/12/2026 | Criação da página com os itens da #378, estado do código em 02/12 e caminho sugerido | [@storch7](https://github.com/storch7) | [@DiegoCarlito](https://github.com/DiegoCarlito) |
+| 1.1 | 06/12/2026 | Resumo, padrões entre os itens (causa de fundo), lições aprendidas e o que deu certo; PM-05 movido para "Funcionalidades adiadas ou cortadas"; campo "Estado em 02/12" padronizado; link para o levantamento da LGPD no PM-10; estado em 02/12 conferido na `develop` remota (PM-01, PM-03, PM-05, PM-06, PM-09, PM-10) | [@storch7](https://github.com/storch7) | [@DiegoCarlito](https://github.com/DiegoCarlito) |
