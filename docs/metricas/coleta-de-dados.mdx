@@ -120,6 +120,30 @@ não deixam a execução vermelha.
 
 ## 5. Para a próxima turma
 
+### Template do DOC
+
+A próxima turma não precisa copiar este repositório: a coleta está pronta no template
+[`fga-eps-mds/MeasureSoftGram-DOC-template`](https://github.com/fga-eps-mds/MeasureSoftGram-DOC-template).
+Ele traz só a coleta, sem o dashboard e sem este site.
+
+| Coleta | No template |
+| --- | --- |
+| SonarCloud de cada commit, painel do SonarCloud e JSON da release nos *Assets* | **obrigatória**, sempre ligada |
+| Zenhub e GitHub | **opcional**, liga e desliga em `coleta.yml` |
+
+1. *Use this template > Create a new repository*.
+2. Editar o `coleta.yml`: organização, prefixo e lista dos repositórios, datas do semestre e das
+   releases e as fontes opcionais. Nenhum nome de semestre fica no código.
+3. Criar na organização as variáveis `DOC_REPOSITORIO` e `DOC_APP_CLIENT_ID` e os secrets
+   `DOC_APP_PRIVATE_KEY`, `SONAR_TOKEN` e, com o Zenhub ligado, `ZENHUB_API_KEY`.
+4. Copiar `repos-do-produto/avisar-doc.yml` para cada repositório do produto, trocando o nome do
+   DOC e o prefixo do semestre.
+5. Mergear o DOC antes do `avisar-doc.yml` nos repositórios.
+
+O passo a passo completo está no README do template.
+
+### Se continuar neste repositório
+
 | O que | Onde | O que fazer |
 | --- | --- | --- |
 | Repositórios, organização e projetos do SonarCloud | `Analytics/config.py` (`SONAR_PROJETOS`, `GITHUB_ORG`, `PREFIXO_REPOS_PROJETO`) e o nome do DOC no `avisar.yml` | trocar `2026.2` pelo novo semestre |
@@ -136,3 +160,4 @@ não deixam a execução vermelha.
 | 1.0 | 02/12/2026 | Criação: coleta central no lugar do `metrics.yml` dos repositórios, noite da release, falhas e passagem de turma | [@MilenaFRocha](https://github.com/MilenaFRocha) |  |
 | 1.1 | 02/12/2026 | Coleta por evento: SonarCloud só pelos avisos dos repositórios (commit, painel e release); coleta diária só com Zenhub e GitHub | [@MilenaFRocha](https://github.com/MilenaFRocha) |  |
 | 1.2 | 03/12/2026 | Diagrama da coleta por evento; aviso pulado nos repositórios centrais | [@MilenaFRocha](https://github.com/MilenaFRocha) |  |
+| 1.3 | 06/12/2026 | Template do DOC para a próxima turma | [@MilenaFRocha](https://github.com/MilenaFRocha) |  |
