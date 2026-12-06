@@ -176,7 +176,10 @@ usava a média dos últimos 7 dias (planejado × realizado) e dos últimos 30 di
   alterado livremente (releases com sucessora precisam manter `end_at` na véspera do início
   seguinte). Quando já existe uma release em andamento e o usuário deseja iniciar outra hoje, a
   criação aceita `close_active_release` para encerrar atomicamente a release ativa (ontem) e abrir
-  a nova na sequência.
+  a nova na sequência. A existência de duas releases ativas simultâneas é tratada como exceção de
+  inconsistência de banco (prevenida pela linha do tempo contínua e pelo encerramento atômico). A
+  configuração do modelo usada em cada cálculo fica vinculada em `QualityAnalysis.release_configuration`
+  e a configuração ativa do produto orienta a leitura dos dashboards da release.
 
 Os endpoints ficam em `/api/v1/organizations/{org}/products/{produto}/`:
 
@@ -324,9 +327,11 @@ de entrada para quem desenvolve: um único clone traz o código de todos os mód
 src/
 ├── core/
 │   ├── aggregated_normalized_measures.py   # medidas normalizadas e agregadas
+│   ├── ahp.py                              # pesos AHP (Saaty 1-3-5-7-9, CR <= 0,10, peso linear)
 │   ├── measures_functions.py
 │   ├── schemas.py                          # validação de entrada (marshmallow)
-│   └── transformations.py                  # diff, norm_diff e transformações do modelo
+│   ├── transformations.py                  # diff, norm_diff e transformações do modelo
+│   └── weights.py                          # validação única de pesos (Core, CLI e Service)
 ├── resources/
 │   ├── analysis.py      # calculate_measures, _subcharacteristics, _characteristics, _tsqmi
 │   └── constants.py
@@ -335,7 +340,11 @@ src/
 ```
 
 Os pacotes são publicados com nomes genéricos de nível superior (`core`, `resources`,
-`staticfiles`, `util`), e é assim que o Service os importa.
+`staticfiles`, `util`), e é assim que o Service os importa. O módulo `core/ahp.py` (via `AHPy`)
+implementa o cálculo de pesos por comparação par a par com a escala ímpar de Saaty (1, 3, 5, 7, 9),
+limite de consistência `CR <= 0,10` e conversão linear das prioridades em pesos inteiros de 0 a 100
+que somam 100 (sem raiz). O módulo `core/weights.py` centraliza a validação dos pesos consumida por
+Core, CLI e Service.
 
 ### Parser
 
@@ -347,13 +356,21 @@ genericparser/
 └── plugins/
     ├── domain/            # classe base dos plugins
     ├── statics/sonarqube.py
-    └── dinamic/github.py  # consulta a API do GitHub
+    └── dinamic/github.py  # consulta a API do GitHub (falha de rede -> GithubConnectionError)
 ```
+
+No plugin dinâmico do GitHub (`genericparser/plugins/dinamic/github.py`), falhas de rede ao
+consultar a API são encapsuladas na exceção dedicada `GithubConnectionError` (reexportada na raiz do
+pacote), evitando que erros de conectividade sejam tratados como falha genérica de parsing.
 
 ### CLI
 
-Comandos em `src/cli/commands/`: `init`, `demo`, `list` (configuração), `extract`,
-`calculate`, `diff` e `norm_diff`. A extração aceita arquivos do SonarQube e dados do GitHub.
+Comandos em `src/cli/commands/`: `init`, `demo`, `list` (configuração), `weights` (assistente
+interativo de pesos AHP), `extract`, `calculate`, `diff` e `norm_diff`. A extração aceita arquivos
+do SonarQube e dados do GitHub. O comando `msgram weights` usa `core.ahp` e `core.weights` para
+guiar comparações par a par na escala de Saaty (CR ≤ 0,10, peso linear sem raiz) e validar os pesos
+antes do cálculo. As mensagens de interface usam `gettext` (`msgram.pot` / `pt_BR`) integradas ao
+Weblate (MSG37).
 
 ### Service
 
@@ -368,10 +385,17 @@ Projeto Django em `src/`, com um app por entidade do domínio:
 | `tsqmi` | Nota final de qualidade |
 | `goals` | Metas de qualidade (equalizador) |
 | `releases` | Releases (janelas temporais contínuas) e dados dos dashboards por release |
-| `release_configuration` | Configuração do modelo por produto |
+| `release_configuration` | Configuração do modelo por produto, comparações AHP imutáveis (`ReleaseConfigurationComparison`) e endpoints `ahp/scale` e `ahp/calculate` |
 | `math_model` | Endpoint de cálculo usado pela Action |
 | `entity_trees` | Árvore de relacionamento entre entidades de qualidade |
 | `utils` | Utilitários e compatibilidade com o Core |
+
+Os comandos de carga e saneamento ficam em `organizations/management/commands/`: em produção, o seed
+mantém `CREATE_FAKE_DATA=FALSE` (carrega apenas a metodologia, sem dados de demonstração e sem
+usuário `admin/admin`; administradores só são criados quando `SUPERADMIN_*` está definido —
+BUG05.04). Para homologação e testes existem `load_initial_data` (incluindo `--reset-demo-analyses`),
+`check_demo_analyses`, `limpar_seed_demo` (remove massa de demonstração) e `seed_e2e` (prepara massa
+determinística para a suíte E2E de sistema).
 
 ### Front
 
@@ -393,9 +417,12 @@ Os dashboards da US07.01 ficam em `src/pages/products/[product]/dashboards/` e n
 
 Os componentes compartilhados ficam em `src/shared/`: `DashboardCard` (estados de carregamento,
 sem dados e erro com "Tentar novamente"), `ReleaseEvolutionChart` (linhas por release),
-`ReleaseSelect` e `dashboardColors` (paleta dos gráficos). Os dashboards do Metamodelo
-(`dashboards/metamodelo`) e da Análise por Entidade (`dashboards/entidade`) pertencem às US21.01
-e US21.02.
+`ReleaseSelect`, `AcademicNotice` / `AcademicNoticeFloating` (tarja de aviso de ambiente acadêmico)
+e `dashboardColors` (paleta dos gráficos). Os dashboards do Metamodelo (`dashboards/metamodelo`) e
+da Análise por Entidade (`dashboards/entidade`) pertencem às US21.01 e US21.02. O Front utiliza
+`i18next` integrado ao Weblate para internacionalização (MSG37), e os testes E2E por critério de
+aceitação (`.github/workflows/e2e.yml`) publicam o resultado nas issues do DOC usando token de curta
+duração do GitHub App da organização (`msgram-bot`).
 
 ### Action
 
@@ -408,8 +435,13 @@ src/
 ├── service/               # cliente HTTP do Service
 └── utils.ts
 templates/
-└── measure.yml            # componente reutilizável para GitLab CI/CD
+└── measure.yml            # componente reutilizável para GitLab CI/CD (na develop desde Action#27)
 ```
+
+O componente `templates/measure.yml` permite reutilizar o fluxo de medição diretamente em pipelines
+GitLab CI/CD. Em relação à coleta de métricas de gestão dos repositórios da organização, os antigos
+workflows locais (`parser.py` e `metrics.yml`) foram removidos de todos os repositórios (TASK03.05)
+e substituídos pela coleta centralizada no DOC (ver [Coleta de dados](/docs/metricas/coleta-de-dados)).
 
 ### Plugin VS Code
 
@@ -457,10 +489,15 @@ flowchart TB
 Para executar a Action localmente, o Plugin salva o workflow no workspace do usuário e sobe
 um `docker compose` empacotado na extensão (`resources/docker`) em um terminal do VS Code.
 
-:::note[Plugin e Grafana]
-O Plugin do `develop` ainda tem a tela `GrafanaView`, que pede a URL do dashboard em
-`/api/v1/grafana/`. Esse endpoint saiu do Service com a US07.01, então a tela não funciona
-mais. O Plugin está fora do escopo do semestre (ata do PO de 07/10/2026) e não foi alterado.
+:::note[Plugin, Grafana e escopo em 2026.2]
+O Plugin do `develop` ainda mantém a tela `GrafanaView`, que pede a URL do dashboard em
+`/api/v1/grafana/`. Esse endpoint saiu do Service com a US07.01, então a aba de Grafana não
+funciona contra a plataforma 2026.2. Embora a evolução funcional do Plugin tenha ficado fora do
+escopo do MVP (ata do PO de 07/10/2026), o repositório recebeu refatorações de qualidade em 2026.2
+(redução de complexidade cognitiva, reuso do contrato de mensagens da webview, cobertura de testes
+unitários e de integração em VS Code real), internacionalização com `vscode.l10n` integrada ao
+Weblate (MSG37) e documentação de empacotamento local via `.vsix` após a descontinuação da
+publicação no VS Code Marketplace.
 
 :::
 
@@ -494,18 +531,34 @@ O Platform não tem código de produto: guarda os submódulos e a configuração
 ```
 .
 ├── docker-compose.yml          # serviços, profiles, volumes e rede msgram
+├── docker-compose.e2e.yml      # override para E2E de sistema (Front buildado + Service + fake-gitlab)
 ├── .env.example                # configuração única da stack (copiada para .env)
 ├── Makefile                    # atalhos: select, up, down, logs, seed, cli, testes
 ├── nginx/default.conf          # proxy único (cópia do deploy do Service + /health/)
 ├── docker/
 │   ├── service/dev-entrypoint.sh   # migra, semeia e roda runserver
 │   └── cli/Dockerfile              # Core, Parser e CLI instalados em modo editável
+├── e2e/                        # suíte Playwright de sistema (sis-01 a sis-05) + fake GitLab
+├── weblate/                    # instância Weblate self-hosted e sincronização de traduções (MSG37)
 ├── scripts/                    # select, smoke-test, grant-access, set-github-token
 ├── workspace/                  # pasta de trabalho montada no container da CLI
-├── .github/workflows/compose-smoke.yml
+├── .github/workflows/
+│   ├── compose-smoke.yml
+│   └── e2e-system.yml          # E2E de sistema acionado por Front/Service (workflow_call) e diário
 └── MeasureSoftGram-*/          # submódulos (Service, Front, Core, Parser, CLI,
                                 #   Action, Plugin, AI, DOC)
 ```
+
+A Platform também hospeda dois fluxos transversais do ecossistema:
+
+- **E2E de sistema (`e2e-system.yml` + `docker-compose.e2e.yml`):** sobe Front buildado, Service,
+  PostgreSQL reais e um servidor GitLab simulado (`e2e/support/gitlab.ts`), semeando o banco com
+  `seed_e2e` para executar as suítes `sis-01` (login/logout), `sis-02` (importação GitLab),
+  `sis-03` (criação de release), `sis-04` (dashboards) e `sis-05` (erro do Service). Front e Service
+  acionam esse workflow via `workflow_call` a cada merge na `develop`.
+- **Internacionalização com Weblate (`weblate/`, MSG37):** concentra os catálogos de tradução de
+  Front, CLI e Plugin numa instância Weblate self-hosted e devolve traduções por PR automático
+  (`weblate/translations`) usando conta-bot.
 
 Cada submódulo é montado no container que o executa, o que dá o hot reload:
 
@@ -682,8 +735,10 @@ erDiagram
     PRODUCT ||--o{ GOAL : possui
     PRODUCT ||--o{ RELEASE : possui
     PRODUCT ||--o{ RELEASE_CONFIGURATION : possui
+    RELEASE_CONFIGURATION ||--o| RELEASE_CONFIGURATION_COMPARISON : "registra AHP"
     CUSTOM_USER ||--o{ GOAL : cria
     CUSTOM_USER ||--o{ RELEASE : cria
+    CUSTOM_USER |o--o{ RELEASE_CONFIGURATION_COMPARISON : cria
     GOAL ||--o{ RELEASE : "referenciada por"
     RELEASE }o--o{ REPOSITORY : abrange
     SUPPORTED_METRIC }o--o{ SUPPORTED_MEASURE : compoe
@@ -759,6 +814,13 @@ erDiagram
         json data
         bigint product_id FK
     }
+    RELEASE_CONFIGURATION_COMPARISON {
+        bigint id PK
+        json groups
+        datetime created_at
+        bigint release_configuration_id FK
+        bigint created_by_id FK
+    }
     QUALITY_ANALYSIS {
         bigint id PK
         datetime created_at
@@ -814,8 +876,10 @@ Observações sobre o modelo:
   (`[start_at, end_at]`).
 - **Rastreabilidade até o arquivo já tem base no modelo.** `CollectedMetric` guarda `path` e
   `qualifier`, o que permite associar métricas a arquivos de código-fonte.
-- `Goal` e `ReleaseConfiguration` usam querysets imutáveis: uma nova meta ou configuração gera
-  um novo registro em vez de alterar o anterior.
+- `Goal`, `ReleaseConfiguration` e `ReleaseConfigurationComparison` usam querysets imutáveis: uma
+  nova meta, configuração ou matriz de comparações AHP gera um novo registro em vez de alterar o
+  anterior. `ReleaseConfigurationComparison` guarda as comparações par a par e o CR fora de
+  `ReleaseConfiguration.data` para não interferir nos schemas do Core durante o cálculo do TSQMI.
 - `Release` usa a tabela física `releases`, e `BalanceMatrix` tem unicidade por par de
   características. Todas as chaves primárias são `BIGINT`.
 
@@ -850,7 +914,8 @@ arquitetura nestes pontos:
 | Retirada do Grafana | Service, Front, infraestrutura | Concluída na US07.01: gráficos nativos no Front e remoção do container, do `grafana_proxy` e do acesso direto ao banco. O Plugin saiu do semestre e ainda referencia o Grafana. |
 | Rastreabilidade da degradação e alerta antes do merge | Action, Service, Front | Uso de `path` das métricas coletadas para ligar indicadores a arquivos; alerta no PR quando a qualidade cair. |
 | Característica de segurança e medida de Dívida Técnica | Core, Parser, Action, Service | Novas métricas (SAST, DAST, SCM e chaves de dívida técnica do SonarQube) e novas medidas no modelo. |
-| Pesos qualitativos (AHP) | Core, Service, Front | Cálculo de pesos das entidades de qualidade a partir de comparações par a par. |
+| Pesos qualitativos (AHP) | Core, CLI, Service, Front | Cálculo de pesos das entidades de qualidade a partir de comparações par a par (escala de Saaty, CR ≤ 0,10, peso linear sem raiz) e validação única no Core. |
+| Internacionalização (i18n / Weblate) | Front, CLI, Plugin, Platform | Catálogos de tradução integrados ao Weblate self-hosted na Platform com retorno automático via PR. |
 | Proteção de rotas e LGPD | Service, Front | Revisão de permissões dos endpoints e do tratamento de dados pessoais. |
 | Performance | Front, Service | Revisão do fluxo de carregamento e redução de consultas N+1 (MSG-08). |
 
@@ -980,3 +1045,4 @@ decisão da equipe**.
 | 1.5 | 25/10/2026 | docs(arquitetura): inclui o repositório Platform (ambiente integrado de desenvolvimento e ADR 004) | [@storch7](https://github.com/storch7) |  |
 | 1.6 | 13/11/2026 | docs(arquitetura): atualiza referências de coleta e suporte ao GitLab CI/CD | [@DiegoCarlito](https://github.com/DiegoCarlito) |  |
 | 1.7 | 29/11/2026 | docs(arquitetura): documenta QualityAnalysis (AQ), janela temporal contínua da Release e ADR 003 | [@luciano-freitas-melo](https://github.com/luciano-freitas-melo) |  |
+| 1.8 | 06/12/2026 | docs(arquitetura): atualiza componentes com o estado da develop (AHP, seed de produção, E2E de sistema, Weblate, Plugin, Parser e coleta central) | [@DiegoCarlito](https://github.com/DiegoCarlito) |  |
