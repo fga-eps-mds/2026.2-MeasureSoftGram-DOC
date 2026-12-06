@@ -18,6 +18,7 @@ Desde 09/11/2026, a aceitação de uma US com interface no Front é feita por **
 | Quem desenvolveu não valida: os cards registram quem valida cada item | Ata de 09/11, seção 1 |
 | Antes de abrir o PR, o teste roda 3 vezes localmente, para pegar instabilidade | Ata de 09/11, seção 6 |
 | A Luiza escreve o E2E das US que já tinham código no Front; nas US novas, quem implementa escreve o da sua | Ata de 09/11, seção 2, e plano de execução dos E2E (10/11) |
+| Os testes E2E de uma US nova podem ser entregues no mesmo PR da implementação ou em PR separado logo após o merge, mas a US só avança para validação com os cenários cobertos e verdes na `develop` | Prática consolidada na R3 (2026.2) |
 
 ## Como funciona
 
@@ -73,9 +74,23 @@ No Front, a skill [`msg-e2e-por-criterio`](https://github.com/fga-eps-mds/2026.2
 - **Na issue da US:** depois do merge no `develop`, o CI mantém um comentário com a tabela por critério (testes, passaram, instáveis, falharam, bug conhecido, manuais), as listas de verificação manual e de bugs conhecidos, o link do run e o histórico dos últimos 10 runs. É esse comentário que o PO e o revisor conferem.
 - **No relatório do Playwright:** em cada run do workflow [Testes E2E](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Front/actions/workflows/e2e.yml), em *Artifacts*, o `playwright-report` fica 30 dias. Para abrir: descompacte e rode `npx playwright show-report <pasta>`.
 
-O comentário usa o secret `DOC_ISSUES_TOKEN` do Front, um token pessoal da Luiza com permissão só de issues no DOC. Os comentários saem no nome dela; se o token expirar, eles param, sem quebrar o CI.
+O comentário usa um token de curta duração gerado pelo GitHub App da organização (`msgram-bot`), via `actions/create-github-app-token` com a variável `DOC_APP_CLIENT_ID` e o secret `DOC_APP_PRIVATE_KEY` (permissão restrita às issues do DOC). Os comentários aparecem publicados como `msgram-bot[bot]`; se o App não estiver configurado, o passo apenas avisa sem quebrar o CI.
 
 Os mesmos comentários são a fonte das medidas de correção funcional da equipe: ver [Adequação Funcional](/docs/metricas/adequacao-funcional).
+
+## E2E de sistema na Platform
+
+Além da suíte isolada do Front (com API simulada), o repositório [2026.2-MeasureSoftGram-Platform](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Platform) mantém uma suíte **E2E de sistema** que testa a integração real entre Front buildado, Service e PostgreSQL, usando `docker-compose.e2e.yml`, um servidor GitLab simulado (`e2e/support/gitlab.ts`) e a massa determinística criada por `seed_e2e`:
+
+| Suíte | Arquivo na Platform | Fluxo coberto |
+| --- | --- | --- |
+| `sis-01` | `e2e/tests/sis-01-login-logout.e2e.ts` | Login e logout completos contra o Service real |
+| `sis-02` | `e2e/tests/sis-02-importacao-gitlab.e2e.ts` | Importação de projetos via GitLab fake |
+| `sis-03` | `e2e/tests/sis-03-criar-release.e2e.ts` | Criação de release com janela temporal contínua |
+| `sis-04` | `e2e/tests/sis-04-dashboards.e2e.ts` | Carregamento dos dashboards com dados reais do banco |
+| `sis-05` | `e2e/tests/sis-05-erro-service.e2e.ts` | Comportamento do Front diante de erro no Service |
+
+O workflow `.github/workflows/e2e-system.yml` roda em PRs/pushes da Platform, diariamente às 03:00 (Brasília) e sob demanda via `workflow_call` disparado pelo Front e pelo Service a cada merge na `develop`.
 
 ## Situação das US
 
@@ -91,16 +106,15 @@ Os mesmos comentários são a fonte das medidas de correção funcional da equip
 | US01.02 Dívida técnica no Front | [DOC#77](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/77) | [Front#123](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Front/pull/123), mergeado |
 | US12.01 Importar projetos do GitLab | [DOC#124](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/124) | [Front#127](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Front/pull/127), mergeado |
 | US11.01 Login com GitLab | [DOC#112](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/112) | [Front#124](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Front/pull/124), mergeado |
-| US11.03 Termos do GitLab | [DOC#114](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/114) | [Front#117](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Front/pull/117), em revisão |
-| US14.01 Segurança | [DOC#132](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/132) | Sem critérios de aceitação ainda |
-| US30.01, US30.02 e US30.03 Faixas configuráveis | [DOC#178](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/178) a [#180](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/180) | Entra com a implementação |
+| US11.03 Termos do GitLab | [DOC#114](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/114) | `e2e/us11-03-termos-provedor.e2e.ts`, mergeado |
+| US13.01 Pesos AHP | [DOC#276](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/276) | `e2e/us13-01-pesos-ahp.e2e.ts`, mergeado |
+| US14.01 Segurança | [DOC#132](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/132) | Sem critérios de aceitação / fora do escopo da R3 |
+| US30.01, US30.02 e US30.03 Faixas configuráveis | [DOC#178](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/178) a [#180](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/180) | `e2e/us30-01-faixas-configuracoes.e2e.ts`, `us30-02-faixas-graficos.e2e.ts` e `us30-03-velocimetro.e2e.ts`, mergeados |
+| US37.01 Idiomas (i18n) | [DOC#336](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/336) | `e2e/us37-01-idiomas.e2e.ts`, mergeado |
 
-A US06.02 (#68) e a US06.03 (#69) foram fechadas por virarem os cenários 4 a 7 da US06.01, e estão cobertas pelo E2E dela.
+Além das histórias acima, a `develop` do Front também cobre funcionalidades legadas e tarefas críticas (`leg00-01` a `leg00-04`, `leg04-01`, `leg06-01`, `leg07-01`, `leg19-01` e `task08-01`).
 
-:::caution[A preencher]
-- Se o E2E de uma US nova vai no mesmo PR da implementação ou num PR separado: decisão da equipe, registrada nesta página (ata de 09/11, seção 6).
-- Tirar a US06.02 e a US06.03 de `e2e/acceptance-issues.json`, porque não são histórias: Luiza, próximo PR de E2E.
-:::
+A US06.02 (#68) e a US06.03 (#69) foram fechadas por virarem os cenários 4 a 7 da US06.01, e estão cobertas pelo E2E dela (as entradas legadas ainda constam em `e2e/acceptance-issues.json` para limpeza futura).
 
 ## Evidências
 
@@ -116,3 +130,4 @@ A US06.02 (#68) e a US06.03 (#69) foram fechadas por virarem os cenários 4 a 7 
 | --- | --- | --- | --- | --- |
 | 1.0 | 11/11/2026 | Criação: decisões, funcionamento, classes de critério, passo a passo, evidência e situação das US | [@LuizaMaluf](https://github.com/LuizaMaluf) |  |
 | 1.1 | 22/11/2026 | Link para a página de Adequação Funcional | [@LuizaMaluf](https://github.com/LuizaMaluf) |  |
+| 1.2 | 06/12/2026 | E2E de sistema na Platform (`sis-01` a `sis-05`), publicação via GitHub App (`msgram-bot`), prática de PR e situação atualizada das US | [@DiegoCarlito](https://github.com/DiegoCarlito) |  |
