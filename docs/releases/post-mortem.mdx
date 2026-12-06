@@ -19,6 +19,21 @@ O [Relatório de Encerramento](/docs/releases/relatorio-encerramento) mostra o q
 esses dados: trata só do que ficou **para trás** e de como retomar cada item.
 :::
 
+## Resumo
+
+Ficaram **11 itens** em aberto: 4 dívidas técnicas (PM-01 a PM-04), 4 cortes (PM-07 a PM-10)
+e 3 adiamentos (PM-05, PM-06 e PM-11). Os mais críticos para o próximo time são o
+[PM-03](#pm-03-versões-do-core-e-entrega-contínua-entre-repositórios), porque o Core em versões
+diferentes no CLI e no Service compromete a confiança em todas as notas; o
+[PM-01](#pm-01-modelo-do-banco-e-gravação-das-métricas), porque o modelo do banco não tem
+política de retenção e as notas anteriores a 27/11 estão sob suspeita pelo
+[PM-02](#pm-02-nota-de-característica-sem-filtro-por-repositório); e o
+[PM-10](#pm-10-adequação-à-lgpd), obrigatório antes de abrir o produto para usuários externos.
+A conclusão principal do semestre é que a base do produto (banco e Core) não estava pronta para
+receber funcionalidades novas. Dois dos quatro cortes (PM-07 e PM-08) vêm dela, e a retomada de
+PM-05, PM-06 e PM-08 depende dela. Quando isso ficou claro, entre 04/11 e 11/11, já não havia
+margem para corrigir a base e entregar o escopo planejado.
+
 ## Como ler
 
 Cada item tem um código (**PM-nn**) e os mesmos campos:
@@ -58,12 +73,31 @@ concentraram em novembro.
 | Data | O que aconteceu | Itens |
 | --- | --- | --- |
 | 14/10 | PO move a LGPD para o fim do backlog do MVP | PM-10 |
-| 04/11 | PO corta rastreabilidade e alerta de decaimento; time identifica interferência de métricas entre repositórios no banco | PM-08, PM-09, PM-02 |
+| 04/11 | PO corta rastreabilidade e alerta de decaimento, sugere avaliar o CRUD de releases pela web e indica o foco da segurança; time identifica interferência de métricas entre repositórios no banco | PM-08, PM-09, PM-02, PM-06, PM-07 |
 | 09/11 | Time decide corrigir agora o cálculo da nota e deixar os problemas estruturais do banco para o próximo semestre; cria a pasta de pós-morte | PM-01, PM-02, PM-03 |
 | 11/11 | PO corta a segurança para liberar duas sprints para o banco e adia o CRUD de releases pela web | PM-07, PM-06 |
 | 15/11–16/11 | Segurança integrada ao Service (#107) e revertida no dia seguinte (#108) | PM-07 |
 | 25/11 | Reunião com o professor: soft delete de repositório, não mexer na exclusão de releases, onboarding do próximo time | PM-04, PM-05, PM-11 |
 | 27/11 | Service #114 vincula as análises às releases e remove o cron de fechamento | PM-01, PM-02 |
+
+## Padrões entre os itens
+
+O campo "Por que não foi feito" traz a causa imediata de cada item. Lidos juntos, os itens
+mostram quatro causas de fundo que se repetem:
+
+- **Base instável bloqueando funcionalidades.** O banco (PM-01) e as versões do Core (PM-03)
+  aparecem como pré-requisito no caminho sugerido de PM-05, PM-06, PM-07 e PM-08, e a segurança
+  (PM-07) foi cortada justamente para liberar sprints para o banco.
+- **Problemas conhecidos tratados tarde e decisões concentradas.** Sete dos onze itens (PM-01,
+  PM-02, PM-03, PM-06, PM-07, PM-08 e PM-09) foram identificados ou decididos entre 04/11 e 11/11.
+  O desalinhamento do Core (PM-03) era conhecido desde o início do semestre e só ganhou recorte
+  em 09/11.
+- **Épico iniciado sem critérios de aceitação.** Em 09/11 a segurança (PM-07) estava estimada em
+  3 sprints, com escopo pouco claro e sem critérios de aceitação.
+- **Decisão registrada que não chegou ao código.** A segurança foi cortada em 11/11, integrada em
+  15/11 (#107) e revertida em 16/11 (#108). O soft delete de repositório foi decidido em 25/11, e o
+  #114, integrado em 27/11, criou a `QualityAnalysis` com `on_delete=CASCADE` (PM-04)
+  [A CONFIRMAR se o #114 já estava em revisão antes de 25/11].
 
 ## Dívidas técnicas
 
@@ -78,6 +112,9 @@ semestre, dos problemas estruturais, que não cabiam nas sprints restantes
 ([ata de 09/11, seção 3](/docs/reunioes/reunioes-time/ata-reuniao-time-09-11#3-problemas-do-banco-marcos)).
 Em 11/11 o PO decidiu manter as métricas brutas para auditoria e histórico
 ([ata de 11/11](/docs/reunioes/reunioes-po/ata-po-11-11)), então o volume de gravação continua.
+Causa de fundo: o modelo não foi revisado contra os casos de uso centrais (vários repositórios,
+histórico por release) antes de as funcionalidades serem construídas sobre ele
+[A CONFIRMAR com o time].
 
 **Estado em 02/12.** O
 [Service #114](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/114)
@@ -125,7 +162,9 @@ roda local) e o Service podiam chegar a resultados diferentes
 
 **Por que não foi feito.** Mudar o fluxo de deploy faltando uma release foi considerado
 arriscado. O recorte acordado foi documentar os passos manuais de atualização e criar smoke
-tests no Platform só para Core, Parser e CLI.
+tests no Platform só para Core, Parser e CLI. Causa de fundo: a versão do Core é fixada à mão em
+cada repositório, sem nada que avise quando elas divergem; o problema era conhecido desde o
+início do semestre e só ganhou recorte em 09/11.
 
 **Estado em 02/12.** Nos checkouts locais desta data, o Service fixa `msgram-core==1.5.5rc7` e
 o CLI aceita `msgram-core~=1.5.5rc3`: as versões continuam desalinhadas. O Platform tem os
@@ -147,7 +186,9 @@ de excluir também tem bug (reunião com o professor de 25/11, registrada na
 [#378](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/378)).
 
 **Por que não foi feito.** Surgiu em 25/11, depois da R3, sem tempo para mudar modelo e
-interface antes da Release Final.
+interface antes da Release Final. A decisão de 25/11 também não chegou ao #114, integrado em
+27/11 já com `CASCADE` na `QualityAnalysis` [A CONFIRMAR se o PR já estava em revisão antes de
+25/11].
 
 **Estado em 02/12.** `QualityAnalysis.repository` usa `on_delete=CASCADE`: a exclusão do
 repositório leva as análises junto. O modelo `Repository` não tem campo de ativo/inativo.
@@ -160,16 +201,20 @@ Descrição do bug do botão de excluir e registro completo da proposta de soft 
 Luciano, responsável pelo registro segundo a #378.
 :::
 
+## Funcionalidades adiadas ou cortadas
+
 ### PM-05 Exclusão de releases
 
-**Contexto e decisão.** Na reunião de 25/11 ficou decidido **não mexer** na exclusão de releases.
-Como a análise é vinculada à release pelo período, excluir uma release não apaga as análises
-(a FK vira nula com `SET_NULL`).
+**Contexto.** Exclusão de releases e o efeito dela sobre as análises vinculadas.
+
+**Por que não foi feito.** Na reunião de 25/11 ficou decidido **não mexer** na exclusão de
+releases.
+
+**Estado em 02/12.** Como a análise é vinculada à release pelo período, excluir uma release não
+apaga as análises (a FK vira nula com `SET_NULL`).
 
 **Caminho sugerido.** Revisitar só se o vínculo por período mudar (PM-01): se a análise passar a
 depender da release, a exclusão precisa da mesma lógica de soft delete do PM-04.
-
-## Funcionalidades adiadas ou cortadas
 
 ### PM-06 CRUD de releases pela web
 
@@ -178,6 +223,8 @@ depender da release, a exclusão precisa da mesma lógica de soft delete do PM-0
 
 **Por que não foi feito.** Postergado para turmas futuras na reunião de 11/11, junto com o corte
 da segurança ([ata de 11/11](/docs/reunioes/reunioes-po/ata-po-11-11)).
+
+**Estado em 02/12.** [A CONFIRMAR]
 
 **Caminho sugerido.** Começar pela edição de datas, que é o que hoje mais afeta as análises (o
 vínculo é por período). Com o banco do PM-01 resolvido, consulta e exclusão ficam simples.
@@ -191,7 +238,9 @@ do Chaydson e do Arthur Sena como base ([ata de 04/11](/docs/reunioes/reunioes-p
 
 **Por que não foi feito.** Em 09/11 a estimativa era de 3 sprints, com escopo pouco claro (qual
 ferramenta usar) e sem critérios de aceitação. Em 11/11 o PO removeu o épico da R3 para liberar
-duas sprints para o banco ([ata de 11/11](/docs/reunioes/reunioes-po/ata-po-11-11)).
+duas sprints para o banco ([ata de 11/11](/docs/reunioes/reunioes-po/ata-po-11-11)). Causa de
+fundo: o épico começou sem critérios de aceitação, e o corte de 11/11 não interrompeu o trabalho
+em andamento; o #107 foi integrado quatro dias depois.
 
 **Estado em 02/12.** O trabalho chegou a ser integrado ao Service em 15/11
 ([#107](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/107)): métricas SAST
@@ -211,7 +260,8 @@ compatível (PM-03).
 
 **Por que não foi feito.** Cortado pelo PO em 04/11 pelo alto risco arquitetural: mexe no modelo
 do Core e em toda a cadeia de repositórios ([ata de 04/11](/docs/reunioes/reunioes-po/ata-po-04-11)).
-A página `rastreabilidade-us130.mdx` não foi mergeada.
+
+**Estado em 02/12.** A página `rastreabilidade-us130.mdx` não foi mergeada.
 
 **Caminho sugerido.** Retomar só depois do PM-01 e do PM-03: sem métricas por arquivo bem
 armazenadas e sem Core alinhado entre CLI e Service, a rastreabilidade herda as mesmas
@@ -230,6 +280,8 @@ merge (EAP 1.4.3.2).
 **Por que não foi feito.** Cortado pelo PO em 04/11 para priorizar qualidade, testes funcionais,
 CI do GitLab e faixas configuráveis ([ata de 04/11](/docs/reunioes/reunioes-po/ata-po-04-11)).
 
+**Estado em 02/12.** [A CONFIRMAR]
+
 **Caminho sugerido.** A base já existe: a coleta roda no CI do GitHub (Action) e do GitLab
 (componente `measure.yml`, MSG15) e as faixas de qualidade são configuráveis (MSG30). O alerta
 pode comparar a nota da análise do PR com a última da branch principal e comentar no PR quando
@@ -245,6 +297,8 @@ aplicação web só entra em produção para usuários externos no próximo seme
 ([ata de 14/10](/docs/reunioes/reunioes-po/ata-po-14-10)). A tarja de projeto acadêmico, aprovada
 em 11/11, avisa para não usar dados reais.
 
+**Estado em 02/12.** [A CONFIRMAR, inclusive se a tarja de projeto acadêmico está no ar]
+
 **Caminho sugerido.** Fazer **antes** de abrir o produto para usuários externos: inventário dos
 dados pessoais guardados (inclusive os que vêm do GitHub e do GitLab), base legal, termo de uso e
 fluxo de exclusão de conta. A exclusão de conta conversa com o PM-04.
@@ -256,11 +310,71 @@ fluxo de exclusão de conta. A exclusão de conta conversa com o PM-04.
 Na reunião de 25/11, Luciano se ofereceu para fazer o onboarding do próximo time. Sugestão de
 ordem para o primeiro mês:
 
-1. Ler esta página e a [Arquitetura](/docs/produto/arquitetura).
+1. Ler esta página, começando pelo [Resumo](#resumo) e pelas
+   [Lições aprendidas](#lições-aprendidas), e a [Arquitetura](/docs/produto/arquitetura).
 2. Subir a stack pelo Platform e rodar o `compose-smoke` e o E2E de sistema.
 3. Resolver o PM-03 (versões do Core) antes de qualquer funcionalidade nova: ele afeta a confiança
    em todas as notas.
 4. Decidir com o PO o PM-01 (retenção) e o PM-10 (LGPD) antes de abrir para usuários externos.
+
+## Lições aprendidas
+
+Lições que valem para outros projetos, cada uma ligada aos itens que a evidenciam.
+
+1. **Auditar o modelo de dados antes de construir sobre ele.** A interferência de métricas entre
+   repositórios apareceu em 04/11 e a análise do banco foi discutida em 09/11; em 11/11 a
+   segurança foi cortada para liberar duas sprints para o banco. Revisar o modelo nas primeiras
+   sprints, contra os casos de uso centrais do produto (vários repositórios, histórico por
+   release), antes de abrir épicos novos.
+   ([PM-01](#pm-01-modelo-do-banco-e-gravação-das-métricas),
+   [PM-02](#pm-02-nota-de-característica-sem-filtro-por-repositório),
+   [PM-07](#pm-07-característica-segurança-msg14))
+
+2. **Não começar um épico sem critérios de aceitação, nem integrar um épico fora do escopo
+   acordado.** A segurança não tinha critérios de aceitação em 09/11, foi cortada em 11/11,
+   integrada ao Service em 15/11 (#107) e revertida no dia seguinte (#108). Escrever a US com
+   critérios e validá-la com o PO antes do primeiro PR; quando um épico é cortado, comunicar o
+   corte a quem está implementando e pausar os PRs dele.
+   ([PM-07](#pm-07-característica-segurança-msg14))
+
+3. **Alinhar as dependências compartilhadas antes de criar funcionalidades.** O Core é fixado à
+   mão em cada repositório; no início do semestre havia três versões rodando, e em 02/12 o Service
+   e o CLI ainda usam versões diferentes. Como o CLI é a fonte da verdade, qualquer divergência
+   compromete a confiança nas notas do Service. Fixar uma versão estável e testar que CLI e Service
+   chegam à mesma nota antes de evoluir o produto.
+   ([PM-03](#pm-03-versões-do-core-e-entrega-contínua-entre-repositórios),
+   [PM-08](#pm-08-rastreabilidade-entre-arquivos-e-métricas-msg23))
+
+4. **Replanejar assim que um risco estrutural aparece.** Os cortes e adiamentos se concentraram
+   entre 04/11 e 11/11, e o PM-04 surgiu em 25/11, depois da R3, sem tempo para mudar modelo e
+   interface. Tratar os riscos já conhecidos (como o PM-03) como itens do replanejamento de cada
+   release, e não só as funcionalidades.
+   ([PM-04](#pm-04-exclusão-de-repositório-sem-soft-delete),
+   [PM-06](#pm-06-crud-de-releases-pela-web),
+   [PM-08](#pm-08-rastreabilidade-entre-arquivos-e-métricas-msg23),
+   [PM-09](#pm-09-alerta-de-decaimento-antes-do-merge-msg24))
+
+5. **Registrar a pendência no dia da decisão.** A pasta de pós-morte foi criada em 09/11 e
+   consolidada em 02/12; nesta data, dois registros (PM-04 e PM-08) ainda dependem de quem
+   participou da decisão, um deles com prazo no fim da R3. Abrir o item PM no mesmo dia, mesmo
+   incompleto.
+   ([PM-04](#pm-04-exclusão-de-repositório-sem-soft-delete),
+   [PM-08](#pm-08-rastreabilidade-entre-arquivos-e-métricas-msg23))
+
+## O que deu certo
+
+Práticas que o próximo time deve manter:
+
+- **Separar a correção urgente da mudança estrutural.** Em 09/11 o time isolou o bug de cálculo
+  da nota (PM-02), que foi corrigido no semestre, dos problemas estruturais do banco (PM-01), que
+  ficaram documentados com caminho sugerido em vez de entrar pela metade.
+- **Smoke test e E2E de sistema no Platform.** O `compose-smoke.yml` sobe a stack e testa, e o
+  `e2e-system.yml` é reutilizado pelo Front e pelo Service. É a base para o teste de comparação
+  CLI × Service sugerido no PM-03.
+- **Decisões rastreadas em atas, issues e PRs.** Cada item desta página aponta para a ata, a issue
+  ou o PR que originou a decisão, o que permitiu reconstruir o semestre sem depender de memória.
+- **Reverter em vez de manter código fora do escopo.** O #108 reverteu a segurança sem perder o
+  trabalho: o diff do #107 continua disponível como ponto de partida para o PM-07.
 
 ## Evidências
 
@@ -279,3 +393,4 @@ ordem para o primeiro mês:
 | Versão | Data | Descrição | Autor | Revisor |
 | --- | --- | --- | --- | --- |
 | 1.0 | 02/12/2026 | Criação da página com os itens da #378, estado do código em 02/12 e caminho sugerido | [@storch7](https://github.com/storch7) |  |
+| 1.1 | 06/12/2026 | Resumo, padrões entre os itens (causa de fundo), lições aprendidas e o que deu certo; PM-05 movido para "Funcionalidades adiadas ou cortadas"; campo "Estado em 02/12" padronizado | [@storch7](https://github.com/storch7) | [A CONFIRMAR] |
