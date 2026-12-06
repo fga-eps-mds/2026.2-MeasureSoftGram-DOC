@@ -1,11 +1,110 @@
 {
  "fonte": "API do GitHub (commits)",
- "coletado_em": "2026-12-04T03:13:27+00:00",
+ "coletado_em": "2026-12-06T03:12:40+00:00",
  "organizacao": "fga-eps-mds",
  "repositorio": "2026.2-MeasureSoftGram-CLI",
  "desde": "2026-08-24",
  "branch": "develop",
  "commits": [
+  {
+   "sha": "368445ac829f69be3dc649fb8efd31746e5eb451",
+   "date": "2026-12-06T02:52:33Z",
+   "author": "MilenaFRocha",
+   "message": "refactor(weights): usa a validação de pesos do Core (msgram-core 1.5.5rc8) (#47)",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "pyproject.toml",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 1
+    },
+    {
+     "filename": "requirements.txt",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 1
+    },
+    {
+     "filename": "src/cli/locale/msgram.pot",
+     "status": "modified",
+     "additions": 5,
+     "deletions": 0
+    },
+    {
+     "filename": "src/cli/locale/pt_BR/LC_MESSAGES/msgram.po",
+     "status": "modified",
+     "additions": 5,
+     "deletions": 0
+    },
+    {
+     "filename": "src/cli/resources/weights.py",
+     "status": "modified",
+     "additions": 37,
+     "deletions": 61
+    },
+    {
+     "filename": "tests/unit/test_weight_validation.py",
+     "status": "modified",
+     "additions": 30,
+     "deletions": 1
+    }
+   ]
+  },
+  {
+   "sha": "ed2cc3c0ac4a8e0fcf328f56742c607bfb25e2d8",
+   "date": "2026-12-05T20:16:40Z",
+   "author": "github-actions[bot]",
+   "message": "chore(i18n): atualiza o msgram.pot com as mensagens novas do código (#45)",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "src/cli/locale/msgram.pot",
+     "status": "modified",
+     "additions": 35,
+     "deletions": 35
+    },
+    {
+     "filename": "src/cli/locale/pt_BR/LC_MESSAGES/msgram.po",
+     "status": "modified",
+     "additions": 35,
+     "deletions": 35
+    }
+   ]
+  },
+  {
+   "sha": "31382746fe6616b2d4a2f579fe227e6b1f257ce3",
+   "date": "2026-12-05T19:58:05Z",
+   "author": "MilenaFRocha",
+   "message": "chore(ci): remove parser.py e metrics.yml locais (#36)",
+   "parents": 1,
+   "files": [
+    {
+     "filename": ".github/workflows/avisar-doc.yml",
+     "status": "added",
+     "additions": 20,
+     "deletions": 0
+    },
+    {
+     "filename": ".github/workflows/metrics.yml",
+     "status": "removed",
+     "additions": 0,
+     "deletions": 45
+    },
+    {
+     "filename": "examples/README.md",
+     "status": "modified",
+     "additions": 7,
+     "deletions": 4
+    },
+    {
+     "filename": "parser.py",
+     "status": "removed",
+     "additions": 0,
+     "deletions": 142
+    }
+   ]
+  },
   {
    "sha": "89beb6a6fd29029d027d4122fc9c718c33c822b2",
    "date": "2026-12-04T02:35:24Z",
@@ -2608,5 +2707,5 @@
    ]
   }
  ],
- "detalhes_novos": 1
+ "detalhes_novos": 3
 }

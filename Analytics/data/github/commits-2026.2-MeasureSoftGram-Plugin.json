@@ -1,11 +1,50 @@
 {
  "fonte": "API do GitHub (commits)",
- "coletado_em": "2026-12-04T03:13:27+00:00",
+ "coletado_em": "2026-12-06T03:12:40+00:00",
  "organizacao": "fga-eps-mds",
  "repositorio": "2026.2-MeasureSoftGram-Plugin",
  "desde": "2026-08-24",
  "branch": "develop",
  "commits": [
+  {
+   "sha": "1d67270dbd7fcf80b06fb46532e764ad8d3aae0c",
+   "date": "2026-12-05T19:59:21Z",
+   "author": "MilenaFRocha",
+   "message": "chore(ci): remove parser.py e metrics.yml locais (#16)",
+   "parents": 1,
+   "files": [
+    {
+     "filename": ".github/workflows/avisar-doc.yml",
+     "status": "added",
+     "additions": 20,
+     "deletions": 0
+    },
+    {
+     "filename": ".github/workflows/metrics.yml",
+     "status": "removed",
+     "additions": 0,
+     "deletions": 59
+    },
+    {
+     "filename": ".vscodeignore",
+     "status": "modified",
+     "additions": 0,
+     "deletions": 1
+    },
+    {
+     "filename": "docs/SECRETS.md",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 1
+    },
+    {
+     "filename": "parser.py",
+     "status": "removed",
+     "additions": 0,
+     "deletions": 69
+    }
+   ]
+  },
   {
    "sha": "71251298ca8d30a5c8155096441c8beb66711cd0",
    "date": "2026-12-04T02:36:16Z",

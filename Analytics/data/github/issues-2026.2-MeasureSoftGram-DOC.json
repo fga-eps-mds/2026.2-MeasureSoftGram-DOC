@@ -1,6 +1,6 @@
 {
  "fonte": "API do GitHub (issues)",
- "coletado_em": "2026-12-05T03:11:54+00:00",
+ "coletado_em": "2026-12-06T03:12:40+00:00",
  "organizacao": "fga-eps-mds",
  "repositorio": "2026.2-MeasureSoftGram-DOC",
  "desde": "2026-08-24",
@@ -447,10 +447,12 @@
    "is_pull_request": false,
    "created_at": "2026-11-28T13:09:04Z",
    "closed_at": null,
-   "updated_at": "2026-11-28T13:09:07Z",
+   "updated_at": "2026-12-05T13:36:15Z",
    "labels": [],
    "type": "Task",
-   "assignees": [],
+   "assignees": [
+    "luciano-freitas-melo"
+   ],
    "milestone": null,
    "milestone_due_on": null,
    "body_chars": 1400,
@@ -600,13 +602,15 @@
    "is_pull_request": false,
    "created_at": "2026-11-25T18:49:37Z",
    "closed_at": null,
-   "updated_at": "2026-11-26T14:25:42Z",
+   "updated_at": "2026-12-05T13:40:02Z",
    "labels": [
     "docs",
     "task"
    ],
    "type": "Task",
-   "assignees": [],
+   "assignees": [
+    "storch7"
+   ],
    "milestone": null,
    "milestone_due_on": null,
    "body_chars": 1482,
@@ -676,11 +680,11 @@
   {
    "number": 374,
    "title": "[TASK32.03] Tags da R3 em todos os repositórios e documento de gerência de configuração",
-   "state": "open",
+   "state": "closed",
    "is_pull_request": false,
    "created_at": "2026-11-25T18:49:23Z",
-   "closed_at": null,
-   "updated_at": "2026-11-25T18:49:26Z",
+   "closed_at": "2026-12-05T13:58:36Z",
+   "updated_at": "2026-12-05T13:58:36Z",
    "labels": [
     "task",
     "all repos"
@@ -1482,7 +1486,7 @@
    "is_pull_request": false,
    "created_at": "2026-11-20T19:01:19Z",
    "closed_at": "2026-12-02T23:11:28Z",
-   "updated_at": "2026-12-04T02:47:47Z",
+   "updated_at": "2026-12-06T03:12:01Z",
    "labels": [
     "US",
     "frontend",
@@ -1504,11 +1508,11 @@
   {
    "number": 335,
    "title": "[MSG37] Internacionalização com Weblate (Front, CLI e Plugin)",
-   "state": "open",
+   "state": "closed",
    "is_pull_request": false,
    "created_at": "2026-11-20T19:01:15Z",
-   "closed_at": null,
-   "updated_at": "2026-12-03T05:16:50Z",
+   "closed_at": "2026-12-05T16:13:41Z",
+   "updated_at": "2026-12-05T16:13:41Z",
    "labels": [
     "epic",
     "frontend",
@@ -1595,7 +1599,7 @@
    "is_pull_request": false,
    "created_at": "2026-11-19T02:05:21Z",
    "closed_at": "2026-11-23T00:17:17Z",
-   "updated_at": "2026-12-04T02:47:29Z",
+   "updated_at": "2026-12-05T20:03:30Z",
    "labels": [
     "US",
     "frontend"
@@ -1617,7 +1621,7 @@
    "is_pull_request": false,
    "created_at": "2026-11-19T02:05:19Z",
    "closed_at": "2026-11-23T00:17:13Z",
-   "updated_at": "2026-12-04T02:47:28Z",
+   "updated_at": "2026-12-05T20:03:29Z",
    "labels": [
     "US",
     "frontend"
@@ -1639,7 +1643,7 @@
    "is_pull_request": false,
    "created_at": "2026-11-19T02:05:16Z",
    "closed_at": "2026-11-23T00:17:09Z",
-   "updated_at": "2026-12-04T02:47:27Z",
+   "updated_at": "2026-12-05T20:03:28Z",
    "labels": [
     "US",
     "frontend"
@@ -1661,7 +1665,7 @@
    "is_pull_request": false,
    "created_at": "2026-11-19T02:05:13Z",
    "closed_at": "2026-11-23T00:17:03Z",
-   "updated_at": "2026-12-04T02:47:26Z",
+   "updated_at": "2026-12-05T20:03:28Z",
    "labels": [
     "US",
     "frontend"
@@ -1781,7 +1785,7 @@
    "is_pull_request": false,
    "created_at": "2026-11-17T14:59:20Z",
    "closed_at": "2026-11-23T00:16:58Z",
-   "updated_at": "2026-12-04T02:47:32Z",
+   "updated_at": "2026-12-05T20:03:33Z",
    "labels": [
     "US",
     "frontend"
@@ -1803,7 +1807,7 @@
    "is_pull_request": false,
    "created_at": "2026-11-17T14:59:15Z",
    "closed_at": "2026-11-23T00:16:53Z",
-   "updated_at": "2026-12-04T02:47:32Z",
+   "updated_at": "2026-12-05T20:03:33Z",
    "labels": [
     "US",
     "frontend"
@@ -1825,7 +1829,7 @@
    "is_pull_request": false,
    "created_at": "2026-11-17T14:59:12Z",
    "closed_at": "2026-11-23T00:16:49Z",
-   "updated_at": "2026-12-04T02:47:31Z",
+   "updated_at": "2026-12-05T20:03:32Z",
    "labels": [
     "US",
     "frontend"
@@ -1847,7 +1851,7 @@
    "is_pull_request": false,
    "created_at": "2026-11-17T14:59:07Z",
    "closed_at": "2026-11-23T00:16:45Z",
-   "updated_at": "2026-12-04T02:47:30Z",
+   "updated_at": "2026-12-05T20:03:31Z",
    "labels": [
     "US",
     "frontend"
@@ -2103,11 +2107,11 @@
   {
    "number": 306,
    "title": "[BUG] interpretation_function do Core não lança InvalidGainInterpretationValue para ganho inválido",
-   "state": "open",
+   "state": "closed",
    "is_pull_request": false,
    "created_at": "2026-11-12T02:56:12Z",
-   "closed_at": null,
-   "updated_at": "2026-11-30T03:02:05Z",
+   "closed_at": "2026-12-05T17:10:01Z",
+   "updated_at": "2026-12-05T17:10:01Z",
    "labels": [
     "bug",
     "core"
@@ -2593,11 +2597,11 @@
   {
    "number": 276,
    "title": "[US13.01] Definir pesos por comparação (AHP) no planejamento da release na web",
-   "state": "open",
+   "state": "closed",
    "is_pull_request": false,
    "created_at": "2026-11-11T12:33:26Z",
-   "closed_at": null,
-   "updated_at": "2026-12-04T02:47:39Z",
+   "closed_at": "2026-12-05T13:54:00Z",
+   "updated_at": "2026-12-05T20:03:39Z",
    "labels": [
     "US",
     "frontend",
@@ -3270,7 +3274,7 @@
    "is_pull_request": false,
    "created_at": "2026-11-10T01:44:28Z",
    "closed_at": "2026-11-12T04:20:39Z",
-   "updated_at": "2026-12-04T02:47:25Z",
+   "updated_at": "2026-12-05T20:03:27Z",
    "labels": [
     "bug",
     "frontend",
@@ -3293,7 +3297,7 @@
    "is_pull_request": false,
    "created_at": "2026-11-10T01:44:07Z",
    "closed_at": "2026-11-12T03:51:27Z",
-   "updated_at": "2026-12-04T02:47:24Z",
+   "updated_at": "2026-12-05T20:03:26Z",
    "labels": [
     "bug",
     "frontend",
@@ -3687,11 +3691,11 @@
   {
    "number": 225,
    "title": "docs(eap): [TASK EAP.01] detalhamento da rastreabilidade da EAP para a Release 03",
-   "state": "open",
+   "state": "closed",
    "is_pull_request": true,
    "created_at": "2026-11-07T22:27:15Z",
-   "closed_at": null,
-   "updated_at": "2026-11-14T01:37:11Z",
+   "closed_at": "2026-12-05T20:23:52Z",
+   "updated_at": "2026-12-05T20:23:52Z",
    "labels": [],
    "type": null,
    "assignees": [],
@@ -4544,7 +4548,7 @@
    "is_pull_request": false,
    "created_at": "2026-11-04T01:51:28Z",
    "closed_at": "2026-11-13T03:47:32Z",
-   "updated_at": "2026-12-04T02:47:46Z",
+   "updated_at": "2026-12-05T20:03:46Z",
    "labels": [
     "US"
    ],
@@ -4570,7 +4574,7 @@
    "is_pull_request": false,
    "created_at": "2026-11-04T01:50:51Z",
    "closed_at": "2026-11-13T03:32:17Z",
-   "updated_at": "2026-12-04T02:47:45Z",
+   "updated_at": "2026-12-05T20:03:45Z",
    "labels": [
     "US"
    ],
@@ -4596,7 +4600,7 @@
    "is_pull_request": false,
    "created_at": "2026-11-04T01:50:08Z",
    "closed_at": "2026-11-13T03:32:14Z",
-   "updated_at": "2026-12-04T02:47:44Z",
+   "updated_at": "2026-12-05T20:03:45Z",
    "labels": [
     "US"
    ],
@@ -5204,11 +5208,11 @@
   {
    "number": 147,
    "title": "[TASK03.05] Remoção de parser.py e export_metricas (Extração Centralizada no Docs)",
-   "state": "open",
+   "state": "closed",
    "is_pull_request": false,
    "created_at": "2026-10-14T15:14:46Z",
-   "closed_at": null,
-   "updated_at": "2026-12-03T17:37:39Z",
+   "closed_at": "2026-12-05T20:01:39Z",
+   "updated_at": "2026-12-05T20:01:39Z",
    "labels": [
     "task",
     "all repos"
@@ -5464,11 +5468,11 @@
   {
    "number": 136,
    "title": "[US15.01] Como Miguel, quero rodar a coleta do MeasureSoftGram no GitLab CI, como faço com a Action no GitHub",
-   "state": "open",
+   "state": "closed",
    "is_pull_request": false,
    "created_at": "2026-10-07T20:40:31Z",
-   "closed_at": null,
-   "updated_at": "2026-11-29T02:05:26Z",
+   "closed_at": "2026-12-05T13:53:11Z",
+   "updated_at": "2026-12-05T13:53:11Z",
    "labels": [
     "US",
     "service",
@@ -5493,7 +5497,7 @@
    "is_pull_request": false,
    "created_at": "2026-10-07T20:40:23Z",
    "closed_at": "2026-12-03T01:28:17Z",
-   "updated_at": "2026-12-04T02:39:27Z",
+   "updated_at": "2026-12-06T03:12:00Z",
    "labels": [
     "US",
     "core",
@@ -5539,7 +5543,7 @@
    "is_pull_request": false,
    "created_at": "2026-10-07T20:40:01Z",
    "closed_at": "2026-11-11T22:21:31Z",
-   "updated_at": "2026-12-04T02:47:35Z",
+   "updated_at": "2026-12-05T20:03:36Z",
    "labels": [
     "US",
     "frontend",
@@ -5567,7 +5571,7 @@
    "is_pull_request": false,
    "created_at": "2026-10-07T20:39:50Z",
    "closed_at": "2026-11-12T03:15:43Z",
-   "updated_at": "2026-12-04T02:47:42Z",
+   "updated_at": "2026-12-05T20:03:43Z",
    "labels": [
     "US"
    ],
@@ -5588,7 +5592,7 @@
    "is_pull_request": false,
    "created_at": "2026-10-07T20:39:46Z",
    "closed_at": "2026-11-10T02:33:45Z",
-   "updated_at": "2026-12-04T02:47:42Z",
+   "updated_at": "2026-12-05T20:03:42Z",
    "labels": [
     "US"
    ],
@@ -5609,7 +5613,7 @@
    "is_pull_request": false,
    "created_at": "2026-10-07T20:39:38Z",
    "closed_at": "2026-11-11T22:21:36Z",
-   "updated_at": "2026-12-04T02:47:41Z",
+   "updated_at": "2026-12-05T20:03:41Z",
    "labels": [
     "US"
    ],
@@ -5630,7 +5634,7 @@
    "is_pull_request": false,
    "created_at": "2026-10-07T20:39:33Z",
    "closed_at": "2026-11-07T19:14:18Z",
-   "updated_at": "2026-12-04T02:47:40Z",
+   "updated_at": "2026-12-05T20:03:40Z",
    "labels": [
     "US"
    ],
@@ -5651,7 +5655,7 @@
    "is_pull_request": false,
    "created_at": "2026-10-07T20:39:28Z",
    "closed_at": "2026-11-12T03:11:01Z",
-   "updated_at": "2026-12-04T02:47:43Z",
+   "updated_at": "2026-12-05T20:03:44Z",
    "labels": [
     "US"
    ],
@@ -5673,7 +5677,7 @@
    "is_pull_request": false,
    "created_at": "2026-10-07T20:39:22Z",
    "closed_at": "2026-11-11T22:21:33Z",
-   "updated_at": "2026-12-04T02:47:38Z",
+   "updated_at": "2026-12-05T20:03:38Z",
    "labels": [
     "US"
    ],
@@ -5746,7 +5750,7 @@
    "is_pull_request": false,
    "created_at": "2026-10-06T00:48:20Z",
    "closed_at": "2026-11-12T05:12:26Z",
-   "updated_at": "2026-12-04T02:47:37Z",
+   "updated_at": "2026-12-05T20:03:38Z",
    "labels": [
     "US",
     "frontend"
@@ -5794,7 +5798,7 @@
    "is_pull_request": false,
    "created_at": "2026-10-06T00:06:06Z",
    "closed_at": "2026-11-12T04:56:19Z",
-   "updated_at": "2026-12-04T02:47:36Z",
+   "updated_at": "2026-12-05T20:03:37Z",
    "labels": [
     "US"
    ],
@@ -5898,7 +5902,7 @@
    "is_pull_request": false,
    "created_at": "2026-09-28T10:54:25Z",
    "closed_at": "2026-09-29T02:11:12Z",
-   "updated_at": "2026-12-04T02:47:23Z",
+   "updated_at": "2026-12-05T20:03:25Z",
    "labels": [
     "bug",
     "frontend"
@@ -6110,11 +6114,11 @@
   {
    "number": 86,
    "title": "[MSG15] Criação do GitLab CI/CD (análogo ao Action)",
-   "state": "open",
+   "state": "closed",
    "is_pull_request": false,
    "created_at": "2026-09-27T16:09:11Z",
-   "closed_at": null,
-   "updated_at": "2026-11-02T23:53:58Z",
+   "closed_at": "2026-12-05T16:13:07Z",
+   "updated_at": "2026-12-05T16:13:07Z",
    "labels": [
     "epic"
    ],
@@ -6424,7 +6428,7 @@
    "is_pull_request": false,
    "created_at": "2026-09-25T20:16:41Z",
    "closed_at": "2026-11-12T02:16:25Z",
-   "updated_at": "2026-12-04T02:47:34Z",
+   "updated_at": "2026-12-05T20:03:35Z",
    "labels": [
     "US",
     "frontend",
@@ -6640,7 +6644,7 @@
    "is_pull_request": false,
    "created_at": "2026-09-24T00:57:37Z",
    "closed_at": "2026-11-11T22:28:23Z",
-   "updated_at": "2026-12-04T02:39:25Z",
+   "updated_at": "2026-12-06T03:11:59Z",
    "labels": [
     "US",
     "service",
@@ -6668,7 +6672,7 @@
    "is_pull_request": false,
    "created_at": "2026-09-24T00:34:13Z",
    "closed_at": "2026-11-11T22:35:14Z",
-   "updated_at": "2026-12-04T02:47:33Z",
+   "updated_at": "2026-12-05T20:03:34Z",
    "labels": [
     "US",
     "frontend",
