@@ -56,7 +56,7 @@ Legenda: ✅ atendido · 🟡 parcial · ❌ não atendido · ⏳ a verificar.
 
 **Linha de base:** escopo da R3 na reunião do time de 09/11 ([ata](/docs/reunioes/reunioes-time/ata-reuniao-time-09-11)).
 A planning de 26/10 não registrou a linha de base, então a de 09/11 é a primeira documentada.
-**Situação em:** 29/11/2026, pelo ZenHub e pelas issues do DOC.
+**Situação em:** 29/11/2026, pelo ZenHub e pelas issues do DOC, com atualização da US36.01 em 06/12/2026 para a Release Final.
 **Aceita** quer dizer validada pelo PO ou com todos os critérios passando no E2E, como combinado em 09/11 e 11/11.
 Os pontos são as estimativas das US no ZenHub. Tasks não têm pontos.
 
@@ -70,11 +70,11 @@ Os pontos são as estimativas das US no ZenHub. Tasks não têm pontos.
 | [US14.01](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/132) Característica segurança | MSG14 | 13 | Linha de base | Removida pelo PO em 11/11 | — |
 | [US13.01](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/276) Pesos por AHP no planejamento da release (web) | MSG13 | 13 | Adicionada em 11/11 | In Progress; PR Front #183 em review | ❌ Pendente |
 | [US37.01](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/336) Usar em inglês ou português | MSG37 | 13* | Adicionada em 20/11 | In Progress; PRs de i18n em review | ❌ Pendente |
-| US36.01 Excluir a última release | MSG36 | — | Adicionada em 19/11 | Removida: a issue (#326) foi excluída depois que o professor decidiu, em 25/11, não mexer na exclusão de releases | — |
+| US36.01 Excluir a última release | MSG36 | — | Adicionada em 19/11; adiada em 25/11 e retomada para a Release Final | Entregue em 06/12 na API e na web ([Service #125](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/125) / [Front #192](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Front/pull/192)): apenas a última release, ativa ou encerrada, preservando AQs e cinco camadas e bloqueando a exclusão das anteriores | ⏳ Implementação e validações registradas nos PRs; aceite pelo PO ou E2E por critério a confirmar |
 
 \* Estimativa proposta em 29/11, a confirmar pelo time.
 
-A reestruturação do banco (MSG36: vínculo entre análise e release e fim do cron de cálculo) ocupou duas sprints e não tem US: é trabalho técnico, sem pontos. O PR principal (Service #114) foi mergeado em 27/11.
+A reestruturação do banco (MSG36: vínculo entre análise e release e fim do cron de cálculo) ocupou duas sprints e não tem US: é trabalho técnico, sem pontos. O PR principal ([Service #114](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/114)) foi mergeado em 27/11. A evolução das janelas temporais veio no [Service #119](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/119), e o encerramento atômico da release ativa no [Service #122](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/122) / [Front #191](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Front/pull/191). Em 06/12, a US36.01 foi entregue pelo [Service #125](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/125) / [Front #192](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Front/pull/192): somente a última release pode ser excluída, sem apagar as análises ou abrir lacunas entre as releases restantes. A entrega sem pontuação não altera os totais abaixo, que mantêm a situação de 29/11.
 
 ### Totais
 
@@ -103,3 +103,4 @@ pede que esta análise seja feita por pessoas.
 | 1.1 | 29/11/2026 | Objetivo sem segurança e alerta de decaimento; escopo planejado × entregue com linha de base de 09/11; critérios atualizados | [@LuizaMaluf](https://github.com/LuizaMaluf) |  |
 | 1.2 | 30/11/2026 | Critérios do Dashboard (DA-R3) com as entregas do MSG38 ([#351](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/351)) | [@thegm445](https://github.com/thegm445) |  |
 | 1.3 | 30/11/2026 | Canvas Analytics atendido: síntese do semestre com o que melhorou, o que piorou e o que o time aprendeu | [@bottinolucas](https://github.com/bottinolucas) |  |
+| 1.4 | 06/12/2026 | US36.01 entregue na API e na web para a Release Final (Service #125 / Front #192), com preservação das análises e atualização das evidências do MSG36 | [@Marcosatc147](https://github.com/Marcosatc147) |  |

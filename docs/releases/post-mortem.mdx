@@ -21,8 +21,9 @@ esses dados: trata só do que ficou **para trás** e de como retomar cada item.
 
 ## Resumo
 
-Ficaram **12 itens** em aberto: 4 dívidas técnicas (PM-01 a PM-04), 4 cortes (PM-07 a PM-10)
-e 4 adiamentos (PM-05, PM-06, PM-11 e PM-12). Os mais críticos para o próximo time são o
+Em 06/12, ficaram **11 itens** em aberto: 4 dívidas técnicas (PM-01 a PM-04), 4 cortes (PM-07 a PM-10)
+e 3 adiamentos (PM-06, PM-11 e PM-12). O PM-05 foi resolvido com a exclusão segura apenas da
+última release e permanece registrado para preservar o histórico. Os mais críticos para o próximo time são o
 [PM-03](#pm-03-versões-do-core-e-entrega-contínua-entre-repositórios), porque nada garante que o CLI e
 o Service usem a mesma versão do Core, o que compromete a confiança em todas as notas; o
 [PM-01](#pm-01-modelo-do-banco-e-gravação-das-métricas), porque o modelo do banco não tem
@@ -31,7 +32,7 @@ política de retenção e as notas anteriores a 27/11 estão sob suspeita pelo
 [PM-10](#pm-10-adequação-à-lgpd), obrigatório antes de abrir o produto para usuários externos.
 A conclusão principal do semestre é que a base do produto (banco e Core) não estava pronta para
 receber funcionalidades novas. Dois dos quatro cortes (PM-07 e PM-08) vêm dela, e a retomada de
-PM-05, PM-06 e PM-08 depende dela. Quando isso ficou claro, entre 04/11 e 11/11, já não havia
+PM-06 e PM-08 depende dela. Quando isso ficou claro, entre 04/11 e 11/11, já não havia
 margem para corrigir a base e entregar o escopo planejado.
 
 ## Como ler
@@ -40,7 +41,7 @@ Cada item tem um código (**PM-nn**) e os mesmos campos:
 
 - **Contexto:** o que é e de onde veio.
 - **Por que não foi feito:** a decisão ou o bloqueio, com a fonte.
-- **Estado em 02/12:** o que está no código ou na doc nesta data.
+- **Estado na data indicada:** o que está no código ou na doc em 02/12, com atualização em 06/12 nos itens assinalados.
 - **Caminho sugerido:** primeiro passo concreto para o próximo time.
 
 O **tipo** separa três situações: *dívida técnica* (problema conhecido no que já existe),
@@ -55,8 +56,8 @@ agora).
 | [PM-02](#pm-02-nota-de-característica-sem-filtro-por-repositório) | Nota de característica sem filtro por repositório | Dívida técnica | Alta (verificar) |
 | [PM-03](#pm-03-versões-do-core-e-entrega-contínua-entre-repositórios) | Versões do Core e entrega contínua entre repositórios | Dívida técnica | Alta |
 | [PM-04](#pm-04-exclusão-de-repositório-sem-soft-delete) | Exclusão de repositório sem soft delete | Dívida técnica | Média |
-| [PM-05](#pm-05-exclusão-de-releases) | Exclusão de releases | Adiado | Baixa |
-| [PM-06](#pm-06-crud-de-releases-pela-web) | CRUD de releases pela web | Adiado | Média |
+| [PM-05](#pm-05-exclusão-de-releases) | Exclusão de releases | Resolvido em 06/12 | — |
+| [PM-06](#pm-06-crud-de-releases-pela-web) | CRUD de releases pela web (edição pendente) | Adiado parcialmente | Média |
 | [PM-07](#pm-07-característica-segurança-msg14) | Característica Segurança (MSG14) | Corte | Média |
 | [PM-08](#pm-08-rastreabilidade-entre-arquivos-e-métricas-msg23) | Rastreabilidade entre arquivos e métricas (MSG23) | Corte | Baixa |
 | [PM-09](#pm-09-alerta-de-decaimento-antes-do-merge-msg24) | Alerta de decaimento antes do merge (MSG24) | Corte | Média |
@@ -82,7 +83,7 @@ concentraram em novembro.
 | 25/11 | Reunião com o professor: soft delete de repositório, não mexer na exclusão de releases, onboarding do próximo time | PM-04, PM-05, PM-11 |
 | 27/11 | Service #114 vincula as análises às releases e remove o cron de fechamento | PM-01, PM-02 |
 | 30/11 | Service #119 remove a FK da análise para a release: a release vira janela de tempo e as releases formam uma linha do tempo contínua | PM-01, PM-05 |
-| 06/12 | Encerramento atômico de release ativa (`close_active_release`) integrado (Service #122, Front #191) e confirmação de que o MSG31 não foi detalhado pelo PO | PM-06, PM-12 |
+| 06/12 | Encerramento atômico de release ativa (`close_active_release`) integrado (Service #122, Front #191); exclusão segura apenas da última release entregue na API e na web (Service #125, Front #192), preservando as AQs e suas cinco camadas e bloqueando lacunas entre releases anteriores; confirmação de que o MSG31 não foi detalhado pelo PO | PM-05, PM-06, PM-12 |
 
 ## Padrões entre os itens
 
@@ -90,7 +91,7 @@ O campo "Por que não foi feito" traz a causa imediata de cada item. Lidos junto
 mostram quatro causas de fundo que se repetem:
 
 - **Base instável bloqueando funcionalidades.** O banco (PM-01) e as versões do Core (PM-03)
-  aparecem como pré-requisito no caminho sugerido de PM-05, PM-06, PM-07 e PM-08, e a segurança
+  aparecem como pré-requisito no caminho sugerido de PM-06, PM-07 e PM-08, e a segurança
   (PM-07) foi cortada justamente para liberar sprints para o banco.
 - **Problemas conhecidos tratados tarde e decisões concentradas.** Sete dos onze itens (PM-01,
   PM-02, PM-03, PM-06, PM-07, PM-08 e PM-09) foram identificados ou decididos entre 04/11 e 11/11.
@@ -211,18 +212,27 @@ desativados das listagens e manter as análises; corrigir o botão de excluir ju
 
 **Contexto.** Exclusão de releases e o efeito dela sobre as análises vinculadas.
 
-**Por que não foi feito.** Na reunião de 25/11 ficou decidido **não mexer** na exclusão de
-releases.
+**Por que foi adiado.** Na reunião de 25/11 ficou decidido **não mexer** na exclusão de
+releases. O item foi retomado e entregue em 06/12 com o recorte de excluir apenas a última release.
 
-**Estado em 02/12.** Desde o
+**Estado em 06/12 — resolvido.** Desde o
 [Service #119](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/119) (30/11),
 a `QualityAnalysis` não tem mais FK para a release: a release é uma janela de tempo
-(`start_at`–`end_at`) aplicada ao `created_at` das análises na hora da consulta. Excluir uma
-release não apaga análises, mas abre uma lacuna na linha do tempo contínua de releases que o
-#119 passou a garantir; as análises dessa lacuna deixam de aparecer em qualquer release.
+(`start_at`–`end_at`) aplicada ao `created_at` das análises na hora da consulta. O
+[Service #125](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/125) e o
+[Front #192](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Front/pull/192), mergeados em
+06/12, permitem excluir **somente a última release do produto**, ativa ou encerrada. A API
+bloqueia a exclusão das anteriores com HTTP 400, impedindo lacunas entre as releases restantes,
+e informa `can_delete` para a interface habilitar a ação. A web pede confirmação e atualiza a
+listagem após a exclusão.
 
-**Caminho sugerido.** Revisitar só se o vínculo por período mudar (PM-01): se a análise passar a
-depender da release, a exclusão precisa da mesma lógica de soft delete do PM-04.
+A exclusão preserva as AQs e suas cinco camadas (IDs, datas e valores). As análises do período
+excluído permanecem armazenadas e voltam a aparecer em uma release quando uma nova janela
+cobrir suas datas. O bloqueio do produto serializa criação, edição e exclusão, com revalidação
+da última release para proteger também operações concorrentes.
+
+**Continuidade.** Nenhuma entrega pendente neste recorte. Manter a restrição à última release
+e a preservação das análises ao evoluir o vínculo por período (PM-01).
 
 ### PM-06 CRUD de releases pela web
 
@@ -233,17 +243,20 @@ depender da release, a exclusão precisa da mesma lógica de soft delete do PM-0
 da segurança ([ata de 11/11](/docs/reunioes/reunioes-po/ata-po-11-11)).
 
 **Estado em 02/12 (atualizado em 06/12).** No Service, o `ReleaseModelViewSet` é um `ModelViewSet`
-completo (listar, consultar, criar, editar e excluir), com mais duas ações: `update-end-at`, que
+completo (listar, consultar, criar, editar e excluir apenas a última release), com mais duas ações: `update-end-at`, que
 altera só a data de fim, e `next-start-date`, que devolve o início esperado da próxima release. No
-Front há listagem, detalhe e criação de releases, mas não há tela de edição nem de exclusão. A
-única alteração indireta ocorre na criação: com o
+Front há listagem, detalhe, criação e, desde o
+[Front #192](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Front/pull/192) e o
+[Service #125](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/125) (06/12),
+exclusão da última release com confirmação e preservação das análises (PM-05). Resta a tela de
+edição de releases. Há também uma alteração indireta na criação: com o
 [Service #122](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/122) e o
 [Front #191](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Front/pull/191) (06/12), quando
 já existe uma release ativa em conflito, o Front permite encerrá-la atomicamente via
 `close_active_release` no próprio POST de criação da nova release.
 
 **Caminho sugerido.** Começar pela edição de datas, que é o que hoje mais afeta as análises (o
-vínculo é por período). Com o banco do PM-01 resolvido, consulta e exclusão ficam simples.
+vínculo é por período), preservando a continuidade da timeline e as análises do PM-01.
 
 ### PM-07 Característica Segurança (MSG14)
 
@@ -434,7 +447,9 @@ Práticas que o próximo time deve manter:
 - Service: [#107](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/107) ·
   [#108](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/108) ·
   [#114](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/114) ·
-  [#119](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/119)
+  [#119](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/119) ·
+  [#125](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/125)
+- Front: [#192](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Front/pull/192)
 - [Levantamento da adequação à LGPD (PDF)](https://github.com/user-attachments/files/35937911/LGPD-levantamento-MeasureSoftGram.pdf),
   publicado na [#378](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/378#issuecomment-7457822453)
 - [EAP — pacotes cortados](/docs/planejamento/eap) · [Relatório de Encerramento](/docs/releases/relatorio-encerramento)
@@ -446,3 +461,4 @@ Práticas que o próximo time deve manter:
 | 1.0 | 02/12/2026 | Criação da página com os itens da #378, estado do código em 02/12 e caminho sugerido | [@storch7](https://github.com/storch7) | [@DiegoCarlito](https://github.com/DiegoCarlito) |
 | 1.1 | 06/12/2026 | Resumo, padrões entre os itens (causa de fundo), lições aprendidas e o que deu certo; PM-05 movido para "Funcionalidades adiadas ou cortadas"; campo "Estado em 02/12" padronizado; link para o levantamento da LGPD no PM-10; estado em 02/12 conferido na `develop` remota (PM-01, PM-03, PM-05, PM-06, PM-09, PM-10) | [@storch7](https://github.com/storch7) | [@DiegoCarlito](https://github.com/DiegoCarlito) |
 | 1.2 | 06/12/2026 | Inclusão do PM-12 (MSG31 — Reforço de segurança do produto), atualização do PM-06 após `Service#122`/`Front#191` (`close_active_release`) e ajuste na Lição 5 | [@DiegoCarlito](https://github.com/DiegoCarlito) | [@storch7](https://github.com/storch7) |
+| 1.3 | 06/12/2026 | PM-05 resolvido com exclusão segura da última release (Service #125 / Front #192); PM-06 com apenas edição pendente; resumo e linha do tempo atualizados | [@Marcosatc147](https://github.com/Marcosatc147) |  |
