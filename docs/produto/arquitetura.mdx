@@ -151,20 +151,32 @@ usava a média dos últimos 7 dias (planejado × realizado) e dos últimos 30 di
 
 #### Análise de Qualidade (AQ) e janela temporal da release
 
-- **Unidade atômica (`QualityAnalysis`):** cada execução do modelo matemático (disparada pela
-  Action ou por importação/seed) gera um registro de `QualityAnalysis` (AQ) que agrupa
-  atomicamente as cinco camadas calculadas (`CollectedMetric` → `CalculatedMeasure` →
+- **Unidade atômica (`QualityAnalysis`) e análises parciais:** cada execução do modelo matemático
+  (disparada pela Action ou por importação/seed) grava um registro de `QualityAnalysis` (AQ) e as
+  cinco camadas calculadas (`CollectedMetric` → `CalculatedMeasure` →
   `CalculatedSubCharacteristic` → `CalculatedCharacteristic` → `TSQMI`) no mesmo instante
-  `created_at`. Coletas realizadas fora de qualquer release continuam sendo persistidas no
-  histórico do repositório.
+  `created_at`, dentro de `@transaction.atomic` via `persist_all` (`math_model/services.py`),
+  fazendo rollback apenas em erro não identificável. Quando faltam entradas para alguma camada, a
+  AQ é marcada com `is_partial = true` e registra os insumos ausentes em `missing_inputs` (campo de
+  auditoria interna, não exibido ao usuário). Nas consultas de release, uma AQ parcial não herda
+  valores de execuções anteriores. Coletas realizadas fora de qualquer release continuam sendo
+  persistidas no histórico do repositório.
 - **Associação por janela temporal (sem FK):** `QualityAnalysis` e as camadas de medição não
-  possuem chave estrangeira para `Release`. Em tempo de leitura, o Service filtra as AQs dos
-  repositórios da release cujo `created_at` (em data local) esteja no intervalo inclusivo
-  `[start_at, end_at]`. Dessa forma, estender `end_at` ou excluir uma release reflete
-  imediatamente nos painéis sem exigir migração ou reprocessamento de análises.
-- **Linha do tempo contínua:** a primeira release de um produto exige `start_at` explícito;
-  a partir da segunda, o início é contínuo (`end_at + 1 dia` da release mais recente), evitando
-  lacunas ou sobreposições entre janelas de releases consecutivas.
+  possuem chave estrangeira para `Release`. Em tempo de leitura, o módulo
+  `releases/analysis_window.py` (`filter_release_window`, `get_latest_release_analyses` e
+  `latest_analysis_records`) filtra as AQs dos repositórios da release cujo `created_at` (em data
+  local) esteja no intervalo inclusivo `[start_at, end_at]`. Dessa forma, estender `end_at` ou
+  excluir uma release reflete imediatamente nos painéis sem exigir migração ou reprocessamento de
+  análises.
+- **Linha do tempo contínua e regras de edição:** as regras de ciclo de vida ficam centralizadas em
+  `releases/service.py` (`get_next_release_start_at`, `validate_release_end_at`) e
+  `releases/serializers.py`. A primeira release de um produto exige `start_at` explícito; a partir
+  da segunda, o início é contínuo (`end_at + 1 dia` da release mais recente), evitando lacunas ou
+  sobreposições. Após a criação, `start_at` é imutável; apenas a última release pode ter `end_at`
+  alterado livremente (releases com sucessora precisam manter `end_at` na véspera do início
+  seguinte). Quando já existe uma release em andamento e o usuário deseja iniciar outra hoje, a
+  criação aceita `close_active_release` para encerrar atomicamente a release ativa (ontem) e abrir
+  a nova na sequência.
 
 Os endpoints ficam em `/api/v1/organizations/{org}/products/{produto}/`:
 
@@ -285,7 +297,7 @@ sequenceDiagram
     Act->>Svc: POST .../repositories/id/calculate/math-model/
     Svc->>Core: calculate_measures, subcharacteristics, characteristics, tsqmi
     Core-->>Svc: valores calculados
-    Svc->>DB: grava métricas coletadas e valores calculados
+    Svc->>DB: grava QualityAnalysis e as 5 camadas (@transaction.atomic)
     Svc-->>Act: resultado
     Act->>PR: cria ou atualiza comentário com o resultado (em PR/MR)
 ```
@@ -918,10 +930,12 @@ decisão da equipe**.
 - **Alternativas consideradas:** Adicionar FK direta para `Release` em `QualityAnalysis` e em
   todas as camadas calculadas, exigindo resolução da release ativa no momento da coleta e
   migração de dados ao alterar períodos.
-- **Consequências:** Desacopla completamente a coleta (Action) da gestão de releases; mantém o
-  histórico completo do repositório mesmo fora de uma release ativa; permite estender `end_at`
-  ou excluir releases refletindo imediatamente nos dashboards sem migração de dados; e elimina
-  o processo em segundo plano (`APScheduler`).
+- **Consequências:** Desacopla a persistência das análises da gestão de releases (a Action ainda
+  consulta a release vigente em `Action/src/service/service.ts` para obter a data de início, mas o
+  vínculo nos dashboards é resolvido apenas por janela temporal); mantém o histórico completo do
+  repositório mesmo fora de uma release ativa; permite estender `end_at` ou excluir releases
+  refletindo imediatamente nos dashboards sem migração de dados; e elimina o processo em segundo
+  plano (`APScheduler`).
 
 ### ADR 004 - Repositório guarda-chuva com submódulos para o ambiente de desenvolvimento
 
