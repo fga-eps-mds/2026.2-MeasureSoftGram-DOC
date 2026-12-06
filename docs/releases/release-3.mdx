@@ -33,12 +33,12 @@ Legenda: ✅ atendido · 🟡 parcial · ❌ não atendido · ⏳ a verificar.
 | Critério | Situação | Evidência | Observação |
 | --- | --- | --- | --- |
 | Produto em produção/homologação e MVP validado com o cliente | ⏳ | | |
-| Escopo realizado × planejado (histórias aceitas × planejadas) | 🟡 | [Escopo planejado × entregue](#escopo-planejado--entregue) | 29 de 50 pontos da linha de base aceitos; US13.02 com E2E passando e issue aberta |
+| Escopo realizado × planejado (histórias aceitas × planejadas) | 🟡 | [Escopo planejado × entregue](#escopo-planejado--entregue) | 29 de 63 pontos aceitos até 30/11; 63 de 63 fechados no GitHub até 06/12 (validação final na RF em 07/12) |
 | Cobertura ≥ 90%: unitários, integração, sistema e GUI | ⏳ | | |
-| Testes de aceitação executados e documentados | 🟡 | Comentário do E2E por critério em cada issue de US ([Validação por testes E2E](/docs/processo/testes-e2e)) | Vídeo único de demonstração até 30/11 |
+| Testes de aceitação executados e documentados | 🟡 | Comentário do E2E por critério em cada issue de US ([Validação por testes E2E](/docs/processo/testes-e2e), [Comportamento funcional](/docs/comportamento-funcional)) | 16 vídeos E2E publicados na documentação; validação final com o PO na RF |
 | Gerência de configuração: branching, merges, releases com tags | 🟡 | [Gerência de configuração](/docs/processo/gerencia-de-configuracao), [#374](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/374) | Documento publicado; tags da R3 a criar pelos líderes da quinzena |
-| Manual de instalação para o usuário | ⏳ | [#372](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/372) | |
-| Relatório de Encerramento com "Como usamos IA neste semestre" | 🟡 | [Relatório de Encerramento](/docs/releases/relatorio-encerramento), [#373](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/373) | Versão da R3; seções escritas pela equipe na Release Final (07/12) |
+| Manual de instalação para o usuário | ✅ | [Manual de instalação](/docs/produto/manual-instalacao), [#372](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/372) | Publicado em 30/11 |
+| Relatório de Encerramento com "Como usamos IA neste semestre" | ✅ | [Relatório de Encerramento](/docs/releases/relatorio-encerramento), [#373](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/373) | Versão final consolidada em 06/12 para a Release Final (07/12) |
 | Repositório em conformidade com padrões de software livre | ✅ | [#375](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/375) | LICENSE, CONTRIBUTING e código de conduta nos 10 repositórios |
 | `MD_Template.md` com ≥ 8 ciclos | ⏳ | | Individual |
 
@@ -56,7 +56,7 @@ Legenda: ✅ atendido · 🟡 parcial · ❌ não atendido · ⏳ a verificar.
 
 **Linha de base:** escopo da R3 na reunião do time de 09/11 ([ata](/docs/reunioes/reunioes-time/ata-reuniao-time-09-11)).
 A planning de 26/10 não registrou a linha de base, então a de 09/11 é a primeira documentada.
-**Situação em:** 29/11/2026, pelo ZenHub e pelas issues do DOC, com atualização da US36.01 em 06/12/2026 para a Release Final.
+**Situação em:** 06/12/2026, pelo ZenHub e pelas issues do DOC.
 **Aceita** quer dizer validada pelo PO ou com todos os critérios passando no E2E, como combinado em 09/11 e 11/11.
 Os pontos são as estimativas das US no ZenHub. Tasks não têm pontos.
 
@@ -65,16 +65,16 @@ Os pontos são as estimativas das US no ZenHub. Tasks não têm pontos.
 | [US30.01](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/178) Ajustar os limites das faixas de qualidade | MSG30 | 8 | Linha de base | Fechada em 13/11 | ✅ 7 de 7 critérios no E2E |
 | [US30.02](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/179) Gráficos e legendas com as faixas do produto | MSG30 | 8 | Linha de base | Fechada em 13/11 | ✅ 4 de 4 critérios no E2E |
 | [US30.03](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/180) Badge e velocímetro com as faixas | MSG30 | 5 | Linha de base | Fechada em 13/11 | ✅ CA2 e CA3 no E2E; CA1 e CA4 conferidos manualmente |
-| [US15.01](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/136) Coleta no GitLab CI | MSG15 | 8 | Linha de base | Review/QA; componente `measure.yml` mergeado em 27/11 (Action #27) | ✅ Validada pelo PO em 07/11 |
-| [US13.02](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/135) Pesos por AHP no terminal | MSG13 | 8 | Linha de base | Validação dos critérios; bug aberto [#369](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/369) | 🟡 9 de 9 critérios no E2E da CLI (29/11); issue aberta |
+| [US15.01](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/136) Coleta no GitLab CI | MSG15 | 8 | Linha de base | Fechada em 05/12; componente `measure.yml` mergeado em 27/11 (Action #27) | ✅ Validada pelo PO em 07/11 |
+| [US13.02](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/135) Pesos por AHP no terminal | MSG13 | 8 | Linha de base | Fechada em 03/12; bug [#369](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/369) corrigido (CLI #40); tasks #283 e #350 fechadas em 06/12 | ✅ 9 de 9 critérios no E2E da CLI |
 | [US14.01](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/132) Característica segurança | MSG14 | 13 | Linha de base | Removida pelo PO em 11/11 | — |
-| [US13.01](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/276) Pesos por AHP no planejamento da release (web) | MSG13 | 13 | Adicionada em 11/11 | In Progress; PR Front #183 em review | ❌ Pendente |
-| [US37.01](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/336) Usar em inglês ou português | MSG37 | 13* | Adicionada em 20/11 | In Progress; PRs de i18n em review | ❌ Pendente |
+| [US13.01](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/276) Pesos por AHP no planejamento da release (web) | MSG13 | 13 | Adicionada em 11/11 | Fechada em 05/12 (Service #115 e Front #183 mergeados) | 🟡 Fechada; homologação final na RF em 07/12 |
+| [US37.01](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/336) Usar em inglês ou português | MSG37 | 13* | Adicionada em 20/11 | Fechada em 02/12 (Front, CLI e Plugin integrados com Weblate) | 🟡 Fechada; homologação final na RF em 07/12 |
 | US36.01 Excluir a última release | MSG36 | — | Adicionada em 19/11; adiada em 25/11 e retomada para a Release Final | Entregue em 06/12 na API e na web ([Service #125](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/125) / [Front #192](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Front/pull/192)): apenas a última release, ativa ou encerrada, preservando AQs e cinco camadas e bloqueando a exclusão das anteriores | ⏳ Implementação e validações registradas nos PRs; aceite pelo PO ou E2E por critério a confirmar |
 
 \* Estimativa proposta em 29/11, a confirmar pelo time.
 
-A reestruturação do banco (MSG36: vínculo entre análise e release e fim do cron de cálculo) ocupou duas sprints e não tem US: é trabalho técnico, sem pontos. O PR principal ([Service #114](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/114)) foi mergeado em 27/11. A evolução das janelas temporais veio no [Service #119](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/119), e o encerramento atômico da release ativa no [Service #122](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/122) / [Front #191](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Front/pull/191). Em 06/12, a US36.01 foi entregue pelo [Service #125](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/125) / [Front #192](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Front/pull/192): somente a última release pode ser excluída, sem apagar as análises ou abrir lacunas entre as releases restantes. A entrega sem pontuação não altera os totais abaixo, que mantêm a situação de 29/11.
+A reestruturação do banco (MSG36: vínculo entre análise e release e fim do cron de cálculo) ocupou duas sprints e não tem US: é trabalho técnico, sem pontos. O PR principal ([Service #114](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/114)) foi mergeado em 27/11. A atualização dos dados de demonstração foi integrada pelo [Service #120](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/120). A evolução das janelas temporais veio no [Service #119](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/119), e o encerramento atômico da release ativa no [Service #122](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/122) / [Front #191](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Front/pull/191). Em 06/12, a US36.01 foi entregue pelo [Service #125](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/125) / [Front #192](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Front/pull/192): somente a última release pode ser excluída, sem apagar as análises ou abrir lacunas entre as releases restantes. A entrega da US36.01, sem pontuação, não altera os totais abaixo, atualizados até 06/12.
 
 ### Totais
 
@@ -84,16 +84,14 @@ A reestruturação do banco (MSG36: vínculo entre análise e release e fim do c
 | Removido (US14.01) | −13 |
 | Adicionado (US13.01 e US37.01\*) | +26 |
 | **Escopo final** | **63** |
-| Aceito | 29 (46% do escopo final; 78% da linha de base sem a US14.01) |
-| Critérios passando, issue aberta (US13.02) | 8 |
-| Em andamento (US13.01 e US37.01) | 26 |
+| Aceito até 30/11 (US30.01 a 30.03 e US15.01) | 29 (46% do escopo final; 78% da linha de base sem a US14.01) |
+| Fechado entre 01/12 e 06/12 (US37.01\*, US13.02 e US13.01) | 34 (total de 63/63 fechados no GitHub até 06/12; homologação final na RF em 07/12) |
 
 ### Análise
 
-:::caution[A escrever pela equipe]
-Causas do desvio entre planejado e realizado e o que o time aprendeu. A política de IA da disciplina
-pede que esta análise seja feita por pessoas.
-:::
+A análise dos desvios entre planejado e realizado e as lições aprendidas escritas pela equipe
+estão registradas no [Relatório de Encerramento](/docs/releases/relatorio-encerramento#23-análise-dos-desvios)
+(seções 2.3 e 5).
 
 ## Histórico de versão
 
@@ -103,4 +101,5 @@ pede que esta análise seja feita por pessoas.
 | 1.1 | 29/11/2026 | Objetivo sem segurança e alerta de decaimento; escopo planejado × entregue com linha de base de 09/11; critérios atualizados | [@LuizaMaluf](https://github.com/LuizaMaluf) |  |
 | 1.2 | 30/11/2026 | Critérios do Dashboard (DA-R3) com as entregas do MSG38 ([#351](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/351)) | [@thegm445](https://github.com/thegm445) |  |
 | 1.3 | 30/11/2026 | Canvas Analytics atendido: síntese do semestre com o que melhorou, o que piorou e o que o time aprendeu | [@bottinolucas](https://github.com/bottinolucas) |  |
-| 1.4 | 06/12/2026 | US36.01 entregue na API e na web para a Release Final (Service #125 / Front #192), com preservação das análises e atualização das evidências do MSG36 | [@Marcosatc147](https://github.com/Marcosatc147) |  |
+| 1.4 | 06/12/2026 | Critérios e escopo atualizados para 06/12 (manual de instalação, relatório de encerramento, US15.01, US13.02, US13.01 e US37.01) e remissão da análise para o Relatório de Encerramento | [@DiegoCarlito](https://github.com/DiegoCarlito) |  |
+| 1.5 | 06/12/2026 | US36.01 entregue na API e na web para a Release Final (Service #125 / Front #192), com preservação das análises e atualização das evidências do MSG36 | [@Marcosatc147](https://github.com/Marcosatc147) |  |
