@@ -1,0 +1,13 @@
+{
+ "repositorio": "2026.2-MeasureSoftGram-CLI",
+ "sha": "14c65bfc27361a1459ac1f0ff870f19a484b07d4",
+ "pr": 48,
+ "coletado_em": "2026-12-06T04:04:26+00:00",
+ "revisao_sonar": "14c65bfc27361a1459ac1f0ff870f19a484b07d4",
+ "analise_sonar_em": "2026-12-06T04:03:09+0000",
+ "confere": true,
+ "situacao": "coletado",
+ "arquivo": "fga-eps-mds-2026.2-MeasureSoftGram-CLI-12-06-2026-04-04-26-develop.json",
+ "componentes": 86,
+ "faltam_no_msgram": []
+}
