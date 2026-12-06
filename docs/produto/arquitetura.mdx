@@ -24,6 +24,10 @@ Em **25/10/2026** o documento passou a incluir o repositório
 [2026.2-MeasureSoftGram-Platform](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Platform),
 que reúne os demais como submódulos e sobe o ambiente integrado de desenvolvimento.
 
+Em **29/11/2026** o documento foi atualizado para registrar a entidade `QualityAnalysis` (AQ),
+a remoção do cron job diário de releases (`APScheduler`) e a associação entre `Release` e
+`QualityAnalysis` por janela temporal contínua sem chave estrangeira ([MSG36](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/309)).
+
 :::
 
 ## Visão geral
@@ -59,7 +63,7 @@ arquiteturais, o impacto do MVP de 2026.2, as metas e restrições e as decisõe
 | --- | --- | --- | --- |
 | Core | Modelo matemático de qualidade: medidas, subcaracterísticas, características e TSQMI | Python 3.10+, pandas, numpy, marshmallow | PyPI `msgram_core` (1.5.5rc1 no `develop`) |
 | Parser | Extração e normalização de métricas do SonarQube (estático) e do GitHub (dinâmico), por plugins | Python 3.9+, pandas, requests | PyPI `msgram-parser` (1.2.3rc1) |
-| Service | API REST, autenticação, persistência, cálculo via Core, job diário de releases e dados dos dashboards por release | Django 5.2, DRF 3.18, django-allauth, APScheduler, gunicorn, Python 3.12, uv | Imagem Docker própria (DockerHub) |
+| Service | API REST, autenticação, persistência, cálculo via Core e dados dos dashboards por janela temporal de release | Django 5.2, DRF 3.18, django-allauth, gunicorn, Python 3.12, uv | Imagem Docker própria (DockerHub) |
 | Front | Interface web: organizações, produtos, repositórios, releases e dashboards nativos (ECharts) | Next.js 12.2, React 18, MUI 5, ECharts, TypeScript, pnpm | Imagem Docker própria (DockerHub) |
 | CLI | Extração e cálculo local, sem acesso ao Service | Python 3.9+ | PyPI `msgram` (3.3.1rc2) |
 | Action | Coleta métricas no CI do usuário (GitHub Actions e GitLab CI/CD), envia ao Service e comenta o resultado no PR/MR | TypeScript, `@actions/*`, octokit, axios, runtime node20 | GitHub Action e componente/imagem GitLab CI/CD |
@@ -144,6 +148,35 @@ medida, métrica ou TSQMI) em uma release é o do **último cálculo feito entre
 e o dia de `end_at`**, ambos inclusive, a mesma regra do gráfico de pulso. Release sem análise
 aparece como "sem dado", e não como zero. Por isso os valores podem diferir dos do Grafana, que
 usava a média dos últimos 7 dias (planejado × realizado) e dos últimos 30 dias (radar).
+
+#### Análise de Qualidade (AQ) e janela temporal da release
+
+- **Unidade atômica (`QualityAnalysis`) e análises parciais:** cada execução do modelo matemático
+  (disparada pela Action ou por importação/seed) grava um registro de `QualityAnalysis` (AQ) e as
+  cinco camadas calculadas (`CollectedMetric` → `CalculatedMeasure` →
+  `CalculatedSubCharacteristic` → `CalculatedCharacteristic` → `TSQMI`) no mesmo instante
+  `created_at`, dentro de `@transaction.atomic` via `persist_all` (`math_model/services.py`),
+  fazendo rollback apenas em erro não identificável. Quando faltam entradas para alguma camada, a
+  AQ é marcada com `is_partial = true` e registra os insumos ausentes em `missing_inputs` (campo de
+  auditoria interna, não exibido ao usuário). Nas consultas de release, uma AQ parcial não herda
+  valores de execuções anteriores. Coletas realizadas fora de qualquer release continuam sendo
+  persistidas no histórico do repositório.
+- **Associação por janela temporal (sem FK):** `QualityAnalysis` e as camadas de medição não
+  possuem chave estrangeira para `Release`. Em tempo de leitura, o módulo
+  `releases/analysis_window.py` (`filter_release_window`, `get_latest_release_analyses` e
+  `latest_analysis_records`) filtra as AQs dos repositórios da release cujo `created_at` (em data
+  local) esteja no intervalo inclusivo `[start_at, end_at]`. Dessa forma, estender `end_at` ou
+  excluir uma release reflete imediatamente nos painéis sem exigir migração ou reprocessamento de
+  análises.
+- **Linha do tempo contínua e regras de edição:** as regras de ciclo de vida ficam centralizadas em
+  `releases/service.py` (`get_next_release_start_at`, `validate_release_end_at`) e
+  `releases/serializers.py`. A primeira release de um produto exige `start_at` explícito; a partir
+  da segunda, o início é contínuo (`end_at + 1 dia` da release mais recente), evitando lacunas ou
+  sobreposições. Após a criação, `start_at` é imutável; apenas a última release pode ter `end_at`
+  alterado livremente (releases com sucessora precisam manter `end_at` na véspera do início
+  seguinte). Quando já existe uma release em andamento e o usuário deseja iniciar outra hoje, a
+  criação aceita `close_active_release` para encerrar atomicamente a release ativa (ontem) e abrir
+  a nova na sequência.
 
 Os endpoints ficam em `/api/v1/organizations/{org}/products/{produto}/`:
 
@@ -236,19 +269,13 @@ existente roda dentro do processo do Service.
 
 ### Concorrência dentro do Service
 
-Existem dois mecanismos, ambos internos ao processo Django:
+Existe um mecanismo interno ao processo Django:
 
-1. **Job agendado diário (APScheduler).** O app `releases` registra um `BackgroundScheduler`
-   no boot de cada worker. O job `get_releases_and_create_results` roda à meia-noite
-   (`America/Sao_Paulo`) e calcula as características das releases que terminam no dia. Para
-   não rodar uma vez por worker, o primeiro worker que obtém um advisory lock do PostgreSQL
-   (`pg_try_advisory_lock`, em `releases/jobs.py`) vira o dono do scheduler; os demais não
-   agendam nada.
-2. **Thread de onboarding na criação de repositório.** Ao cadastrar um repositório, o Service
-   dispara uma `threading.Thread` com `daemon=True` (`organizations/views.py`). Ela tenta
-   acionar um workflow do GitHub Actions do usuário pela API do GitHub e, se não conseguir,
-   gera métricas simuladas para a interface não ficar vazia. Não há fila, persistência nem
-   retentativa: se o worker reiniciar durante a execução, a tarefa se perde.
+- **Thread de onboarding na criação de repositório.** Ao cadastrar um repositório, o Service
+  dispara uma `threading.Thread` com `daemon=True` (`organizations/views.py`). Ela tenta
+  acionar um workflow do GitHub Actions do usuário pela API do GitHub e, se não conseguir,
+  gera métricas simuladas para a interface não ficar vazia. Não há fila, persistência nem
+  retentativa: se o worker reiniciar durante a execução, a tarefa se perde.
 
 ### Fluxo de coleta e cálculo
 
@@ -270,24 +297,9 @@ sequenceDiagram
     Act->>Svc: POST .../repositories/id/calculate/math-model/
     Svc->>Core: calculate_measures, subcharacteristics, characteristics, tsqmi
     Core-->>Svc: valores calculados
-    Svc->>DB: grava métricas coletadas e valores calculados
+    Svc->>DB: grava QualityAnalysis e as 5 camadas (@transaction.atomic)
     Svc-->>Act: resultado
     Act->>PR: cria ou atualiza comentário com o resultado (em PR/MR)
-```
-
-### Job diário de releases
-
-```mermaid
-sequenceDiagram
-    participant Sched as APScheduler (worker líder)
-    participant DB as PostgreSQL
-    participant Core as Core (in-process)
-
-    Note over Sched: todo dia à meia-noite
-    Sched->>DB: pg_try_advisory_lock
-    Sched->>DB: busca releases que terminam hoje
-    Sched->>Core: calculate_characteristics por repositório
-    Sched->>DB: grava CalculatedCharacteristic vinculada à release
 ```
 
 ### Processos efêmeros
@@ -355,7 +367,7 @@ Projeto Django em `src/`, com um app por entidade do domínio:
 | `measures`, `subcharacteristics`, `characteristics` | Entidades suportadas e valores calculados de cada nível do modelo; matriz de balanceamento |
 | `tsqmi` | Nota final de qualidade |
 | `goals` | Metas de qualidade (equalizador) |
-| `releases` | Releases, job diário de cálculo e dados dos dashboards por release |
+| `releases` | Releases (janelas temporais contínuas) e dados dos dashboards por release |
 | `release_configuration` | Configuração do modelo por produto |
 | `math_model` | Endpoint de cálculo usado pela Action |
 | `entity_trees` | Árvore de relacionamento entre entidades de qualidade |
@@ -657,9 +669,9 @@ flowchart LR
 ## Modelo de dados
 
 O modelo abaixo foi extraído dos `models.py` do Service. Tabelas de infraestrutura de
-terceiros (autenticação do Django, `authtoken`, `allauth`, `django_apscheduler`) ficam fora do
-escopo. Os apps `entity_trees` e `math_model` não têm modelos próprios. Para
-legibilidade, o diagrama mostra os atributos das entidades principais.
+terceiros (autenticação do Django, `authtoken`, `allauth`) ficam fora do escopo. O app
+`entity_trees` não possui modelos próprios; já `math_model` mantém `QualityAnalysis` como
+registro de execução. Para legibilidade, o diagrama mostra os atributos das entidades principais.
 
 ```mermaid
 erDiagram
@@ -682,12 +694,18 @@ erDiagram
     SUPPORTED_MEASURE ||--o{ CALCULATED_MEASURE : origina
     SUPPORTED_SUBCHARACTERISTIC ||--o{ CALCULATED_SUBCHARACTERISTIC : origina
     SUPPORTED_CHARACTERISTIC ||--o{ CALCULATED_CHARACTERISTIC : origina
+    REPOSITORY ||--o{ QUALITY_ANALYSIS : registra
+    RELEASE_CONFIGURATION |o--o{ QUALITY_ANALYSIS : parametriza
+    QUALITY_ANALYSIS ||--o{ COLLECTED_METRIC : agrupa
+    QUALITY_ANALYSIS ||--o{ CALCULATED_MEASURE : agrupa
+    QUALITY_ANALYSIS ||--o{ CALCULATED_SUBCHARACTERISTIC : agrupa
+    QUALITY_ANALYSIS ||--o{ CALCULATED_CHARACTERISTIC : agrupa
+    QUALITY_ANALYSIS ||--o{ TSQMI : agrupa
     REPOSITORY ||--o{ COLLECTED_METRIC : armazena
     REPOSITORY ||--o{ CALCULATED_MEASURE : armazena
     REPOSITORY ||--o{ CALCULATED_SUBCHARACTERISTIC : armazena
     REPOSITORY ||--o{ CALCULATED_CHARACTERISTIC : armazena
     REPOSITORY ||--o{ TSQMI : armazena
-    RELEASE |o--o{ CALCULATED_CHARACTERISTIC : "associada a"
 
     CUSTOM_USER {
         bigint id PK
@@ -741,6 +759,14 @@ erDiagram
         json data
         bigint product_id FK
     }
+    QUALITY_ANALYSIS {
+        bigint id PK
+        datetime created_at
+        boolean is_partial
+        json missing_inputs
+        bigint repository_id FK
+        bigint release_configuration_id FK
+    }
     COLLECTED_METRIC {
         bigint id PK
         float value
@@ -750,6 +776,7 @@ erDiagram
         datetime created_at
         bigint metric_id FK
         bigint repository_id FK
+        bigint analysis_id FK
     }
     CALCULATED_CHARACTERISTIC {
         bigint id PK
@@ -757,7 +784,7 @@ erDiagram
         datetime created_at
         bigint characteristic_id FK
         bigint repository_id FK
-        bigint release_id FK
+        bigint analysis_id FK
     }
     BALANCE_MATRIX {
         bigint id PK
@@ -770,6 +797,7 @@ erDiagram
         float value
         datetime created_at
         bigint repository_id FK
+        bigint analysis_id FK
     }
 ```
 
@@ -778,10 +806,12 @@ Observações sobre o modelo:
 - **Mudança desde 2026.1:** `Release` ganhou a relação N:M `repositories` com `Repository`
   (migração `releases/0003_release_repositories`), que define quais repositórios compõem uma
   release.
-- **Métricas coletadas não se ligam a release.** `CollectedMetric`, `CalculatedMeasure`,
-  `CalculatedSubCharacteristic` e `TSQMI` conhecem só o repositório e a data. Apenas
-  `CalculatedCharacteristic` tem FK para `Release`. A agregação por release é feita por janela
-  de tempo (`start_at` a `end_at`), não por vínculo.
+- **Execução atômica via `QualityAnalysis` e associação por janela temporal:** `QualityAnalysis`
+  (AQ) agrupa todas as cinco camadas calculadas em uma execução (`CollectedMetric`,
+  `CalculatedMeasure`, `CalculatedSubCharacteristic`, `CalculatedCharacteristic` e `TSQMI`)
+  por meio de `analysis_id`. Nenhuma dessas tabelas possui chave estrangeira para `Release`:
+  a associação a uma release é avaliada em tempo de leitura pela janela temporal contínua
+  (`[start_at, end_at]`).
 - **Rastreabilidade até o arquivo já tem base no modelo.** `CollectedMetric` guarda `path` e
   `qualifier`, o que permite associar métricas a arquivos de código-fonte.
 - `Goal` e `ReleaseConfiguration` usam querysets imutáveis: uma nova meta ou configuração gera
@@ -800,7 +830,7 @@ O MER textual completo e o diagrama lógico gerado por `graph_models` estão no
 | Versões do Core divergentes entre Service, CLI e Core | Resultados podem diferir entre o fluxo hospedado e a CLI; exige código de compatibilidade no Service | MSG-05 |
 | MCP autentica com conta de serviço fixa | Todas as consultas via IA usam a mesma identidade, sem controle de acesso por usuário | MSG-50 |
 | Thread de onboarding sem fila nem retentativa | Falhas silenciosas se o worker reiniciar | Visão de processo |
-| Métricas coletadas sem vínculo com release | Planejado × realizado depende de janela de tempo, não de vínculo explícito | Modelo de dados |
+| `QualityAnalysis` sem FK direta para `Release` | Associação por janela temporal contínua (`[start_at, end_at]`) em tempo de leitura; exige linha do tempo contínua entre releases consecutivas | Modelo de dados / ADR 003 |
 | Pacotes do Core com nomes genéricos (`core`, `util`, `resources`) | Risco de conflito de nomes com outros pacotes do ambiente | Visão de desenvolvimento |
 | Submódulos do Platform fixados em commits | O clone traz o commit registrado no Platform, não o último do `develop`; sem atualização periódica (`git submodule update --remote`), o ambiente integrado fica defasado | Visão de desenvolvimento |
 | `nginx/default.conf` do Platform é cópia do `deploy/nginx` do Service | Mudanças de rota em produção não chegam sozinhas ao ambiente de desenvolvimento, e os dois podem divergir | Ambiente integrado de desenvolvimento |
@@ -851,8 +881,8 @@ arquitetura nestes pontos:
 
 ## Decisões arquiteturais
 
-As ADRs 002 (US07.01) e 004 foram aceitas e implementadas. As ADRs 001 e 003 foram
-levantadas no [Diagnóstico](../diagnostico/diagnostico.mdx) e na Lean Inception e **aguardam
+As ADRs 002 (US07.01), 003 (MSG36) e 004 foram aceitas e implementadas. A ADR 001 foi
+levantada no [Diagnóstico](../diagnostico/diagnostico.mdx) e na Lean Inception e **aguarda
 decisão da equipe**.
 
 ### ADR 001 - Repositórios `2026.2-*` como conjunto canônico
@@ -884,17 +914,28 @@ decisão da equipe**.
   antigos, que usavam médias de 7 e de 30 dias. O Plugin, fora do escopo do semestre, não foi
   migrado.
 
-### ADR 003 - Vínculo explícito entre métricas coletadas e release
+### ADR 003 - Agrupamento em `QualityAnalysis` e associação por janela temporal contínua da Release
 
-- **Status:** Proposta
-- **Contexto:** Apenas `CalculatedCharacteristic` referencia `Release`; os demais valores são
-  agregados por janela de tempo. Planejado × realizado e a comparação entre releases dependem
-  dessa associação.
-- **Decisão proposta:** Adicionar a referência à release nas métricas coletadas e nos valores
-  calculados, com migração dos dados existentes pela janela de tempo.
-- **Alternativas consideradas:** Manter a agregação por janela de tempo.
-- **Consequências:** Consultas por release ficam diretas e auditáveis. Exige migração de dados
-  e ajuste na Action e no job diário.
+- **Status:** Aceita e implementada ([MSG36](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/309))
+- **Contexto:** Anteriormente, apenas `CalculatedCharacteristic` possuía FK para `Release`
+  (populada por um cron job diário com `APScheduler` que gerava registros sintéticos), enquanto
+  as demais camadas não possuíam vínculo explícito entre si por execução. A proposta inicial
+  considerava adicionar FK de `Release` em todas as camadas de medição.
+- **Decisão:** Criar a entidade `QualityAnalysis` (AQ) para agrupar atomicamente as cinco
+  camadas de cada execução (`CollectedMetric` a `TSQMI`), remover qualquer FK para `Release`
+  nas camadas e na própria `QualityAnalysis`, eliminar o cron job diário (`APScheduler`) e
+  fazer com que cada `Release` atue como uma **janela temporal contínua** (`[start_at, end_at]`,
+  com `start_at` contínuo a partir de `end_at + 1 dia` da release anterior), avaliada em tempo
+  de leitura.
+- **Alternativas consideradas:** Adicionar FK direta para `Release` em `QualityAnalysis` e em
+  todas as camadas calculadas, exigindo resolução da release ativa no momento da coleta e
+  migração de dados ao alterar períodos.
+- **Consequências:** Desacopla a persistência das análises da gestão de releases (a Action ainda
+  consulta a release vigente em `Action/src/service/service.ts` para obter a data de início, mas o
+  vínculo nos dashboards é resolvido apenas por janela temporal); mantém o histórico completo do
+  repositório mesmo fora de uma release ativa; permite estender `end_at` ou excluir releases
+  refletindo imediatamente nos dashboards sem migração de dados; e elimina o processo em segundo
+  plano (`APScheduler`).
 
 ### ADR 004 - Repositório guarda-chuva com submódulos para o ambiente de desenvolvimento
 
@@ -938,3 +979,4 @@ decisão da equipe**.
 | 1.4 | 21/10/2026 | Padronização: título, caixas de aviso e histórico; correções de consistência | [@MilenaFRocha](https://github.com/MilenaFRocha) |  |
 | 1.5 | 25/10/2026 | docs(arquitetura): inclui o repositório Platform (ambiente integrado de desenvolvimento e ADR 004) | [@storch7](https://github.com/storch7) |  |
 | 1.6 | 13/11/2026 | docs(arquitetura): atualiza referências de coleta e suporte ao GitLab CI/CD | [@DiegoCarlito](https://github.com/DiegoCarlito) |  |
+| 1.7 | 29/11/2026 | docs(arquitetura): documenta QualityAnalysis (AQ), janela temporal contínua da Release e ADR 003 | [@luciano-freitas-melo](https://github.com/luciano-freitas-melo) |  |
