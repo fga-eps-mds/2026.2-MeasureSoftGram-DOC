@@ -1,0 +1,13 @@
+{
+ "repositorio": "2026.2-MeasureSoftGram-Plugin",
+ "sha": "27202cb6fdb9e005b8f35268c22b72ff399054fd",
+ "pr": 24,
+ "coletado_em": "2026-12-06T18:33:46+00:00",
+ "revisao_sonar": "27202cb6fdb9e005b8f35268c22b72ff399054fd",
+ "analise_sonar_em": "2026-12-06T18:32:18+0000",
+ "confere": true,
+ "situacao": "coletado",
+ "arquivo": "fga-eps-mds-2026.2-MeasureSoftGram-Plugin-12-06-2026-18-33-46-develop.json",
+ "componentes": 108,
+ "faltam_no_msgram": []
+}
