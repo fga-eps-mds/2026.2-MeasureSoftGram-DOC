@@ -1,11 +1,53 @@
 {
  "fonte": "API do GitHub (commits)",
- "coletado_em": "2026-12-06T03:12:40+00:00",
+ "coletado_em": "2026-12-07T03:13:43+00:00",
  "organizacao": "fga-eps-mds",
  "repositorio": "2026.2-MeasureSoftGram-CLI",
  "desde": "2026-08-24",
  "branch": "develop",
  "commits": [
+  {
+   "sha": "24bdda5cc2b7df91c86380844b5b6247b19ccca0",
+   "date": "2026-12-06T14:58:20Z",
+   "author": "DiegoCarlito",
+   "message": "docs(weights): [TASK13.02.05] cobre caso de borda de pesos zerados e documenta msgram weights no README (#49)",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "README.md",
+     "status": "modified",
+     "additions": 46,
+     "deletions": 0
+    },
+    {
+     "filename": "tests/unit/test_weight_validation.py",
+     "status": "modified",
+     "additions": 36,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "14c65bfc27361a1459ac1f0ff870f19a484b07d4",
+   "date": "2026-12-06T03:58:36Z",
+   "author": "github-actions[bot]",
+   "message": "chore(i18n): atualiza o msgram.pot com as mensagens novas do código (#48)",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "src/cli/locale/msgram.pot",
+     "status": "modified",
+     "additions": 9,
+     "deletions": 9
+    },
+    {
+     "filename": "src/cli/locale/pt_BR/LC_MESSAGES/msgram.po",
+     "status": "modified",
+     "additions": 11,
+     "deletions": 11
+    }
+   ]
+  },
   {
    "sha": "368445ac829f69be3dc649fb8efd31746e5eb451",
    "date": "2026-12-06T02:52:33Z",
@@ -2707,5 +2749,5 @@
    ]
   }
  ],
- "detalhes_novos": 3
+ "detalhes_novos": 2
 }

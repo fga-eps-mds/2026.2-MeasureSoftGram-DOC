@@ -1,11 +1,104 @@
 {
  "fonte": "API do GitHub (commits)",
- "coletado_em": "2026-12-04T03:13:27+00:00",
+ "coletado_em": "2026-12-07T03:13:43+00:00",
  "organizacao": "fga-eps-mds",
  "repositorio": "2026.2-MeasureSoftGram-Service",
  "desde": "2026-08-24",
  "branch": "develop",
  "commits": [
+  {
+   "sha": "e7af70942a26e045d5e11d48f6bd30b1dc693b93",
+   "date": "2026-12-06T22:04:26Z",
+   "author": "Marcosatc147",
+   "message": "feat(releases): [US36.01] implementa exclusão segura da última release (#125)",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "src/releases/migrations/0004_release_product_end_id_idx.py",
+     "status": "added",
+     "additions": 12,
+     "deletions": 0
+    },
+    {
+     "filename": "src/releases/models.py",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "src/releases/serializers.py",
+     "status": "modified",
+     "additions": 17,
+     "deletions": 1
+    },
+    {
+     "filename": "src/releases/service.py",
+     "status": "modified",
+     "additions": 36,
+     "deletions": 1
+    },
+    {
+     "filename": "src/releases/tests/test_release_deletion.py",
+     "status": "added",
+     "additions": 217,
+     "deletions": 0
+    },
+    {
+     "filename": "src/releases/views.py",
+     "status": "modified",
+     "additions": 26,
+     "deletions": 4
+    }
+   ]
+  },
+  {
+   "sha": "a28df1ab8d26f04a98be85a5e272cd67d82bfef5",
+   "date": "2026-12-06T18:30:42Z",
+   "author": "DiegoCarlito",
+   "message": "docs(readme): [TASK32.05] documenta limpar_seed_demo, seed_e2e e AHP (#124)",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "README.md",
+     "status": "modified",
+     "additions": 9,
+     "deletions": 1
+    }
+   ]
+  },
+  {
+   "sha": "7d9294f01485dfbd641ef4eba03513f40ea24ec8",
+   "date": "2026-12-06T03:35:38Z",
+   "author": "MilenaFRocha",
+   "message": "refactor(release-config): valida os pesos pela regra do Core (msgram-core 1.5.5rc8) (#123)",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "pyproject.toml",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 1
+    },
+    {
+     "filename": "src/release_configuration/models.py",
+     "status": "modified",
+     "additions": 33,
+     "deletions": 27
+    },
+    {
+     "filename": "src/release_configuration/tests.py",
+     "status": "modified",
+     "additions": 93,
+     "deletions": 0
+    },
+    {
+     "filename": "uv.lock",
+     "status": "modified",
+     "additions": 5,
+     "deletions": 5
+    }
+   ]
+  },
   {
    "sha": "b88a03d1985c175a2353c6176956f1f8e65e3a96",
    "date": "2026-12-04T01:56:34Z",

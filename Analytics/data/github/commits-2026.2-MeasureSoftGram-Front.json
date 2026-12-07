@@ -1,11 +1,143 @@
 {
  "fonte": "API do GitHub (commits)",
- "coletado_em": "2026-12-06T03:12:40+00:00",
+ "coletado_em": "2026-12-07T03:13:43+00:00",
  "organizacao": "fga-eps-mds",
  "repositorio": "2026.2-MeasureSoftGram-Front",
  "desde": "2026-08-24",
  "branch": "develop",
  "commits": [
+  {
+   "sha": "6a0263ad7a8dcc48fffb4cf7ae17532b6aa193f4",
+   "date": "2026-12-06T22:09:31Z",
+   "author": "Marcosatc147",
+   "message": "feat(releases): [US36.01] adiciona interface de exclusão da última release (#192)",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "e2e/us36-01-excluir-release.e2e.ts",
+     "status": "added",
+     "additions": 63,
+     "deletions": 0
+    },
+    {
+     "filename": "public/locales/en/releases.json",
+     "status": "modified",
+     "additions": 13,
+     "deletions": 1
+    },
+    {
+     "filename": "public/locales/pt/releases.json",
+     "status": "modified",
+     "additions": 13,
+     "deletions": 1
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/components/ReleasesList/ReleasesTable/ReleasesTable.tsx",
+     "status": "modified",
+     "additions": 105,
+     "deletions": 37
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/components/ReleasesList/ReleasesTable/tests/ReleaseDeletion.spec.tsx",
+     "status": "added",
+     "additions": 109,
+     "deletions": 0
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/components/ReleasesList/tests/__snapshots__/ReleasList.spec.tsx.snap",
+     "status": "modified",
+     "additions": 6,
+     "deletions": 0
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/releases/Releases.tsx",
+     "status": "modified",
+     "additions": 3,
+     "deletions": 1
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/releases/tests/__snapshots__/Releases.spec.tsx.snap",
+     "status": "modified",
+     "additions": 6,
+     "deletions": 0
+    },
+    {
+     "filename": "src/shared/customTypes/product.ts",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 0
+    },
+    {
+     "filename": "src/shared/services/product.ts",
+     "status": "modified",
+     "additions": 4,
+     "deletions": 0
+    },
+    {
+     "filename": "src/shared/services/tests/product.spec.ts",
+     "status": "modified",
+     "additions": 11,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "c98a8991ebcaab4f40451124994e0707b03419a2",
+   "date": "2026-12-06T12:40:45Z",
+   "author": "luciano-freitas-melo",
+   "message": "fix(releases): [BUG36.01][BUG36.02] integra close_active_release e revalida lista de releases (#191)",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "public/locales/en/plan_release.json",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "public/locales/pt/plan_release.json",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/releases/Releases.tsx",
+     "status": "modified",
+     "additions": 4,
+     "deletions": 5
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/releases/create/ReleaseCreation.tsx",
+     "status": "modified",
+     "additions": 48,
+     "deletions": 17
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/releases/create/components/BasicInfoForm/BasicInfoForm.tsx",
+     "status": "modified",
+     "additions": 20,
+     "deletions": 1
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/releases/create/tests/ReleaseCreation.spec.tsx",
+     "status": "modified",
+     "additions": 101,
+     "deletions": 0
+    },
+    {
+     "filename": "src/shared/customTypes/preConfig.ts",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "src/shared/hooks/useReleaseList.ts",
+     "status": "added",
+     "additions": 29,
+     "deletions": 0
+    }
+   ]
+  },
   {
    "sha": "8d923ff862092980f856f4a3b2066d07689655cb",
    "date": "2026-12-05T19:58:50Z",
@@ -18376,5 +18508,5 @@
    ]
   }
  ],
- "detalhes_novos": 1
+ "detalhes_novos": 2
 }

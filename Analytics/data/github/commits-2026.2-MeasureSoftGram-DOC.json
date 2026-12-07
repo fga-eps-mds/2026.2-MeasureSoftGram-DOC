@@ -1,11 +1,974 @@
 {
  "fonte": "API do GitHub (commits)",
- "coletado_em": "2026-12-06T03:12:40+00:00",
+ "coletado_em": "2026-12-07T03:13:43+00:00",
  "organizacao": "fga-eps-mds",
  "repositorio": "2026.2-MeasureSoftGram-DOC",
  "desde": "2026-08-24",
  "branch": "(padrão)",
  "commits": [
+  {
+   "sha": "d559e024a9a7f12e17b46ceb52079122186b69d3",
+   "date": "2026-12-07T02:35:14Z",
+   "author": "MilenaFRocha",
+   "message": "Merge pull request #417 from fga-eps-mds/docs/video-us13.02",
+   "parents": 2,
+   "files": [
+    {
+     "filename": "docs/comportamento-funcional/comportamento-funcional.mdx",
+     "status": "modified",
+     "additions": 8,
+     "deletions": 0
+    },
+    {
+     "filename": "src/components/VideosUS/index.tsx",
+     "status": "modified",
+     "additions": 9,
+     "deletions": 4
+    },
+    {
+     "filename": "static/videos/comportamento-funcional/US13.02.mp4",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "static/videos/comportamento-funcional/manifest-cli.json",
+     "status": "added",
+     "additions": 202,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "ab5eb714cb7c5a4a690664541e332ca752559b2a",
+   "date": "2026-12-07T02:25:04Z",
+   "author": "MilenaFRocha",
+   "message": "docs(comportamento-funcional): vídeo da US13.02 (msgram weights) no terminal",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "docs/comportamento-funcional/comportamento-funcional.mdx",
+     "status": "modified",
+     "additions": 8,
+     "deletions": 0
+    },
+    {
+     "filename": "src/components/VideosUS/index.tsx",
+     "status": "modified",
+     "additions": 9,
+     "deletions": 4
+    },
+    {
+     "filename": "static/videos/comportamento-funcional/US13.02.mp4",
+     "status": "added",
+     "additions": 0,
+     "deletions": 0
+    },
+    {
+     "filename": "static/videos/comportamento-funcional/manifest-cli.json",
+     "status": "added",
+     "additions": 202,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "b911fc6f813ec3fb74b0b883442e614bb101289b",
+   "date": "2026-12-07T02:12:10Z",
+   "author": "storch7",
+   "message": "Merge pull request #416 from fga-eps-mds/docs/squad2-decisoes-e-uso-de-ia",
+   "parents": 2,
+   "files": [
+    {
+     "filename": "docs/equipe/uso-de-ia.mdx",
+     "status": "modified",
+     "additions": 4,
+     "deletions": 0
+    },
+    {
+     "filename": "docs/planejamento/decisoes.mdx",
+     "status": "modified",
+     "additions": 14,
+     "deletions": 0
+    },
+    {
+     "filename": "docs/releases/relatorio-encerramento.mdx",
+     "status": "modified",
+     "additions": 6,
+     "deletions": 1
+    }
+   ]
+  },
+  {
+   "sha": "aa406a2eb3295064e0b265fd206760e86aebf692",
+   "date": "2026-12-07T01:51:07Z",
+   "author": "DiegoCarlito",
+   "message": "docs(ia): adiciona relato de uso de IA do Diego (Squad 2)",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "docs/equipe/uso-de-ia.mdx",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 1
+    }
+   ]
+  },
+  {
+   "sha": "6b28ea1a63985b92839445a9dffe2b6df932b995",
+   "date": "2026-12-07T01:36:50Z",
+   "author": "DiegoCarlito",
+   "message": "docs(ia): adiciona relato de uso de IA do Guilherme Storch (Squad 2)",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "docs/equipe/uso-de-ia.mdx",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 1
+    }
+   ]
+  },
+  {
+   "sha": "c2c363fdbd96b8d8f7006db4ad73f1a7bb144a83",
+   "date": "2026-12-07T01:35:20Z",
+   "author": "DiegoCarlito",
+   "message": "docs: integra decisões técnicas, uso de IA e continuidade do Squad 2",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "docs/equipe/uso-de-ia.mdx",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 0
+    },
+    {
+     "filename": "docs/planejamento/decisoes.mdx",
+     "status": "modified",
+     "additions": 14,
+     "deletions": 0
+    },
+    {
+     "filename": "docs/releases/relatorio-encerramento.mdx",
+     "status": "modified",
+     "additions": 6,
+     "deletions": 1
+    }
+   ]
+  },
+  {
+   "sha": "14a78e84f0c5e72e8cac2f0866e62401edb8f073",
+   "date": "2026-12-07T01:20:20Z",
+   "author": "DiegoCarlito",
+   "message": "Merge pull request #414 from fga-eps-mds/docs/us36.01-exclusao-ultima-release",
+   "parents": 2,
+   "files": [
+    {
+     "filename": "docs/releases/post-mortem.mdx",
+     "status": "modified",
+     "additions": 38,
+     "deletions": 22
+    },
+    {
+     "filename": "docs/releases/release-3.mdx",
+     "status": "modified",
+     "additions": 3,
+     "deletions": 2
+    }
+   ]
+  },
+  {
+   "sha": "2ca1253ee4b6cdc8dcdba79a18c5cff321c9a8e5",
+   "date": "2026-12-07T00:04:49Z",
+   "author": "MilenaFRocha",
+   "message": "Merge pull request #415 from fga-eps-mds/ci/coleta-por-evento",
+   "parents": 2,
+   "files": [
+    {
+     "filename": "docs/metricas/coleta-de-dados.mdx",
+     "status": "modified",
+     "additions": 25,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "b28a226ce7ad4591a0715442c4cdeab67c3e4f9c",
+   "date": "2026-12-06T23:54:21Z",
+   "author": "MilenaFRocha",
+   "message": "docs(metricas): template do DOC para a próxima turma na página de coleta",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "docs/metricas/coleta-de-dados.mdx",
+     "status": "modified",
+     "additions": 25,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "f37573c3576fd1cb0450190058ae5dc07d0ba562",
+   "date": "2026-12-06T23:06:11Z",
+   "author": "Marcosatc147",
+   "message": "merge: integra main e resolve conflitos da documentação da US36.01",
+   "parents": 2,
+   "files": [
+    {
+     "filename": "docs/intro.mdx",
+     "status": "modified",
+     "additions": 4,
+     "deletions": 6
+    },
+    {
+     "filename": "docs/releases/release-3.mdx",
+     "status": "modified",
+     "additions": 17,
+     "deletions": 18
+    }
+   ]
+  },
+  {
+   "sha": "9c5c2a328851ed939291a75c257445b6ee93f887",
+   "date": "2026-12-06T23:01:48Z",
+   "author": "Marcosatc147",
+   "message": "Merge pull request #413 from fga-eps-mds/docs/atualiza-intro-release-3",
+   "parents": 2,
+   "files": [
+    {
+     "filename": "docs/intro.mdx",
+     "status": "modified",
+     "additions": 4,
+     "deletions": 6
+    },
+    {
+     "filename": "docs/releases/release-3.mdx",
+     "status": "modified",
+     "additions": 16,
+     "deletions": 17
+    }
+   ]
+  },
+  {
+   "sha": "8400d0a25f0c9e38b9a2939ecd0586a93c14cefd",
+   "date": "2026-12-06T22:41:19Z",
+   "author": "Marcosatc147",
+   "message": "docs(releases): registra entrega da exclusão segura da última release",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "docs/releases/post-mortem.mdx",
+     "status": "modified",
+     "additions": 38,
+     "deletions": 22
+    },
+    {
+     "filename": "docs/releases/release-3.mdx",
+     "status": "modified",
+     "additions": 4,
+     "deletions": 3
+    }
+   ]
+  },
+  {
+   "sha": "1b97aac0836824d280d1b448d3b34b90a1a647fd",
+   "date": "2026-12-06T21:37:21Z",
+   "author": "MilenaFRocha",
+   "message": "Merge pull request #412 from fga-eps-mds/docs/TASK32.02-relatorio-encerramento-final",
+   "parents": 2,
+   "files": [
+    {
+     "filename": "docs/equipe/uso-de-ia.mdx",
+     "status": "modified",
+     "additions": 14,
+     "deletions": 8
+    },
+    {
+     "filename": "docs/planejamento/eap.mdx",
+     "status": "modified",
+     "additions": 4,
+     "deletions": 3
+    },
+    {
+     "filename": "docs/releases/relatorio-encerramento.mdx",
+     "status": "modified",
+     "additions": 37,
+     "deletions": 30
+    }
+   ]
+  },
+  {
+   "sha": "ed3d35f7b89631770138b1ddbbf1c578b4d9bcce",
+   "date": "2026-12-06T21:00:54Z",
+   "author": "DiegoCarlito",
+   "message": "docs(releases): atualiza página inicial e status da Release 3 para a Release Final",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "docs/intro.mdx",
+     "status": "modified",
+     "additions": 4,
+     "deletions": 6
+    },
+    {
+     "filename": "docs/releases/release-3.mdx",
+     "status": "modified",
+     "additions": 16,
+     "deletions": 17
+    }
+   ]
+  },
+  {
+   "sha": "b4c684526790ffb2da1fef7cddcef662ef15e0d1",
+   "date": "2026-12-06T20:41:04Z",
+   "author": "DiegoCarlito",
+   "message": "docs(equipe): [TASK32.02] preenche revisores humanos confirmados nos PRs de MSG36 e E2E",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "docs/equipe/uso-de-ia.mdx",
+     "status": "modified",
+     "additions": 5,
+     "deletions": 5
+    },
+    {
+     "filename": "docs/releases/relatorio-encerramento.mdx",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 2
+    }
+   ]
+  },
+  {
+   "sha": "f64c5c5b4f54f9eebb460b6ad4d0d5f00c468be1",
+   "date": "2026-12-06T20:25:03Z",
+   "author": "DiegoCarlito",
+   "message": "docs(releases): [TASK32.02] alinha estilo, corrige duplicidade da US15.01 na R3 e enxuga tabelas",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "docs/equipe/uso-de-ia.mdx",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 1
+    },
+    {
+     "filename": "docs/planejamento/eap.mdx",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 2
+    },
+    {
+     "filename": "docs/releases/relatorio-encerramento.mdx",
+     "status": "modified",
+     "additions": 21,
+     "deletions": 23
+    }
+   ]
+  },
+  {
+   "sha": "0728559e0d5961360f5f6f9d482765f12f9e3820",
+   "date": "2026-12-06T20:02:17Z",
+   "author": "DiegoCarlito",
+   "message": "docs(releases): [TASK32.02] consolida relatório de encerramento, uso de IA e EAP para Release Final",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "docs/equipe/uso-de-ia.mdx",
+     "status": "modified",
+     "additions": 14,
+     "deletions": 8
+    },
+    {
+     "filename": "docs/planejamento/eap.mdx",
+     "status": "modified",
+     "additions": 4,
+     "deletions": 3
+    },
+    {
+     "filename": "docs/releases/relatorio-encerramento.mdx",
+     "status": "modified",
+     "additions": 39,
+     "deletions": 30
+    }
+   ]
+  },
+  {
+   "sha": "b663e83c45ec1b40a105578e4319186d029a6447",
+   "date": "2026-12-06T18:37:42Z",
+   "author": "github-actions[bot]",
+   "message": "chore(dados): painel do SonarCloud",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "Analytics/data/sonar/sonar-2026-12-06T1836.json",
+     "status": "added",
+     "additions": 35834,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "c024a831251084473652f3cb7a3a0ca1ffe08a22",
+   "date": "2026-12-06T18:37:01Z",
+   "author": "github-actions[bot]",
+   "message": "chore(dados): coleta do commit a28df1a de 2026.2-MeasureSoftGram-Service",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "Analytics/data/fga-eps-mds-2026.2-MeasureSoftGram-Service-12-06-2026-18-35-04-develop.json",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "Analytics/data/sonar/eventos/2026.2-MeasureSoftGram-Service/a28df1ab8d26f04a98be85a5e272cd67d82bfef5.json",
+     "status": "added",
+     "additions": 13,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "292bb70c7ab647d024ef63fce2372f00a9ecad0e",
+   "date": "2026-12-06T18:36:15Z",
+   "author": "github-actions[bot]",
+   "message": "chore(dados): painel do SonarCloud",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "Analytics/data/sonar/analises.json",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 2
+    },
+    {
+     "filename": "Analytics/data/sonar/sonar-2026-12-06T1834.json",
+     "status": "added",
+     "additions": 35834,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "4a625bca8527e44a77dac7a7881f91f953ebe509",
+   "date": "2026-12-06T18:35:45Z",
+   "author": "github-actions[bot]",
+   "message": "chore(dados): coleta do commit 27202cb de 2026.2-MeasureSoftGram-Plugin",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "Analytics/data/fga-eps-mds-2026.2-MeasureSoftGram-Plugin-12-06-2026-18-33-46-develop.json",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "Analytics/data/sonar/eventos/2026.2-MeasureSoftGram-Plugin/27202cb6fdb9e005b8f35268c22b72ff399054fd.json",
+     "status": "added",
+     "additions": 13,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "030e967917d6554645c3ea92402bc0787215cb7e",
+   "date": "2026-12-06T18:35:02Z",
+   "author": "github-actions[bot]",
+   "message": "chore(dados): coleta do commit 023c7eb de 2026.2-MeasureSoftGram-Core",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "Analytics/data/fga-eps-mds-2026.2-MeasureSoftGram-Core-12-06-2026-18-33-39-develop.json",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "Analytics/data/sonar/eventos/2026.2-MeasureSoftGram-Core/023c7ebc7057effd442c2d6f8e515328b8f8f18b.json",
+     "status": "added",
+     "additions": 13,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "8ae27fb9105a43d39abc52cba9d604ed7a895d3a",
+   "date": "2026-12-06T18:34:57Z",
+   "author": "MilenaFRocha",
+   "message": "Merge pull request #411 from fga-eps-mds/docs/TASK32.05-arquitetura-readmes",
+   "parents": 2,
+   "files": [
+    {
+     "filename": "docs/processo/testes-e2e.mdx",
+     "status": "modified",
+     "additions": 24,
+     "deletions": 9
+    },
+    {
+     "filename": "docs/produto/arquitetura.mdx",
+     "status": "modified",
+     "additions": 85,
+     "deletions": 19
+    }
+   ]
+  },
+  {
+   "sha": "4d8270a036f0b4a96469ae634bbff2c357e4cfa0",
+   "date": "2026-12-06T18:34:28Z",
+   "author": "github-actions[bot]",
+   "message": "chore(dados): painel do SonarCloud",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "Analytics/data/sonar/analises.json",
+     "status": "modified",
+     "additions": 4,
+     "deletions": 4
+    },
+    {
+     "filename": "Analytics/data/sonar/sonar-2026-12-06T1833.json",
+     "status": "added",
+     "additions": 35746,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "999718db75d4c437c0a142dbc7f79e7cfe47e550",
+   "date": "2026-12-06T18:08:37Z",
+   "author": "DiegoCarlito",
+   "message": "Merge pull request #409 from fga-eps-mds/doc/post-mortem",
+   "parents": 2,
+   "files": [
+    {
+     "filename": "docs/releases/post-mortem.mdx",
+     "status": "added",
+     "additions": 448,
+     "deletions": 0
+    },
+    {
+     "filename": "sidebars.ts",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "87926074d35807262727a56bbea854f0d5bd8ec8",
+   "date": "2026-12-06T17:59:52Z",
+   "author": "DiegoCarlito",
+   "message": "docs(post-mortem): [TASK32.07] inclui PM-12 (MSG31), atualiza PM-06 e ajusta licao 5",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "docs/releases/post-mortem.mdx",
+     "status": "modified",
+     "additions": 46,
+     "deletions": 14
+    }
+   ]
+  },
+  {
+   "sha": "53ddf89b92bd3af6bc2f11cdf78ef3a795c2139a",
+   "date": "2026-12-06T15:26:14Z",
+   "author": "DiegoCarlito",
+   "message": "docs(arquitetura): [TASK32.05] atualiza arquitetura e processo E2E com estado da develop",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "docs/processo/testes-e2e.mdx",
+     "status": "modified",
+     "additions": 24,
+     "deletions": 9
+    },
+    {
+     "filename": "docs/produto/arquitetura.mdx",
+     "status": "modified",
+     "additions": 85,
+     "deletions": 19
+    }
+   ]
+  },
+  {
+   "sha": "778fb40c4ec2a5aa678309b8fd56eb7327f057c2",
+   "date": "2026-12-06T15:05:28Z",
+   "author": "github-actions[bot]",
+   "message": "chore(dados): coleta do commit 24bdda5 de 2026.2-MeasureSoftGram-CLI",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "Analytics/data/fga-eps-mds-2026.2-MeasureSoftGram-CLI-12-06-2026-15-03-55-develop.json",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "Analytics/data/sonar/eventos/2026.2-MeasureSoftGram-CLI/24bdda5cc2b7df91c86380844b5b6247b19ccca0.json",
+     "status": "added",
+     "additions": 13,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "4329d2637e935359a7daca99ffeed182784ff3bf",
+   "date": "2026-12-06T15:05:11Z",
+   "author": "github-actions[bot]",
+   "message": "chore(dados): painel do SonarCloud",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "Analytics/data/sonar/analises.json",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 2
+    },
+    {
+     "filename": "Analytics/data/sonar/sonar-2026-12-06T1504.json",
+     "status": "added",
+     "additions": 35570,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "4bf0ae8229062370e01f93f7cd367a299d00ba78",
+   "date": "2026-12-06T13:15:56Z",
+   "author": "storch7",
+   "message": "Consideradcoes finais e revisor do documento",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "docs/releases/post-mortem.mdx",
+     "status": "modified",
+     "additions": 51,
+     "deletions": 39
+    }
+   ]
+  },
+  {
+   "sha": "d9bd65403b2b4e0a92831f9a2c3a8951932a070a",
+   "date": "2026-12-06T13:05:35Z",
+   "author": "storch7",
+   "message": "Adicionando a documentaacao da adequacao a lgpd",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "docs/releases/post-mortem.mdx",
+     "status": "modified",
+     "additions": 11,
+     "deletions": 3
+    }
+   ]
+  },
+  {
+   "sha": "f7010344cc9a87b76dd15e24e31e4ec1091ea0f6",
+   "date": "2026-12-06T13:02:23Z",
+   "author": "storch7",
+   "message": "Adicionando resymo executivo e licoes aprendidas",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "docs/releases/post-mortem.mdx",
+     "status": "modified",
+     "additions": 126,
+     "deletions": 11
+    }
+   ]
+  },
+  {
+   "sha": "3733fa73856c3cf8b6adeabb96d7357360260d69",
+   "date": "2026-12-06T12:49:42Z",
+   "author": "DiegoCarlito",
+   "message": "Merge pull request #389 from fga-eps-mds/docs/aq-janela-release",
+   "parents": 2,
+   "files": [
+    {
+     "filename": "docs/produto/arquitetura.mdx",
+     "status": "modified",
+     "additions": 95,
+     "deletions": 53
+    }
+   ]
+  },
+  {
+   "sha": "00fb5de893b2d216eadec1c58db0e4674cef0944",
+   "date": "2026-12-06T12:47:22Z",
+   "author": "DiegoCarlito",
+   "message": "docs(arquitetura): detalha is_partial, regras de release, modulos do Service e ADR 003",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "docs/produto/arquitetura.mdx",
+     "status": "modified",
+     "additions": 31,
+     "deletions": 17
+    }
+   ]
+  },
+  {
+   "sha": "ca7fbfe1ab4cd15d969818f8a5fd13046c497cff",
+   "date": "2026-12-06T12:46:50Z",
+   "author": "github-actions[bot]",
+   "message": "chore(dados): coleta do commit c98a899 de 2026.2-MeasureSoftGram-Front",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "Analytics/data/fga-eps-mds-2026.2-MeasureSoftGram-Front-12-06-2026-12-45-39-develop.json",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "Analytics/data/sonar/eventos/2026.2-MeasureSoftGram-Front/c98a8991ebcaab4f40451124994e0707b03419a2.json",
+     "status": "added",
+     "additions": 13,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "d68247f3545e76f77091b48db30f3c9899889716",
+   "date": "2026-12-06T12:46:32Z",
+   "author": "github-actions[bot]",
+   "message": "chore(dados): painel do SonarCloud",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "Analytics/data/sonar/analises.json",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 2
+    },
+    {
+     "filename": "Analytics/data/sonar/sonar-2026-12-06T1245.json",
+     "status": "added",
+     "additions": 35482,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "925c289ba609f5a20dd963e8ef1054bbbce4eba0",
+   "date": "2026-12-06T04:06:01Z",
+   "author": "github-actions[bot]",
+   "message": "chore(dados): painel do SonarCloud",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "Analytics/data/sonar/analises.json",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 2
+    },
+    {
+     "filename": "Analytics/data/sonar/sonar-2026-12-06T0404.json",
+     "status": "added",
+     "additions": 35373,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "149e2ea4b7b393283214904127585b38b1d90c91",
+   "date": "2026-12-06T04:05:43Z",
+   "author": "github-actions[bot]",
+   "message": "chore(dados): coleta do commit 14c65bf de 2026.2-MeasureSoftGram-CLI",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "Analytics/data/fga-eps-mds-2026.2-MeasureSoftGram-CLI-12-06-2026-04-04-26-develop.json",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "Analytics/data/sonar/eventos/2026.2-MeasureSoftGram-CLI/14c65bfc27361a1459ac1f0ff870f19a484b07d4.json",
+     "status": "added",
+     "additions": 13,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "779cce1fc9f224ab80027506c845b94f597a7348",
+   "date": "2026-12-06T03:42:27Z",
+   "author": "github-actions[bot]",
+   "message": "chore(dados): painel do SonarCloud",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "Analytics/data/sonar/analises.json",
+     "status": "modified",
+     "additions": 6,
+     "deletions": 6
+    },
+    {
+     "filename": "Analytics/data/sonar/sonar-2026-12-06T0341.json",
+     "status": "added",
+     "additions": 35285,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "4fe84954aaeb2ede35ee2cbaefba6df89217d0dd",
+   "date": "2026-12-06T03:42:19Z",
+   "author": "github-actions[bot]",
+   "message": "chore(dados): coleta do commit 7d9294f de 2026.2-MeasureSoftGram-Service",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "Analytics/data/fga-eps-mds-2026.2-MeasureSoftGram-Service-12-06-2026-03-40-57-develop.json",
+     "status": "added",
+     "additions": 1,
+     "deletions": 0
+    },
+    {
+     "filename": "Analytics/data/sonar/eventos/2026.2-MeasureSoftGram-Service/7d9294f01485dfbd641ef4eba03513f40ea24ec8.json",
+     "status": "added",
+     "additions": 13,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "3c4a7cf3c7973a1c4540b6702607866dc8a98dca",
+   "date": "2026-12-06T03:16:09Z",
+   "author": "github-actions[bot]",
+   "message": "chore(dados): coleta diária do Zenhub e do GitHub Actions",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "Analytics/data/github/commits-2026.2-MeasureSoftGram-Action.json",
+     "status": "modified",
+     "additions": 32,
+     "deletions": 2
+    },
+    {
+     "filename": "Analytics/data/github/commits-2026.2-MeasureSoftGram-CLI.json",
+     "status": "modified",
+     "additions": 101,
+     "deletions": 2
+    },
+    {
+     "filename": "Analytics/data/github/commits-2026.2-MeasureSoftGram-Core.json",
+     "status": "modified",
+     "additions": 395,
+     "deletions": 2
+    },
+    {
+     "filename": "Analytics/data/github/commits-2026.2-MeasureSoftGram-DOC.json",
+     "status": "modified",
+     "additions": 317,
+     "deletions": 2
+    },
+    {
+     "filename": "Analytics/data/github/commits-2026.2-MeasureSoftGram-Front.json",
+     "status": "modified",
+     "additions": 29,
+     "deletions": 2
+    },
+    {
+     "filename": "Analytics/data/github/commits-2026.2-MeasureSoftGram-Plugin.json",
+     "status": "modified",
+     "additions": 40,
+     "deletions": 1
+    },
+    {
+     "filename": "Analytics/data/github/issues-2026.2-MeasureSoftGram-Action.json",
+     "status": "modified",
+     "additions": 11,
+     "deletions": 11
+    },
+    {
+     "filename": "Analytics/data/github/issues-2026.2-MeasureSoftGram-CLI.json",
+     "status": "modified",
+     "additions": 41,
+     "deletions": 7
+    },
+    {
+     "filename": "Analytics/data/github/issues-2026.2-MeasureSoftGram-Core.json",
+     "status": "modified",
+     "additions": 47,
+     "deletions": 11
+    },
+    {
+     "filename": "Analytics/data/github/issues-2026.2-MeasureSoftGram-DOC.json",
+     "status": "modified",
+     "additions": 61,
+     "deletions": 57
+    },
+    {
+     "filename": "Analytics/data/github/issues-2026.2-MeasureSoftGram-Front.json",
+     "status": "modified",
+     "additions": 20,
+     "deletions": 20
+    },
+    {
+     "filename": "Analytics/data/github/issues-2026.2-MeasureSoftGram-Plugin.json",
+     "status": "modified",
+     "additions": 4,
+     "deletions": 4
+    },
+    {
+     "filename": "Analytics/data/github/issues-2026.2-MeasureSoftGram-Service.json",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 2
+    },
+    {
+     "filename": "Analytics/data/github/runs-2026.2-MeasureSoftGram-Action.json",
+     "status": "modified",
+     "additions": 184,
+     "deletions": 2
+    },
+    {
+     "filename": "Analytics/data/github/runs-2026.2-MeasureSoftGram-CLI.json",
+     "status": "modified",
+     "additions": 216,
+     "deletions": 6
+    },
+    {
+     "filename": "Analytics/data/github/runs-2026.2-MeasureSoftGram-Core.json",
+     "status": "modified",
+     "additions": 324,
+     "deletions": 2
+    },
+    {
+     "filename": "Analytics/data/github/runs-2026.2-MeasureSoftGram-DOC.json",
+     "status": "modified",
+     "additions": 186,
+     "deletions": 4
+    },
+    {
+     "filename": "Analytics/data/github/runs-2026.2-MeasureSoftGram-Front.json",
+     "status": "modified",
+     "additions": 116,
+     "deletions": 4
+    },
+    {
+     "filename": "Analytics/data/github/runs-2026.2-MeasureSoftGram-Plugin.json",
+     "status": "modified",
+     "additions": 30,
+     "deletions": 2
+    },
+    {
+     "filename": "Analytics/data/sonar/sonar-2026-12-05T2005.json",
+     "status": "removed",
+     "additions": 0,
+     "deletions": 34891
+    },
+    {
+     "filename": "Analytics/data/zenhub/velocity/zenhub-velocity-2026-12-06T0311.json",
+     "status": "added",
+     "additions": 20136,
+     "deletions": 0
+    }
+   ]
+  },
   {
    "sha": "4989ab486bcaa73da22cf1730498fea6661ea8df",
    "date": "2026-12-06T02:08:24Z",
@@ -703,6 +1666,21 @@
    ]
   },
   {
+   "sha": "49569cb4e929a31d293940ee8339863bd40f380a",
+   "date": "2026-12-04T02:07:03Z",
+   "author": "luciano-freitas-melo",
+   "message": "docs(arquitetura): remove referencias obsoletas ao APScheduler e job diario",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "docs/produto/arquitetura.mdx",
+     "status": "modified",
+     "additions": 8,
+     "deletions": 29
+    }
+   ]
+  },
+  {
    "sha": "c622705ef360658b17ccd49c6a0bdd7f15f3b63e",
    "date": "2026-12-04T02:03:24Z",
    "author": "github-actions[bot]",
@@ -1259,6 +2237,27 @@
      "filename": "Analytics/data/zenhub/velocity/zenhub-velocity-2026-12-03T0314.json",
      "status": "added",
      "additions": 20465,
+     "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "8aee6de8c8c5a855164dc74c770881b3cb47b2ab",
+   "date": "2026-12-03T02:20:08Z",
+   "author": "storch7",
+   "message": "Adicionando o arquivo de post mortem do projeto",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "docs/releases/post-mortem.mdx",
+     "status": "added",
+     "additions": 281,
+     "deletions": 0
+    },
+    {
+     "filename": "sidebars.ts",
+     "status": "modified",
+     "additions": 1,
      "deletions": 0
     }
    ]
@@ -9468,6 +10467,21 @@
      "status": "added",
      "additions": 324,
      "deletions": 0
+    }
+   ]
+  },
+  {
+   "sha": "62c0736fccba83f95ea986f09f189d7d4492a429",
+   "date": "2026-11-29T13:14:16Z",
+   "author": "luciano-freitas-melo",
+   "message": "docs(arquitetura): [Task 36.07] documenta QualityAnalysis (AQ) e janela temporal da Release",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "docs/produto/arquitetura.mdx",
+     "status": "modified",
+     "additions": 73,
+     "deletions": 24
     }
    ]
   },
@@ -58096,5 +59110,5 @@
    ]
   }
  ],
- "detalhes_novos": 11
+ "detalhes_novos": 44
 }

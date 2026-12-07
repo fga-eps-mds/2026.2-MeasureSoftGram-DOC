@@ -1,11 +1,26 @@
 {
  "fonte": "API do GitHub (commits)",
- "coletado_em": "2026-12-06T03:12:40+00:00",
+ "coletado_em": "2026-12-07T03:13:43+00:00",
  "organizacao": "fga-eps-mds",
  "repositorio": "2026.2-MeasureSoftGram-Plugin",
  "desde": "2026-08-24",
  "branch": "develop",
  "commits": [
+  {
+   "sha": "27202cb6fdb9e005b8f35268c22b72ff399054fd",
+   "date": "2026-12-06T18:29:49Z",
+   "author": "DiegoCarlito",
+   "message": "docs(readme): [TASK32.05] sinaliza Grafana como legado e remove badge do Marketplace (#24)",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "README.md",
+     "status": "modified",
+     "additions": 5,
+     "deletions": 5
+    }
+   ]
+  },
   {
    "sha": "1d67270dbd7fcf80b06fb46532e764ad8d3aae0c",
    "date": "2026-12-05T19:59:21Z",
