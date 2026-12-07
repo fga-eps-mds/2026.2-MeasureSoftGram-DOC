@@ -17,6 +17,12 @@ etiqueta mostra o resultado do teste no run gravado.
 Os E2E rodam com a API simulada: o vídeo mostra o comportamento do Front com dados de teste, não o sistema integrado
 com o Service.
 
+As US do [CLI](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-CLI), como a US13.02 (`msgram weights`), são
+gravadas no terminal: o `msgram` da `develop` roda de verdade com os mesmos comandos e respostas dos E2E do CLI
+(`tests/e2e`), digitadas como faria uma pessoa. A etiqueta mostra o resultado dos testes no CI da `develop`. No fim
+do vídeo da US13.02 há dois casos que não são CAs da US, cobertos por testes unitários: pesos editados à mão que não
+somam 100 (DOC#302) e o bug da resposta inválida (DOC#369).
+
 <VideosUS />
 
 ## Como regenerar
@@ -35,3 +41,5 @@ cp e2e-videos/* ../2026.2-MeasureSoftGram-docs-eps/static/videos/comportamento-f
 ```
 
 Para incluir os bugs e as US de semestres anteriores, rode `node scripts/e2e-videos.mjs --all` depois dos testes.
+
+O script do Front reescreve só o `manifest.json`; os vídeos do CLI ficam no `manifest-cli.json`.

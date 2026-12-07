@@ -1,14 +1,17 @@
 import {useRef} from 'react';
 import useBaseUrl from '@docusaurus/useBaseUrl';
 import manifest from '@site/static/videos/comportamento-funcional/manifest.json';
+import manifestCli from '@site/static/videos/comportamento-funcional/manifest-cli.json';
 import styles from './styles.module.css';
 
 /**
- * Um vídeo corrido por US, gerado pelos E2E do Front (scripts/e2e-videos.mjs). Cada CA da lista leva o vídeo ao
+ * Um vídeo corrido por US. Os do Front vêm dos E2E (scripts/e2e-videos.mjs do Front, manifest.json); os do CLI ficam
+ * no manifest-cli.json, à parte para o script do Front não apagá-los ao regenerar. Cada CA da lista leva o vídeo ao
  * trecho em que o critério é verificado.
  */
 type Teste = {titulo: string; status: string; inicio: number};
-type Criterio = {ca: number; titulo: string; inicio: number; testes: Teste[]};
+// rotulo substitui o "CA<n>" em casos que não são critério da US (ex.: um bug corrigido)
+type Criterio = {ca: number; rotulo?: string; titulo: string; inicio: number; testes: Teste[]};
 type Us = {id: string; issue?: string; video: string; duracao: number; criterios: Criterio[]};
 
 const tempo = (s: number) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
@@ -39,7 +42,7 @@ function VideoUs({us}: {us: Us}) {
             <button type="button" className={styles.tempo} onClick={() => ir(criterio.inicio)}>
               {tempo(criterio.inicio)}
             </button>
-            <strong>CA{criterio.ca}</strong> {criterio.titulo}
+            <strong>{criterio.rotulo ?? `CA${criterio.ca}`}</strong> {criterio.titulo}
             <ul>
               {criterio.testes.map((teste) => (
                 <li key={`${teste.inicio}-${teste.titulo}`}>
@@ -58,7 +61,9 @@ function VideoUs({us}: {us: Us}) {
 }
 
 export default function VideosUS() {
-  const lista = manifest.us as Us[];
+  const lista = [...(manifest.us as Us[]), ...(manifestCli.us as Us[])].sort((a, b) =>
+    a.id.localeCompare(b.id, undefined, {numeric: true}),
+  );
   if (!lista.length) return <p>Os vídeos ainda não foram gerados.</p>;
   return (
     <>
