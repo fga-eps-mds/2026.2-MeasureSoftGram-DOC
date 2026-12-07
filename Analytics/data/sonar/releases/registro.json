@@ -184,6 +184,21 @@
    "v6.0.0": {
     "publicada_em": "2026-11-30T07:14:29Z",
     "situacao": "anterior"
+   },
+   "v7.0.0": {
+    "analise_sonar_em": "2026-12-06T18:32:18+0000",
+    "arquivo": "fga-eps-mds-2026.2-MeasureSoftGram-Plugin-12-07-2026-06-22-36-v7.0.0.json",
+    "asset": "pendente",
+    "atraso_horas": 0.0,
+    "coletado_em": "2026-12-07T06:22:36+00:00",
+    "commit_tag": "27202cb6fdb9e005b8f35268c22b72ff399054fd",
+    "componentes": 108,
+    "confere": true,
+    "faltam_no_msgram": [],
+    "publicada_em": "2026-12-07T06:20:24Z",
+    "revisao_sonar": "27202cb6fdb9e005b8f35268c22b72ff399054fd",
+    "situacao": "coletado",
+    "url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Plugin/releases/tag/v7.0.0"
    }
   },
   "2026.2-MeasureSoftGram-Service": {
