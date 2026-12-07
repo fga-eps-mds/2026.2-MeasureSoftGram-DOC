@@ -1,0 +1,202 @@
+{
+  "geradoEm": "2026-12-07T02:15:38.740Z",
+  "us": [
+    {
+      "id": "US13.02",
+      "issue": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/135",
+      "video": "US13.02.mp4",
+      "duracao": 434,
+      "criterios": [
+        {
+          "ca": 1,
+          "titulo": "Define os pesos por comparação: resumo antes → depois e uma única confirmação",
+          "inicio": 4,
+          "testes": [
+            {
+              "titulo": "responde aos 4 grupos, vê o resumo antes → depois (43 / 43 / 14) e grava com uma única confirmação",
+              "status": "passou",
+              "inicio": 6
+            }
+          ]
+        },
+        {
+          "ca": 2,
+          "titulo": "A frase escolhida na escala verbal define os pesos do par",
+          "inicio": 37,
+          "testes": [
+            {
+              "titulo": "igualmente importantes → 50 / 50",
+              "status": "passou",
+              "inicio": 39
+            },
+            {
+              "titulo": "moderadamente mais importante → 75 / 25",
+              "status": "passou",
+              "inicio": 49
+            },
+            {
+              "titulo": "fortemente mais importante → 83 / 17",
+              "status": "passou",
+              "inicio": 61
+            },
+            {
+              "titulo": "muito fortemente mais importante → 88 / 12",
+              "status": "passou",
+              "inicio": 72
+            },
+            {
+              "titulo": "extremamente mais importante → 90 / 10",
+              "status": "passou",
+              "inicio": 84
+            }
+          ]
+        },
+        {
+          "ca": 3,
+          "titulo": "Grupo com uma única entidade: peso 100, sem perguntas",
+          "inicio": 95,
+          "testes": [
+            {
+              "titulo": "--group reliability/maturity/measures não faz perguntas e não altera o arquivo",
+              "status": "passou",
+              "inicio": 98
+            }
+          ]
+        },
+        {
+          "ca": 4,
+          "titulo": "Respostas contraditórias (CR acima de 0,10): refazer o grupo ou aceitar",
+          "inicio": 104,
+          "testes": [
+            {
+              "titulo": "CR = 4,95: \"refazer o grupo\" recomeça as perguntas do grupo",
+              "status": "passou",
+              "inicio": 106
+            },
+            {
+              "titulo": "\"aceitar mesmo assim\" grava os pesos e o resumo mostra ⚠ CR 4,95, aceito",
+              "status": "passou",
+              "inicio": 143
+            }
+          ]
+        },
+        {
+          "ca": 5,
+          "titulo": "Cancelar ou não confirmar: o msgram.json não muda",
+          "inicio": 175,
+          "testes": [
+            {
+              "titulo": "responder \"n\" na confirmação não grava nada",
+              "status": "passou",
+              "inicio": 177
+            },
+            {
+              "titulo": "interromper no meio das perguntas sai sem alterar o msgram.json",
+              "status": "passou",
+              "inicio": 201
+            }
+          ]
+        },
+        {
+          "ca": 6,
+          "titulo": "Projeto sem configuração: orienta o msgram init, sem perguntas",
+          "inicio": 212,
+          "testes": [
+            {
+              "titulo": "numa pasta sem .msgram, orienta o msgram init sem fazer perguntas",
+              "status": "passou",
+              "inicio": 214
+            }
+          ]
+        },
+        {
+          "ca": 7,
+          "titulo": "list e calculate usam os pesos gravados",
+          "inicio": 224,
+          "testes": [
+            {
+              "titulo": "o calculate muda a TSQMI com os novos pesos e o list mostra os pesos e indica o msgram weights",
+              "status": "passou",
+              "inicio": 226
+            }
+          ]
+        },
+        {
+          "ca": 8,
+          "titulo": "Os grupos vêm do arquivo: com uma medida a menos, menos comparações",
+          "inicio": 299,
+          "testes": [
+            {
+              "titulo": "com technical_debt_ratio removida do arquivo, são 10 comparações e o grupo fica com 3 medidas",
+              "status": "passou",
+              "inicio": 302
+            }
+          ]
+        },
+        {
+          "ca": 9,
+          "titulo": "Redefinir só um grupo; caminho inválido lista os válidos",
+          "inicio": 331,
+          "testes": [
+            {
+              "titulo": "--group reliability/subcharacteristics muda só esse grupo",
+              "status": "passou",
+              "inicio": 333
+            },
+            {
+              "titulo": "um caminho inexistente lista os caminhos válidos, sem perguntas",
+              "status": "passou",
+              "inicio": 344
+            }
+          ]
+        },
+        {
+          "ca": 10,
+          "titulo": "Pesos editados à mão que não somam 100: calculate e list não seguem (DOC#302)",
+          "inicio": 351,
+          "testes": [
+            {
+              "titulo": "com a soma 105, o calculate aponta o grupo e para antes de calcular (sem TSQMI)",
+              "status": "passou",
+              "inicio": 353
+            },
+            {
+              "titulo": "o list mostra a configuração e, no fim, os pesos inválidos e o msgram weights para corrigir",
+              "status": "passou",
+              "inicio": 371
+            }
+          ],
+          "rotulo": "Pesos"
+        },
+        {
+          "ca": 11,
+          "titulo": "Resposta inválida (texto, opção que não existe ou Enter vazio) pede de novo (DOC#369)",
+          "inicio": 407,
+          "testes": [
+            {
+              "titulo": "resposta fora das opções mostra \"Escolha uma das opções mostradas\"",
+              "status": "passou",
+              "inicio": 409
+            },
+            {
+              "titulo": "Enter vazio em \"Qual é mais importante?\" não registra o segundo item",
+              "status": "passou",
+              "inicio": 409
+            },
+            {
+              "titulo": "Enter vazio em \"Quanto mais importante?\" pergunta de novo, sem erro",
+              "status": "passou",
+              "inicio": 409
+            },
+            {
+              "titulo": "Enter vazio na confirmação não grava",
+              "status": "passou",
+              "inicio": 409
+            }
+          ],
+          "rotulo": "Bug"
+        }
+      ]
+    }
+  ]
+}
