@@ -336,6 +336,9 @@ commits com coautoria de IA e conversas do time. Em resumo:
   do escopo, todos pegos na conferência humana.
 - **O que exigiu julgamento humano:** validação com o PO e o professor, decisões de segurança, escopo e
   dependências, login real e homologação, revisão e publicação.
+- **Limites no ritmo de trabalho (Squad 2):** assumir muitas tarefas apenas porque a IA facilita a
+  implementação prejudica a qualidade, o entendimento, a revisão e a manutenção do código — a ferramenta
+  entra como apoio, nunca como substituta da compreensão e da responsabilidade sobre o que é entregue.
 
 A página também lista as evidências (pedido, onde, aceito ou descartado e por quê) e uma crítica aos outputs
 automáticos do próprio dashboard.
@@ -343,7 +346,7 @@ automáticos do próprio dashboard.
 :::note[Consolidação para a Release Final (06/12)]
 O [Registro de uso relevante](/docs/equipe/uso-de-ia#registro-de-uso-relevante) foi atualizado
 em 06/12 com os revisores humanos de todos os registros de novembro e da reta final (MSG36,
-testes E2E, TASK32.05 e TASK32.07).
+testes E2E, TASK32.05, TASK32.07 e relato do Squad 2).
 :::
 
 ## 5. Lições aprendidas
@@ -395,6 +398,7 @@ O que o time faria diferente, com a evidência de cada ponto.
 | Versões e tags | Duas séries: tags de release nos forks e versões de pacote no PyPI | [Gerência de configuração](/docs/processo/gerencia-de-configuracao) |
 | Instalação e uso | Manual para o usuário | [Manual de instalação](/docs/produto/manual-instalacao) ([#372](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/372)) |
 | Evolução do plano de qualidade | Proposta para o próximo time | [Evolução do plano de qualidade](/docs/planejamento/evolucao-plano-qualidade) |
+| Coleta de métricas | Conferir variáveis (`DOC_REPOSITORIO`, `DOC_APP_CLIENT_ID`) e secrets (`DOC_APP_PRIVATE_KEY`, `SONAR_TOKEN`, `ZENHUB_API_KEY` — os dois últimos pessoais, a regenerar pelo próximo time), criar forks a partir dos centrais usando o [`MeasureSoftGram-DOC-template`](https://github.com/fga-eps-mds/MeasureSoftGram-DOC-template) e trocar o prefixo do semestre | [Coleta de dados](/docs/metricas/coleta-de-dados) |
 | Transferência de conhecimento | Luciano se ofereceu para fazer onboarding com o próximo time | Reunião com o professor de 25/11 |
 
 ## Evidências
@@ -412,3 +416,4 @@ O que o time faria diferente, com a evidência de cada ponto.
 | 1.1 | 30/11/2026 | Correções da revisão: rastreabilidade (MSG23) e LGPD tinham épico, com as atas como fonte | [@LuizaMaluf](https://github.com/LuizaMaluf) | [@bottinolucas](https://github.com/bottinolucas) |
 | 1.2 | 30/11/2026 | Seção 2.2 preenchida com custo, tempo e qualidade de R1, R2 e R3 do dashboard (coleta de 30/11); decisões gerenciais (3), homologadas pela equipe em 30/11; primeira versão da análise dos desvios (2.3) e das lições aprendidas (5); correções da revisão: diferença entre os pontos da 2.1 e o EVM, escopo final × linha de base da R3, estimativa proposta da US37.01, horário das coletas, metas atingidas por release e fonte da lição 5 | [@thegm445](https://github.com/thegm445) |  |
 | 1.3 | 06/12/2026 | Versão da Release Final (07/12): status dos épicos e USs atualizado para 06/12, registro do MSG31 (seções 1.1, 1.3 e 6), registros de uso de IA da reta final (seção 4.3) e pontos de continuidade das squads (seção 6); seções 3 e 5 mantidas sem alteração | [@DiegoCarlito](https://github.com/DiegoCarlito) |  |
+| 1.4 | 06/12/2026 | Inclusão do aprendizado de IA do Squad 2 (seção 4.3) e da linha de continuidade da coleta de métricas (seção 6); seções 3 e 5 mantidas sem alteração | [@DiegoCarlito](https://github.com/DiegoCarlito) |  |
