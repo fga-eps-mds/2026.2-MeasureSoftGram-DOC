@@ -17,7 +17,7 @@ Você não precisa instalar todos os módulos para usar o produto. Escolha os co
 | --- | --- | --- |
 | **Aplicação Web** | Gestores, POs e desenvolvedores que acompanham dashboards, releases e metas | Acesso direto pelo navegador no ambiente de homologação |
 | **CLI (`msgram`)** | Usuários que querem configurar pesos (AHP), extrair métricas e calcular indicadores localmente | `pip install msgram` (estável) ou `pip install msgram==3.4.1rc3` (com `weights`) ([PyPI](https://pypi.org/project/msgram/)) |
-| **GitHub Action** | Repositórios hospedados no GitHub que enviam análises automáticas a cada build/PR | `uses: fga-eps-mds/2026.2-MeasureSoftGram-Action@v2.1.0` |
+| **GitHub Action** | Repositórios hospedados no GitHub que enviam análises automáticas a cada build/PR | `uses: fga-eps-mds/2026.2-MeasureSoftGram-Action@v4.0.0` |
 | **Componente GitLab CI/CD** | Repositórios hospedados no GitLab que enviam análises e comentários automáticos em MRs | `include: remote` do template `templates/measure.yml` |
 | **Plugin VS Code** | *Fora do escopo em 2026.2 (descontinuado no Marketplace)* | Empacotamento manual local (`.vsix`) apenas para avaliação técnica |
 
@@ -205,7 +205,7 @@ jobs:
 
       - name: Action MeasureSoftGram
         id: msgram
-        uses: fga-eps-mds/2026.2-MeasureSoftGram-Action@v2.1.0
+        uses: fga-eps-mds/2026.2-MeasureSoftGram-Action@v4.0.0
         env:
           MSGRAM_SERVICE_HOST: https://msgram.lappis.rocks
         with:
@@ -237,7 +237,7 @@ Sem definir `MSGRAM_SERVICE_HOST`, a Action utiliza o valor padrão `http://loca
 | `usLabel` | Não | Label usada nas issues de História de Usuário |
 
 :::tip[Versionamento da Action]
-Fixe uma tag semântica existente do repositório [`fga-eps-mds/2026.2-MeasureSoftGram-Action`](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Action/releases) (como `@v2.1.0`) para execuções reproduzíveis e imutáveis.
+Fixe uma tag semântica existente do repositório [`fga-eps-mds/2026.2-MeasureSoftGram-Action`](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Action/releases) (como `@v4.0.0`) para execuções reproduzíveis e imutáveis.
 :::
 
 ### 3.2 Componente GitLab CI/CD
@@ -345,3 +345,4 @@ Sem `make`, execute `docker compose up -d --build`. A aplicação ficará acess�
 | 1.0 | 29/11/2026 | Criação do manual de instalação e primeiro uso para o usuário final | [@DiegoCarlito](https://github.com/DiegoCarlito) | [@Marcosatc147](https://github.com/Marcosatc147) |
 | 1.1 | 29/11/2026 | Ajustes pós-revisão: tag existente da Action (`@v2.1.0`), `MSGRAM_SERVICE_HOST` e versão `3.4.1rc3` para `msgram weights` | [@DiegoCarlito](https://github.com/DiegoCarlito) | [@Marcosatc147](https://github.com/Marcosatc147) |
 | 1.2 | 07/12/2026 | Adicionados links para vídeos demonstrativos de AHP (MSG13) e GitLab CI/CD (MSG15) | [@DiegoCarlito](https://github.com/DiegoCarlito) |  |
+| 1.3 | 07/12/2026 | Atualização da tag de exemplo da GitHub Action para `@v4.0.0` (Release Final) | [@DiegoCarlito](https://github.com/DiegoCarlito) |  |

@@ -32,11 +32,11 @@ Legenda: ✅ atendido · 🟡 parcial · ❌ não atendido · ⏳ a verificar.
 
 | Critério | Situação | Evidência | Observação |
 | --- | --- | --- | --- |
-| Produto em produção/homologação e MVP validado com o cliente | ⏳ | | |
+| Produto em produção/homologação e MVP validado com o cliente | 🟡 | [Ambiente de homologação](https://msgram.lappis.rocks) | Implantado em homologação com as entregas da R3/RF; validação final do MVP com o PO na apresentação de 07/12 |
 | Escopo realizado × planejado (histórias aceitas × planejadas) | 🟡 | [Escopo planejado × entregue](#escopo-planejado--entregue) | 29 de 63 pontos aceitos até 30/11; 63 de 63 fechados no GitHub até 06/12 (validação final na RF em 07/12) |
-| Cobertura ≥ 90%: unitários, integração, sistema e GUI | ⏳ | | |
-| Testes de aceitação executados e documentados | 🟡 | Comentário do E2E por critério em cada issue de US ([Validação por testes E2E](/docs/processo/testes-e2e), [Comportamento funcional](/docs/comportamento-funcional)) | 16 vídeos E2E publicados na documentação; validação final com o PO na RF |
-| Gerência de configuração: branching, merges, releases com tags | 🟡 | [Gerência de configuração](/docs/processo/gerencia-de-configuracao), [#374](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/374) | Documento publicado; tags da R3 a criar pelos líderes da quinzena |
+| Cobertura ≥ 90%: unitários, integração, sistema e GUI | ✅ | [Qualidade técnica](https://20262-measuresoftgram-doc.streamlit.app/sonar) (`sonar-2026-12-07T0556.json`) | Coleta de 07/12 com Quality Gate `OK` e 0,0% de duplicação nos 8 repositórios: Parser 98,5% · AI 97,7% · Action 97,0% · Front 94,8% · Service 94,7% · CLI 94,0% · Core 94,0% · Plugin 93,2%; suítes unitárias, integração, sistema e GUI (E2E) na CI |
+| Testes de aceitação executados e documentados | 🟡 | Comentário do E2E por critério em cada issue de US ([Validação por testes E2E](/docs/processo/testes-e2e), [Comportamento funcional](/docs/comportamento-funcional)) | 16 vídeos E2E do Front, vídeo da CLI (`US13.02`) e vídeos demonstrativos de `MSG13` e `MSG15` publicados na documentação; validação final com o PO na RF |
+| Gerência de configuração: branching, merges, releases com tags | ✅ | [Gerência de configuração](/docs/processo/gerencia-de-configuracao), [#374](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/374) | Documento publicado e tags da R3 e da Release Final criadas nos forks `2026.2-*`, com JSONs do SonarCloud coletados e anexados automaticamente |
 | Manual de instalação para o usuário | ✅ | [Manual de instalação](/docs/produto/manual-instalacao), [#372](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/372) | Publicado em 30/11 |
 | Relatório de Encerramento com "Como usamos IA neste semestre" | ✅ | [Relatório de Encerramento](/docs/releases/relatorio-encerramento), [#373](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/373) | Versão final consolidada em 06/12 para a Release Final (07/12) |
 | Repositório em conformidade com padrões de software livre | ✅ | [#375](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/375) | LICENSE, CONTRIBUTING e código de conduta nos 10 repositórios |
@@ -104,3 +104,4 @@ estão registradas no [Relatório de Encerramento](/docs/releases/relatorio-ence
 | 1.4 | 06/12/2026 | Critérios e escopo atualizados para 06/12 (manual de instalação, relatório de encerramento, US15.01, US13.02, US13.01 e US37.01) e remissão da análise para o Relatório de Encerramento | [@DiegoCarlito](https://github.com/DiegoCarlito) |  |
 | 1.5 | 06/12/2026 | US36.01 entregue na API e na web para a Release Final (Service #125 / Front #192), com preservação das análises e atualização das evidências do MSG36 | [@Marcosatc147](https://github.com/Marcosatc147) |  |
 | 1.6 | 07/12/2026 | Links para vídeos demonstrativos de MSG13 (AHP) e MSG15 (GitLab CI/CD) | [@DiegoCarlito](https://github.com/DiegoCarlito) |  |
+| 1.7 | 07/12/2026 | Atualização dos critérios da R3/RF com homologação, cobertura ≥ 90% nos 8 repositórios, vídeos publicados e tags da R3 e Release Final | [@DiegoCarlito](https://github.com/DiegoCarlito) |  |
