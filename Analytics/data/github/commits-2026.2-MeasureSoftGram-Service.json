@@ -1,11 +1,38 @@
 {
  "fonte": "API do GitHub (commits)",
- "coletado_em": "2026-12-07T03:13:43+00:00",
+ "coletado_em": "2026-12-08T03:12:26+00:00",
  "organizacao": "fga-eps-mds",
  "repositorio": "2026.2-MeasureSoftGram-Service",
  "desde": "2026-08-24",
  "branch": "develop",
  "commits": [
+  {
+   "sha": "81bf244162b4724f0f5317ea92a826ff3731625a",
+   "date": "2026-12-07T04:07:47Z",
+   "author": "DiegoCarlito",
+   "message": "fix(migrations): [BUG36.03] agrupa e consolida QualityAnalysis legadas por repositório e instante (#126)",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "src/math_model/migrations/0002_backfill_legacy_analyses.py",
+     "status": "modified",
+     "additions": 8,
+     "deletions": 3
+    },
+    {
+     "filename": "src/math_model/migrations/0004_consolidate_legacy_analyses.py",
+     "status": "added",
+     "additions": 53,
+     "deletions": 0
+    },
+    {
+     "filename": "src/math_model/tests/test_legacy_migration.py",
+     "status": "modified",
+     "additions": 101,
+     "deletions": 1
+    }
+   ]
+  },
   {
    "sha": "e7af70942a26e045d5e11d48f6bd30b1dc693b93",
    "date": "2026-12-06T22:04:26Z",
@@ -5316,5 +5343,5 @@
    ]
   }
  ],
- "detalhes_novos": 3
+ "detalhes_novos": 1
 }

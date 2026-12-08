@@ -1,11 +1,39 @@
 {
  "fonte": "API do GitHub (actions/runs)",
- "coletado_em": "2026-12-04T03:13:27+00:00",
+ "coletado_em": "2026-12-08T03:12:26+00:00",
  "organizacao": "fga-eps-mds",
  "repositorio": "2026.2-MeasureSoftGram-Parser",
  "desde": "2026-08-24",
- "total_count": 197,
+ "total_count": 199,
  "workflow_runs": [
+  {
+   "id": 47762591307,
+   "name": "Avisar o DOC",
+   "status": "completed",
+   "conclusion": "success",
+   "head_branch": "v4.0.0",
+   "event": "release",
+   "created_at": "2026-12-07T06:17:23Z",
+   "run_started_at": "2026-12-07T06:17:23Z",
+   "updated_at": "2026-12-07T06:17:33Z",
+   "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Parser/actions/runs/47762591307",
+   "run_number": 2,
+   "workflow_id": 440367458
+  },
+  {
+   "id": 47762590057,
+   "name": "Publicar pacote",
+   "status": "completed",
+   "conclusion": "skipped",
+   "head_branch": "v4.0.0",
+   "event": "push",
+   "created_at": "2026-12-07T06:17:23Z",
+   "run_started_at": "2026-12-07T06:17:23Z",
+   "updated_at": "2026-12-07T06:17:24Z",
+   "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Parser/actions/runs/47762590057",
+   "run_number": 5,
+   "workflow_id": 346919946
+  },
   {
    "id": 47249661401,
    "name": "Avisar o DOC",

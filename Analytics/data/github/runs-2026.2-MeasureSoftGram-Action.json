@@ -1,11 +1,39 @@
 {
  "fonte": "API do GitHub (actions/runs)",
- "coletado_em": "2026-12-06T03:12:40+00:00",
+ "coletado_em": "2026-12-08T03:12:26+00:00",
  "organizacao": "fga-eps-mds",
  "repositorio": "2026.2-MeasureSoftGram-Action",
  "desde": "2026-08-24",
- "total_count": 278,
+ "total_count": 280,
  "workflow_runs": [
+  {
+   "id": 47763716904,
+   "name": "Avisar o DOC",
+   "status": "completed",
+   "conclusion": "success",
+   "head_branch": "v4.0.0",
+   "event": "release",
+   "created_at": "2026-12-07T06:26:07Z",
+   "run_started_at": "2026-12-07T06:26:07Z",
+   "updated_at": "2026-12-07T06:26:14Z",
+   "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Action/actions/runs/47763716904",
+   "run_number": 2,
+   "workflow_id": 440958654
+  },
+  {
+   "id": 47763716538,
+   "name": "Release & Dist Bundle",
+   "status": "completed",
+   "conclusion": "failure",
+   "head_branch": "v4.0.0",
+   "event": "push",
+   "created_at": "2026-12-07T06:26:07Z",
+   "run_started_at": "2026-12-07T06:26:07Z",
+   "updated_at": "2026-12-07T06:26:12Z",
+   "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Action/actions/runs/47763716538",
+   "run_number": 6,
+   "workflow_id": 367457063
+  },
   {
    "id": 47571728740,
    "name": "Dependabot Auto-merge",

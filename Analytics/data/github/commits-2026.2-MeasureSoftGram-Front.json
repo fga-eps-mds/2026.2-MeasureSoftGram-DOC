@@ -1,11 +1,65 @@
 {
  "fonte": "API do GitHub (commits)",
- "coletado_em": "2026-12-07T03:13:43+00:00",
+ "coletado_em": "2026-12-08T03:12:26+00:00",
  "organizacao": "fga-eps-mds",
  "repositorio": "2026.2-MeasureSoftGram-Front",
  "desde": "2026-08-24",
  "branch": "develop",
  "commits": [
+  {
+   "sha": "bfbc7c2d58158d008126e25571503a4352c97d21",
+   "date": "2026-12-07T21:56:10Z",
+   "author": "LuizaMaluf",
+   "message": "chore(ci): adiciona workflow do MeasureSoftGram e configura o plugin do VS Code (#194)",
+   "parents": 1,
+   "files": [
+    {
+     "filename": ".github/workflows/msgram.yml",
+     "status": "added",
+     "additions": 26,
+     "deletions": 0
+    },
+    {
+     "filename": ".vscode/settings.json",
+     "status": "modified",
+     "additions": 5,
+     "deletions": 1
+    }
+   ]
+  },
+  {
+   "sha": "35060f9e3541fe7545c6e3d5ce146ce4daca8a4d",
+   "date": "2026-12-07T05:51:09Z",
+   "author": "DiegoCarlito",
+   "message": "fix(front): [BUG36.04] usa redirecionamento relativo no proxy e isola falha de refresh pós-criação de release (#193)",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "src/app/(dashboard)/products/[product]/releases/create/ReleaseCreation.tsx",
+     "status": "modified",
+     "additions": 5,
+     "deletions": 1
+    },
+    {
+     "filename": "src/app/(dashboard)/products/[product]/releases/create/tests/ReleaseCreation.spec.tsx",
+     "status": "modified",
+     "additions": 45,
+     "deletions": 0
+    },
+    {
+     "filename": "src/proxy.ts",
+     "status": "modified",
+     "additions": 76,
+     "deletions": 5
+    },
+    {
+     "filename": "src/shared/server/auth/tests/proxy.spec.ts",
+     "status": "modified",
+     "additions": 85,
+     "deletions": 3
+    }
+   ]
+  },
   {
    "sha": "6a0263ad7a8dcc48fffb4cf7ae17532b6aa193f4",
    "date": "2026-12-06T22:09:31Z",

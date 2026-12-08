@@ -1,11 +1,25 @@
 {
  "fonte": "API do GitHub (actions/runs)",
- "coletado_em": "2026-12-07T03:13:43+00:00",
+ "coletado_em": "2026-12-08T03:12:26+00:00",
  "organizacao": "fga-eps-mds",
  "repositorio": "2026.2-MeasureSoftGram-Plugin",
  "desde": "2026-08-24",
- "total_count": 138,
+ "total_count": 139,
  "workflow_runs": [
+  {
+   "id": 47762975571,
+   "name": "Avisar o DOC",
+   "status": "completed",
+   "conclusion": "success",
+   "head_branch": "v7.0.0",
+   "event": "release",
+   "created_at": "2026-12-07T06:20:26Z",
+   "run_started_at": "2026-12-07T06:20:26Z",
+   "updated_at": "2026-12-07T06:20:36Z",
+   "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Plugin/actions/runs/47762975571",
+   "run_number": 3,
+   "workflow_id": 442339475
+  },
   {
    "id": 47685967224,
    "name": "Avisar o DOC",
