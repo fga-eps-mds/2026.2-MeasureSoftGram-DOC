@@ -340,5 +340,16 @@
   "planned_unestimated_issues": 1,
   "regra": 2,
   "sprint_name": "Sprint: Nov 30 - Dec 6, 2026"
+ },
+ "Z2lkOi8vcmFwdG9yL1NwcmludC81MzU0Nzg2": {
+  "congelado_em": "2026-12-09T03:13:58+00:00",
+  "corte": "2026-12-08T03:59:00+00:00",
+  "fonte": "histórico do Zenhub (scopeChange)",
+  "issues": {},
+  "planned_issues": 0,
+  "planned_story_points": 0,
+  "planned_unestimated_issues": 0,
+  "regra": 2,
+  "sprint_name": "Sprint: Dec 7 - Dec 13, 2026"
  }
 }
