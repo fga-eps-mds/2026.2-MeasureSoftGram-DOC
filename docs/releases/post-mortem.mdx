@@ -21,14 +21,16 @@ esses dados: trata só do que ficou **para trás** e de como retomar cada item.
 
 ## Resumo
 
-Em 06/12, ficaram **11 itens** em aberto: 4 dívidas técnicas (PM-01 a PM-04), 4 cortes (PM-07 a PM-10)
+Em 09/12, ficaram **11 itens** em aberto: 4 dívidas técnicas (PM-01 a PM-04), 4 cortes (PM-07 a PM-10)
 e 3 adiamentos (PM-06, PM-11 e PM-12). O PM-05 foi resolvido com a exclusão segura apenas da
 última release e permanece registrado para preservar o histórico. Os mais críticos para o próximo time são o
+[PM-01](#pm-01-ausência-de-associação-direta-entre-release-e-releaseconfiguration), porque a ausência
+de vínculo direto entre `Release` e `ReleaseConfiguration` permite que uma nova release agregue
+análises calculadas sob outra configuração; o
+[PM-02](#pm-02-revisão-e-documentação-das-medidas-calculadas-pelo-produto), porque falta revisar e
+classificar individualmente com o PO as medidas por arquivo (`FIL`) versus fórmulas agregadas; o
 [PM-03](#pm-03-versões-do-core-e-entrega-contínua-entre-repositórios), porque nada garante que o CLI e
-o Service usem a mesma versão do Core, o que compromete a confiança em todas as notas; o
-[PM-01](#pm-01-modelo-do-banco-e-gravação-das-métricas), porque o modelo do banco não tem
-política de retenção e as notas anteriores a 27/11 estão sob suspeita pelo
-[PM-02](#pm-02-nota-de-característica-sem-filtro-por-repositório); e o
+o Service usem a mesma versão do Core, o que compromete a confiança em todas as notas; e o
 [PM-10](#pm-10-adequação-à-lgpd), obrigatório antes de abrir o produto para usuários externos.
 A conclusão principal do semestre é que a base do produto (banco e Core) não estava pronta para
 receber funcionalidades novas. Dois dos quatro cortes (PM-07 e PM-08) vêm dela, e a retomada de
@@ -41,7 +43,7 @@ Cada item tem um código (**PM-nn**) e os mesmos campos:
 
 - **Contexto:** o que é e de onde veio.
 - **Por que não foi feito:** a decisão ou o bloqueio, com a fonte.
-- **Estado na data indicada:** o que está no código ou na doc em 02/12, com atualização em 06/12 nos itens assinalados.
+- **Estado na data indicada:** o que está no código ou na doc em 02/12, com atualização em 06/12 ou 07/12 nos itens assinalados.
 - **Caminho sugerido:** primeiro passo concreto para o próximo time.
 
 O **tipo** separa três situações: *dívida técnica* (problema conhecido no que já existe),
@@ -52,8 +54,8 @@ agora).
 
 | Código | Item | Tipo | Prioridade sugerida |
 | --- | --- | --- | --- |
-| [PM-01](#pm-01-modelo-do-banco-e-gravação-das-métricas) | Modelo do banco e gravação das métricas | Dívida técnica | Alta |
-| [PM-02](#pm-02-nota-de-característica-sem-filtro-por-repositório) | Nota de característica sem filtro por repositório | Dívida técnica | Alta (verificar) |
+| [PM-01](#pm-01-ausência-de-associação-direta-entre-release-e-releaseconfiguration) | Ausência de associação direta entre `Release` e `ReleaseConfiguration` | Dívida técnica | Alta |
+| [PM-02](#pm-02-revisão-e-documentação-das-medidas-calculadas-pelo-produto) | Revisão e documentação das medidas calculadas pelo produto | Dívida técnica | Alta |
 | [PM-03](#pm-03-versões-do-core-e-entrega-contínua-entre-repositórios) | Versões do Core e entrega contínua entre repositórios | Dívida técnica | Alta |
 | [PM-04](#pm-04-exclusão-de-repositório-sem-soft-delete) | Exclusão de repositório sem soft delete | Dívida técnica | Média |
 | [PM-05](#pm-05-exclusão-de-releases) | Exclusão de releases | Resolvido em 06/12 | — |
@@ -76,25 +78,28 @@ concentraram em novembro.
 | --- | --- | --- |
 | 07/10 | Abertura do MSG31 (#121) para espelhar o pacote 1.4.4.1 da EAP com escopo a detalhar com o PO | PM-12 |
 | 14/10 | PO move a LGPD para o fim do backlog do MVP | PM-10 |
-| 04/11 | PO corta rastreabilidade e alerta de decaimento, sugere avaliar o CRUD de releases pela web e indica o foco da segurança; time identifica interferência de métricas entre repositórios no banco | PM-08, PM-09, PM-02, PM-06, PM-07 |
-| 09/11 | Time decide corrigir agora o cálculo da nota e deixar os problemas estruturais do banco para o próximo semestre; cria a pasta de pós-morte | PM-01, PM-02, PM-03 |
+| 04/11 | PO corta rastreabilidade e alerta de decaimento, sugere avaliar o CRUD de releases pela web e indica o foco da segurança; time identifica interferência de métricas entre repositórios no banco (posteriormente resolvida no MSG36) | PM-08, PM-09, PM-06, PM-07 |
+| 09/11 | Time decide priorizar a correção do banco no MSG36, define o recorte de entrega contínua do Core e cria a pasta de pós-morte | PM-03 |
 | 11/11 | PO corta a segurança para liberar duas sprints para o banco e adia o CRUD de releases pela web | PM-07, PM-06 |
 | 15/11–16/11 | Segurança integrada ao Service (#107) e revertida no dia seguinte (#108) | PM-07 |
 | 25/11 | Reunião com o professor: soft delete de repositório, não mexer na exclusão de releases, onboarding do próximo time | PM-04, PM-05, PM-11 |
-| 27/11 | Service #114 vincula as análises às releases e remove o cron de fechamento | PM-01, PM-02 |
-| 30/11 | Service #119 remove a FK da análise para a release: a release vira janela de tempo e as releases formam uma linha do tempo contínua | PM-01, PM-05 |
+| 27/11 | Service #114 (MSG36) cria `QualityAnalysis`, resolve a mistura de notas entre repositórios e remove o cron de fechamento | MSG36 (resolvido) |
+| 30/11 | Service #119 remove a FK da análise para a release: a release vira janela de tempo contínua | PM-05 |
 | 06/12 | Encerramento atômico de release ativa (`close_active_release`) integrado (Service #122, Front #191); exclusão segura apenas da última release entregue na API e na web (Service #125, Front #192), preservando as AQs e suas cinco camadas e bloqueando lacunas entre releases anteriores; confirmação de que o MSG31 não foi detalhado pelo PO | PM-05, PM-06, PM-12 |
+| 07/12 | Em discussões presenciais de fechamento, time identifica a ausência de vínculo direto entre `Release` e `ReleaseConfiguration` (com impacto em AQs prévias) e a necessidade de revisar e documentar individualmente as medidas calculadas com o PO | PM-01, PM-02 |
 
 ## Padrões entre os itens
 
 O campo "Por que não foi feito" traz a causa imediata de cada item. Lidos juntos, os itens
 mostram quatro causas de fundo que se repetem:
 
-- **Base instável bloqueando funcionalidades.** O banco (PM-01) e as versões do Core (PM-03)
-  aparecem como pré-requisito no caminho sugerido de PM-06, PM-07 e PM-08, e a segurança
-  (PM-07) foi cortada justamente para liberar sprints para o banco.
-- **Problemas conhecidos tratados tarde e decisões concentradas.** Sete dos onze itens (PM-01,
-  PM-02, PM-03, PM-06, PM-07, PM-08 e PM-09) foram identificados ou decididos entre 04/11 e 11/11.
+- **Base instável bloqueando funcionalidades.** O modelo de dados/configuração de releases (PM-01),
+  a falta de formalização das medidas (PM-02) e as versões do Core (PM-03) aparecem como
+  pré-requisito no caminho sugerido de PM-06, PM-07 e PM-08, e a segurança (PM-07) foi cortada
+  justamente para liberar sprints para o banco.
+- **Problemas conhecidos tratados tarde e decisões concentradas.** Grande parte dos cortes e
+  adiamentos (PM-03, PM-06, PM-07, PM-08 e PM-09) se concentrou entre 04/11 e 11/11, enquanto
+  dívidas estruturais importantes (PM-01 e PM-02) só ficaram evidentes no fechamento do semestre.
   O desalinhamento do Core (PM-03) era conhecido desde o início do semestre e só ganhou recorte
   em 09/11.
 - **Épico iniciado sem critérios de aceitação.** Em 09/11 a segurança (PM-07) estava estimada em
@@ -105,58 +110,123 @@ mostram quatro causas de fundo que se repetem:
 
 ## Dívidas técnicas
 
-### PM-01 Modelo do banco e gravação das métricas
+### PM-01 Ausência de associação direta entre `Release` e `ReleaseConfiguration`
 
-**Contexto.** Na análise do banco feita por Marcos, o time viu que o modelo não atende ao que o
-produto precisa: os jobs gravavam dados de forma atípica, a tabela de análise tinha uma chave
-opcional solta e as métricas de **todos os arquivos** são salvas a cada PR, sem limite.
+**Contexto.** No modelo de dados do Service, a configuração do modelo de qualidade
+(`ReleaseConfiguration` — pesos de características, subcaracterísticas e medidas, além de
+thresholds e faixas) é vinculada ao `Product` e tratada como **imutável** (`ImmutableQuerySet` e
+validação em `save()` bloqueiam edição; qualquer ajuste cria um novo registro). Já está alinhado
+como regra de negócio que **a configuração de uma release é definida na sua criação e permanece
+imutável a partir desse momento**.
 
-**Por que não foi feito.** Em 09/11 o time separou o bug de cálculo (PM-02), corrigido no
-semestre, dos problemas estruturais, que não cabiam nas sprints restantes
-([ata de 09/11, seção 3](/docs/reunioes/reunioes-time/ata-reuniao-time-09-11#3-problemas-do-banco-marcos)).
-Em 11/11 o PO decidiu manter as métricas brutas para auditoria e histórico
-([ata de 11/11](/docs/reunioes/reunioes-po/ata-po-11-11)), então o volume de gravação continua.
-Causa de fundo: o modelo não foi revisado contra os casos de uso centrais (vários repositórios,
-histórico por release) antes de as funcionalidades serem construídas sobre ele.
+No entanto, a tabela `Release` (`src/releases/models.py`) possui chaves estrangeiras apenas para
+`product`, `goal` e `created_by` (e relação N:N com `repositories`), **sem associação direta
+(`ForeignKey`) para `ReleaseConfiguration`**. Além disso, após a refatoração do `MSG36`, a execução
+de análises (`QualityAnalysis`) passou a ser independente da `Release` (o vínculo é avaliado por
+janela temporal `start_at`–`end_at`). Isso gera um **problema crítico de consistência**: quando uma
+nova `Release` é criada cobrindo um período em que já existem análises (`QualityAnalysis`)
+executadas anteriormente, essas análises foram calculadas com a `ReleaseConfiguration` que estava
+vigente no instante da coleta — e **não necessariamente com a configuração oficial daquela
+`Release`**. Como resultado, uma release pode agregar notas calculadas com pesos ou thresholds
+diferentes daqueles definidos para ela.
 
-**Estado em 02/12.** O
-[Service #114](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/114)
-(MSG36) criou a `QualityAnalysis`, ligou as cinco camadas de valores calculados a uma análise,
-removeu o cron de fechamento de releases e migrou o histórico. Em 30/11 o
-[Service #119](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/119) removeu a
-FK da `QualityAnalysis` para a release: a release passou a ser uma janela de tempo
-(`start_at`–`end_at`) sobre o `created_at` das análises, avaliada na hora da consulta, e as
-releases de um produto formam uma linha do tempo contínua (a próxima começa no dia seguinte ao
-fim da anterior). Não há política de retenção nem de limite para as métricas por arquivo.
+**Por que não foi feito.** O problema só foi percebido no final do semestre, em discussões
+presenciais em sala após os ajustes do `MSG36`, quando já não havia tempo hábil para conduzir uma
+análise profunda do impacto no modelo de dados, no fluxo de cálculo das análises e no backfill do
+histórico, nem para validar a solução final com o PO antes da Release Final.
 
-**Caminho sugerido.**
-1. Medir o crescimento real da tabela de métricas por arquivo em produção antes de decidir.
-2. Definir uma política de retenção (por exemplo: métricas brutas só da última análise de cada
-   release, agregados para o histórico) e levar ao PO, já que a decisão de 11/11 foi dele.
-3. Revisar o vínculo por janela de tempo: análise feita antes da primeira release fica sem
-   release, e editar as datas de uma release muda, sem aviso, quais análises ela contém.
-
-### PM-02 Nota de característica sem filtro por repositório
-
-**Contexto.** A função do Service que buscava os últimos valores de característica
-(`releases/jobs.py`) não filtrava por repositório. Se o usuário analisava A, depois B e voltava
-a A para fechar a release, a nota usada era a mais recente de **qualquer** repositório. Esse bug
-afeta o objetivo central do produto
-([ata de 09/11, seção 3](/docs/reunioes/reunioes-time/ata-reuniao-time-09-11#3-problemas-do-banco-marcos)).
-
-**Por que entrou aqui.** A [#378](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/378)
-pedia o registro caso a correção não saísse até a entrega; em 25/11 o código ainda estava em
-`releases/jobs.py`.
-
-**Estado em 02/12.** O `jobs.py` não existe mais na `develop` do Service: o #114 passou a
-consultar as releases pela identidade da análise (Task 36.03), "evitando misturar valores de
-execuções diferentes". Os dados **anteriores** à migração foram preservados pelo backfill
-(`0002_backfill_legacy_analyses`), então notas antigas podem ter sido calculadas com o bug.
+**Estado em 07/12.** Em `src/releases/models.py`, `Release` não referencia `ReleaseConfiguration`.
+Em `src/release_configuration/models.py`, `ReleaseConfiguration` é imutável e ligada apenas a
+`organizations.Product`, com o registro mais recente assumido como vigente (`ordering = ["-created_at"]`).
+Em `QualityAnalysis`, o campo `release_configuration` guarda a configuração usada na hora em que a
+análise foi rodada, mas sem vínculo estrutural com a `Release` que posteriormente engloba aquela
+janela de datas.
 
 **Caminho sugerido.**
-1. Escrever um teste de regressão do cenário A → B → A, se ainda não houver um.
-2. Ao comparar releases antigas com novas, tratar as anteriores a 27/11 como suspeitas ou
-   recalculá-las a partir das métricas brutas.
+1. Conduzir uma análise técnica aprofundada do modelo de dados e de todos os pontos que consomem
+   `ReleaseConfiguration` (criação de release, pipeline de cálculo do TSQMI, gráficos históricos e
+   equalizador planejado × realizado).
+2. Validar com o PO o desenho da correção (incluindo o momento em que os cálculos derivados passam
+   a ser executados e o tratamento de análises anteriores à criação da release).
+3. Definir a estratégia de migração/backfill para releases e análises já existentes antes de evoluir
+   o CRUD de releases (PM-06).
+
+<details>
+<summary>Proposta inicial de solução (para análise técnica e validação com o PO)</summary>
+
+1. **Vincular `Release` diretamente à `ReleaseConfiguration`** (`ForeignKey` definida na criação da
+   release e congelada durante toda a vigência dela).
+2. **Separar coleta de métricas brutas do cálculo de medidas para frente:** quando uma análise
+   (`QualityAnalysis`) chegar antes de existir uma release definida para aquele período, persistir
+   as métricas coletadas sem consolidar os cálculos dependentes da configuração (ou marcá-la como
+   pendente de vínculo).
+3. **Executar os cálculos de medidas para frente apenas a partir da definição da release** e
+   **recalcular retroativamente** as AQs que estavam no período sem vínculo, aplicando a
+   `ReleaseConfiguration` oficial da nova release sobre as métricas brutas preservadas em cada AQ.
+
+</details>
+
+### PM-02 Revisão e documentação das medidas calculadas pelo produto
+
+**Contexto.** O motor de cálculo do MeasureSoftGram (`2026.2-MeasureSoftGram-Core`, em
+`src/core/measures_functions.py` e `src/core/aggregated_normalized_measures.py`) e a camada de
+persistência do Service (`src/utils/file_metrics.py`) combinam medidas de naturezas distintas sem
+uma classificação formal e documentação consolidada. Hoje convivem no mesmo catálogo:
+
+- **Medidas calculadas a partir de métricas por arquivo (`qualifier = FIL` do SonarQube/SonarCloud):**
+  `non_complex_files_density` (`complexity` e `functions`), `commented_files_density`
+  (`comment_lines_density`), `absence_of_duplications` (`duplicated_lines_density`),
+  `test_coverage` (`coverage`), `fast_test_builds` (`test_execution_time` e `tests`) e
+  `technical_debt_ratio` (`sqale_debt_ratio`), agregadas no Core por função de interpretação
+  dividida pelo número de arquivos (`calculate_measure(..., number_of_files)`).
+- **Medidas calculadas por fórmula no nível do repositório (`qualifier = TRK`):** `passed_tests`,
+  `team_throughput` e `ci_feedback_time`, que aplicam fórmulas diretas sobre totais agregados sem
+  iteração por arquivo.
+
+Em especial nas métricas vindas do Sonar por arquivo, há ambiguidades conceituais e de nomenclatura
+que precisam ser revistas individualmente com o PO:
+
+- **Cobertura de código (`test_coverage` / `coverage`):** hoje é calculada **por arquivo** (`FIL`),
+  medindo a proporção de arquivos que atendem ao threshold de cobertura em vez da cobertura global
+  de linhas do repositório. Se esse for de fato o comportamento desejado, convém **revisar inclusive
+  o nome da medida** para deixar claro que se trata de densidade/proporção de arquivos cobertos,
+  evitando interpretação equivocada.
+- **Razão de dívida técnica (`technical_debt_ratio` / `sqale_debt_ratio`):** no modelo SQALE do
+  SonarQube, `sqale_debt_ratio` já é uma fórmula composta (razão entre custo de remediação e custo
+  de desenvolvimento), mas no Core entra como série por arquivo agregada contra thresholds.
+- **Testes aprovados (`passed_tests`):** há inclusive comentário no código indicando inconsistência
+  na contagem (`# number_of_tests está retornando valores incorretos`).
+
+A falta dessa classificação clara entre métricas por arquivo (`FIL`) e métricas por
+fórmula/repositório (`TRK`) também gerou ruído na
+[homologação da US07.01](/docs/releases/homologacao-us07-01#por-que-o-gráfico-de-métricas-fica-vazio)
+(Evolução Temporal exibindo medidas derivadas de `FIL` enquanto o gráfico de métricas consultava
+apenas `TRK`).
+
+**Por que não foi feito.** Revisar individualmente cada medida do modelo matemático — classificando
+o que deve ser calculado por arquivo versus o que é fórmula agregada, validando nomenclaturas,
+thresholds padrão e casos de borda — exige comunicação direta e sessões dedicadas com o PO. Na reta
+final do semestre, o foco ficou concentrado na estabilização do banco (`MSG36`), nos testes E2E e no
+fechamento do MVP, sem agenda para conduzir essa revisão medida a medida.
+
+**Estado em 07/12.** As 6 métricas persistidas por arquivo estão fixadas em `src/utils/file_metrics.py`
+no Service (`coverage`, `complexity`, `functions`, `comment_lines_density`,
+`duplicated_lines_density`, `sqale_debt_ratio`), e as funções de cálculo e normalização vivem em
+`src/core/measures_functions.py` e `src/core/aggregated_normalized_measures.py` no Core. Não existe
+documentação oficial revisada com o PO que classifique cada medida (por arquivo vs. por fórmula),
+descreva sua equação exata, valide sua nomenclatura e formalize os casos de borda.
+
+**Caminho sugerido.**
+1. Levantar o inventário completo das medidas implementadas no Core (`measures_functions.py` e
+   `aggregated_normalized_measures.py`) e no Service (`file_metrics.py` e `load_initial_data`),
+   classificando cada uma por granularidade (`FIL` por arquivo vs. `TRK` por fórmula/repositório),
+   equação aplicada e thresholds padrão.
+2. Conduzir uma revisão individual de cada medida com o PO, priorizando as derivadas de métricas por
+   arquivo do Sonar (como cobertura de código e `sqale_debt_ratio` / modelo SQALE), validando
+   comportamento esperado e eventuais ajustes de nomenclatura.
+3. Publicar o catálogo oficial das medidas na documentação do produto (`MeasureSoftGram-Docs`),
+   aplicar os ajustes acordados no Core e no Service e alinhar o resultado com o PM-03 (consistência
+   entre CLI e Service) e o PM-08 (rastreabilidade entre arquivos e métricas).
 
 ### PM-03 Versões do Core e entrega contínua entre repositórios
 
@@ -232,7 +302,7 @@ cobrir suas datas. O bloqueio do produto serializa criação, edição e exclus�
 da última release para proteger também operações concorrentes.
 
 **Continuidade.** Nenhuma entrega pendente neste recorte. Manter a restrição à última release
-e a preservação das análises ao evoluir o vínculo por período (PM-01).
+e a preservação das análises ao evoluir o vínculo entre `Release` e `ReleaseConfiguration` (PM-01).
 
 ### PM-06 CRUD de releases pela web
 
@@ -256,7 +326,8 @@ já existe uma release ativa em conflito, o Front permite encerrá-la atomicamen
 `close_active_release` no próprio POST de criação da nova release.
 
 **Caminho sugerido.** Começar pela edição de datas, que é o que hoje mais afeta as análises (o
-vínculo é por período), preservando a continuidade da timeline e as análises do PM-01.
+vínculo é por período), preservando a continuidade da timeline e alinhando com a associação
+direta entre `Release` e `ReleaseConfiguration` (PM-01).
 
 ### PM-07 Característica Segurança (MSG14)
 
@@ -292,9 +363,9 @@ do Core e em toda a cadeia de repositórios ([ata de 04/11](/docs/reunioes/reuni
 
 **Estado em 02/12.** A página `rastreabilidade-us130.mdx` não foi mergeada.
 
-**Caminho sugerido.** Retomar só depois do PM-01 e do PM-03: sem métricas por arquivo bem
-armazenadas e sem Core alinhado entre CLI e Service, a rastreabilidade herda as mesmas
-inconsistências.
+**Caminho sugerido.** Retomar só depois do PM-02 e do PM-03: sem as medidas por arquivo
+revisadas/classificadas com o PO e sem Core alinhado entre CLI e Service, a rastreabilidade herda
+as mesmas inconsistências.
 
 ### PM-09 Alerta de decaimento antes do merge (MSG24)
 
@@ -373,7 +444,10 @@ ordem para o primeiro mês:
 2. Subir a stack pelo Platform e rodar o `compose-smoke` e o E2E de sistema.
 3. Resolver o PM-03 (versões do Core) antes de qualquer funcionalidade nova: ele afeta a confiança
    em todas as notas.
-4. Decidir com o PO o PM-01 (retenção) e o PM-10 (LGPD) antes de abrir para usuários externos.
+4. Alinhar com o PO o [PM-01](#pm-01-ausência-de-associação-direta-entre-release-e-releaseconfiguration)
+   (`Release` × `ReleaseConfiguration`), o
+   [PM-02](#pm-02-revisão-e-documentação-das-medidas-calculadas-pelo-produto) (revisão das medidas) e
+   o PM-10 (LGPD) antes de evoluir o modelo ou abrir para usuários externos.
 
 ## Lições aprendidas
 
@@ -381,11 +455,12 @@ Lições que valem para outros projetos, cada uma ligada aos itens que a evidenc
 
 1. **Auditar o modelo de dados antes de construir sobre ele.** A interferência de métricas entre
    repositórios apareceu em 04/11 e a análise do banco foi discutida em 09/11; em 11/11 a
-   segurança foi cortada para liberar duas sprints para o banco. Revisar o modelo nas primeiras
-   sprints, contra os casos de uso centrais do produto (vários repositórios, histórico por
-   release), antes de abrir épicos novos.
-   ([PM-01](#pm-01-modelo-do-banco-e-gravação-das-métricas),
-   [PM-02](#pm-02-nota-de-característica-sem-filtro-por-repositório),
+   segurança foi cortada para liberar duas sprints para o banco (`MSG36`), e mesmo após a
+   refatoração ainda emergiu no fim do semestre a ausência de associação direta entre `Release` e
+   `ReleaseConfiguration`. Revisar o modelo nas primeiras sprints, contra os casos de uso centrais
+   do produto (vários repositórios, histórico por release e congelamento de configuração), antes de
+   abrir épicos novos.
+   ([PM-01](#pm-01-ausência-de-associação-direta-entre-release-e-releaseconfiguration),
    [PM-07](#pm-07-característica-segurança-msg14))
 
 2. **Não começar um épico sem critérios de aceitação, nem integrar um épico fora do escopo
@@ -425,9 +500,10 @@ Lições que valem para outros projetos, cada uma ligada aos itens que a evidenc
 
 Práticas que o próximo time deve manter:
 
-- **Separar a correção urgente da mudança estrutural.** Em 09/11 o time isolou o bug de cálculo
-  da nota (PM-02), que foi corrigido no semestre, dos problemas estruturais do banco (PM-01), que
-  ficaram documentados com caminho sugerido em vez de entrar pela metade.
+- **Separar a correção urgente da mudança estrutural.** Em 09/11 o time isolou a refatoração
+  essencial do banco (`MSG36`, que introduziu `QualityAnalysis` e resolveu a mistura de notas entre
+  repositórios) dos itens que exigiam mais tempo de análise e alinhamento com o PO, evitando
+  entregar mudanças estruturais pela metade.
 - **Smoke test e E2E de sistema no Platform.** O `compose-smoke.yml` sobe a stack e testa, e o
   `e2e-system.yml` é reutilizado pelo Front e pelo Service. É a base para o teste de comparação
   CLI × Service sugerido no PM-03.
@@ -448,8 +524,14 @@ Práticas que o próximo time deve manter:
   [#108](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/108) ·
   [#114](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/114) ·
   [#119](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/119) ·
-  [#125](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/125)
+  [#125](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/pull/125) ·
+  [`releases/models.py`](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/blob/develop/src/releases/models.py) ·
+  [`release_configuration/models.py`](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/blob/develop/src/release_configuration/models.py) ·
+  [`utils/file_metrics.py`](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/blob/develop/src/utils/file_metrics.py)
+- Core: [`core/measures_functions.py`](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Core/blob/develop/src/core/measures_functions.py) ·
+  [`core/aggregated_normalized_measures.py`](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Core/blob/develop/src/core/aggregated_normalized_measures.py)
 - Front: [#192](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Front/pull/192)
+- [Homologação US07.01 — granularidade `FIL` × `TRK`](/docs/releases/homologacao-us07-01#por-que-o-gráfico-de-métricas-fica-vazio)
 - [Levantamento da adequação à LGPD (PDF)](https://github.com/user-attachments/files/35937911/LGPD-levantamento-MeasureSoftGram.pdf),
   publicado na [#378](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/378#issuecomment-7457822453)
 - [EAP — pacotes cortados](/docs/planejamento/eap) · [Relatório de Encerramento](/docs/releases/relatorio-encerramento)
@@ -462,3 +544,4 @@ Práticas que o próximo time deve manter:
 | 1.1 | 06/12/2026 | Resumo, padrões entre os itens (causa de fundo), lições aprendidas e o que deu certo; PM-05 movido para "Funcionalidades adiadas ou cortadas"; campo "Estado em 02/12" padronizado; link para o levantamento da LGPD no PM-10; estado em 02/12 conferido na `develop` remota (PM-01, PM-03, PM-05, PM-06, PM-09, PM-10) | [@storch7](https://github.com/storch7) | [@DiegoCarlito](https://github.com/DiegoCarlito) |
 | 1.2 | 06/12/2026 | Inclusão do PM-12 (MSG31 — Reforço de segurança do produto), atualização do PM-06 após `Service#122`/`Front#191` (`close_active_release`) e ajuste na Lição 5 | [@DiegoCarlito](https://github.com/DiegoCarlito) | [@storch7](https://github.com/storch7) |
 | 1.3 | 06/12/2026 | PM-05 resolvido com exclusão segura da última release (Service #125 / Front #192); PM-06 com apenas edição pendente; resumo e linha do tempo atualizados | [@Marcosatc147](https://github.com/Marcosatc147) |  |
+| 1.4 | 09/12/2026 | Substitui PM-01 (ausência de associação direta `Release` × `ReleaseConfiguration`, com proposta de solução em toggle) e PM-02 (revisão e documentação das medidas calculadas, incluindo cobertura por arquivo e modelo SQALE), removendo itens incorretos/resolvidos no MSG36 | [@luciano-freitas-melo](https://github.com/luciano-freitas-melo) |  |
