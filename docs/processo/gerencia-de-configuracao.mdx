@@ -1,79 +1,63 @@
 ---
 title: Gerência de configuração
 sidebar_label: Gerência de configuração
-description: Repositórios, política de branches, regras de merge, versionamento e tags das releases, e conformidade com padrões de software livre.
+description: Repositórios, versionamento e tags das releases, ambientes de homologação e produção (com etapas manuais por grupo) e conformidade com padrões de software livre.
 ---
 
 # Gerência de configuração
 
-Como o código do MeasureSoftGram é organizado, integrado, versionado e
-publicado no semestre 2026.2. A equipe usa esta página para criar as tags de
-cada release e para saber, ao continuar o produto, qual versão de cada
-repositório corresponde a cada entrega. O passo a passo de uma mudança está no
-[Fluxo de trabalho](/docs/processo/fluxo-de-trabalho).
+Como o código do MeasureSoftGram é organizado, versionado, publicado e
+implantado nos ambientes de homologação e produção em 2026.2. A equipe usa esta
+página para criar tags de release, consultar qual versão de cada repositório
+corresponde a cada entrega e executar as etapas manuais de geração dos
+ambientes. O fluxo diário de uma mudança (branches, commits, PRs, revisão e
+quadro do ZenHub) está em [Fluxo de trabalho](/docs/processo/fluxo-de-trabalho).
 
 ## 1. Itens de configuração
 
-O produto é composto por dez repositórios. Cada um tem um **fork do semestre**
-(`fga-eps-mds/2026.2-MeasureSoftGram-*`), onde a equipe trabalha, e, quando
-existe, um **repositório central** (`fga-eps-mds/MeasureSoftGram-*`), que
-acumula o histórico de todos os semestres.
+O produto é composto por dez repositórios no escopo do semestre (além da
+documentação geral do produto, `MeasureSoftGram-Docs`). Cada módulo tem um
+**fork do semestre** (`fga-eps-mds/2026.2-MeasureSoftGram-*`), onde a equipe
+trabalha, e, quando existe, um **repositório central**
+(`fga-eps-mds/MeasureSoftGram-*`), que acumula o histórico de todos os
+semestres e de onde saem as publicações oficiais.
 
 | Repositório | Papel | Licença | Artefato publicado |
 | --- | --- | --- | --- |
-| Service | API (Django) | AGPL-3.0 | Imagem Docker, deploy na VM |
-| Front | Interface web (Next.js, App Router) | AGPL-3.0 | Imagem Docker, deploy na VM |
+| Service | API (Django) | AGPL-3.0 | Imagem Docker, deploy na VM (homologação na `main`) |
+| Front | Interface web (Next.js, App Router) | AGPL-3.0 | Imagem Docker, deploy na VM (homologação na `main`) |
 | Core | Modelo de qualidade e cálculos | AGPL-3.0 | Pacote `msgram-core` no PyPI |
 | Parser | Extração de métricas do SonarCloud | AGPL-3.0 | Pacote `msgram-parser` no PyPI |
 | CLI | Linha de comando `msgram` | AGPL-3.0 | Pacote `msgram` no PyPI |
-| Action | Coleta no GitHub Actions (e GitLab CI) | AGPL-3.0 | Action publicada por tag |
-| Plugin | Extensão do VS Code | AGPL-3.0 | Pacote `.vsix` |
-| AI | Componentes de IA | GPL-3.0 | — |
-| Platform | Orquestração local (submódulos e Docker Compose) | AGPL-3.0 | — |
-| DOC | Documentação do semestre | Apache-2.0 | Site de documentação |
+| Action | Coleta no GitHub Actions (e GitLab CI) | AGPL-3.0 | Action por tag (`v1`), GitHub Release e imagens Docker |
+| Plugin | Extensão do VS Code | AGPL-3.0 | Pacote `.vsix` *(fora do escopo funcional desde 07/10)* |
+| AI | Servidor MCP / componentes de IA | GPL-3.0 | Imagens Docker (`ai:homolog`, SemVer/`:latest`) no DockerHub |
+| Platform | Orquestração local (submódulos e Docker Compose) | AGPL-3.0 | — (uso local) |
+| DOC | Documentação do semestre | Apache-2.0 | Site de documentação (GitHub Pages) |
 
-## 2. Política de branches
+## 2. Política de branches e integração
 
-```mermaid
-flowchart LR
-  B["feat/ fix/ docs/ ...<br/>(fork 2026.2-*)"] -->|PR 1| D1["develop<br/>(fork 2026.2-*)"]
-  D1 -->|PR 2| D2["develop<br/>(central)"]
-  D2 -->|PR 3 · release| M["main<br/>(central)"]
-```
+O diagrama de branches (`<tipo>/...` → `develop` do fork → `develop` central →
+`main` central), as etapas de PR (1, 2 e 3) e as regras obrigatórias de revisão
+e CI estão centralizados no [Fluxo de trabalho](/docs/processo/fluxo-de-trabalho).
 
-| Branch | Onde | Papel | Quem faz merge |
-| --- | --- | --- | --- |
-| `<tipo>/<código>-<descrição>` | Fork 2026.2 | Trabalho de uma issue; apagada depois do merge | — |
-| `develop` | Fork 2026.2 | Integração contínua do semestre; base da homologação | Revisor do PR, depois de aprovar e com a CI verde (nunca o autor) |
-| `develop` | Central | Incremento integrado ao histórico do produto | Responsável do squad, com a âncora do repositório |
-| `main` | Central | Versão liberada | Líderes da quinzena, na release |
+Regras complementares de gerência de configuração:
 
-Regras que valem em todas as etapas:
+- **Dependabot:** atualizações de dependências chegam por PR automático; PRs que
+  não conseguem merge automático vão para a pipeline **Dependabots PR's** do
+  ZenHub para revisão humana.
+- **Publicação restrita ao central:** todos os workflows de deploy e publicação
+  verificam `if: github.repository == 'fga-eps-mds/MeasureSoftGram-*'`,
+  impedindo que os forks `2026.2-*` publiquem artefatos oficiais.
+- **Integração fork → central:** o fluxo prevê integração de incrementos do
+  `develop` do fork para o `develop` central (Etapa 2) e promoção para `main` na
+  release (Etapa 3); na prática deste semestre, as tags das entregas da
+  disciplina foram criadas nos forks `2026.2-*` e a consolidação no central
+  acontece após a validação da release.
 
-- Ninguém faz commit direto em `develop` ou `main`, nem no fork nem no central.
-- Todo PR passa pela CI (lint, build, testes e SonarCloud) e só é revisado com a
-  CI verde.
-- O autor não aprova nem faz merge do próprio PR; o revisor faz o merge depois
-  da aprovação e com a CI verde. A revisão não pode ser feita por IA
-  ([política da disciplina](/docs/disciplina#política-de-ia)).
-- PRs de task apontam para o `develop` do fork. As mudanças só seguem para o
-  central depois da release.
+## 3. Versionamento e tags
 
-## 3. Merges e integração
-
-| Etapa | De → para | Quando | Evidência |
-| --- | --- | --- | --- |
-| 1 | Branch de trabalho → `develop` do fork | Ao terminar a issue | PR com a issue referenciada (`Refs #n`) e CI verde |
-| 2 | `develop` do fork → `develop` central | Ao fechar um incremento (ao menos 1× por sprint) | PR listando as issues incluídas |
-| 3 | `develop` central → `main` central | Na release, depois da validação do PO na homologação | PR de release e tag `vX.Y.Z` |
-
-Atualizações de dependências chegam pelo Dependabot. PRs que não conseguem
-merge automático ficam na pipeline **Dependabots PR's** do ZenHub para revisão
-humana.
-
-## 4. Versionamento e tags
-
-### 4.1 Padrão
+### 3.1 Padrão
 
 As versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/)
 (`vMAJOR.MINOR.PATCH`):
@@ -84,7 +68,7 @@ As versões seguem o [Versionamento Semântico](https://semver.org/lang/pt-BR/)
 
 A tag é sempre `v` seguido do número (`v3.0.0`), sem ponto depois do `v`.
 
-### 4.2 Duas séries de versão
+### 3.2 Duas séries de versão
 
 Na prática, o projeto mantém duas séries independentes:
 
@@ -95,10 +79,12 @@ Na prática, o projeto mantém duas séries independentes:
 - **Versões de pacote**, no repositório central de Core, Parser e CLI. São as
   versões publicadas no PyPI pelo workflow `python-publish.yml`, disparado por
   uma tag `vX.Y.Z` ou `vX.Y.ZrcN` no repositório central, incluindo as
-  *release candidates* usadas para testar a publicação. O `release.yml` existe
-  no Core e no Parser, mas não publicou nenhuma versão; a CLI não o tem.
+  *release candidates* usadas para homologação. O workflow `release.yml`
+  (*Release Please*) também está configurado no Core e no Parser para
+  automatizar o PR de release na `main`, mas as publicações realizadas até aqui
+  saíram pelo `python-publish.yml` (ver [#156](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/156)); a CLI ainda não possui `release.yml`.
 
-### 4.3 Tags de release por repositório
+### 3.3 Tags de release por repositório
 
 | Repositório | R1 (28/09) | R2 (26/10) | R2.1 (≈07–10/11) | R3 (30/11) | Release Final (07/12) |
 | --- | --- | --- | --- | --- | --- |
@@ -116,9 +102,9 @@ Na prática, o projeto mantém duas séries independentes:
 As datas são as das entregas; a data exata de cada tag está no próprio
 repositório. Nos 8 repositórios de código, os arquivos `.json` do SonarCloud
 das releases finais foram coletados e anexados automaticamente pelo fluxo
-descrito na seção 5 ([`registro.json`](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/blob/main/Analytics/data/sonar/releases/registro.json)).
+descrito na seção 4 ([`registro.json`](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/blob/main/Analytics/data/sonar/releases/registro.json)).
 
-### 4.4 Versões de pacote publicadas (repositório central)
+### 3.4 Versões de pacote publicadas (repositório central)
 
 | Pacote | Última versão estável (data no PyPI) | Últimas *release candidates* |
 | --- | --- | --- |
@@ -126,7 +112,7 @@ descrito na seção 5 ([`registro.json`](https://github.com/fga-eps-mds/2026.2-M
 | `msgram-parser` | `1.2.3` (27/09) | `1.2.4rc1` a `1.2.4rc3` (07/10 a 16/11) |
 | `msgram` (CLI) | `3.4.0` (25/08) | `3.4.1rc1` a `3.4.1rc3` (07/10 a 18/11) |
 
-### 4.5 Pontos de atenção
+### 3.5 Pontos de atenção
 
 - **Tags fora do padrão.** O Core tem `v.1.3.0` e o Plugin tem `v.3.2.0` e
   `v.4.0.0`, com um ponto depois do `v`. Ficam como registro histórico; as
@@ -137,15 +123,16 @@ descrito na seção 5 ([`registro.json`](https://github.com/fga-eps-mds/2026.2-M
   `2026.2-*`. O envio para o central acontece depois da release, como previsto
   no fluxo.
 
-## 5. Processo de release
+## 4. Processo de release
 
 1. Na review da sprint de fechamento, o PO valida as histórias na homologação.
 2. Os líderes da quinzena abrem, em cada repositório, o PR de release e fazem o
    merge depois da aprovação.
 3. Os líderes criam a tag com a próxima versão MAJOR (ou MINOR, se for uma
    entrega intermediária).
-4. Os pacotes do PyPI são publicados pelo `python-publish.yml`, disparado pela
-   tag no repositório central.
+4. Os ambientes e artefatos de cada grupo (Pacotes Python, Web, Documentação do
+   produto e Tools) são gerados conforme as etapas descritas na
+   [seção 5](#5-ambientes-de-homologação-e-produção).
 5. Ao publicar a release, o repositório avisa o DOC, que grava o JSON do SonarCloud
    e o anexa nos *Assets* sozinho (ver
    [Coleta de dados](/docs/metricas/coleta-de-dados#3-coleta-por-evento)).
@@ -156,6 +143,138 @@ descrito na seção 5 ([`registro.json`](https://github.com/fga-eps-mds/2026.2-M
 A publicação de uma release sempre tem validação humana: a IA pode preparar
 notas e conferências, mas não cria tag nem publica versão
 ([política da disciplina](/docs/disciplina#política-de-ia)).
+
+## 5. Ambientes de homologação e produção
+
+Os ambientes configurados nos repositórios centrais estão agrupados abaixo por
+tipo de entrega. Cada grupo possui um fluxo próprio de geração (homologação e
+produção) e etapas manuais específicas.
+
+### 5.1 Pacotes Python (`Core`, `Parser` e `CLI`)
+
+A publicação dos pacotes Python usa **Trusted Publishing (OIDC)** diretamente no
+PyPI oficial, sem tokens estáticos. Em vez do TestPyPI, o papel de homologação é
+feito por **pré-releases (`vX.Y.ZrcN`)** no próprio PyPI: o `pip install` normal
+as ignora (PEP 440) e apenas quem instala com `--pre` ou versão fixada
+(`==X.Y.ZrcN`) recebe a versão em teste.
+
+```mermaid
+flowchart LR
+  D1["develop<br/>(fork 2026.2-*)"] -->|PR 2| D2["develop<br/>(central)"]
+  D2 -->|"Tag vX.Y.ZrcN<br/>(manual)"| RC["Homologação<br/>PyPI pré-release (rc)"]
+  D2 -->|PR 3| M["main<br/>(central)"]
+  M -->|"Tag vX.Y.Z ou<br/>PR Release Please"| G{"Gate PyPI<br/>(exige rc prévia)"}
+  RC -.->|valida| G
+  G -->|OK| PROD["Produção<br/>PyPI estável + GH Release"]
+```
+
+| Repositório central | Pacote PyPI | Homologação | Produção | Workflows |
+| --- | --- | --- | --- | --- |
+| [`MeasureSoftGram-Core`](https://github.com/fga-eps-mds/MeasureSoftGram-Core) | `msgram-core` | Pré-release (`vX.Y.ZrcN`) no PyPI oficial | Versão estável (`vX.Y.Z`) no PyPI oficial (OIDC; `release.yml` preparado com *Release Please*) | `python-publish.yml`, `release.yml` |
+| [`MeasureSoftGram-Parser`](https://github.com/fga-eps-mds/MeasureSoftGram-Parser) | `msgram-parser` | Pré-release (`vX.Y.ZrcN`) no PyPI oficial | Versão estável (`vX.Y.Z`) no PyPI oficial (OIDC; `release.yml` preparado com *Release Please*) | `python-publish.yml`, `release.yml` |
+| [`MeasureSoftGram-CLI`](https://github.com/fga-eps-mds/MeasureSoftGram-CLI) | `msgram` | Pré-release (`vX.Y.ZrcN`) no PyPI oficial | Versão estável (`vX.Y.Z`) no PyPI oficial (tag manual com gate de `rc`) | `python-publish.yml` |
+
+- **Gate de segurança PyPI:** a publicação da versão final (`vX.Y.Z`) falha
+  automaticamente se não existir ao menos uma pré-release (`vX.Y.ZrcN`) da mesma
+  versão base publicada no PyPI. No `release.yml` (*Release Please*), o gate
+  exige também que a versão alvo seja estritamente superior à última estável.
+- **Ordem obrigatória de publicação:** `msgram-core` e `msgram-parser` devem ser
+  publicados primeiro; somente depois atualizam-se os pins em `pyproject.toml`
+  da `CLI` para publicar `msgram`.
+
+#### Etapas manuais — Pacotes Python
+
+| Ambiente | Etapas manuais obrigatórias | O que roda automaticamente no CI/CD |
+| --- | --- | --- |
+| **Homolog (`rc`)** | 1. Integrar `develop` (fork → central).<br/>2. Atualizar `version` em `pyproject.toml` para `X.Y.ZrcN` (precisa coincidir com a tag).<br/>3. Criar e enviar a tag `vX.Y.ZrcN` no repositório central.<br/>4. Testar com `pip install --pre <pacote>==X.Y.ZrcN`. | `python-publish.yml` valida tag × `pyproject.toml`, gera `sdist`/`wheel` e publica a pré-release no PyPI via OIDC. |
+| **Prod (estável)** | 1. Seguir a ordem: `Core` e `Parser` primeiro; depois atualizar pins e publicar `CLI`.<br/>2. Abrir e aprovar PR `develop` → `main` no central.<br/>3. Atualizar `pyproject.toml` para `X.Y.Z` e enviar a tag `vX.Y.Z` (`python-publish.yml`) — ou revisar e aprovar o **PR do Release Please** na `main` quando `release.yml` estiver ativo no PyPI ([#156](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/156)).<br/>4. Aprovar o deployment no environment `pypi`, se *Required reviewers* estiver ativo. | `python-publish.yml` / `release.yml` executa o Gate de Segurança (exige `rc` prévia no PyPI) e publica a versão final via OIDC. |
+
+### 5.2 Web (`Service` e `Front`)
+
+:::info[Ambiente Web disponível na `main`]
+Na camada Web existe **apenas o ambiente de homologação implantado** (VM do
+LAPPIS em [`https://msgram.lappis.rocks`](https://msgram.lappis.rocks)),
+**disponível e atualizado a partir da branch `main`** dos repositórios centrais
+(`MeasureSoftGram-Service` e `MeasureSoftGram-Front`). Não há uma segunda
+instância separada de produção. Validações anteriores à `main` (na `develop`)
+acontecem localmente via [`2026.2-MeasureSoftGram-Platform`](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Platform)
+e pela suíte automatizada de [testes E2E](/docs/processo/testes-e2e).
+:::
+
+```mermaid
+flowchart LR
+  D1["develop<br/>(fork 2026.2-*)"] -->|PR 2| D2["develop<br/>(central)"]
+  D2 -.->|Validação local| LOC["Platform local +<br/>Testes E2E"]
+  D2 -->|PR 3| M["main<br/>(central)"]
+  M -->|docker-publish.yml| DH["DockerHub<br/>(:latest e :sha-*)"]
+  DH -->|workflow_call| RUN["deploy-prod.yml<br/>(runner self-hosted + flock)"]
+  RUN --> HOM["Homologação Web<br/>msgram.lappis.rocks"]
+```
+
+| Repositório central | Ambiente disponível | Branch que atualiza | Como o deploy acontece | Workflows |
+| --- | --- | --- | --- | --- |
+| [`MeasureSoftGram-Service`](https://github.com/fga-eps-mds/MeasureSoftGram-Service) | **Homologação** (`https://msgram.lappis.rocks/api` e `/swagger/`) | `main` | Build no runner cloud + push no DockerHub (`service:latest`, `:sha-*`) → runner self-hosted na VM (`[self-hosted, msgram-prod]`) atualiza `docker-compose.prod.yml`/Nginx, executa `pull` + `up -d` (serializado com `flock`), aguarda healthcheck e roda smoke test | `docker-publish.yml` → `deploy-prod.yml`; `seed-demo-data.yml` (manual) |
+| [`MeasureSoftGram-Front`](https://github.com/fga-eps-mds/MeasureSoftGram-Front) | **Homologação** (`https://msgram.lappis.rocks`) | `main` | Build no runner cloud injetando *Repository Variables* (`NEXT_PUBLIC_API_URL`, `LOGIN_REDIRECT_URL`, `GH_CLIENT_ID`, `GITLAB_CLIENT_ID`) em build-time + push (`front:latest`, `:sha-*`) → runner self-hosted na VM executa `pull front` + `up -d --no-deps front` (com `flock`) + smoke test | `docker-publish.yml` → `deploy-prod.yml` |
+
+#### Etapas manuais — Web
+
+| Ambiente | Etapas manuais obrigatórias | O que roda automaticamente no CI/CD |
+| --- | --- | --- |
+| **Homolog (disponível na `main`)** | 1. Conferir se novas *Repository Variables* (Front) ou variáveis em `/home/lappis/msgram-env/` (Service na VM) foram provisionadas.<br/>2. Abrir, revisar e aprovar PR `develop` → `main` no repositório central.<br/>3. *(Opcional)* Para repopular dados de demonstração na VM, acionar manualmente *Actions → Seed Demo Data (Prod) → Run workflow* digitando `SEED`. | `docker-publish.yml` constrói e envia a imagem ao DockerHub e aciona `deploy-prod.yml` no runner self-hosted da VM (pull, `compose up` com `flock`, healthcheck e smoke test em `msgram.lappis.rocks`). |
+| **Prod** | Não há instância separada de produção configurada; o ambiente implantado na VM do LAPPIS opera como homologação a partir da `main`. | — |
+
+### 5.3 Documentação do produto (`MeasureSoftGram-Docs`)
+
+```mermaid
+flowchart LR
+  D1["PR / push na develop<br/>(central)"] -->|deploy.yml| HOM["Homologação<br/>GitHub Pages (/docs/next)"]
+  D1 -->|PR 3| M["main<br/>(central)"]
+  M -->|"PR Release Please<br/>(merge manual)"| REL["release.yml → deploy.yml"]
+  REL --> PROD["Produção<br/>GitHub Pages (versão oficial congelada)"]
+```
+
+| Repositório central | Homologação | Produção | Workflows |
+| --- | --- | --- | --- |
+| [`MeasureSoftGram-Docs`](https://github.com/fga-eps-mds/MeasureSoftGram-Docs) | Branch `develop` publicada automaticamente em `/docs/next` (*Em desenvolvimento*) no GitHub Pages; PRs executam build de validação com o conteúdo do PR em `/docs/next` | Branch `main` versionada via *Release Please* e publicada como versão oficial congelada no GitHub Pages ([`MeasureSoftGram-Docs`](https://fga-eps-mds.github.io/MeasureSoftGram-Docs/)) | `deploy.yml` (multi-branch `main` + `develop`), `release.yml` |
+
+#### Etapas manuais — Documentação do produto
+
+| Ambiente | Etapas manuais obrigatórias | O que roda automaticamente no CI/CD |
+| --- | --- | --- |
+| **Homolog (`/docs/next`)** | 1. Abrir, revisar e aprovar PR na `develop` do central. | `deploy.yml` recompila o Docusaurus preservando a versão estável da `main` e publica `develop` em `/docs/next`. |
+| **Prod (oficial)** | 1. Abrir e aprovar PR `develop` → `main` no central.<br/>2. Revisar e aprovar o **PR do Release Please** na `main`. | `release.yml` cria a tag/GitHub Release e aciona `deploy.yml` para congelar e publicar a nova versão oficial no GitHub Pages. |
+
+### 5.4 Tools (`Action`, `AI` e `Plugin`)
+
+```mermaid
+flowchart LR
+  subgraph Action ["MeasureSoftGram-Action"]
+    AD["PR mergeado em develop"] -->|docker-publish.yml| AH["Homologação<br/>DockerHub (action:latest e action-gitlab:latest)"]
+    AD -->|PR 3| AM["main (central)"]
+    AM -->|release.yml| AP["Produção<br/>dist/ + tag vX.Y.Z + tag v1 + GH Release"]
+  end
+
+  subgraph AI ["MeasureSoftGram-AI"]
+    AID["branch / develop"] -->|"workflow_dispatch<br/>(manual)"| AIH["Homologação<br/>DockerHub (ai:homolog)"]
+    AID -->|PR 3| AIM["main (central)"]
+    AIM -->|"PR Release Please<br/>(merge manual)"| AIP["Produção<br/>GH Release + DockerHub SemVer/latest"]
+  end
+```
+
+| Repositório central | Homologação | Produção | Workflows |
+| --- | --- | --- | --- |
+| [`MeasureSoftGram-Action`](https://github.com/fga-eps-mds/MeasureSoftGram-Action) | Merge de PR na `develop` publica imagens `action:latest` e `action-gitlab:latest` no DockerHub; `release.yml` suporta `workflow_dispatch` com `dry_run: true` | Push na `main` (ou tag `v*.*.*`) roda lint/testes, compila `dist/index.js`, cria tag `vX.Y.Z`, move a tag flutuante `v1` e cria GitHub Release | `docker-publish.yml`, `release.yml` |
+| [`MeasureSoftGram-AI`](https://github.com/fga-eps-mds/MeasureSoftGram-AI) | Disparo manual (`workflow_dispatch`) publica imagem `ai:homolog` no DockerHub | Push na `main` via *Release Please* cria GitHub Release e dispara push no DockerHub (`X.Y.Z`, `X.Y`, `X`, `latest` e `sha-*`) | `docker-publish-homolog.yml`, `release.yml` → `docker-publish.yml` |
+| [`MeasureSoftGram-Plugin`](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Plugin) | — *(fora do escopo funcional desde 07/10)* | Workflow preparado com *Release Please* + empacotamento `.vsix` anexado à GitHub Release (publicação no VS Code Marketplace depende do secret `VSCE_PAT`) | `release.yml` |
+
+#### Etapas manuais — Tools
+
+| Ambiente | Etapas manuais obrigatórias | O que roda automaticamente no CI/CD |
+| --- | --- | --- |
+| **Homolog — Action** | 1. Abrir e aprovar PR na `develop` (ou executar `release.yml` via `workflow_dispatch` com `dry_run: true`). | `docker-publish.yml` publica `action:latest` e `action-gitlab:latest` no DockerHub ao mergear PR na `develop`. |
+| **Prod — Action** | 1. Abrir, revisar e aprovar PR `develop` → `main` no central. | `release.yml` executa lint/testes, converte pré-release para versão estável se houver sufixo, compila `dist/index.js`, cria tag `vX.Y.Z`, move `v1` e gera a GitHub Release. |
+| **Homolog — AI** | 1. Na aba *Actions* do repositório, disparar manualmente **Publish Docker Image - Homolog** (`workflow_dispatch`) na branch desejada. | `docker-publish-homolog.yml` gera e publica a imagem `ai:homolog` no DockerHub. |
+| **Prod — AI** | 1. Abrir e aprovar PR `develop` → `main` no central.<br/>2. Revisar e aprovar o **PR do Release Please** na `main`. | `release.yml` cria a GitHub Release e chama `docker-publish.yml` publicando tags SemVer (`X.Y.Z`, `X.Y`, `X`), `latest` e `sha-*` no DockerHub. |
 
 ## 6. Conformidade com padrões de software livre
 
@@ -174,7 +293,12 @@ Conferido em 29/11/2026, na `develop` dos forks (na `main` para Platform e DOC):
 - [#374 — Tags da R3 e documento de gerência de configuração](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/374)
 - [#375 — Conformidade com padrões de software livre](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/375)
 - [#156 — `release.yml` como Trusted Publisher no PyPI](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/156)
+- [#51 — TASK03.01: Implantação e orquestração de deploys (Web, Pacotes e Ferramentas)](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/issues/51)
 - [PR Platform #9 — LICENSE (AGPL-3.0) e código de conduta](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Platform/pull/9)
+- Publicação Python (OIDC e pré-releases): [`PUBLISHING.md` do Core](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Core/blob/develop/PUBLISHING.md) e [`PUBLISHING.md` da CLI](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-CLI/blob/develop/PUBLISHING.md)
+- Pipelines Web (VM LAPPIS na `main`): [`Service/deploy-prod.yml`](https://github.com/fga-eps-mds/MeasureSoftGram-Service/blob/main/.github/workflows/deploy-prod.yml) e [`Front/deploy-prod.yml`](https://github.com/fga-eps-mds/MeasureSoftGram-Front/blob/main/.github/workflows/deploy-prod.yml)
+- Pipeline da Documentação do produto: [`MeasureSoftGram-Docs/deploy.yml`](https://github.com/fga-eps-mds/MeasureSoftGram-Docs/blob/main/.github/workflows/deploy.yml) e [`release.yml`](https://github.com/fga-eps-mds/MeasureSoftGram-Docs/blob/main/.github/workflows/release.yml)
+- Pipelines de Tools: [`Action/release.yml`](https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Action/blob/develop/.github/workflows/release.yml), [`AI/release.yml`](https://github.com/fga-eps-mds/MeasureSoftGram-AI/blob/main/.github/workflows/release.yml) e [`AI/docker-publish-homolog.yml`](https://github.com/fga-eps-mds/MeasureSoftGram-AI/blob/main/.github/workflows/docker-publish-homolog.yml)
 - Tags de cada repositório: aba *Tags* dos forks `fga-eps-mds/2026.2-MeasureSoftGram-*`
 
 ## Histórico de versão
@@ -186,3 +310,4 @@ Conferido em 29/11/2026, na `develop` dos forks (na `main` para Platform e DOC):
 | 1.2 | 02/12/2026 | Processo de release: rodar a coleta de dados depois das tags (fim do `metrics.yml` nos repositórios) | [@MilenaFRocha](https://github.com/MilenaFRocha) |  |
 | 1.3 | 02/12/2026 | Processo de release: JSON da release coletado e anexado sozinho pela coleta por evento | [@MilenaFRocha](https://github.com/MilenaFRocha) |  |
 | 1.4 | 07/12/2026 | Registro das tags da R3 e da Release Final nos 10 repositórios e atualização da RC do `msgram-core` (`1.5.5rc8`) | [@DiegoCarlito](https://github.com/DiegoCarlito) |  |
+| 1.5 | 07/12/2026 | Remove duplicações de branches/merges (apontando para o Fluxo de trabalho), atualiza artefato do AI e adiciona seção de ambientes (homolog/prod), diagramas Mermaid e etapas manuais por grupo | [@luciano-freitas-melo](https://github.com/luciano-freitas-melo) |  |
