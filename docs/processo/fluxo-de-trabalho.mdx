@@ -21,11 +21,11 @@ flowchart LR
   D2 -->|PR 3 — release| M[main<br/>do repositório central]
 ```
 
-| Etapa | De → Para | Quem abre | Quem aprova | Quando |
-| --- | --- | --- | --- | --- |
-| 1 | `feat/...` (fork) → `develop` (fork `2026.2-*`) | Autor da issue | 1 integrante que não é autor, de preferência de fora do squad | Ao terminar a issue |
-| 2 | `develop` (fork) → `develop` (central) | Responsável do squad | 1 integrante + âncora do repositório | Ao fechar um incremento (ao menos 1× por sprint) |
-| 3 | `develop` (central) → `main` (central) | Líderes da quinzena | Equipe na review e PO (homologação) | Release (minor ou major), com tag `vX.Y.Z` |
+| Etapa | De → Para | Quem abre | Quem aprova | Quando | Efeito nos ambientes |
+| --- | --- | --- | --- | --- | --- |
+| 1 | `feat/...` (fork) → `develop` (fork `2026.2-*`) | Autor da issue | 1 integrante que não é autor, de preferência de fora do squad | Ao terminar a issue | CI e testes (sem publicação) |
+| 2 | `develop` (fork) → `develop` (central) | Responsável do squad | 1 integrante + âncora do repositório | Ao fechar um incremento (ao menos 1× por sprint) | Alimenta canais de **homologação** (`Docs /next`, `Action` Docker, base para tags `rc` e `AI:homolog`) |
+| 3 | `develop` (central) → `main` (central) | Líderes da quinzena | Equipe na review e PO (homologação) | Release (minor ou major), com tag `vX.Y.Z` | Gera **produção** (Python, Docs, Tools) e atualiza a **homologação Web** na VM do LAPPIS ([Gerência de configuração](/docs/processo/gerencia-de-configuracao#5-ambientes-de-homologação-e-produção)) |
 
 :::danger[Regras que não mudam]
 - **Ninguém faz commit direto em `develop` ou `main`**, nem no fork nem no central.
@@ -135,8 +135,10 @@ tempo vai para a daily como bloqueio.
   central também passa. A âncora do repositório revisa.
 - **Etapa 3 (release):** na review, os líderes da quinzena abrem o PR de
   `develop` para `main` no central, com o resumo das issues da release. Depois do
-  merge, criam a tag `vX.Y.Z` (SemVer) e registram a entrega na página da
-  [release](/docs/releases/release-2).
+  merge, executam as etapas de versionamento, tags e geração dos ambientes de
+  cada grupo descritas em
+  [Gerência de configuração](/docs/processo/gerencia-de-configuracao#5-ambientes-de-homologação-e-produção)
+  e registram a entrega na página da [release](/docs/releases/release-3).
 
 ## 6. Depois do merge
 
@@ -193,3 +195,4 @@ Regras:
 | --- | --- | --- | --- | --- |
 | 1.0 | 21/10/2026 | Criação: fluxo fork → develop → develop central → main, padrões de branch, commit, PR e revisão | [@MilenaFRocha](https://github.com/MilenaFRocha) |  |
 | 1.1 | 22/10/2026 | Quadro do Zenhub: aprovação do PO antes de fechar, Done e Icebox para impedimentos | [@MilenaFRocha](https://github.com/MilenaFRocha) |  |
+| 1.2 | 07/12/2026 | Conecta as etapas do fluxo aos ambientes e etapas manuais documentados em Gerência de configuração | [@luciano-freitas-melo](https://github.com/luciano-freitas-melo) |  |
