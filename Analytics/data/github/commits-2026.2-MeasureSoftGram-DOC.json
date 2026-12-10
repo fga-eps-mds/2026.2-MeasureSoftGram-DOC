@@ -1,11 +1,65 @@
 {
  "fonte": "API do GitHub (commits)",
- "coletado_em": "2026-12-09T03:14:51+00:00",
+ "coletado_em": "2026-12-10T03:15:14+00:00",
  "organizacao": "fga-eps-mds",
  "repositorio": "2026.2-MeasureSoftGram-DOC",
  "desde": "2026-08-24",
  "branch": "(padrão)",
  "commits": [
+  {
+   "sha": "3432bc90c949b0932a385126f7562585f4dfa766",
+   "date": "2026-12-09T21:15:28Z",
+   "author": "luciano-freitas-melo",
+   "message": "docs(processo,releases): documenta ambientes em gerência de configuração e revisa Post Mortem (#423)",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "docs/processo/fluxo-de-trabalho.mdx",
+     "status": "modified",
+     "additions": 10,
+     "deletions": 7
+    },
+    {
+     "filename": "docs/processo/gerencia-de-configuracao.mdx",
+     "status": "modified",
+     "additions": 189,
+     "deletions": 64
+    },
+    {
+     "filename": "docs/releases/post-mortem.mdx",
+     "status": "modified",
+     "additions": 286,
+     "deletions": 125
+    }
+   ]
+  },
+  {
+   "sha": "a698459eea4059984c2b43ba821bc294caab6d49",
+   "date": "2026-12-09T03:18:43Z",
+   "author": "github-actions[bot]",
+   "message": "chore(dados): coleta diária do Zenhub e do GitHub Actions",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "Analytics/data/github/commits-2026.2-MeasureSoftGram-DOC.json",
+     "status": "modified",
+     "additions": 107,
+     "deletions": 2
+    },
+    {
+     "filename": "Analytics/data/github/runs-2026.2-MeasureSoftGram-DOC.json",
+     "status": "modified",
+     "additions": 18,
+     "deletions": 4
+    },
+    {
+     "filename": "Analytics/data/zenhub/velocity/linhas-de-base.json",
+     "status": "modified",
+     "additions": 11,
+     "deletions": 0
+    }
+   ]
+  },
   {
    "sha": "a7ffbc520bdc6e13f9019209337332aa88933056",
    "date": "2026-12-08T03:16:17Z",
@@ -59893,5 +59947,5 @@
    ]
   }
  ],
- "detalhes_novos": 1
+ "detalhes_novos": 2
 }
