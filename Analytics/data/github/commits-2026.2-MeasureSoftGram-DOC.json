@@ -1,11 +1,32 @@
 {
  "fonte": "API do GitHub (commits)",
- "coletado_em": "2026-12-17T03:10:47+00:00",
+ "coletado_em": "2026-12-18T03:11:06+00:00",
  "organizacao": "fga-eps-mds",
  "repositorio": "2026.2-MeasureSoftGram-DOC",
  "desde": "2026-08-24",
  "branch": "(padrão)",
  "commits": [
+  {
+   "sha": "41269137e7778395ddbffc45be1c3c2388567b0d",
+   "date": "2026-12-17T03:15:08Z",
+   "author": "github-actions[bot]",
+   "message": "chore(dados): coleta diária do Zenhub e do GitHub Actions",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "Analytics/data/github/commits-2026.2-MeasureSoftGram-DOC.json",
+     "status": "modified",
+     "additions": 28,
+     "deletions": 1
+    },
+    {
+     "filename": "Analytics/data/github/runs-2026.2-MeasureSoftGram-DOC.json",
+     "status": "modified",
+     "additions": 18,
+     "deletions": 4
+    }
+   ]
+  },
   {
    "sha": "ef4ca426939a3a01af81037ebd6ac8b9bb3139b0",
    "date": "2026-12-16T03:14:08Z",

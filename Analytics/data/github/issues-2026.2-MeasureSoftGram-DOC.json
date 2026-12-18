@@ -1,10 +1,48 @@
 {
  "fonte": "API do GitHub (issues)",
- "coletado_em": "2026-12-10T03:15:14+00:00",
+ "coletado_em": "2026-12-18T03:11:06+00:00",
  "organizacao": "fga-eps-mds",
  "repositorio": "2026.2-MeasureSoftGram-DOC",
  "desde": "2026-08-24",
  "issues": [
+  {
+   "number": 425,
+   "title": "doc: versao final arquitetura",
+   "state": "open",
+   "is_pull_request": true,
+   "created_at": "2026-12-17T21:18:54Z",
+   "closed_at": null,
+   "updated_at": "2026-12-17T21:19:36Z",
+   "labels": [],
+   "type": null,
+   "assignees": [
+    "storch7"
+   ],
+   "milestone": null,
+   "milestone_due_on": null,
+   "body_chars": 0,
+   "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/pull/425",
+   "author": "storch7"
+  },
+  {
+   "number": 424,
+   "title": "Atualizacao do post mortem após avaliacao do professor",
+   "state": "open",
+   "is_pull_request": true,
+   "created_at": "2026-12-17T20:58:45Z",
+   "closed_at": null,
+   "updated_at": "2026-12-17T21:12:11Z",
+   "labels": [],
+   "type": null,
+   "assignees": [
+    "storch7"
+   ],
+   "milestone": null,
+   "milestone_due_on": null,
+   "body_chars": 0,
+   "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/pull/424",
+   "author": "storch7"
+  },
   {
    "number": 423,
    "title": "docs(processo,releases): documenta ambientes em gerência de configuração e revisa Post Mortem",
