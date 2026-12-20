@@ -1,21 +1,35 @@
 {
  "fonte": "API do GitHub (actions/runs)",
- "coletado_em": "2026-12-19T03:10:26+00:00",
+ "coletado_em": "2026-12-20T03:11:36+00:00",
  "organizacao": "fga-eps-mds",
  "repositorio": "2026.2-MeasureSoftGram-DOC",
  "desde": "2026-08-24",
- "total_count": 989,
+ "total_count": 990,
  "workflow_runs": [
   {
-   "id": 50435834740,
+   "id": 50574098882,
    "name": "Coleta de dados do dashboard",
    "status": "in_progress",
    "conclusion": null,
    "head_branch": "main",
    "event": "schedule",
+   "created_at": "2026-12-20T03:09:52Z",
+   "run_started_at": "2026-12-20T03:09:52Z",
+   "updated_at": "2026-12-20T03:10:01Z",
+   "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/actions/runs/50574098882",
+   "run_number": 220,
+   "workflow_id": 368737717
+  },
+  {
+   "id": 50435834740,
+   "name": "Coleta de dados do dashboard",
+   "status": "completed",
+   "conclusion": "failure",
+   "head_branch": "main",
+   "event": "schedule",
    "created_at": "2026-12-19T03:08:59Z",
    "run_started_at": "2026-12-19T03:08:59Z",
-   "updated_at": "2026-12-19T03:09:06Z",
+   "updated_at": "2026-12-19T03:13:55Z",
    "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/actions/runs/50435834740",
    "run_number": 219,
    "workflow_id": 368737717
@@ -13791,7 +13805,7 @@
    "event": "push",
    "created_at": "2026-08-31T15:09:49Z",
    "run_started_at": "2026-08-31T15:09:49Z",
-   "updated_at": "2026-08-31T15:11:40Z",
+   "updated_at": "2026-12-19T23:28:30Z",
    "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/actions/runs/33406846565",
    "run_number": 5,
    "workflow_id": 346705613
@@ -13805,7 +13819,7 @@
    "event": "push",
    "created_at": "2026-08-31T15:00:39Z",
    "run_started_at": "2026-08-31T15:00:39Z",
-   "updated_at": "2026-08-31T15:01:43Z",
+   "updated_at": "2026-12-19T23:25:19Z",
    "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/actions/runs/33405953881",
    "run_number": 4,
    "workflow_id": 346705613
@@ -13819,7 +13833,7 @@
    "event": "push",
    "created_at": "2026-08-31T14:59:03Z",
    "run_started_at": "2026-08-31T14:59:03Z",
-   "updated_at": "2026-08-31T14:59:54Z",
+   "updated_at": "2026-12-19T23:24:28Z",
    "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/actions/runs/33405798287",
    "run_number": 3,
    "workflow_id": 346705613
@@ -13833,7 +13847,7 @@
    "event": "push",
    "created_at": "2026-08-31T14:57:54Z",
    "run_started_at": "2026-08-31T14:57:54Z",
-   "updated_at": "2026-08-31T14:58:43Z",
+   "updated_at": "2026-12-19T23:24:12Z",
    "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/actions/runs/33405688735",
    "run_number": 2,
    "workflow_id": 346705613
@@ -13847,7 +13861,7 @@
    "event": "push",
    "created_at": "2026-08-31T14:53:40Z",
    "run_started_at": "2026-08-31T14:53:40Z",
-   "updated_at": "2026-08-31T14:54:46Z",
+   "updated_at": "2026-12-19T23:23:17Z",
    "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/actions/runs/33405283096",
    "run_number": 1,
    "workflow_id": 346705613
