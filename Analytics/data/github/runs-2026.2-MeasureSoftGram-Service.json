@@ -1,6 +1,6 @@
 {
  "fonte": "API do GitHub (actions/runs)",
- "coletado_em": "2026-12-08T03:12:26+00:00",
+ "coletado_em": "2026-12-21T03:12:13+00:00",
  "organizacao": "fga-eps-mds",
  "repositorio": "2026.2-MeasureSoftGram-Service",
  "desde": "2026-08-24",
@@ -5783,7 +5783,7 @@
    "event": "workflow_run",
    "created_at": "2026-08-26T03:43:33Z",
    "run_started_at": "2026-08-26T03:43:33Z",
-   "updated_at": "2026-08-26T03:44:44Z",
+   "updated_at": "2026-12-20T16:32:29Z",
    "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/actions/runs/32927530391",
    "run_number": 7,
    "workflow_id": 339749505
@@ -5797,7 +5797,7 @@
    "event": "push",
    "created_at": "2026-08-26T03:41:42Z",
    "run_started_at": "2026-08-26T03:41:42Z",
-   "updated_at": "2026-08-26T03:43:31Z",
+   "updated_at": "2026-12-20T16:32:14Z",
    "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/actions/runs/32927409995",
    "run_number": 8,
    "workflow_id": 339749512
@@ -5811,7 +5811,7 @@
    "event": "push",
    "created_at": "2026-08-26T03:41:41Z",
    "run_started_at": "2026-08-26T03:41:41Z",
-   "updated_at": "2026-08-26T03:41:41Z",
+   "updated_at": "2026-12-20T16:32:00Z",
    "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/actions/runs/32927409154",
    "run_number": 10,
    "workflow_id": 339749509
@@ -5825,7 +5825,7 @@
    "event": "pull_request",
    "created_at": "2026-08-26T03:33:44Z",
    "run_started_at": "2026-08-26T03:33:44Z",
-   "updated_at": "2026-08-26T03:35:37Z",
+   "updated_at": "2026-12-20T16:31:04Z",
    "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/actions/runs/32926907857",
    "run_number": 7,
    "workflow_id": 339749512
@@ -5839,7 +5839,7 @@
    "event": "push",
    "created_at": "2026-08-26T03:21:20Z",
    "run_started_at": "2026-08-26T03:21:20Z",
-   "updated_at": "2026-08-26T03:21:20Z",
+   "updated_at": "2026-12-20T16:29:01Z",
    "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/actions/runs/32926130875",
    "run_number": 9,
    "workflow_id": 339749509
@@ -5853,7 +5853,7 @@
    "event": "push",
    "created_at": "2026-08-26T02:35:19Z",
    "run_started_at": "2026-08-26T02:35:19Z",
-   "updated_at": "2026-08-26T02:35:19Z",
+   "updated_at": "2026-12-20T16:22:01Z",
    "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/actions/runs/32923284252",
    "run_number": 8,
    "workflow_id": 339749509
@@ -5867,7 +5867,7 @@
    "event": "workflow_run",
    "created_at": "2026-08-26T00:22:50Z",
    "run_started_at": "2026-08-26T00:22:50Z",
-   "updated_at": "2026-08-27T00:22:52Z",
+   "updated_at": "2026-12-20T21:54:46Z",
    "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/actions/runs/32914834844",
    "run_number": 6,
    "workflow_id": 339749503
@@ -5881,7 +5881,7 @@
    "event": "push",
    "created_at": "2026-08-26T00:21:37Z",
    "run_started_at": "2026-08-26T00:21:37Z",
-   "updated_at": "2026-08-26T00:21:50Z",
+   "updated_at": "2026-12-20T15:59:05Z",
    "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/actions/runs/32914750141",
    "run_number": 6,
    "workflow_id": 339749506
@@ -5895,7 +5895,7 @@
    "event": "push",
    "created_at": "2026-08-26T00:21:37Z",
    "run_started_at": "2026-08-26T00:21:37Z",
-   "updated_at": "2026-08-26T00:22:48Z",
+   "updated_at": "2026-12-20T15:59:23Z",
    "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/actions/runs/32914750135",
    "run_number": 6,
    "workflow_id": 339749505
@@ -5909,7 +5909,7 @@
    "event": "push",
    "created_at": "2026-08-26T00:21:37Z",
    "run_started_at": "2026-08-26T00:21:37Z",
-   "updated_at": "2026-08-26T00:23:37Z",
+   "updated_at": "2026-12-20T15:59:29Z",
    "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/actions/runs/32914750136",
    "run_number": 6,
    "workflow_id": 339749512
@@ -5923,7 +5923,7 @@
    "event": "push",
    "created_at": "2026-08-26T00:21:36Z",
    "run_started_at": "2026-08-26T00:21:36Z",
-   "updated_at": "2026-08-26T00:21:36Z",
+   "updated_at": "2026-12-20T15:59:04Z",
    "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/actions/runs/32914749176",
    "run_number": 7,
    "workflow_id": 339749509
@@ -5937,7 +5937,7 @@
    "event": "push",
    "created_at": "2026-08-26T00:16:14Z",
    "run_started_at": "2026-08-26T00:16:14Z",
-   "updated_at": "2026-08-26T00:16:14Z",
+   "updated_at": "2026-12-20T15:58:15Z",
    "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/actions/runs/32914375964",
    "run_number": 6,
    "workflow_id": 339749509
@@ -5951,7 +5951,7 @@
    "event": "workflow_run",
    "created_at": "2026-08-24T19:27:36Z",
    "run_started_at": "2026-08-24T19:27:36Z",
-   "updated_at": "2026-08-24T19:27:45Z",
+   "updated_at": "2026-12-20T08:32:50Z",
    "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/actions/runs/32768276700",
    "run_number": 5,
    "workflow_id": 339749503
@@ -5965,7 +5965,7 @@
    "event": "push",
    "created_at": "2026-08-24T19:27:24Z",
    "run_started_at": "2026-08-24T19:27:24Z",
-   "updated_at": "2026-08-24T19:27:34Z",
+   "updated_at": "2026-12-20T08:32:42Z",
    "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/actions/runs/32768257879",
    "run_number": 5,
    "workflow_id": 339749505
@@ -5979,7 +5979,7 @@
    "event": "push",
    "created_at": "2026-08-24T19:27:24Z",
    "run_started_at": "2026-08-24T19:27:24Z",
-   "updated_at": "2026-08-24T19:27:38Z",
+   "updated_at": "2026-12-20T08:32:46Z",
    "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/actions/runs/32768257895",
    "run_number": 5,
    "workflow_id": 339749506
@@ -5993,7 +5993,7 @@
    "event": "push",
    "created_at": "2026-08-24T19:27:24Z",
    "run_started_at": "2026-08-24T19:27:24Z",
-   "updated_at": "2026-08-24T19:28:29Z",
+   "updated_at": "2026-12-20T08:33:04Z",
    "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/actions/runs/32768257944",
    "run_number": 5,
    "workflow_id": 339749512
@@ -6007,7 +6007,7 @@
    "event": "push",
    "created_at": "2026-08-24T19:27:23Z",
    "run_started_at": "2026-08-24T19:27:23Z",
-   "updated_at": "2026-08-24T19:27:23Z",
+   "updated_at": "2026-12-20T08:32:37Z",
    "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/actions/runs/32768256476",
    "run_number": 5,
    "workflow_id": 339749509
@@ -6021,7 +6021,7 @@
    "event": "workflow_run",
    "created_at": "2026-08-24T19:21:21Z",
    "run_started_at": "2026-08-24T19:21:21Z",
-   "updated_at": "2026-08-24T19:21:22Z",
+   "updated_at": "2026-12-20T08:30:35Z",
    "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/actions/runs/32767674826",
    "run_number": 4,
    "workflow_id": 339749503
@@ -6035,7 +6035,7 @@
    "event": "push",
    "created_at": "2026-08-24T19:21:07Z",
    "run_started_at": "2026-08-24T19:21:07Z",
-   "updated_at": "2026-08-24T19:22:18Z",
+   "updated_at": "2026-12-20T08:30:52Z",
    "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/actions/runs/32767652219",
    "run_number": 4,
    "workflow_id": 339749512
@@ -6049,7 +6049,7 @@
    "event": "push",
    "created_at": "2026-08-24T19:21:07Z",
    "run_started_at": "2026-08-24T19:21:07Z",
-   "updated_at": "2026-08-24T19:21:19Z",
+   "updated_at": "2026-12-20T08:30:35Z",
    "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/actions/runs/32767652305",
    "run_number": 4,
    "workflow_id": 339749505
@@ -6063,7 +6063,7 @@
    "event": "push",
    "created_at": "2026-08-24T19:21:07Z",
    "run_started_at": "2026-08-24T19:21:07Z",
-   "updated_at": "2026-08-24T19:21:20Z",
+   "updated_at": "2026-12-20T08:30:35Z",
    "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/actions/runs/32767652177",
    "run_number": 4,
    "workflow_id": 339749506
@@ -6077,7 +6077,7 @@
    "event": "push",
    "created_at": "2026-08-24T19:21:06Z",
    "run_started_at": "2026-08-24T19:21:06Z",
-   "updated_at": "2026-08-24T19:21:06Z",
+   "updated_at": "2026-12-20T08:30:30Z",
    "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/actions/runs/32767650569",
    "run_number": 4,
    "workflow_id": 339749509
@@ -6091,7 +6091,7 @@
    "event": "workflow_run",
    "created_at": "2026-08-24T19:17:59Z",
    "run_started_at": "2026-08-24T19:17:59Z",
-   "updated_at": "2026-08-24T19:18:09Z",
+   "updated_at": "2026-12-20T08:29:13Z",
    "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/actions/runs/32767347858",
    "run_number": 3,
    "workflow_id": 339749503
@@ -6105,7 +6105,7 @@
    "event": "push",
    "created_at": "2026-08-24T19:17:48Z",
    "run_started_at": "2026-08-24T19:17:48Z",
-   "updated_at": "2026-08-24T19:17:59Z",
+   "updated_at": "2026-12-20T08:29:10Z",
    "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/actions/runs/32767330007",
    "run_number": 3,
    "workflow_id": 339749506
@@ -6119,7 +6119,7 @@
    "event": "push",
    "created_at": "2026-08-24T19:17:48Z",
    "run_started_at": "2026-08-24T19:17:48Z",
-   "updated_at": "2026-08-24T19:17:57Z",
+   "updated_at": "2026-12-20T08:29:10Z",
    "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/actions/runs/32767330238",
    "run_number": 3,
    "workflow_id": 339749505
@@ -6133,7 +6133,7 @@
    "event": "push",
    "created_at": "2026-08-24T19:17:48Z",
    "run_started_at": "2026-08-24T19:17:48Z",
-   "updated_at": "2026-08-24T19:18:56Z",
+   "updated_at": "2026-12-20T08:29:31Z",
    "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/actions/runs/32767329991",
    "run_number": 3,
    "workflow_id": 339749512
@@ -6147,7 +6147,7 @@
    "event": "push",
    "created_at": "2026-08-24T19:17:47Z",
    "run_started_at": "2026-08-24T19:17:47Z",
-   "updated_at": "2026-08-24T19:17:47Z",
+   "updated_at": "2026-12-20T08:29:08Z",
    "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/actions/runs/32767328772",
    "run_number": 3,
    "workflow_id": 339749509
@@ -6161,7 +6161,7 @@
    "event": "workflow_run",
    "created_at": "2026-08-24T19:16:34Z",
    "run_started_at": "2026-08-24T19:16:34Z",
-   "updated_at": "2026-08-24T19:16:35Z",
+   "updated_at": "2026-12-20T08:28:50Z",
    "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/actions/runs/32767208986",
    "run_number": 2,
    "workflow_id": 339749503
@@ -6175,7 +6175,7 @@
    "event": "push",
    "created_at": "2026-08-24T19:16:23Z",
    "run_started_at": "2026-08-24T19:16:23Z",
-   "updated_at": "2026-08-24T19:16:32Z",
+   "updated_at": "2026-12-20T08:28:49Z",
    "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/actions/runs/32767190089",
    "run_number": 2,
    "workflow_id": 339749505
@@ -6189,7 +6189,7 @@
    "event": "push",
    "created_at": "2026-08-24T19:16:23Z",
    "run_started_at": "2026-08-24T19:16:23Z",
-   "updated_at": "2026-08-24T19:16:35Z",
+   "updated_at": "2026-12-20T08:28:50Z",
    "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/actions/runs/32767190084",
    "run_number": 2,
    "workflow_id": 339749506
@@ -6203,7 +6203,7 @@
    "event": "push",
    "created_at": "2026-08-24T19:16:23Z",
    "run_started_at": "2026-08-24T19:16:23Z",
-   "updated_at": "2026-08-24T19:17:20Z",
+   "updated_at": "2026-12-20T08:29:00Z",
    "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/actions/runs/32767190212",
    "run_number": 2,
    "workflow_id": 339749512
@@ -6217,7 +6217,7 @@
    "event": "push",
    "created_at": "2026-08-24T19:16:21Z",
    "run_started_at": "2026-08-24T19:16:21Z",
-   "updated_at": "2026-08-24T19:16:21Z",
+   "updated_at": "2026-12-20T08:28:46Z",
    "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-Service/actions/runs/32767187691",
    "run_number": 2,
    "workflow_id": 339749509
