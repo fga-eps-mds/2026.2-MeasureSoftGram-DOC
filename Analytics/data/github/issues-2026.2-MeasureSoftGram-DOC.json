@@ -1,10 +1,50 @@
 {
  "fonte": "API do GitHub (issues)",
- "coletado_em": "2026-12-18T03:11:06+00:00",
+ "coletado_em": "2026-12-22T03:10:57+00:00",
  "organizacao": "fga-eps-mds",
  "repositorio": "2026.2-MeasureSoftGram-DOC",
  "desde": "2026-08-24",
  "issues": [
+  {
+   "number": 427,
+   "title": "build(deps-dev): bump the npm-dependencies group with 2 updates",
+   "state": "closed",
+   "is_pull_request": true,
+   "created_at": "2026-12-21T10:08:19Z",
+   "closed_at": "2026-12-21T10:08:37Z",
+   "updated_at": "2026-12-21T10:09:27Z",
+   "labels": [
+    "dependencies",
+    "javascript"
+   ],
+   "type": null,
+   "assignees": [],
+   "milestone": null,
+   "milestone_due_on": null,
+   "body_chars": 6012,
+   "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/pull/427",
+   "author": "dependabot[bot]"
+  },
+  {
+   "number": 426,
+   "title": "build(deps): bump actions/upload-pages-artifact from 5.0.0 to 5.0.1 in the github-actions-dependencies group",
+   "state": "closed",
+   "is_pull_request": true,
+   "created_at": "2026-12-21T10:08:00Z",
+   "closed_at": "2026-12-21T10:08:18Z",
+   "updated_at": "2026-12-21T10:08:43Z",
+   "labels": [
+    "dependencies",
+    "github_actions"
+   ],
+   "type": null,
+   "assignees": [],
+   "milestone": null,
+   "milestone_due_on": null,
+   "body_chars": 4989,
+   "html_url": "https://github.com/fga-eps-mds/2026.2-MeasureSoftGram-DOC/pull/426",
+   "author": "dependabot[bot]"
+  },
   {
    "number": 425,
    "title": "doc: versao final arquitetura",

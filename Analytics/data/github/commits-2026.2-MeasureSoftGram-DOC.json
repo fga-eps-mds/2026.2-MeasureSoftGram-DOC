@@ -1,11 +1,92 @@
 {
  "fonte": "API do GitHub (commits)",
- "coletado_em": "2026-12-21T03:12:13+00:00",
+ "coletado_em": "2026-12-22T03:10:57+00:00",
  "organizacao": "fga-eps-mds",
  "repositorio": "2026.2-MeasureSoftGram-DOC",
  "desde": "2026-08-24",
  "branch": "(padrão)",
  "commits": [
+  {
+   "sha": "2590e4cfdbc9d82733ba07dd4edcef84f441f855",
+   "date": "2026-12-21T10:08:36Z",
+   "author": "dependabot[bot]",
+   "message": "build(deps-dev): bump the npm-dependencies group with 2 updates (#427)",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "package-lock.json",
+     "status": "modified",
+     "additions": 105,
+     "deletions": 88
+    },
+    {
+     "filename": "package.json",
+     "status": "modified",
+     "additions": 2,
+     "deletions": 2
+    }
+   ]
+  },
+  {
+   "sha": "3ecfbdb99576295b97fe0858a0e037815f7f0f72",
+   "date": "2026-12-21T10:08:17Z",
+   "author": "dependabot[bot]",
+   "message": "build(deps): bump actions/upload-pages-artifact (#426)",
+   "parents": 1,
+   "files": [
+    {
+     "filename": ".github/workflows/deploy.yml",
+     "status": "modified",
+     "additions": 1,
+     "deletions": 1
+    }
+   ]
+  },
+  {
+   "sha": "6202d29af47783db8c49f523f3fde93380a0e299",
+   "date": "2026-12-21T03:16:39Z",
+   "author": "github-actions[bot]",
+   "message": "chore(dados): coleta diária do Zenhub e do GitHub Actions",
+   "parents": 1,
+   "files": [
+    {
+     "filename": "Analytics/data/github/commits-2026.2-MeasureSoftGram-DOC.json",
+     "status": "modified",
+     "additions": 28,
+     "deletions": 1
+    },
+    {
+     "filename": "Analytics/data/github/runs-2026.2-MeasureSoftGram-Action.json",
+     "status": "modified",
+     "additions": 12,
+     "deletions": 12
+    },
+    {
+     "filename": "Analytics/data/github/runs-2026.2-MeasureSoftGram-DOC.json",
+     "status": "modified",
+     "additions": 23,
+     "deletions": 9
+    },
+    {
+     "filename": "Analytics/data/github/runs-2026.2-MeasureSoftGram-Front.json",
+     "status": "modified",
+     "additions": 13,
+     "deletions": 13
+    },
+    {
+     "filename": "Analytics/data/github/runs-2026.2-MeasureSoftGram-Service.json",
+     "status": "modified",
+     "additions": 33,
+     "deletions": 33
+    },
+    {
+     "filename": "Analytics/data/zenhub/velocity/zenhub-velocity-2026-12-21T0311.json",
+     "status": "added",
+     "additions": 20381,
+     "deletions": 0
+    }
+   ]
+  },
   {
    "sha": "c937889c98f34248f746dcb3f3b3a4fddcb8ab6b",
    "date": "2026-12-20T03:15:47Z",
@@ -60226,5 +60307,5 @@
    ]
   }
  ],
- "detalhes_novos": 1
+ "detalhes_novos": 3
 }
