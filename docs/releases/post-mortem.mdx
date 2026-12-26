@@ -21,8 +21,8 @@ esses dados: trata só do que ficou **para trás** e de como retomar cada item.
 
 ## Resumo
 
-Em 09/12, ficaram **11 itens** em aberto: 4 dívidas técnicas (PM-01 a PM-04), 4 cortes (PM-07 a PM-10)
-e 3 adiamentos (PM-06, PM-11 e PM-12). A exclusão segura da última release (antigo PM-05) foi
+Em 17/12, ficaram **13 itens** em aberto: 6 dívidas técnicas (PM-01 a PM-04, PM-13 e PM-14), 4 cortes
+(PM-07 a PM-10) e 3 adiamentos (PM-06, PM-11 e PM-12). A exclusão segura da última release (antigo PM-05) foi
 resolvida em 06/12 e seu registro está consolidado no
 [PM-06](#pm-06-crud-de-releases-pela-web). Os mais críticos para o próximo time são o
 [PM-01](#pm-01-ausência-de-associação-direta-entre-release-e-releaseconfiguration), porque a ausência
@@ -30,8 +30,10 @@ de vínculo direto entre `Release` e `ReleaseConfiguration` permite que uma nova
 análises calculadas sob outra configuração; o
 [PM-02](#pm-02-revisão-e-documentação-das-medidas-calculadas-pelo-produto), porque falta revisar e
 classificar individualmente com o PO as medidas por arquivo (`FIL`) versus fórmulas agregadas; o
-[PM-03](#pm-03-versões-do-core-e-entrega-contínua-entre-repositórios), porque nada garante que o CLI e
-o Service usem a mesma versão do Core, o que compromete a confiança em todas as notas; e o
+[PM-03](#pm-03-versões-do-core-e-do-parser-e-entrega-contínua-entre-repositórios), porque nada garante que o CLI e
+o Service usem a mesma versão do Core e do Parser, e o
+[PM-13](#pm-13-testes-de-contrato-entre-cli-e-service), porque nada verifica que os dois chegam às
+mesmas notas, o que compromete a confiança em todas elas; e o
 [PM-10](#pm-10-adequação-à-lgpd), obrigatório antes de abrir o produto para usuários externos.
 A conclusão principal do semestre é que a base do produto (banco e Core) não estava pronta para
 receber funcionalidades novas. Dois dos quatro cortes (PM-07 e PM-08) vêm dela, e a retomada de
@@ -44,7 +46,7 @@ Cada item tem um código (**PM-nn**) e os mesmos campos:
 
 - **Contexto:** o que é e de onde veio.
 - **Por que não foi feito:** a decisão ou o bloqueio, com a fonte.
-- **Estado na data indicada:** o que está no código ou na doc em 02/12, com atualização em 06/12 ou 07/12 nos itens assinalados.
+- **Estado na data indicada:** o que está no código ou na doc em 02/12, com atualização em 06/12, 07/12 ou 17/12 nos itens assinalados.
 - **Caminho sugerido:** primeiro passo concreto para o próximo time.
 
 O **tipo** separa três situações: *dívida técnica* (problema conhecido no que já existe),
@@ -57,8 +59,10 @@ agora).
 | --- | --- | --- | --- |
 | [PM-01](#pm-01-ausência-de-associação-direta-entre-release-e-releaseconfiguration) | Ausência de associação direta entre `Release` e `ReleaseConfiguration` | Dívida técnica | Alta |
 | [PM-02](#pm-02-revisão-e-documentação-das-medidas-calculadas-pelo-produto) | Revisão e documentação das medidas calculadas pelo produto | Dívida técnica | Alta |
-| [PM-03](#pm-03-versões-do-core-e-entrega-contínua-entre-repositórios) | Versões do Core e entrega contínua entre repositórios | Dívida técnica | Alta |
+| [PM-03](#pm-03-versões-do-core-e-do-parser-e-entrega-contínua-entre-repositórios) | Versões do Core e do Parser e entrega contínua entre repositórios | Dívida técnica | Alta |
 | [PM-04](#pm-04-exclusão-de-repositório-sem-soft-delete) | Exclusão de repositório sem soft delete | Dívida técnica | Média |
+| [PM-13](#pm-13-testes-de-contrato-entre-cli-e-service) | Testes de contrato entre CLI e Service | Dívida técnica | Alta |
+| [PM-14](#pm-14-padronização-das-notificações-de-erro-e-gerais) | Padronização das notificações de erro e gerais | Dívida técnica | Média |
 | [PM-06](#pm-06-crud-de-releases-pela-web) | CRUD de releases pela web (edição pendente) | Adiado parcialmente | Média |
 | [PM-07](#pm-07-característica-segurança-msg14) | Característica Segurança (MSG14) | Corte | Média |
 | [PM-08](#pm-08-rastreabilidade-entre-arquivos-e-métricas-msg23) | Rastreabilidade entre arquivos e métricas (MSG23) | Corte | Baixa |
@@ -87,6 +91,7 @@ concentraram em novembro.
 | 30/11 | Service #119 remove a FK da análise para a release: a release vira janela de tempo contínua | MSG36 (resolvido) |
 | 06/12 | Encerramento atômico de release ativa (`close_active_release`) integrado (Service #122, Front #191); exclusão segura apenas da última release entregue na API e na web (Service #125, Front #192), preservando as AQs e suas cinco camadas e bloqueando lacunas entre releases anteriores; confirmação de que o MSG31 não foi detalhado pelo PO | PM-06, PM-12 |
 | 07/12 | Em discussões presenciais de fechamento, time identifica a ausência de vínculo direto entre `Release` e `ReleaseConfiguration` (com impacto em AQs prévias) e a necessidade de revisar e documentar individualmente as medidas calculadas com o PO | PM-01, PM-02 |
+| 09/12 | Time detalha o encadeamento manual de versões do Core e do Parser para o CLI e o Service, propõe a automação por `repository_dispatch` e pede testes de contrato entre CLI e Service | PM-03, PM-13 |
 
 ## Padrões entre os itens
 
@@ -94,7 +99,8 @@ O campo "Por que não foi feito" traz a causa imediata de cada item. Lidos junto
 mostram quatro causas de fundo que se repetem:
 
 - **Base instável bloqueando funcionalidades.** O modelo de dados/configuração de releases (PM-01),
-  a falta de formalização das medidas (PM-02) e as versões do Core (PM-03) aparecem como
+  a falta de formalização das medidas (PM-02), as versões do Core e do Parser (PM-03) e a falta de
+  testes de contrato entre CLI e Service (PM-13) aparecem como
   pré-requisito no caminho sugerido de PM-06, PM-07 e PM-08, e a segurança (PM-07) foi cortada
   justamente para liberar sprints para o banco.
 - **Problemas conhecidos tratados tarde e decisões concentradas.** Grande parte dos cortes e
@@ -228,20 +234,25 @@ descreva sua equação exata, valide sua nomenclatura e formalize os casos de bo
    aplicar os ajustes acordados no Core e no Service e alinhar o resultado com o PM-03 (consistência
    entre CLI e Service) e o PM-08 (rastreabilidade entre arquivos e métricas).
 
-### PM-03 Versões do Core e entrega contínua entre repositórios
+### PM-03 Versões do Core e do Parser e entrega contínua entre repositórios
 
-**Contexto.** O Core é usado pelo Service e pelo CLI, e a versão é fixada à mão em cada um. No
-início do semestre havia três versões do Core rodando ao mesmo tempo, e o CLI (fonte da verdade,
-roda local) e o Service podiam chegar a resultados diferentes
+**Contexto.** O Core e o Parser são pacotes Python publicados no PyPI e consumidos por outros
+repositórios: o CLI usa os dois, e o Service usa o Core. O projeto não garante o encadeamento
+dessas versões: quando sai uma versão nova do Core ou do Parser, alguém precisa atualizar à mão a
+versão fixada em cada repositório consumidor. Esse passo manual já levou o CLI e o Core a ficarem
+em versões diferentes. No início do semestre havia três versões do Core rodando ao mesmo tempo, e
+o CLI (fonte da verdade, roda local) e o Service podiam chegar a resultados diferentes
 ([ata de 09/11, seção 4](/docs/reunioes/reunioes-time/ata-reuniao-time-09-11#4-entrega-contínua-entre-repositórios-luciano)).
+O problema aparece duas vezes em cada ciclo: no envio para **homologação** (merge na `develop`,
+versão rc) e no envio para **produção** (merge na `main`, versão final).
 
 **Por que não foi feito.** Mudar o fluxo de deploy faltando uma release foi considerado
 arriscado. O recorte acordado foi documentar os passos manuais de atualização e criar smoke
-tests no Platform só para Core, Parser e CLI. Causa de fundo: a versão do Core é fixada à mão em
-cada repositório, sem nada que avise quando elas divergem; o problema era conhecido desde o
-início do semestre e só ganhou recorte em 09/11.
+tests no Platform só para Core, Parser e CLI. Causa de fundo: a versão de cada pacote é fixada à
+mão em cada repositório, sem nada que propague a atualização ou avise quando as versões divergem;
+o problema era conhecido desde o início do semestre e só ganhou recorte em 09/11.
 
-**Estado em 02/12 (atualizado em 09/12).** Na `develop` de 02/12, o Service fixava
+**Estado em 02/12 (atualizado em 17/12).** Na `develop` de 02/12, o Service fixava
 `msgram-core==1.5.5rc7` e o CLI pedia `msgram-core~=1.5.5rc7`. Os dois partiam da mesma versão,
 mas o alinhamento não está garantido: o `~=` do CLI aceita qualquer `1.5.x` a partir da rc7, então
 uma instalação nova do CLI pode usar um Core mais recente que o do Service; e as duas versões ainda
@@ -251,16 +262,25 @@ são rc. Depois de 02/12, os dois subiram juntos para a rc8
 repositório. Os **passos manuais de atualização e ordem obrigatória de publicação** (`Core` +
 `Parser` → `CLI`) já foram documentados em
 [Gerência de configuração](/docs/processo/gerencia-de-configuracao#51-pacotes-python-core-parser-e-cli).
-O Platform tem os workflows `compose-smoke.yml` (sobe a stack e testa) e `e2e-system.yml` (E2E de
-sistema reutilizável pelo Front e pelo Service). Ainda não há `repository_dispatch` nem smoke test
-específico de comparação entre Core, Parser e CLI.
+Na `develop` de 17/12, o Service fixa `msgram-core==1.5.5rc8` e o CLI pede
+`msgram-core~=1.5.5rc8` e `msgram-parser~=1.2.4rc3`; as versões no `pyproject.toml` do Core e do
+Parser são as mesmas (`1.5.5rc8` e `1.2.4rc3`). O Core e o Parser publicam no PyPI por tag
+(`python-publish.yml`: tag `vX.Y.ZrcN` publica pre-release, tag `vX.Y.Z` publica a versão final),
+mas nenhum workflow avisa os repositórios consumidores. O Platform tem os workflows
+`compose-smoke.yml` (sobe a stack e testa) e `e2e-system.yml` (E2E de sistema reutilizável pelo
+Front e pelo Service). Ainda não há `repository_dispatch` em nenhum repositório, nem teste que
+compare os resultados do CLI e do Service (PM-13).
 
 **Caminho sugerido.**
-1. Publicar uma versão estável do Core (não rc) e fixá-la do mesmo jeito no Service e no CLI.
-2. Criar no Platform um teste que rode o mesmo repositório de exemplo pelo CLI e pelo Service e
-   compare as notas: é a forma direta de detectar a divergência.
-3. Só depois automatizar a propagação de versões (Dependabot já cobre seis repositórios; o
-   dispatch pelo Platform foi a proposta de Lucas).
+1. Publicar versões estáveis do Core e do Parser (não rc) e fixá-las do mesmo jeito no Service e no
+   CLI.
+2. Automatizar o encadeamento com `repository_dispatch`, como proposto pelo time em 09/12: depois
+   do merge de um PR na `develop` ou na `main` do Core ou do Parser, e da publicação do pacote, um
+   workflow dispara um evento para o CLI e o Service. Nesses repositórios, um script atualiza a
+   versão fixada e abre um PR. O fluxo da `develop` cuida da homologação (versão rc) e o da `main`,
+   da produção (versão final).
+3. Fazer o PR aberto pelo dispatch rodar os testes de contrato entre CLI e Service (PM-13) antes do
+   merge, para que a versão nova só entre nos dois repositórios se os resultados continuarem iguais.
 
 ### PM-04 Exclusão de repositório sem soft delete
 
@@ -277,6 +297,55 @@ repositório leva as análises junto. O modelo `Repository` não tem campo de at
 
 **Caminho sugerido.** Adicionar um estado de "desativado" ao repositório, esconder os
 desativados das listagens e manter as análises; corrigir o botão de excluir junto.
+
+### PM-13 Testes de contrato entre CLI e Service
+
+**Contexto.** O CLI (fonte da verdade, roda local) e o Service calculam as notas do modelo de
+qualidade com o Core, cada um com a sua própria versão fixada (PM-03). Para o mesmo repositório e
+a mesma configuração, os dois deveriam chegar aos mesmos valores de medida, subcaracterística,
+característica e TSQMI. Nada no projeto verifica isso.
+
+**Por que não foi feito.** O recorte de 09/11 para a entrega contínua previu só smoke tests no
+Platform para Core, Parser e CLI, sem comparar resultados com o Service. A necessidade de um teste
+de contrato foi registrada pelo time em 09/12, no fechamento do semestre.
+
+**Estado em 17/12.** Não há teste que rode a mesma entrada pelo CLI e pelo Service e compare os
+resultados. O `compose-smoke.yml` e o `e2e-system.yml` do Platform verificam que a stack sobe e que
+os fluxos da web funcionam, mas não conferem os valores calculados.
+
+**Caminho sugerido.**
+1. Montar no Platform um conjunto fixo de entradas: métricas brutas de um ou mais repositórios de
+   exemplo (saída do Parser) e uma configuração de release com pesos e thresholds conhecidos.
+2. Rodar essas entradas pelo CLI e pelo Service e comparar, com tolerância numérica definida,
+   os valores de cada camada: medidas, subcaracterísticas, características e TSQMI.
+3. Executar o teste nos PRs do Core, do Parser, do CLI e do Service, e nos PRs abertos pelo
+   dispatch de versões (PM-03).
+4. Quando uma diferença for intencional (mudança de fórmula no Core), atualizar os valores esperados
+   no mesmo PR, com o PO ciente da mudança (PM-02).
+
+### PM-14 Padronização das notificações de erro e gerais
+
+**Contexto.** O Front avisa o usuário por toasts do `react-toastify`, tanto para erros quanto para
+confirmações e avisos gerais. Cada tela monta os seus avisos do seu jeito, sem um padrão comum de
+texto, de duração ou de tratamento do erro que vem da API.
+
+**Por que não foi feito.** A padronização ficou pendente no desenvolvimento do semestre e não
+chegou a ser implementada.
+
+**Estado em 17/12.** Na `develop` do Front, 33 arquivos usam toasts (cerca de 70 chamadas de
+`toast.error` e 30 de `toast.success`). Os textos vêm de fontes diferentes: chaves de tradução
+(`t(...)`), a mensagem crua do backend (`error?.response?.data?.detail`) ou o helper
+`extractApiError` (`src/shared/utils/apiError.ts`), usado em poucos pontos. A duração também
+varia: a maioria usa o padrão da biblioteca, e algumas chamadas usam `autoClose` de 6 ou 10
+segundos.
+
+**Caminho sugerido.**
+1. Definir com o PO um padrão para os tipos de aviso (erro, sucesso, alerta e informação): texto,
+   duração e quando usar toast ou mensagem na própria tela.
+2. Criar um módulo único de notificações no Front, com um tratamento comum para os erros da API
+   (partindo do `extractApiError`) e textos sempre traduzidos.
+3. Substituir as chamadas diretas de `toast` por esse módulo e padronizar no Service o formato das
+   respostas de erro, para que o Front não dependa de campos diferentes em cada endpoint.
 
 ## Funcionalidades adiadas ou cortadas
 
@@ -513,8 +582,8 @@ ordem para o primeiro mês:
 1. Ler esta página, começando pelo [Resumo](#resumo) e pelas
    [Lições aprendidas](#lições-aprendidas), e a [Arquitetura](/docs/produto/arquitetura).
 2. Subir a stack pelo Platform e rodar o `compose-smoke` e o E2E de sistema.
-3. Resolver o PM-03 (versões do Core) antes de qualquer funcionalidade nova: ele afeta a confiança
-   em todas as notas.
+3. Resolver o PM-03 (versões do Core e do Parser) e o PM-13 (testes de contrato entre CLI e
+   Service) antes de qualquer funcionalidade nova: os dois afetam a confiança em todas as notas.
 4. Alinhar com o PO o [PM-01](#pm-01-ausência-de-associação-direta-entre-release-e-releaseconfiguration)
    (`Release` × `ReleaseConfiguration`), o
    [PM-02](#pm-02-revisão-e-documentação-das-medidas-calculadas-pelo-produto) (revisão das medidas) e
@@ -545,10 +614,11 @@ Lições que valem para outros projetos, cada uma ligada aos itens que a evidenc
    mão em cada repositório; no início do semestre havia três versões rodando, e em 02/12 o Service
    e o CLI ainda fixavam o Core de formas diferentes (`==` e `~=`), sem nada que garanta a mesma
    versão nos dois. Como o CLI é a fonte da verdade, qualquer divergência compromete a confiança
-   nas notas do Service. Fixar uma versão estável e testar que CLI e Service chegam à mesma nota
-   antes de evoluir o produto.
-   ([PM-03](#pm-03-versões-do-core-e-entrega-contínua-entre-repositórios),
-   [PM-08](#pm-08-rastreabilidade-entre-arquivos-e-métricas-msg23))
+   nas notas do Service. Fixar uma versão estável, automatizar a propagação das versões e testar que CLI e
+   Service chegam à mesma nota antes de evoluir o produto.
+   ([PM-03](#pm-03-versões-do-core-e-do-parser-e-entrega-contínua-entre-repositórios),
+   [PM-08](#pm-08-rastreabilidade-entre-arquivos-e-métricas-msg23),
+   [PM-13](#pm-13-testes-de-contrato-entre-cli-e-service))
 
 4. **Replanejar assim que um risco estrutural aparece.** Os cortes e adiamentos se concentraram
    entre 04/11 e 11/11, e o PM-04 surgiu em 25/11, depois da R3, sem tempo para mudar modelo e
@@ -576,8 +646,8 @@ Práticas que o próximo time deve manter:
   repositórios) dos itens que exigiam mais tempo de análise e alinhamento com o PO, evitando
   entregar mudanças estruturais pela metade.
 - **Smoke test e E2E de sistema no Platform.** O `compose-smoke.yml` sobe a stack e testa, e o
-  `e2e-system.yml` é reutilizado pelo Front e pelo Service. É a base para o teste de comparação
-  CLI × Service sugerido no PM-03.
+  `e2e-system.yml` é reutilizado pelo Front e pelo Service. É a base para os testes de contrato
+  entre CLI e Service sugeridos no PM-13.
 - **Decisões rastreadas em atas, issues e PRs.** Cada item desta página aponta para a ata, a issue
   ou o PR que originou a decisão, o que permitiu reconstruir o semestre sem depender de memória.
 - **Reverter em vez de manter código fora do escopo.** O #108 reverteu a segurança sem perder o
@@ -623,3 +693,4 @@ Práticas que o próximo time deve manter:
 | 1.3 | 06/12/2026 | PM-05 resolvido com exclusão segura da última release (Service #125 / Front #192); PM-06 com apenas edição pendente; resumo e linha do tempo atualizados | [@Marcosatc147](https://github.com/Marcosatc147) |  |
 | 1.4 | 09/12/2026 | Substitui PM-01 (ausência de associação direta `Release` × `ReleaseConfiguration`, com proposta de solução em toggle) e PM-02 (revisão e documentação das medidas calculadas, incluindo cobertura por arquivo e modelo SQALE), removendo itens incorretos/resolvidos no MSG36 | [@luciano-freitas-melo](https://github.com/luciano-freitas-melo) |  |
 | 1.5 | 09/12/2026 | Remove PM-05 (já resolvido) consolidando a observação da exclusão segura no PM-06, atualiza PM-03 com link para passos manuais em Gerência de configuração, adiciona detalhamento do MSG23 em toggle no PM-08 (elemento base, operador $\mathcal{D}(o_i)$ e agrupamento das medidas) e completa lista de evidências | [@luciano-freitas-melo](https://github.com/luciano-freitas-melo) |  |
+| 1.6 | 17/12/2026 | Atualiza PM-03 com o encadeamento de versões do Core e do Parser para o CLI e o Service (homologação e produção) e a proposta de `repository_dispatch`; inclui PM-13 (testes de contrato entre CLI e Service) e PM-14 (padronização das notificações de erro e gerais); resumo, visão geral, linha do tempo, onboarding e lições atualizados | [@storch7](https://github.com/storch7) |  |
